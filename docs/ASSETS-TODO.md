@@ -61,3 +61,16 @@ What the homepage uses as a stand-in today, and what would replace it. Sources a
 | Mutuelle at 25 story | rssb.rw's father-and-child photo | A Mutuelle member at a health centre, with consent |
 | Impact door: Investment | Kigali Convention Centre dome (Schlawgclart, CC0) | — |
 | Reform pages | Interim pictogram tiles | The rendered scheme pictograms (A2) |
+
+## From T7 (About, resources and help)
+
+| Slot | In use now | Wanted |
+|---|---|---|
+| About hero | Kigali at dusk (Adrien K, CC BY 2.0, credited) | RSSB's own photo of its head office or of members, licensed |
+| Leadership portraits | rssb.rw cut-outs with the gold arc baked in, on a quiet tile | Plain portraits of the eight executives, each confirmed against the name |
+| Board | Text only (no portrait matched to a name with certainty) | Board portraits with confirmed names |
+| History | One photo (the Convention Centre at night, CC0) | Archive photos: the CSR and RAMA era, the 2010 merger, the 2023 portal launches |
+| News articles | No photos | RSSB's own photos for each article (Heza Estate, the statements, BK General Insurance) |
+| Careers | rssb.rw staff collage | Consented photos of staff at work, for a six-tile wall (PATTERNS T14) |
+| Publications | No covers | Cover thumbnails of the financial statements and annual reports, and the files themselves |
+| Social links (contact) | Network names as text | Brand marks for LinkedIn, X, YouTube, Facebook and Instagram (RSSB-GAP) |

@@ -11,6 +11,7 @@ import { SiteLink } from "@/components/site/site-link";
 import { Link } from "@/components/ui/link";
 import { getFigures, getImpactOverview, getImpactPageUi, getNews, getProjects, getSiteSettings } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
+import { newsPath } from "@/lib/news";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -94,7 +95,7 @@ export default async function ImpactPage({ params }: { params: Promise<{ lang: s
               <h3 className="text-highlight-medium text-primary md:col-span-6">
                 <SiteLink
                   lang={lang}
-                  path={`/news/${item.slug}`}
+                  path={newsPath(item)}
                   className="rounded-sm underline-offset-4 transition-colors duration-site-quick ease-site hover:text-link hover:underline focus-visible:focus-ring"
                 >
                   {item.title}

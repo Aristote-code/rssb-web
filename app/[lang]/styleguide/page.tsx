@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { isLang } from "@/lib/i18n";
 import { ImpactSectionsDemo } from "./impact-sections";
 import { PortalSectionsDemo } from "./portal-sections";
+import { ResourcesSectionsDemo } from "./resources-sections";
 import { SectionsDemo } from "./sections";
 import { ServiceSectionsDemo } from "./service-sections";
 
@@ -254,6 +255,7 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
       <PortalSectionsDemo lang={lang} />
       <ServiceSectionsDemo lang={lang} />
       <ImpactSectionsDemo lang={lang} />
+      <ResourcesSectionsDemo lang={lang} />
     </main>
   );
 }

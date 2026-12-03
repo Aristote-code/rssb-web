@@ -78,3 +78,82 @@ Pages built on what the content library (`rssb-web-research/content/topics`) hol
 - Facility partners over time (RAMA 810 → 1,152; CBHI 953 → 1,182) and Ishema employers (11,000+ → 21,846): shown as their latest figures, not as series.
 - The approved Notion investment script ("How your contribution works", "RSSB as a catalyst"): its figures are out of date (C-13).
 - Story pages keep their sources (topic files and headings) in the seed, not on the page.
+
+## From T7 (About, resources and help)
+
+### Items marked for review (`check: true`, shown with `?review=1`)
+
+Leadership and board (`/about/leadership`):
+
+| Item | Why | Ref |
+|---|---|---|
+| Regis Rugemanshuro, Michelle Umurungi | rssb.rw misspells both names in places ("Rugemansharo", "Umurunji"); the site uses the library's corrected spelling | C-17 |
+| Patrick Marara Shyaka, Prof. Senait Fisseha, Alain Ndayishimiye | Spelling taken from the FY2023/24 statements, not rssb.rw | C-34, Q-04 |
+| Marcel Mukeshimana (Acting Chair), Yves Gatsimbanyi, Kephers Usenge, Dr Violette Ayingeneye | Board as listed on rssb.rw on 2 Dec 2026; the current board is to be confirmed (the 2024 board also had Liliane Bwakira) | K-30, Q-04 |
+| Board note | "RSSB is confirming the current board and the spelling of each name" | K-30 |
+| Board portraits | Not shown: the chair's portrait file on rssb.rw is named "CHAIRMAN OF BOARD", so the board list is text only | Q-04 |
+
+Governance and trust (`/about/governance-and-trust`), About and privacy:
+
+| Item | Why | Ref |
+|---|---|---|
+| "A clean audit opinion" tile, FY2024/25 | From RSSB's results in the press; the audited statements are behind a sign-in | F-23, Q-83 |
+| Complaints | No complaints or feedback route is published; the page says it is being confirmed | Q-02 |
+| Fraud and whistleblowing | Policies exist (anti-fraud 2018; whistleblowing) but no public text | Q-83 |
+| Organic Law 001/2016 | Status not confirmed | Q-82 |
+| Mission | rssb.rw wording used; the law's wording is shorter | Q-13 |
+| Privacy page | A short version of RSSB's published privacy notice; the full text is for RSSB Legal | Q-85 |
+| Contact › opening hours, branches | Not published | Q-02 |
+| Help › Kwivuza help centre | Public address being confirmed | Q-75 |
+
+News articles: FY2024/25 return 15.06% vs 14.2% (K-31); "where the money is" (Q-23); SONARWA majority holding (reported, Q-20); the 2% occupational hazards base (Q-36); the financial statements file (Q-83).
+
+### Decisions made
+
+- News feed from 2020 on (41 entries); 1962–2019 milestones live on the history page. Rows marked ◐ in news-timeline.md are left out of both (ISSA 2011, EjoHeza start year, online pension applications, EjoHeza reform law status, Inyange and Ruliba full ownership).
+- Five articles, the ones with enough in the library and already linked from the homepage and Impact: separate pension and OH declarations, the 2024/25 statements, BK General Insurance, Rwf 3.9 trillion, Heza Estate. Other entries lead to the page that already tells the whole story (a reform, a portal, a story) or stay feed-only.
+- The mega-menu "Latest" cards and the homepage notice now lead to the article or page behind them.
+- Help centre questions are reused by id from the scheme and portal pages (faq.md: answers come from the corrected scheme files).
+- Publications: no row links to an rssb.rw file (all behind a sign-in, C-20, C-31); 22 rows say "An archived copy exists" (Internet Archive), for RSSB to re-host. Only the World Bank report links out.
+- The PM Order on the Union of Beekeepers is left out of the laws library (not about RSSB; may be deliberate, C-25, C-42, Q-80).
+- Names are shown in title case ("Regis Rugemanshuro"), as on the homepage, with the library's spelling; rssb.rw prints surnames in capitals.
+- Careers shows no open roles: the five adverts on rssb.rw on 2 Dec 2026 had passed their closing dates (C-23).
+
+### Questions for Communications
+
+| Where | Gap | Question |
+|---|---|---|
+| Contact, help, every "visit a branch" task | No branch list, addresses or opening hours; no complaints route | Q-02 |
+| Help centre | Is there a public help centre or live chat for members? "Chat with us" goes nowhere | Q-75 |
+| News | Who writes and approves news in the CMS? Old news (2022–25) to recover and redirect | C-40, Q-84 |
+| About › strategy | The 2026– five-year strategy and its goals are not public | Q-10 |
+| Governance and trust | How to present the Auditor General's pension-management audit and the calls to disclose acquisition prices (stated as fact only for now) | Q-09, Q-27 |
+| About › hero | "12 million+ members" is undated and overlaps across schemes | Q-01 |
+
+### Questions for Legal
+
+| Where | Question | Ref |
+|---|---|---|
+| Publications, laws | Every document as a file the site can host, including the FY2024/25 statements, the anti-fraud and whistleblowing policies | Q-83 |
+| Privacy | The final privacy notice text for the site; who signs it off | Q-85 |
+| Terms of use, accessibility | The texts (pages left unbuilt) | — |
+| Laws | Law 05/2015 text; EjoHeza orders; 1974 decree title; Ministerial order "20/39"; Organic Law 001/2016; the Feb 2026 Mutuelle order | Q-30, Q-63, Q-81, Q-82, Q-45 |
+| Laws › Beekeepers' order | Keep or remove? (left out) | Q-80 |
+
+### Questions for HR
+
+| Where | Question | Ref |
+|---|---|---|
+| Careers | Internships or graduate programmes? (the old FAQ answer is wrong) | Q-90 |
+| Careers | Who owns vacancies in the CMS, and can expired adverts close automatically? | Q-91 |
+| Careers | Consent to keep the staff collage from rssb.rw; more photos of staff at work | — |
+
+### Content that could not be placed
+
+- Leadership: Louise Kanyonga (former Deputy CEO) and Ivan Magwene (Head of Communications, press only) are not listed: not part of the current executive team on rssb.rw.
+- The Strategic Plan 2020–25 progress figures (restructuring 76%, IT 70%) and the Net Promoter Score (Q-12): left for a strategy page.
+- Regional role (ECASSA chair from Nov 2018) is in the history only; ISSA 2011 certificate (◐) left out.
+- Community and remembrance (csr.md): Kwibuka 32 is a feed entry; the rest waits for `/impact/community`.
+- Partnerships (partnerships.md): waits for `/about/partnerships` (P3).
+- Tenders: no list exists (Q-95).
+- The Kinyarwanda careers page (rw__career.md) and history paragraph: only the mission and existing menu labels are used in Kinyarwanda (TRANSLATION.md).

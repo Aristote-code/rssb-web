@@ -540,7 +540,7 @@ export const schemes: Scheme[] = [
         date: "11 Mar 2026",
         kind: { en: "New" },
         text: { en: "RAMA members can now have their medicines delivered at home, in all 30 districts" },
-        link: { label: { en: "How it works" }, path: "/services/individuals/medicines-at-home" },
+        link: { label: { en: "How it works" }, path: "/impact/projects/eprescription-and-home-delivery" },
       },
       numbers: { heading: { en: "RAMA by the numbers" }, figureIds: ["MED-01", "MED-02", "MED-03", "MED-04"] },
       audience: {

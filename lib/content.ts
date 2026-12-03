@@ -7,6 +7,22 @@
  */
 import "server-only";
 import type {
+  AboutPage,
+  CareersPage,
+  ContactPage,
+  GovernancePage,
+  HelpPage,
+  HistoryPage,
+  Law,
+  LawsPage,
+  LeadershipPage,
+  NewsPage,
+  NotFoundPage,
+  PrivacyPage,
+  PublicationsPage,
+  ResourcesPageUi,
+  SearchPage,
+  TimelineEntry,
   Audience,
   HowWeInvestPage,
   ImpactOverview,
@@ -19,7 +35,6 @@ import type {
   AudiencePageUi,
   CeoMessage,
   Figure,
-  HelpTopic,
   Homepage,
   Investment,
   Leader,
@@ -198,12 +213,88 @@ export async function getLeadership(lang: Lang): Promise<Resolved<Leader>[]> {
   return resolve(await load<Leader[]>(`*[_type == "leader"]`, seed.leadership), lang);
 }
 
-export async function getPublications(lang: Lang): Promise<Resolved<Publication>[]> {
-  return resolve(await load<Publication[]>(`*[_type == "publication"] | order(date desc)`, seed.publications), lang);
+export async function getLeader(lang: Lang, id: string): Promise<Resolved<Leader> | undefined> {
+  return (await getLeadership(lang)).find((l) => l.id === id);
 }
 
-export async function getHelpTopics(lang: Lang): Promise<Resolved<HelpTopic>[]> {
-  return resolve(await load<HelpTopic[]>(`*[_type == "helpTopic"]`, seed.helpTopics), lang);
+/* ---------- About, resources and help (T7) ---------- */
+
+/** One news entry by its article's slug (only entries with an article have one). */
+export async function getNewsArticle(lang: Lang, slug: string): Promise<Resolved<NewsItem> | undefined> {
+  return (await getNews(lang)).find((n) => n.slug === slug && n.article);
+}
+
+export async function getNewsPage(lang: Lang): Promise<Resolved<NewsPage>> {
+  return resolve(await load(`*[_type == "newsPage"][0]`, seed.newsPage), lang);
+}
+
+/** Publications, newest first (by sortDate). */
+export async function getPublications(lang: Lang): Promise<Resolved<Publication>[]> {
+  const items = resolve(await load<Publication[]>(`*[_type == "publication"] | order(sortDate desc)`, seed.publications), lang);
+  return [...items].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+}
+
+/** Laws, orders and policies, newest first (by sortDate). */
+export async function getLaws(lang: Lang): Promise<Resolved<Law>[]> {
+  const items = resolve(await load<Law[]>(`*[_type == "law"] | order(sortDate desc)`, seed.laws), lang);
+  return [...items].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+}
+
+export async function getPublicationsPage(lang: Lang): Promise<Resolved<PublicationsPage>> {
+  return resolve(await load(`*[_type == "publicationsPage"][0]`, seed.publicationsPage), lang);
+}
+
+export async function getLawsPage(lang: Lang): Promise<Resolved<LawsPage>> {
+  return resolve(await load(`*[_type == "lawsPage"][0]`, seed.lawsPage), lang);
+}
+
+export async function getAboutPage(lang: Lang): Promise<Resolved<AboutPage>> {
+  return resolve(await load(`*[_type == "aboutPage"][0]`, seed.aboutPage), lang);
+}
+
+export async function getHistoryPage(lang: Lang): Promise<Resolved<HistoryPage>> {
+  return resolve(await load(`*[_type == "historyPage"][0]`, seed.historyPage), lang);
+}
+
+/** Every timeline entry, oldest first. */
+export async function getTimeline(lang: Lang): Promise<Resolved<TimelineEntry>[]> {
+  return (await getHistoryPage(lang)).eras.flatMap((era) => era.entries);
+}
+
+export async function getLeadershipPage(lang: Lang): Promise<Resolved<LeadershipPage>> {
+  return resolve(await load(`*[_type == "leadershipPage"][0]`, seed.leadershipPage), lang);
+}
+
+export async function getGovernancePage(lang: Lang): Promise<Resolved<GovernancePage>> {
+  return resolve(await load(`*[_type == "governancePage"][0]`, seed.governancePage), lang);
+}
+
+export async function getPrivacyPage(lang: Lang): Promise<Resolved<PrivacyPage>> {
+  return resolve(await load(`*[_type == "privacyPage"][0]`, seed.privacyPage), lang);
+}
+
+export async function getCareersPage(lang: Lang): Promise<Resolved<CareersPage>> {
+  return resolve(await load(`*[_type == "careersPage"][0]`, seed.careersPage), lang);
+}
+
+export async function getHelpPage(lang: Lang): Promise<Resolved<HelpPage>> {
+  return resolve(await load(`*[_type == "helpPage"][0]`, seed.helpPage), lang);
+}
+
+export async function getContactPage(lang: Lang): Promise<Resolved<ContactPage>> {
+  return resolve(await load(`*[_type == "contactPage"][0]`, seed.contactPage), lang);
+}
+
+export async function getSearchPage(lang: Lang): Promise<Resolved<SearchPage>> {
+  return resolve(await load(`*[_type == "searchPage"][0]`, seed.searchPage), lang);
+}
+
+export async function getNotFoundPage(lang: Lang): Promise<Resolved<NotFoundPage>> {
+  return resolve(await load(`*[_type == "notFoundPage"][0]`, seed.notFoundPage), lang);
+}
+
+export async function getResourcesPageUi(lang: Lang): Promise<Resolved<ResourcesPageUi>> {
+  return resolve(await load(`*[_type == "resourcesPageUi"][0]`, seed.resourcesPageUi), lang);
 }
 
 /* ---------- Impact (T6) ---------- */

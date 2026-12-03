@@ -6,6 +6,7 @@ import { SiteLink } from "@/components/site/site-link";
 import { Link } from "@/components/ui/link";
 import type { Homepage, NewsItem, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
+import { newsPath } from "@/lib/news";
 
 /** News: the three most recent dated items, each under a rule: date, headline, one line, source. */
 export function News({ lang, home, items, sourceLabel }: { lang: Lang; home: Resolved<Homepage>; items: Resolved<NewsItem>[]; sourceLabel: string }) {
@@ -33,7 +34,7 @@ export function News({ lang, home, items, sourceLabel }: { lang: Lang; home: Res
               <h3 className="text-highlight-medium text-primary">
                 <SiteLink
                   lang={lang}
-                  path={`/news/${item.slug}`}
+                  path={newsPath(item)}
                   className="rounded-sm underline-offset-4 transition-colors duration-site-quick ease-site hover:text-link hover:underline focus-visible:focus-ring"
                 >
                   {item.title}

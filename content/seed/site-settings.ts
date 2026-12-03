@@ -27,7 +27,7 @@ export const siteSettings: SiteSettings = {
         kind: { en: "Coming up" },
         date: "1 Jan 2027",
         title: { en: "Pension contribution rises to 14%, shared 7% and 7%" },
-        path: "/news",
+        path: "/impact/projects/pension-reform",
         check: false,
       },
       groups: [
@@ -83,7 +83,7 @@ export const siteSettings: SiteSettings = {
         kind: { en: "News" },
         date: "Nov 2026",
         title: { en: "Employers now declare pension and work-injury cover separately" },
-        path: "/news",
+        path: "/news/pension-and-work-injury-declared-separately",
         check: false,
       },
       groups: [
@@ -174,7 +174,7 @@ export const siteSettings: SiteSettings = {
       label: { en: "Portals" },
       path: "/portals",
       // news-timeline.md: 22 May 2025, Ishema launches (RSSB and RRA).
-      featured: { kind: { en: "News" }, date: "22 May 2025", title: { en: "Ishema launches with RRA: zero paper, zero trip" }, path: "/news", check: false },
+      featured: { kind: { en: "News" }, date: "22 May 2025", title: { en: "Ishema launches with RRA: zero paper, zero trip" }, path: "/impact/stories/zero-paper-zero-trip", check: false },
       groups: [
         {
           name: { en: "Online" },
@@ -199,7 +199,7 @@ export const siteSettings: SiteSettings = {
       label: { en: "Impact" },
       path: "/impact",
       // news-timeline.md: 1 Sep 2026, BK General Insurance acquired for Rwf 31.7bn.
-      featured: { kind: { en: "News" }, date: "1 Sep 2026", title: { en: "RSSB buys BK General Insurance" }, path: "/news", check: false },
+      featured: { kind: { en: "News" }, date: "1 Sep 2026", title: { en: "RSSB buys BK General Insurance" }, path: "/news/rssb-buys-bk-general-insurance", check: false },
       groups: [
         {
           name: { en: "Investment" },
@@ -229,7 +229,7 @@ export const siteSettings: SiteSettings = {
         kind: { en: "Publication" },
         date: "Sep 2026",
         title: { en: "Financial statements for 2024/25 are published" },
-        path: "/publications",
+        path: "/news/financial-statements-2024-25",
         check: false,
       },
       groups: [
@@ -260,7 +260,7 @@ export const siteSettings: SiteSettings = {
         kind: { en: "News" },
         date: "10 Jun 2026",
         title: { en: "Michelle Umurungi becomes Deputy CEO for Investments" },
-        path: "/news",
+        path: "/about/leadership",
         check: false,
       },
       groups: [

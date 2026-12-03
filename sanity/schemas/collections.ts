@@ -131,7 +131,13 @@ export const newsItem = defineType({
     defineField({ name: "title", type: "localeString" }),
     defineField({ name: "summary", type: "localeText" }),
     defineField({ name: "date", type: "string" }),
+    defineField({ name: "sortDate", type: "string" }),
     defineField({ name: "source", type: "string" }),
+    defineField({ name: "topicId", type: "string", options: { list: ["scheme", "portal", "investment", "institution"] } }),
+    defineField({ name: "upcoming", type: "boolean" }),
+    defineField({ name: "path", type: "string" }),
+    // The article (T7): lead, paragraphs, figures, meaning, sources and links, as in content/types.ts › NewsArticle.
+    defineField({ name: "article", type: "object", fields: [defineField({ name: "lead", type: "localeText" })], options: { collapsible: true } }),
     check,
   ],
 });
@@ -190,6 +196,9 @@ export const leader = defineType({
     defineField({ name: "name", type: "string" }),
     defineField({ name: "role", type: "localeString" }),
     defineField({ name: "group", type: "string", options: { list: ["board", "management"] } }),
+    defineField({ name: "since", type: "string" }),
+    defineField({ name: "bio", type: "localeText" }),
+    defineField({ name: "portrait", type: "image" }),
     check,
   ],
 });
@@ -204,7 +213,7 @@ export const publication = defineType({
     defineField({
       name: "kind",
       type: "string",
-      options: { list: ["annual-report", "financial-statements", "law", "regulation", "guide", "other"] },
+      options: { list: ["financial-statements", "annual-report", "strategy", "policy", "guide", "form", "notice", "external"] },
     }),
     defineField({ name: "date", type: "string" }),
     defineField({ name: "url", type: "url" }),

@@ -882,19 +882,51 @@ export type StoryPage = {
   sources: SourceRef[];
 };
 
-export type NewsItem = {
+/** The four topics the news feed filters by. */
+export type NewsTopic = "scheme" | "portal" | "investment" | "institution";
+
+export type NewsItem = Checked & {
   id: string;
-  slug: string;
+  /** The article's address under /news, when the entry has an article. */
+  slug?: string;
   /** In our words (news-timeline.md). */
   title: Localized;
-  /** One line. */
+  /** One or two lines. */
   summary: Localized;
   /** As printed: "1 Sep 2026", "Nov 2026". */
   date: string;
   /** For ordering: "2026-09-01", "2026-11". */
   sortDate: string;
+  /** Where the facts come from, short: "The New Times", "Ishema". */
   source: string;
-  check: boolean;
+  topicId: NewsTopic;
+  /** "Coming up" for a dated change still ahead. */
+  upcoming?: boolean;
+  /** Where an entry without its own article leads: the page that tells the whole story (a reform, a portal). */
+  path?: string;
+  /** The article (SITEMAP T10), only where the library has enough for one. */
+  article?: NewsArticle;
+};
+
+/** A figure set apart in an article, with its stamp. */
+export type ArticleFigure = Checked & { id: string; value: Localized; label: Localized; stamp: Stamp };
+
+/** A news article: what happened, when, the numbers, what it means, and the sources. */
+export type NewsArticle = {
+  meta: PageMeta;
+  /** The first paragraph, in full strength. */
+  lead: Localized;
+  paragraphs: (Checked & { id: string; text: Localized; heading?: Localized })[];
+  /** Figures set apart beside the text, each stamped: Figure ids, then the article's own. */
+  figureIds?: string[];
+  figures?: ArticleFigure[];
+  /** What it means for members, employers or facilities: short ruled points. */
+  meaning: { heading: Localized; items: FeatureItem[] };
+  /** Where the facts come from: outlet or document, and its date. */
+  sources: { id: string; label: Localized; date: string }[];
+  /** Where to go next. */
+  links: LinkRef[];
+  image?: ImageRef;
 };
 
 /** A point of a dated series (Money by year, Return by year): its own stamp, because sources differ by year. */
@@ -994,21 +1026,70 @@ export type CeoMessage = {
   check: boolean;
 };
 
-export type Leader = {
+export type Leader = Checked & {
   id: string;
+  /** As the library spells it (about.md, corrections.md C-17 and C-34). */
   name: string;
   role: Localized;
   group: "board" | "management";
-  check: boolean;
+  /** Since when, as printed: "2020", "June 2026". */
+  since?: string;
+  /** Two or three sentences from RSSB's own biography (rssb.rw/senior-management), in our words. */
+  bio?: Localized;
+  /** Only where the file-to-name match is certain (public/images/CREDITS.md); else the initial is shown. */
+  portrait?: ImageRef;
 };
 
-export type Publication = {
+/** What kind of document a publication is (the library's type filter). */
+export type PublicationKind = "financial-statements" | "annual-report" | "strategy" | "policy" | "guide" | "form" | "notice" | "external";
+
+/** A report, statement, plan, guide or notice (laws-and-publications.md). No public file exists yet for most (C-20, C-31). */
+export type Publication = Checked & {
   id: string;
   title: Localized;
-  kind: "annual-report" | "financial-statements" | "law" | "regulation" | "guide" | "other";
+  kind: PublicationKind;
+  /** Who issued it: "RSSB", "World Bank". */
+  issuer: Localized;
+  /** As printed: "Sep 2026", "FY2023/24". */
   date: string;
+  /** For the year filter and ordering: "2026". */
+  year: string;
+  /** For ordering inside a year: "2026-09". */
+  sortDate: string;
+  /** The schemes it belongs to (scheme ids); empty for RSSB as a whole. */
+  schemeIds: string[];
+  /** One line: what is in it. */
+  summary?: Localized;
+  /** Languages it exists in: "EN", "EN · RW · FR". */
+  languages?: string;
+  /** A public address for the file, only where one works without signing in. */
   url?: string;
-  check: boolean;
+  /** "Archive copy exists": the old rssb.rw file survives in the Internet Archive and RSSB can re-host it. */
+  archived?: boolean;
+};
+
+/** Where a law stands (laws-and-publications.md › Legal library). */
+export type LawStatus = "in-force" | "amended" | "repealed" | "historic" | "check";
+
+/** A law, order or policy RSSB runs under. */
+export type Law = Checked & {
+  id: string;
+  /** As cited: "Law n° 009/2021 establishing RSSB". */
+  title: Localized;
+  kind: "constitution" | "law" | "decree-law" | "presidential-order" | "pm-order" | "ministerial-order" | "policy";
+  /** As printed: "16 Feb 2021". */
+  date: string;
+  year: string;
+  sortDate: string;
+  /** Official Gazette reference, as printed. */
+  gazette?: string;
+  /** What it governs, in one line. */
+  governs: Localized;
+  status: LawStatus;
+  /** A note on the status: "Repealed by Law 009/2021, Art. 38". */
+  statusNote?: Localized;
+  /** The schemes whose pages use it (scheme ids). */
+  schemeIds: string[];
 };
 
 export type HelpTopic = {
@@ -1200,6 +1281,259 @@ export type ImpactPageUi = {
   /** The allocation bar's name for screen readers. */
   allocationLabel: Localized;
   latestSource: Localized;
+};
+
+/* ---------- About, resources and help (T7) ---------- */
+
+/** A dated entry of RSSB's history (about.md › History, news-timeline.md rows marked ✓). */
+export type TimelineEntry = Checked & {
+  id: string;
+  /** As printed: "14 Dec 2010", "2016". */
+  date: string;
+  title: Localized;
+  body: Localized;
+  source: Localized;
+  /** A stamped figure that belongs to the moment (Figure id). */
+  figureId?: string;
+  image?: ImageRef;
+  link?: LinkRef;
+  /** The node's icon where the entry is shown on a milestone line (the About page's six dates). */
+  icon?: IconRef;
+};
+
+/** An era of the timeline: its span, set large, and its entries, oldest first. */
+export type TimelineEra = { id: string; years: string; title: Localized; lead?: Localized; entries: TimelineEntry[] };
+
+/** A small fact in the About hero's corner: value over label (Framer About). */
+export type HeroFact = Checked & { id: string; value?: Localized; label?: Localized; stamp?: Stamp; /** Or a Figure, with its own stamp. */ figureId?: string };
+
+/** A proof tile on the trust page: what, when, from whom. */
+export type ProofTile = Checked & { id: string; title: Localized; body: Localized; stamp: Stamp; icon: IconRef; link?: LinkRef };
+
+export type AboutPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized; facts: HeroFact[]; image: ImageRef };
+  mission: {
+    heading: Localized;
+    missionLabel: Localized;
+    mission: Localized;
+    missionNote: Localized;
+    missionCheck: boolean;
+    missionRef: string;
+    visionLabel: Localized;
+    vision: Localized;
+    valuesLabel: Localized;
+    values: { id: string; title: Localized }[];
+    valuesStamp: Stamp;
+  };
+  inLaw: SectionCopy & { items: FeatureItem[]; stamp: Stamp; link: LinkRef };
+  history: SectionCopy & { entryIds: string[]; link: LinkRef };
+  runs: SectionCopy & { items: DoorCard[] };
+  leadership: SectionCopy & { link: LinkRef; boardLine: Localized };
+  governance: SectionCopy & { auditFigureId: string; body: Localized; link: LinkRef };
+  work: SectionCopy & { links: (LinkRef & { line: Localized; icon: IconRef })[] };
+};
+
+export type HistoryPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  eras: TimelineEra[];
+  /** How the timeline is sourced, one line under it. */
+  note: Localized;
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+export type LeadershipPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  ceo: { heading: Localized; leaderId: string; quoteLabel: Localized };
+  management: SectionCopy;
+  board: SectionCopy & { roleColumn: Localized; nameColumn: Localized; note: Localized; noteCheck: boolean; noteRef: string };
+  source: Stamp;
+  bioLabel: Localized;
+  sinceLabel: Localized;
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+export type GovernancePage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  proof: SectionCopy & { tiles: ProofTile[] };
+  oversight: SectionCopy & { items: FeatureItem[] };
+  topics: SectionCopy & { items: FeatureItem[] };
+  laws: SectionCopy & { lawIds: string[]; link: LinkRef };
+  policies: SectionCopy & { publicationIds: string[] };
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+export type PrivacyPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  /** Says what this page is: RSSB's published notice, in short, until Legal supplies the final text. */
+  status: { text: Localized; stamp: Stamp };
+  sections: (Checked & { id: string; heading: Localized; body?: Localized; items?: Localized[] })[];
+  contact: SectionCopy & { contactIds: string[] };
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+export type CareersPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized; image: ImageRef; stamp: Stamp };
+  why: SectionCopy & { items: FeatureItem[] };
+  benefits: SectionCopy & { items: { id: string; title: Localized }[]; stamp: Stamp };
+  roles: SectionCopy & { emptyTitle: Localized; emptyBody: Localized; emptyRef: string; link: LinkRef };
+  process: SectionCopy & { steps: Step[]; stamp: Stamp };
+  video?: SectionCopy & { video: VideoRef };
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+export type NewsPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  topics: { id: NewsTopic; name: Localized }[];
+  /** Entries older than this sortDate live on the history page. */
+  since: string;
+  labels: {
+    filter: Localized;
+    topic: Localized;
+    countOne: Localized;
+    countOther: Localized;
+    clearAll: Localized;
+    empty: Localized;
+    more: Localized;
+    /** "Showing {shown} of {total}", "Showing all {total}". */
+    shownOf: Localized;
+    shownAll: Localized;
+    read: Localized;
+    upcoming: Localized;
+    source: Localized;
+  };
+  older: { text: Localized; link: LinkRef };
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+export type ArticleUi = {
+  breadcrumbNews: Localized;
+  numbers: Localized;
+  sources: Localized;
+  next: Localized;
+  more: Localized;
+  published: Localized;
+};
+
+export type LibraryLabels = {
+  filter: Localized;
+  type: Localized;
+  year: Localized;
+  scheme: Localized;
+  status: Localized;
+  countOne: Localized;
+  countOther: Localized;
+  clearAll: Localized;
+  empty: Localized;
+  noFile: Localized;
+  archived: Localized;
+  allSchemes: Localized;
+  undated: Localized;
+  /** "Open the PDF": a file that is public. */
+  open: Localized;
+};
+
+export type PublicationsPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  count: { text: Localized; stamp: Stamp };
+  featured: SectionCopy & { publicationId: string; body: Localized; link: LinkRef };
+  library: SectionCopy;
+  kinds: { id: PublicationKind; name: Localized }[];
+  labels: LibraryLabels;
+  hosting: { text: Localized; ref: string };
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+export type LawsPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  count: { text: Localized; stamp: Stamp };
+  library: SectionCopy;
+  kinds: { id: Law["kind"]; name: Localized }[];
+  statuses: { id: LawStatus; name: Localized }[];
+  labels: LibraryLabels & { governs: Localized; usedOn: Localized };
+  bySchemes: SectionCopy;
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+/** A group of questions on the help centre: questions reused from a scheme or portal page by id. */
+export type HelpGroup = {
+  id: string;
+  name: Localized;
+  /** Where the full answers live, and the link's words: "All pension questions". */
+  path: string;
+  linkLabel: Localized;
+  pictogram?: PictogramName;
+  from: { kind: "scheme" | "portal"; id: string; faqIds: string[] };
+};
+
+export type HelpPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized; searchLabel: Localized; placeholder: Localized; submit: Localized; popularLabel: Localized; popular: LinkRef[] };
+  asked: SectionCopy & { groups: HelpGroup[] };
+  lines: SectionCopy & { items: SupportLine[] };
+  topics: SectionCopy & { links: (LinkRef & { line: Localized; pictogram?: PictogramName })[] };
+};
+
+export type ContactPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  call: SectionCopy & { contactIds: string[]; note: Localized };
+  write: SectionCopy & { contactIds: string[] };
+  visit: SectionCopy & { contactIds: string[]; branches: Localized; branchesRef: string };
+  complaints: SectionCopy & { body: Localized; ref: string };
+  social: SectionCopy;
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+export type SearchGroup = "tasks" | "schemes" | "portals" | "pages";
+
+/** One built page in the search index (built at build time from the content). */
+export type SearchEntry = { path: string; title: string; description: string; section: string; group: SearchGroup; keywords?: string };
+
+export type SearchPage = {
+  meta: PageMeta;
+  hero: { title: Localized; searchLabel: Localized; placeholder: Localized; submit: Localized };
+  groups: { id: SearchGroup; name: Localized }[];
+  labels: {
+    countOne: Localized;
+    countOther: Localized;
+    emptyTitle: Localized;
+    emptyBody: Localized;
+    startTitle: Localized;
+    startBody: Localized;
+    popularLabel: Localized;
+  };
+  popular: LinkRef[];
+  help: LinkRef;
+};
+
+export type NotFoundPage = {
+  title: Localized;
+  lead: Localized;
+  searchLabel: Localized;
+  placeholder: Localized;
+  submit: Localized;
+  popularLabel: Localized;
+  popular: LinkRef[];
+  home: LinkRef;
+};
+
+/** Words the T7 pages print around the content. */
+export type ResourcesPageUi = {
+  breadcrumbHome: Localized;
+  breadcrumbAbout: Localized;
+  breadcrumbNews: Localized;
+  breadcrumbPublications: Localized;
+  breadcrumbHelp: Localized;
+  article: ArticleUi;
 };
 
 /* ---------- Resolution ---------- */

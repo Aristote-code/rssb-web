@@ -127,3 +127,12 @@ Translated from rssb.rw/rw (`raw/rssb-rw/rw__rssb-investment.md`), where the mea
 - "Ishoramari rya RSSB": the investment hub's page title (the rssb.rw/rw page title).
 
 Everything else in the Impact section (the overview, the investment hub copy, portfolio cards, how we invest, key figures, stories and the four reform pages) falls back to English. The rssb.rw/rw investment page's figures (32 companies, 37% in government, sector shares) are older or unverified (K-06, C-22) and are not used. Do not use the Notion Kinyarwanda investment script (it translates "equity" as "UBUJURA", C-03).
+
+## About, resources and help (T7)
+
+Translated from RSSB's own Kinyarwanda (rssb.rw/rw), where the meaning matches:
+
+- About: the mission ("Gucunga no guteza imbere gahunda z'ubwiteganyirize…", rw__about-rssb.md); page titles that match the menu: Ibyerekeye RSSB, Inyandiko zatangajwe, Akazi, Politiki y'Ibanga, Twandikire; the CEO's title (Umuyobozi Mukuru).
+- Help and search: popular tasks Reba imisanzu yawe, Saba pansiyo iyo ari yo yose.
+
+Falling back to English: everything else on these pages (history, leadership biographies, governance, news, publications and laws, help, contact, search, careers, privacy, not found). rw__career.md and the Kinyarwanda history paragraph exist but are not one-to-one with the new English, so they wait for a Kinyarwanda writer (Q-06).

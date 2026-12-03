@@ -7,7 +7,13 @@ import type { DoorCard, Figure, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
-type DoorCardsProps = { lang: Lang; items: Resolved<DoorCard>[]; figures: Resolved<Figure>[] };
+type DoorCardsProps = {
+  lang: Lang;
+  items: Resolved<DoorCard>[];
+  figures: Resolved<Figure>[];
+  /** alternate (default): wide and narrow cards, two a row. thirds: three equal doors in one row from 1024 (the About page). */
+  layout?: "alternate" | "thirds";
+};
 
 /* Wide and narrow cards alternate row by row (Framer's 700 + 220 gallery rhythm, PATTERNS §5.4). */
 const SPAN = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"] as const;
@@ -16,16 +22,16 @@ const SPAN = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"
  * Large doors into a section (the Impact overview): each card is one link with one thing on it, either a
  * photo or one stamped figure in the serif, then its title and a line. Two a row from 1024, wide and
  * narrow alternating so the two rows do not repeat; one a row below. A card without its figure or photo
- * still shows its title and line.
+ * still shows its title and line. `thirds` sets three equal doors in a row instead.
  */
-export function DoorCards({ lang, items, figures }: DoorCardsProps) {
+export function DoorCards({ lang, items, figures, layout = "alternate" }: DoorCardsProps) {
   if (items.length === 0) return null;
   return (
     <Reveal as="ul" className="grid gap-16 md:gap-24 lg:grid-cols-12">
       {items.map((item, i) => {
         const figure = item.figureId ? figures.find((f) => f.id === item.figureId) : undefined;
         return (
-          <li key={item.id} className={cn("flex min-w-0", SPAN[i % SPAN.length])}>
+          <li key={item.id} className={cn("flex min-w-0", layout === "thirds" ? "lg:col-span-4" : SPAN[i % SPAN.length])}>
             <SiteLink
               lang={lang}
               path={item.path}

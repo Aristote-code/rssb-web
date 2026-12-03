@@ -61,13 +61,32 @@ export const builtPaths: ReadonlySet<string> = new Set([
   "/impact/projects/mutuelle-reform-2026",
   "/impact/projects/maternity-law-2024",
   "/impact/projects/eprescription-and-home-delivery",
+  "/about",
+  "/about/history",
+  "/about/leadership",
+  "/about/governance-and-trust",
+  "/news",
+  "/news/pension-and-work-injury-declared-separately",
+  "/news/financial-statements-2024-25",
+  "/news/rssb-buys-bk-general-insurance",
+  "/news/assets-reach-rwf-3-9-trillion",
+  "/news/heza-estate-unveiled",
+  "/publications",
+  "/publications/laws",
+  "/help",
+  "/contact",
+  "/search",
+  "/careers",
+  "/privacy",
 ]);
 
 /**
  * Pages that open on a dark hero band (the home hero, PageHero tone="dark"): the nav sits over it,
  * transparent, until the page scrolls. Language-free paths; "/schemes/*" covers every scheme page,
  * "/portals/*" every portal page and "/life/*" every life-moment page. Service pages open on a light hero, as do the
- * Impact section's reading pages (portfolio, how we invest, key figures, a story, a project).
+ * Impact section's reading pages (portfolio, how we invest, key figures, a story, a project). In About and
+ * Resources (T7) the About page, careers, the help centre and search open dark; the reading and library
+ * pages (history, leadership, governance, news, publications, laws, contact, privacy) open light.
  */
 const darkHeroPaths = [
   "/",
@@ -83,6 +102,10 @@ const darkHeroPaths = [
   "/impact",
   "/impact/investment",
   "/impact/stories",
+  "/about",
+  "/help",
+  "/search",
+  "/careers",
 ];
 
 /** True when the language-free `path` opens on a dark hero. */

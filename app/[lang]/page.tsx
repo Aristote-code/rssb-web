@@ -65,7 +65,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <Stories lang={lang} home={home} stories={stories} figures={figures} />
       <Investment lang={lang} home={home} figures={pick([home.investment.mainFigureId, ...home.investment.figureIds])} companies={companies} />
       <Trust lang={lang} home={home} ceo={ceo} audit={pick([home.trust.auditFigureId])[0]} />
-      <News lang={lang} home={home} items={news} sourceLabel={ui.sourceLabel} />
+      <News lang={lang} home={home} items={news.filter((n) => !n.upcoming)} sourceLabel={ui.sourceLabel} />
     </main>
   );
 }

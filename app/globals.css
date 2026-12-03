@@ -250,7 +250,7 @@ h3,
   }
   .site-orbit {
     border: 1px solid var(--rssb-border-default);
-    border-radius: 9999px;
+    border-radius: var(--rssb-radius-full);
   }
 
   /* Lifeline: six stages along one line. */
@@ -282,7 +282,7 @@ h3,
   .site-lifeline-node {
     width: var(--rssb-space-40);
     height: var(--rssb-space-40);
-    border-radius: 9999px;
+    border-radius: var(--rssb-radius-full);
     box-shadow: inset 0 0 0 2px var(--rssb-border-strong);
   }
 
@@ -565,6 +565,59 @@ h3,
   /* A company's logo plate on the portfolio cards: 128 tall, the logo inset 24. */
   .site-logo-plate-lg {
     height: calc(var(--rssb-space-64) * 2);
+  }
+
+  /* ---------- About, resources and help (T7) ---------- */
+
+  /* The history timeline: one hairline down the entries, a node on it per entry (12, the brand ring). */
+  .site-timeline {
+    position: relative;
+  }
+  .site-timeline::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--rssb-space-8);
+    inset-inline-start: calc(var(--rssb-space-4) + 1px);
+    width: 1px;
+    background-color: var(--rssb-border-default);
+  }
+  .site-timeline-node {
+    width: var(--rssb-space-12);
+    height: var(--rssb-space-12);
+    border-radius: var(--rssb-radius-full);
+    background-color: var(--rssb-bg-page);
+    box-shadow: inset 0 0 0 2px var(--rssb-border-primary);
+  }
+  /* On indigo the node keeps the brand: the on-brand step, never a neutral dark disc. */
+  [data-theme="dark"] .site-timeline-node {
+    background-color: var(--rssb-bg-on-brand-pressed);
+  }
+  /* An era's span, set large beside its entries (Framer About's giant year, PATTERNS T13 §5), at the
+     figure size on phones and the display size from 1024. */
+  .site-era-years {
+    font-size: var(--rssb-space-48);
+    line-height: 1;
+  }
+  @media (min-width: 1024px) {
+    .site-era-years {
+      font-size: calc(var(--rssb-space-48) + var(--rssb-space-24)); /* 72 */
+    }
+  }
+  /* A leader's portrait: the cut-out sits on a quiet tile, square (PATTERNS §5.6). */
+  .site-portrait-square {
+    aspect-ratio: 1;
+  }
+  /* On indigo the portrait's tile is the on-brand step, not the neutral muted fill. */
+  [data-theme="dark"] .site-portrait-square {
+    background-color: var(--rssb-bg-on-brand-pressed);
+  }
+  /* Search results fill in after the page loads: hold a screen's height so nothing below jumps. */
+  .site-results {
+    min-height: 100vh;
+  }
+  /* An entry's photo in the timeline: 16:10. */
+  .site-media-entry {
+    aspect-ratio: 16 / 10;
   }
 
   /* ---------- Entrance motion ---------- */

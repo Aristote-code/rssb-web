@@ -8,8 +8,8 @@ import { cn } from "@/lib/cn";
 
 type FeatureGridProps = { lang: Lang; items: Resolved<FeatureItem>[]; className?: string };
 
-/* Three across, or four when there are four (or more) items; two on tablets; one on phones. */
-const COLUMNS = { 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" } as const;
+/* Three across, or four when there are four (or more) items, or two when there are two; two on tablets; one on phones. */
+const COLUMNS = { 2: "md:grid-cols-2", 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" } as const;
 
 /**
  * Framer's "What marketers launch": ruled cells, a title and a few words each, no boxes. For who a
@@ -17,7 +17,7 @@ const COLUMNS = { 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid
  */
 export function FeatureGrid({ lang, items, className }: FeatureGridProps) {
   if (items.length === 0) return null;
-  const columns = items.length % 4 === 0 ? COLUMNS[4] : COLUMNS[3];
+  const columns = items.length === 2 ? COLUMNS[2] : items.length % 4 === 0 ? COLUMNS[4] : COLUMNS[3];
   return (
     <Reveal as="ul" className={cn("grid gap-x-24 gap-y-40", columns, className)}>
       {items.map((item) => (

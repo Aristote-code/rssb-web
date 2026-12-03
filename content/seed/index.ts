@@ -11,3 +11,7 @@ export { investment } from "./investment";
 export { stories } from "./stories";
 export { projects } from "./projects";
 export { impactOverview, investmentHub, portfolioPage, howWeInvest, keyFiguresPage, storiesHub, impactPageUi } from "./impact";
+export { news, newsPage, articleUi } from "./news";
+export { aboutPage, historyPage, timeline, leadership, leadershipPage, governancePage, privacyPage, careersPage } from "./about";
+export { publications, laws, publicationsPage, lawsPage } from "./publications";
+export { helpPage, contactPage, searchPage, notFoundPage, resourcesPageUi } from "./help";

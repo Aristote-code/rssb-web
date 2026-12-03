@@ -12,7 +12,7 @@ export const homepage: Homepage = {
   proofFigureIds: ["F-01", "F-13", "F-10", "F-24"],
   hero: {
     // news-timeline.md: 1 Jan 2027, pension contribution rises to 14% (7% + 7%).
-    notice: { date: "1 Jan 2027", label: { en: "The pension contribution rises to 14%" }, path: "/news" },
+    notice: { date: "1 Jan 2027", label: { en: "The pension contribution rises to 14%" }, path: "/impact/projects/pension-reform" },
     // about.md › Summary.
     lead: { en: "Pensions, health insurance, maternity leave, work-injury cover and long-term savings for everyone in Rwanda." },
     searchLabel: { en: "What do you need to do today?" },
