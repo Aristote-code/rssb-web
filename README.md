@@ -13,40 +13,53 @@ npm run build      # production build
 npx tsc --noEmit   # types
 ```
 
+The site audit scripts used in T8 (screenshots, measurements, link and accessibility checks) are in `.claude/orchestration/2026-12-03-site-build/t8/`; run them against a server on port 3320.
+
 `/` redirects to `/en`. The foundation check page is `/en/styleguide`. Add `?review=1` to any address to see review mode: every figure or item that still needs checking shows a small "Check" marker beside its source stamp, and a corner badge counts them.
 
 ## Structure
 
 | Path | What it is |
 |---|---|
-| `app/[lang]/` | Every page, once per language (`/en/...`, `/rw/...`). The layout sets `<html lang>` and loads the fonts |
+| `app/[lang]/` | Every page, once per language (`/en/...`, `/rw/...`): home, schemes, portals, services (`services/[audience]/[slug]`), audience hubs, life moments (`life/[slug]`), impact (investment, portfolio, key figures, stories, projects), about, news (`news/[slug]`), publications and laws, help, contact, search, careers, privacy, styleguide. The layout sets `<html lang>`, loads the fonts and draws the shell |
 | `app/studio/` | The Sanity Studio, embedded at `/studio` |
-| `app/globals.css` | Loads `tokens.css` before Tailwind; the motion values, layout measures and the dark band (`.site-tone-dark`) |
+| `app/globals.css` | Loads `tokens.css` before Tailwind; motion values, layout measures and the few drawn details |
 | `app/tokens.css`, `rssb-preset.cjs`, `rssb-preset.d.cts`, `lib/cn.ts`, `AGENTS.md` | Copied by `npx rssb init`. Never edit; refresh with `npx rssb init --force` |
 | `components/ui/` | Design-system components, copied with `npx rssb add <id>`. Never edit |
-| `components/site/` | The site's own primitives: `Container`, `Section`, `SourceStamp`, `Figure`, review mode |
-| `tailwind.config.ts` | The RSSB preset (the only preset) plus the marketing layer from BRIEF §5: `font-serif`, `font-mono`, `text-site-*`, the motion keys. Nowhere else |
+| `components/site/` | The site's own parts: `Container`, `Section`, `SourceStamp`, `Figure`, `Pictogram`, `SiteLink`, review mode; `shell/` (header, menus, phone sheet, footer, language marks); `home/`; `sections/` (the reusable page sections every template is built from); `schemes/`, `portals/`, `services/`, `audiences/`, `life/`, `media/` (screen frames, video poster) |
+| `tailwind.config.ts` | The RSSB preset plus the marketing layer from BRIEF §5: `font-serif`, `font-mono`, `text-site-*`, the motion keys. Nowhere else |
 | `content/types.ts` | The content model, shared by the seed, the Sanity schemas and the pages |
-| `content/seed/` | The content until Sanity is connected |
+| `content/seed/` | The content until Sanity is connected, one file per area |
 | `content/ui/` | Interface strings per language |
 | `lib/content.ts` | The only way pages get content |
+| `lib/routes.ts` | `builtPaths`: which internal paths have a page |
+| `lib/pictograms.ts` | The one pictogram map |
 | `lib/i18n.ts` | The language list and helpers |
-| `sanity/` | Schemas, client and environment for Sanity |
-| `docs/UNBUILT.md` | Linked routes that do not exist yet |
+| `sanity/` | Schemas, client and environment for Sanity (`docs/CMS.md` says what is mirrored) |
+| `public/` | `images/` (credited in `images/CREDITS.md`), `screens/`, `posters/`, `pictograms/`, `brand/` |
+| `docs/` | `BRIEF.md` (direction), `REVIEW.md` (for the owner), `AUDIT-T8.md`, `UNBUILT.md`, `CONTENT-TODO.md`, `ASSETS-TODO.md`, `ASSETS.md`, `VIDEOS.md`, `CMS.md` |
 | `TRANSLATION.md` | Which Kinyarwanda text exists and what falls back to English |
 
-## Content
+## Content model
 
-Pages never hold copy or facts. They call the async getters in `lib/content.ts` (`getSiteSettings(lang)`, `getFigures(lang, ids)`, `getSchemes(lang)` ...), which return the content for one language with every `{ en, rw }` text resolved to a string.
+Pages never hold copy or facts. They call the async getters in `lib/content.ts` (`getSchemes(lang)`, `getService(lang, audience, slug)`, `getFigures(lang, ids)` ...), which return the content for one language with every `{ en, rw }` text resolved to a string.
 
-- Facts come only from `~/Documents/rssb-web-research/content/topics/**`. Every figure is `{ id, value, label, asAt, source, check }`, where `id` is its row in `fact-sheet.md`. `check: true` marks anything not audited or official, or flagged there for a check; review mode shows it.
-- Collections not filled yet (schemes, portals, audiences, services, stories, news, investment, leadership, publications, help topics) are typed and empty, with a TODO naming the task that fills them.
+- Every visible text is `Localized` (`{ en, rw? }`); English is required.
+- Facts come only from `~/Documents/rssb-web-research/content/topics/**`. Every number carries a stamp: `asAt` (the date or period it is true for, written `30 Jun 2026`, `FY2025/26` or `2026`), `source` and `check`.
+- `check: true` marks anything not audited or official, or flagged "needs check" in the library. Review mode (`?review=1`) shows a marker beside it and counts them; the markers and the count work on every template.
+- Collections: schemes, portals, audiences, services (each with an optional `page`), life moments, stories, projects, news (with an optional `article`), investment, leadership, publications and laws, and one object per hub or overview page. `content/seed/index.ts` lists them.
 
-## Languages
+## How to
 
-`lib/i18n.ts` holds the language list. English is required everywhere; any other language may be missing and then shows the English text. Kinyarwanda is used only where RSSB's own text exists (see `TRANSLATION.md`); never machine-translate.
+**Add a service page.** Every task is already an entry in `content/seed/services.ts`. Give it a `page` (copy the shape of a built one, such as `apply-old-age-pension`: outcome, at a glance, checklist, steps per channel, what happens next, questions, related), add its path to `builtPaths` in `lib/routes.ts`, and remove its row from `docs/UNBUILT.md`. The route `services/[audience]/[slug]` renders it; the hubs and the services overview pick it up and stop listing it under "Guides on the way".
 
-To add French: add `{ code: "fr", htmlLang: "fr", name: "Français" }` to `languages`, add `content/ui/fr.ts`, and add `fr` text to the seed. The routes, the Sanity text fields and the fallback follow from the list.
+**Add a news item.** Add an entry at the top of `news` in `content/seed/news.ts`: `id`, `slug`, `title`, `summary`, `date` (as printed) and `sortDate` (ISO), `source`, `topicId`. It appears in the feed. For a full article add `article` (meta, lead, paragraphs, figures, meaning, sources, links with a one-line `line` each, an optional credited `image`) and add `/news/<slug>` to `builtPaths`.
+
+**Add a figure with its stamp.** Add `{ id, value, label, asAt, source, check }` to `content/seed/figures.ts` (the `id` is its row in `fact-sheet.md`; `value` as printed, `Rwf 3.9 trillion`, `12.8%`). Use it by id: `getFigures(lang, ["F-01"])` and `<Figure>`, or list the id in a section's `figureIds`. The stamp renders under it; `check: true` puts it in review mode.
+
+**Add a language.** Add `{ code: "fr", htmlLang: "fr", name: "Français" }` to `languages` in `lib/i18n.ts`, add `content/ui/fr.ts`, and add `fr` text to the seed. Routes, the language switch, the Sanity text fields and the English fallback follow from the list. Update `TRANSLATION.md`; never machine-translate. On a non-English page, English fallback lines are tagged `lang="en"` by `components/site/shell/lang-marks.tsx` (today it runs for `/rw`; extend its condition in `app/[lang]/layout.tsx`).
+
+**Swap a pictogram or photo.** Pictograms: replace the file in `public/pictograms/` or the entry in `lib/pictograms.ts`. Photos: replace the file and its `width`, `height`, `alt` and `credit` where the seed uses it, and log it in `public/images/CREDITS.md`.
 
 ## Connect Sanity
 

@@ -54,7 +54,7 @@ The idea that ties pages together: **"With you at every stage of life."** A life
 
 Built on the RSSB design system (`~/Documents/rb-design-system`, rules in `AGENTS.md` and `DESIGN.md`). Semantic token classes only. No colour literals, no arbitrary values.
 
-**Colour.** One neutral ramp (the design system's) and one accent (RSSB indigo, `primary`). Dark sections use the design system's dark theme (`data-theme="dark"` on the section) over the deep indigo gradient token `--rssb-gradient-guide` (#2a1d8f → #110b3c, one hue). On dark, the primary button is light with dark text. Semantic colours only carry meaning. No other gradients, no glows, no coloured shadows, no blobs.
+**Colour.** One neutral ramp (the design system's) and one accent (RSSB indigo, `primary`). Dark sections use the design system's dark theme (`data-theme="dark"` on the section) over the deep indigo gradient token `--rssb-gradient-guide` (#2a1d8f → #110b3c, one hue). On dark sections the one primary action is the design system's `on-brand` Button and quiet actions are `on-brand-ghost` (the dark Section is a brand-gradient surface). Semantic colours only carry meaning. No other gradients, no glows, no coloured shadows, no blobs.
 
 **Type.** A small marketing layer on top of the design system, defined once in `tailwind.config.ts` (`theme.extend`) and nowhere else:
 
@@ -65,10 +65,11 @@ Built on the RSSB design system (`~/Documents/rb-design-system`, rules in `AGENT
 | `font-serif text-site-h2` | 40 / 44, 400, −0.015em | Section headlines (32 / 36 below 768) |
 | `font-serif text-site-h3` | 28 / 32, 400 | Card and row headlines |
 | `font-serif text-site-figure` | 56 / 56, 400, tabular | Big numbers |
-| DM Sans via design-system classes | 18 / 28 lead, 16 / 24 body, 14 / 20 small | All other text |
+| `text-site-lead` | 18 / 28, 400 | Lead paragraph under a headline |
+| DM Sans via design-system classes | 16 / 24 body, 14 / 20 small | All other text |
 | `font-mono text-site-stamp` | 12 / 16 | The source stamp, paths, meta |
 
-Weights 400 and 500 only (700 never). Sentence case. No uppercase tracked labels, no italics for emphasis. Numbers use tabular figures in one format (`Rwf 3.9 trillion`, `12.8%`, `30 Jun 2026`).
+Marketing text uses weights 400 and 500 only. DM Sans 700 is loaded solely because design-system components (Button labels) need it; never use it in site copy. Sentence case. No uppercase tracked labels, no italics for emphasis. Numbers use tabular figures in one format (`Rwf 3.9 trillion`, `12.8%`, `30 Jun 2026`).
 
 **Space.** 4px grid, design-system spacing classes. Container 1200 wide with 24 gutters (16 below 640). Section padding 96 top and bottom (64 below 768). 12-column grid, 24 gap. Space inside a group is smaller than between groups. Measured reference values are in `~/Documents/rssb-web-research/reference/PATTERNS.md`; follow them where this brief is silent.
 

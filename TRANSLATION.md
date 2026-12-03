@@ -89,7 +89,7 @@ Falling back to English (need a Kinyarwanda writer): every scheme page's meta de
 
 Kinyarwanda used only where RSSB's own text exists:
 
-- EjoHeza portal headline: "Gutegura ejo heza hawe bitangirira aha" (ejoheza.rssb.rw's own headline, `topics/digital/ejoheza.md` › Kinyarwanda); the English H1 renders it as "Planning your better tomorrow starts here".
+- EjoHeza portal headline: "Gutegura ejo heza hawe bitangirira aha" (ejoheza.rssb.rw's own headline, `topics/digital/ejoheza.md` › Kinyarwanda). The English H1 is not a translation of it: "Save from your phone, whenever you can" (T8), written from the facts in ejoheza.md.
 - Step and task titles that rssb.rw/rw names the same way (already used in T2): Reba imisanzu yawe, Saba pansiyo iyo ari yo yose, Andikisha Ikigo cyawe, Saba kwishyurwa ikiruhuko cyo kubyara, Uko waba umufatanyabikorwa, Genzura ko umurwayi afite ubwishingizi, Saba kwishyurwa serivise z’ubuvuzi.
 - Video titles are shown as published, in Kinyarwanda, with `lang="rw"` on the title in every language.
 
@@ -136,3 +136,9 @@ Translated from RSSB's own Kinyarwanda (rssb.rw/rw), where the meaning matches:
 - Help and search: popular tasks Reba imisanzu yawe, Saba pansiyo iyo ari yo yose.
 
 Falling back to English: everything else on these pages (history, leadership biographies, governance, news, publications and laws, help, contact, search, careers, privacy, not found). rw__career.md and the Kinyarwanda history paragraph exist but are not one-to-one with the new English, so they wait for a Kinyarwanda writer (Q-06).
+
+## Fallback marking and mixed sentences (T8)
+
+- On `/rw`, every line that shows the English fallback is tagged `lang="en"` after the page loads (`components/site/shell/lang-marks.tsx`, fed by `lib/rw-strings.ts`, which collects every `rw` text in the seed and `content/ui/rw.ts`). Lines that are RSSB's Kinyarwanda keep the page language. Checked on all 74 `/rw` pages.
+- No sentence mixes the two languages. The one case found, the schemes overview's link names ("About" + the Kinyarwanda scheme name), now reads the scheme name alone on `/rw`.
+- The language switch keeps the path on every route (checked on all 148 pages at four widths).

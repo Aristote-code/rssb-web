@@ -36,7 +36,7 @@ Pages built on what the content library (`rssb-web-research/content/topics`) hol
 - Fees: no service in the library states a fee, except the KASHA delivery fee (Rwf 590–1,770, on the individuals hub). The At a glance panels therefore leave out cost for most tasks.
 - Processing times: only maternity reimbursement (30 days), facility payment (23 days) and the partner review target (about 5 working days) are in the library.
 - Step-by-step menu paths inside Imisanzu, Ishema and Kwivuza: the library names features, not menu labels, so steps say what to do, not which button to press. The one exception is IremboApp's "Make payments → Mutuelle de santé".
-- P2 and P3 tasks (24): listed on `/services` and the hubs with "Page coming"; their facts are in the library and each needs a page entry in `content/seed/services.ts`.
+- P2 and P3 tasks (24): listed on `/services` with "Page coming", and on the hubs after the built tasks under one line, "Guides on the way" (T8); their facts are in the library and each needs a page entry in `content/seed/services.ts`.
 
 ## From T6 (Impact: investment, key figures, stories, reforms)
 
@@ -62,7 +62,7 @@ Pages built on what the content library (`rssb-web-research/content/topics`) hol
 | Where | Gap | Question |
 |---|---|---|
 | Stories | Only five stories can run: two RSSB pensioner videos, Inyange (a company fact), and two told with public figures (Mutuelle at 25, Zero paper, zero trip) | Q-03: consent for S-01 to S-09; commission a mother on maternity leave, an injured worker, an EjoHeza saver (informal sector, diaspora) and a health facility on Kwivuza |
-| Pensioner stories | No quote is published for Kankindi or Pierre Celestin, so the pages carry none | A short quote each, in their own words, approved by them |
+| Pensioner stories | No quote is published for Kankindi or Pierre Celestin, so the pages carry none. In T8 each page was cut to who they are, the video and the one pension fact that applies to them, so they no longer pad | A short quote each, in their own words, approved by them; what each one did and how long they contributed, if they agree |
 | "Faces of RSSB" (S-12) | Left out: no name, photo or detail in the library | The staff stories as published on LinkedIn, with consent |
 | Key figures | Net Promoter Score 52.9 (target 70) left out | Q-12: may it be published? |
 | Key figures › Members | "12 million+" adds overlapping scheme counts | Q-01: a dated count of people, and what it counts |

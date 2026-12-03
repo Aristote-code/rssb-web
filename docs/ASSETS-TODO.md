@@ -1,12 +1,16 @@
-# Assets still wanted (from T2, the shell and homepage)
+# Assets still wanted
+
+Updated in T8 (3 Dec 2026): all nine pictograms are rendered (A2); the sample banner, support hours and patient name were cut out of the Ishema and Kwivuza screens; two news articles have a photo. What is still wanted is below, by the task that found it.
+
+## From T2 (the shell and homepage)
 
 What the homepage uses as a stand-in today, and what would replace it. Sources and licences of what is in use are in `public/images/CREDITS.md`.
 
 | Slot | In use now | Wanted |
 |---|---|---|
-| Scheme pictograms (EjoHeza, RAMA, Mutuelle, maternity, occupational hazards) | Design-system bulk icons on the indigo tile (`lib/pictograms.ts`) | The five Blender renders in the pension pictogram's style (task A2), 800×800 WebP, transparent |
-| Audience pictograms (individuals, employers, health facilities) | Not shown on the homepage (photos are used in the audience switch) | Three renders for the audience hubs (A2) |
-| Lifeline stage marks | Design-system bulk icons in the nodes | Optional: six small renders or a drawn set, if the pictogram family grows to life moments |
+| Scheme pictograms | Done in A2: all six rendered (`lib/pictograms.ts`) | Known weak reads: the cradle (maternity); thick glass renders flat white on medical, individuals and employers. A re-render if RSSB wants them stronger |
+| Audience pictograms | Done in A2: three rendered, used on the hubs | — |
+| Lifeline stage marks | Design-system bulk icons in the nodes (kept in T8: a moment is not a scheme) | Optional: six small renders or a drawn set, if the pictogram family grows to life moments |
 | Portal screens | Design-system example screens with made-up people and numbers (Imisanzu, Ishema, EjoHeza); a crop of rssb.rw's Kwivuza promotional mockup | Real signed-in screenshots of the four live portals, with test data, at 1440×900 and 390×844 |
 | Featured story | RSSB's own pensioner video (Pierre Celestin), poster cropped | Consented member stories for maternity leave, a work injury, an EjoHeza saver and a health facility (stories.md › Gaps, Q-03) |
 | CEO portrait | `images/leadership/regis-rugemanshuro.webp` (cut-out with the gold arc baked in) | A plain portrait without the arc, and confirmation that it is current |
@@ -22,7 +26,7 @@ What the homepage uses as a stand-in today, and what would replace it. Sources a
 | Scheme hero photos | Free-licence photos (CREDITS.md): elders playing igisoro (pension), a woman farming with her baby (EjoHeza), a vaccination in Kigali (RAMA), rssb.rw's father and child (Mutuelle), a pregnant woman with friends (maternity), builders at a wall (occupational hazards) | RSSB's own, consented photos for each scheme at 1920 wide or more: a pensioner at home, an EjoHeza saver at work in the informal sector, a RAMA member at a pharmacy or partner hospital, a Mutuelle household at a health centre, a mother back at work, a site worker in safety gear |
 | Feature-row photos | rssb.rw's scanner, ultrasound and site-workers images are 960 wide (soft above 540 on 2× screens) | The same scenes at 1920 wide |
 | Scheme proof | Pension: Pierre Celestin video; RAMA: RSSB Connect EP1; EjoHeza: Iteganyirize na EjoHeza EP1; Mutuelle: the coverage trend instead of a story | Consented stories (stories.md › Gaps, Q-03): a mother who used maternity leave, a worker injured on the job, an EjoHeza saver; and consent for the Mutuelle at 25 stories S-01 to S-06 |
-| Scheme pictograms on the hero and cards | Pension render; interim icons for the other five | The five A2 renders (unchanged need) |
+| Scheme pictograms on the hero and cards | All six renders (A2) | — |
 | Documents | No row links: rssb.rw documents sit behind a sign-in (C-20, C-31) | Hosted PDFs of Order 086/01, Laws 05/2015, 24/2001, 03/2015, 049/2024, 29/2017, the pension reform FAQs and the 2026 Mutuelle premium order |
 
 ## From T4 (portals overview, portal pages, phone and USSD)
@@ -32,7 +36,7 @@ What the homepage uses as a stand-in today, and what would replace it. Sources a
 | Portal heroes | Imisanzu: RSSB's promotional dashboard image (cropped inside its gradient); Ishema: the design-system dashboard; Kwivuza and EjoHeza: today's public landing pages | Signed-in screenshots of each live portal with test data at 1440×900, captured at 2× (2880 wide) so crops stay sharp |
 | Feature screens | Design-system example screens and RSSB promotional images, each cropped to one area. Kwivuza has only two (from one promotional image and its crop), so its page shows two features | Per portal, one real screen per feature: Imisanzu (contribution history, statement download, pension application status, claim form, bank consent); Ishema (declaration, invoice, payment receipt, compliance status, clearance certificate, maternity claim); Kwivuza (eligibility, voucher, ePrescription, dispensing, month-end invoice, practitioners); EjoHeza (dashboard with real-looking data, calculator, benefit claim, saving group) |
 | Phone screens | Design-system phone screens at 780 wide | The same flows from the live portals at 390×844, 2× |
-| Design-system sample text in crops | Two crops show sample copy that is not verified: Ishema's registration hub ("Call 4044, Monday to Friday 8:00 to 17:00") and EjoHeza's saving screen ("Government top-up (50%)") | Real screens, or replacement crops that leave those lines out |
+| Design-system sample text in crops | T8 cut the Ishema registration hub's support hours and the Ishema dashboard's "due by 15 December 2026" banner out of the files. EjoHeza's saving screen still shows "Government top-up (50%)" (sample, not verified) | A real EjoHeza screen, or confirmation of the top-up rule |
 | Ishema tutorials | Three Kinyarwanda tutorials share one 640×480 YouTube thumbnail, so their cards show a crop of the screen each one teaches | RSSB's own 1280×720 thumbnails for each tutorial; English subtitles |
 | Imisanzu and Kwivuza videos | None (the Watch section is left out) | A short tutorial or explainer for each |
 | Partner marks on "Works with" | Names as text chips | Logos with permission (RRA, MIFOTRA, MINECOFIN, BNR, NIDA, banks, MTN, Airtel, Irembo, KASHA, Access to Finance Rwanda, Mobicash) |
@@ -47,7 +51,7 @@ What the homepage uses as a stand-in today, and what would replace it. Sources a
 | Get an RSSB number | rssb.rw's member card graphic (sample name and number) | The same card with RSSB's approval to show it, or a photo of a real card with details blurred |
 | Hub heroes | Individuals: a family harvesting tea (CC0); employers: an Ishema screen; facilities: Butaro District Hospital (CC BY 2.0) | RSSB's own: a member using Imisanzu on a phone; an HR officer filing on Ishema; staff at a partner health centre using Kwivuza |
 | Life-moment photos | Builders carrying bricks (starting work), a pregnant woman with friends (having a baby), builders at a wall (hurt at work), a moto taxi rider (saving on your own), elders playing igisoro (retiring), misty hills near Kinigi (losing a loved one); all free-licence, credited | Consented photos for each moment: a young person on their first day at work, a mother with a newborn, a worker in recovery or back at work, an informal-sector saver with a phone, a pensioner at home, a family together (quiet and respectful) |
-| Kwivuza voucher screen | Design-system sample with the patient name "Sheldon Cooper" | A real Kwivuza screen with test data and a plausible Rwandan name |
+| Kwivuza voucher screen | Design-system sample; the patient name, NID and "Eligible" label were cut out in T8 | A real Kwivuza screen with test data and a plausible Rwandan name |
 | Proof | Individuals hub: Pierre Celestin; retiring: Kankindi; employers: Introducing Ishema; facilities: stamped figures only | Consented stories for every life moment (stories.md › Gaps, Q-03): a first job, a mother on maternity leave, an injured worker, an EjoHeza saver; a health facility on Kwivuza |
 
 ## From T6 (Impact)
@@ -60,7 +64,7 @@ What the homepage uses as a stand-in today, and what would replace it. Sources a
 | Inyange story | Number-led (no photo) | A photo of the Inyange plant or products, with permission |
 | Mutuelle at 25 story | rssb.rw's father-and-child photo | A Mutuelle member at a health centre, with consent |
 | Impact door: Investment | Kigali Convention Centre dome (Schlawgclart, CC0) | — |
-| Reform pages | Interim pictogram tiles | The rendered scheme pictograms (A2) |
+| Reform pages | The rendered scheme pictograms (A2) | — |
 
 ## From T7 (About, resources and help)
 
@@ -70,7 +74,7 @@ What the homepage uses as a stand-in today, and what would replace it. Sources a
 | Leadership portraits | rssb.rw cut-outs with the gold arc baked in, on a quiet tile | Plain portraits of the eight executives, each confirmed against the name |
 | Board | Text only (no portrait matched to a name with certainty) | Board portraits with confirmed names |
 | History | One photo (the Convention Centre at night, CC0) | Archive photos: the CSR and RAMA era, the 2010 merger, the 2023 portal launches |
-| News articles | No photos | RSSB's own photos for each article (Heza Estate, the statements, BK General Insurance) |
+| News articles | Two have a photo (T8): the Convention Centre aerial on "Assets reach Rwf 3.9 trillion" (credited), RSSB's site-workers photo on "declared separately"; three have none | RSSB's own photos for Heza Estate, the statements and BK General Insurance |
 | Careers | rssb.rw staff collage | Consented photos of staff at work, for a six-tile wall (PATTERNS T14) |
 | Publications | No covers | Cover thumbnails of the financial statements and annual reports, and the files themselves |
 | Social links (contact) | Network names as text | Brand marks for LinkedIn, X, YouTube, Facebook and Instagram (RSSB-GAP) |

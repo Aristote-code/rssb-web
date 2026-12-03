@@ -1,0 +1,10 @@
+| /en | 84 | 100 | 100 | 4.4 s | 14 ms | 0.00 | 781 KB |
+| /en/schemes/pension | 83 | 100 | 100 | 4.7 s | 10 ms | 0.00 | 754 KB |
+| /en/portals/ishema | 88 | 100 | 100 | 3.8 s | 5 ms | 0.00 | 691 KB |
+| /en/services/individuals/apply-old-age-pension | 85 | 100 | 100 | 4.3 s | 10 ms | 0.00 | 779 KB |
+| /en/employers | 86 | 100 | 100 | 4.2 s | 8 ms | 0.00 | 734 KB |
+| /en/life/retiring | 83 | 100 | 100 | 4.7 s | 20 ms | 0.00 | 773 KB |
+| /en/impact/investment | 80 | 100 | 100 | 5.3 s | 13 ms | 0.00 | 774 KB |
+| /en/impact/key-figures | 84 | 100 | 100 | 4.6 s | 9 ms | 0.00 | 661 KB |
+| /en/about | 88 | 100 | 100 | 3.8 s | 4 ms | 0.00 | 667 KB |
+| /en/news/assets-reach-rwf-3-9-trillion | 82 | 100 | 100 | 5.0 s | 9 ms | 0.00 | 734 KB |
