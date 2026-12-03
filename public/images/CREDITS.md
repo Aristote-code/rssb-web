@@ -133,9 +133,21 @@ Names were matched from the file names on rssb.rw and the leadership list in the
 
 `posters/<YouTube id>.webp` are the thumbnails of RSSB's own YouTube videos (channel RSSB Rwanda). List in `docs/VIDEOS.md`.
 
-## Pictogram
+## Pictograms
 
-`pictograms/pension.webp`: rendered for this project in Blender (source in `rssb-web-research/pictograms/pension/`). No third-party material.
+Made for RSSB, rendered in Blender from one shared scene (`rssb-web-research/pictograms/build_all.py`: same materials, lights and camera for every object). No third-party material.
+
+| File | Shows | Rendered |
+|---|---|---|
+| `pictograms/pension.webp` | Hourglass (source in `rssb-web-research/pictograms/pension/`) | 3 Dec 2026 |
+| `pictograms/medical.webp` | Medical cross on a glass tile | 3 Dec 2026 |
+| `pictograms/mutuelle.webp` | House with a heart under a glass roof | 3 Dec 2026 |
+| `pictograms/maternity-leave.webp` | Cradle with a glass hood | 3 Dec 2026 |
+| `pictograms/occupational-hazards.webp` | Hard hat with a glass ridge | 3 Dec 2026 |
+| `pictograms/ejoheza.webp` | Seedling growing from a stack of coins | 3 Dec 2026 |
+| `pictograms/individuals.webp` | Person in front of a glass card | 3 Dec 2026 |
+| `pictograms/employers.webp` | Office tower with a glass wing | 3 Dec 2026 |
+| `pictograms/health-facilities.webp` | Clinic with a cross and a glass upper storey | 3 Dec 2026 |
 
 ## Derived files (T2)
 

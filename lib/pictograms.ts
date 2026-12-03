@@ -4,18 +4,18 @@ import type { IconName } from "@/components/ui/icon";
 export type PictogramArt = { kind: "image"; src: string; width: number; height: number } | { kind: "icon"; icon: IconName };
 
 /**
- * The one pictogram map (BRIEF §7). Pension is the rendered Blender object; the others use a
- * design-system bulk icon until their renders are approved (task A2). Swap an entry for an image
- * and every page follows.
+ * The one pictogram map (BRIEF §7). Every entry is a rendered Blender object from one shared scene
+ * (rssb-web-research/pictograms/build_all.py). An entry may still be `{ kind: "icon", icon }` to fall
+ * back to a design-system bulk icon. Swap an entry and every page follows.
  */
 export const pictograms: Record<PictogramName, PictogramArt> = {
   pension: { kind: "image", src: "/pictograms/pension.webp", width: 800, height: 800 },
-  ejoheza: { kind: "icon", icon: "wallet-money" },
-  medical: { kind: "icon", icon: "health" },
-  mutuelle: { kind: "icon", icon: "heart" },
-  "maternity-leave": { kind: "icon", icon: "profile-2user" },
-  "occupational-hazards": { kind: "icon", icon: "shield-tick" },
-  individuals: { kind: "icon", icon: "user" },
-  employers: { kind: "icon", icon: "buildings" },
-  "health-facilities": { kind: "icon", icon: "hospital" },
+  ejoheza: { kind: "image", src: "/pictograms/ejoheza.webp", width: 800, height: 800 },
+  medical: { kind: "image", src: "/pictograms/medical.webp", width: 800, height: 800 },
+  mutuelle: { kind: "image", src: "/pictograms/mutuelle.webp", width: 800, height: 800 },
+  "maternity-leave": { kind: "image", src: "/pictograms/maternity-leave.webp", width: 800, height: 800 },
+  "occupational-hazards": { kind: "image", src: "/pictograms/occupational-hazards.webp", width: 800, height: 800 },
+  individuals: { kind: "image", src: "/pictograms/individuals.webp", width: 800, height: 800 },
+  employers: { kind: "image", src: "/pictograms/employers.webp", width: 800, height: 800 },
+  "health-facilities": { kind: "image", src: "/pictograms/health-facilities.webp", width: 800, height: 800 },
 };
