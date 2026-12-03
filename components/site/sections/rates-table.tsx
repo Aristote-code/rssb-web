@@ -30,7 +30,7 @@ export function RatesTable({ lang, table, className }: RatesTableProps) {
         ) : null}
         {/* RSSB-GAP: Table responsive="stack" keeps its header row display:block from 768 ([thead>&]:block
             outranks md:table-row), so text tables scroll inside their region on phones instead. */}
-        <Table responsive="scroll" className={cn(table.timeline && "lg:flex-1", table.layout === "text" && "site-table-text")}>
+        <Table responsive="scroll" className={cn("site-table", table.timeline && "lg:flex-1", table.layout === "text" && "site-table-text")}>
           <TableCaption visuallyHidden>{table.caption}</TableCaption>
           <TableHeader>
             <TableRow>
@@ -45,7 +45,7 @@ export function RatesTable({ lang, table, className }: RatesTableProps) {
             {table.rows.map((row) => (
               <TableRow key={row.id}>
                 {table.columns.map((column, i) => (
-                  <TableCell key={column.id} align={column.align ?? "start"} primary={i === 0} className={cn(column.align !== "end" && "whitespace-normal")}>
+                  <TableCell key={column.id} align={column.align ?? "start"} primary={i === 0}>
                     {i === 0 ? (
                       <span className="inline-flex flex-wrap items-center gap-8">
                         {row.cells[column.id]}

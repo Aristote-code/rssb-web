@@ -315,6 +315,10 @@ h3,
   .site-reading {
     max-width: calc(var(--rssb-space-48) * 13 + var(--rssb-space-24)); /* 648 */
   }
+  /* A narrow text block beside other content (PATTERNS §1.1: 480). */
+  .site-measure-narrow {
+    max-width: calc(var(--rssb-space-48) * 10);
+  }
   /* A page hero's large photo: 4:3 on phones, 16:9 from 768 (PATTERNS T2). */
   .site-media-hero {
     aspect-ratio: 4 / 3;
@@ -366,10 +370,26 @@ h3,
     background-color: transparent;
   }
 
-  /* A table of sentences keeps a readable width (864) and scrolls inside its region on phones. */
+  /* Rates tables wrap their cells and let rows grow, so a table always fits its column from 1024
+     (the Table's cells are nowrap by default). */
+  .site-table [data-part="region"] th,
+  .site-table [data-part="region"] td {
+    white-space: normal;
+  }
+  /* A table of sentences keeps a readable width (864) below 1024 and scrolls inside its region, with
+     its first column (the row's name) frozen at the start. */
   @media (max-width: 1023px) {
     .site-table-text [data-part="region"] > table {
       min-width: calc(var(--rssb-space-48) * 18);
+    }
+    .site-table-text [data-part="region"] th:first-child,
+    .site-table-text [data-part="region"] td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      max-width: calc(var(--rssb-space-48) * 3); /* 144 */
+      background-color: var(--rssb-bg-surface);
+      box-shadow: inset -1px 0 0 var(--rssb-border-default);
     }
   }
 

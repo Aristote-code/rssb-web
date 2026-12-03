@@ -109,7 +109,7 @@ export const schemes: Scheme[] = [
           en: "You and your employer save part of your pay with RSSB every month. After 15 years it becomes a pension for life, and it protects your family if you can no longer work or die.",
           rw: "Fata icyemezo cyo guteganyiriza ejo hazaza hawe binyuze muri gahunda z’ubwiteganyirize bwuzuye. Tangira uyu munsi, tugufashe kugera ku nzozi zawe zo mu gihe cy’izabukuru.",
         },
-        image: photo("/images/people/elders-playing-igisoro.webp", 1920, 1282, "Older men playing igisoro on a bench while younger men watch", "Photo: Davyimage, CC BY-SA 4.0"),
+        image: photo("/images/people/older-man-smiling.webp", 1920, 1272, "An older man smiling outdoors", "Photo: President’s Malaria Initiative, public domain"),
         actions: [
           { label: { en: "Check my contributions" }, path: "/services/individuals/check-contributions" },
           { label: { en: "How to apply" }, path: "/schemes/pension#how-to" },
@@ -153,7 +153,7 @@ export const schemes: Scheme[] = [
             body: {
               en: "From 60, after 15 years of contributions, you get a monthly pension for life, paid on the first day of every month. With fewer years, you get your contributions back as one payment.",
             },
-            image: photo("/images/people/older-man-smiling.webp", 1920, 1272, "An older man smiling outdoors"),
+            image: photo("/images/people/elders-playing-igisoro.webp", 1920, 1282, "Older men playing igisoro on a bench while younger men watch", "Photo: Davyimage, CC BY-SA 4.0"),
             points: [
               { title: { en: "15 years: 30% of your salary" }, body: { en: "Your average gross salary over your last 5 years, not counting transport allowance" } },
               { title: { en: "Each extra year: 2% more" }, body: { en: "16 years gives 32%, 17 years 34%, and so on" } },
@@ -191,6 +191,7 @@ export const schemes: Scheme[] = [
             id: "voluntary",
             title: { en: "Voluntary pension" },
             body: { en: "Keep saving for a pension when you work on your own. You choose a monthly “voluntary salary” and pay 12% of it. Join online in Imisanzu or at a branch." },
+            image: photo("/images/people/moto-taxi.webp", 1920, 1280, "A moto taxi rider passing pedestrians in Kigali", "Photo: Fanny Schertzer, CC BY-SA 3.0"),
             points: [
               { title: { en: "Who can join" }, body: { en: "Former members aged 55 or under, and self-employed people aged 50 or under who were never members" } },
               { title: { en: "Skipping a month" }, body: { en: "Allowed, but it lowers your pension" } },
@@ -757,7 +758,7 @@ export const schemes: Scheme[] = [
           en: "Mutuelle de Santé is Rwanda’s solidarity health insurance. Each household pays a yearly premium per person, set by its income; the poorest pay nothing. In 2026 it turned 25 and added cancer care and dialysis.",
           rw: "Buri wese akwiye kubona ubuvuzi bufite ireme. Ni yo mpamvu gahunda y’ubwisungane mu kwivuza itanga ubwishingizi bw’indwara buhendutse ariko bwuzuye ku banyarwanda bose.",
         },
-        image: photo("/images/people/rssb-father-and-child.webp", 1920, 1280, "A father carrying his small child along a path"),
+        image: photo("/images/places/health-post-rugobagoba.webp", 1920, 1440, "The health post at Rugobagoba, among green hedges", "Photo: Patricia Debinta, CC BY-SA 4.0"),
         actions: [
           { label: { en: "Join and pay for Mutuelle" }, path: "/services/individuals/join-and-pay-mutuelle" },
           { label: { en: "See what you pay" }, path: "/schemes/mutuelle#contributions" },
@@ -789,7 +790,7 @@ export const schemes: Scheme[] = [
             id: "copay",
             title: { en: "Rwf 200 a visit to the health centre" },
             body: { en: "You pay Rwf 200 for each health-centre visit and 10% of a hospital bill. Mutuelle pays the rest, at every public health facility." },
-            image: photo("/images/places/health-post-rugobagoba.webp", 1920, 1440, "The health post at Rugobagoba, among green hedges", "Photo: Patricia Debinta, CC BY-SA 4.0"),
+            image: photo("/images/people/rssb-father-and-child.webp", 1920, 1280, "A father carrying his small child along a path"),
             points: [
               { title: { en: "Public facilities" }, body: { en: "Every public health facility, from health centres to hospitals" } },
               { title: { en: "Scans" }, body: { en: "CT and MRI scans at more facilities since March 2024" } },
