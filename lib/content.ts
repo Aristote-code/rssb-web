@@ -1,0 +1,115 @@
+/**
+ * The one content layer. Pages call these getters and never read the seed or Sanity themselves.
+ * Without NEXT_PUBLIC_SANITY_PROJECT_ID every getter returns the seed in content/seed/; with it, the
+ * same shapes come from Sanity (schemas in sanity/schemas/ mirror content/types.ts). Every getter
+ * is async and language-aware: Localized text comes back as a plain string for `lang`, falling back
+ * to English.
+ */
+import "server-only";
+import type {
+  Audience,
+  Figure,
+  HelpTopic,
+  Homepage,
+  Investment,
+  Leader,
+  NewsItem,
+  Portal,
+  Publication,
+  Resolved,
+  Scheme,
+  Service,
+  SiteSettings,
+  Story,
+} from "@/content/types";
+import * as seed from "@/content/seed";
+import { langCodes, type Lang, type Localized } from "@/lib/i18n";
+import { getSanityClient } from "@/sanity/client";
+
+function isLocalized(value: unknown): value is Localized {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const keys = Object.keys(value).filter((k) => !k.startsWith("_"));
+  return typeof (value as { en?: unknown }).en === "string" && keys.every((k) => (langCodes as string[]).includes(k));
+}
+
+/** Resolves every Localized value in `value` to its text in `lang` (English when missing). */
+export function resolve<T>(value: T, lang: Lang): Resolved<T> {
+  if (isLocalized(value)) {
+    const text = (value as Record<string, string | undefined>)[lang];
+    return (text || value.en) as Resolved<T>;
+  }
+  if (Array.isArray(value)) return value.map((v) => resolve(v, lang)) as Resolved<T>;
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) if (!k.startsWith("_")) out[k] = resolve(v, lang);
+    return out as Resolved<T>;
+  }
+  return value as Resolved<T>;
+}
+
+/** Reads from Sanity when it is set up, else from the seed. */
+async function load<T>(query: string, fallback: T): Promise<T> {
+  const client = getSanityClient();
+  if (!client) return fallback;
+  const data = await client.fetch<T | null>(query);
+  return data ?? fallback;
+}
+
+export async function getSiteSettings(lang: Lang): Promise<Resolved<SiteSettings>> {
+  return resolve(await load(`*[_type == "siteSettings"][0]`, seed.siteSettings), lang);
+}
+
+export async function getHomepage(lang: Lang): Promise<Resolved<Homepage>> {
+  return resolve(await load(`*[_type == "homepage"][0]`, seed.homepage), lang);
+}
+
+/** All figures, or the ones named by `ids`, in that order. */
+export async function getFigures(lang: Lang, ids?: string[]): Promise<Resolved<Figure>[]> {
+  const all = resolve(await load<Figure[]>(`*[_type == "figure"] | order(id asc)`, seed.figures), lang);
+  if (!ids) return all;
+  return ids.map((id) => all.find((f) => f.id === id)).filter((f): f is Resolved<Figure> => Boolean(f));
+}
+
+export async function getFigure(lang: Lang, id: string): Promise<Resolved<Figure> | undefined> {
+  return (await getFigures(lang, [id]))[0];
+}
+
+export async function getSchemes(lang: Lang): Promise<Resolved<Scheme>[]> {
+  return resolve(await load<Scheme[]>(`*[_type == "scheme"]`, seed.schemes), lang);
+}
+
+export async function getPortals(lang: Lang): Promise<Resolved<Portal>[]> {
+  return resolve(await load<Portal[]>(`*[_type == "portal"]`, seed.portals), lang);
+}
+
+export async function getAudiences(lang: Lang): Promise<Resolved<Audience>[]> {
+  return resolve(await load<Audience[]>(`*[_type == "audience"]`, seed.audiences), lang);
+}
+
+export async function getServices(lang: Lang): Promise<Resolved<Service>[]> {
+  return resolve(await load<Service[]>(`*[_type == "service"]`, seed.services), lang);
+}
+
+export async function getStories(lang: Lang): Promise<Resolved<Story>[]> {
+  return resolve(await load<Story[]>(`*[_type == "story"] | order(date desc)`, seed.stories), lang);
+}
+
+export async function getNews(lang: Lang): Promise<Resolved<NewsItem>[]> {
+  return resolve(await load<NewsItem[]>(`*[_type == "newsItem"] | order(date desc)`, seed.news), lang);
+}
+
+export async function getInvestment(lang: Lang): Promise<Resolved<Investment>> {
+  return resolve(await load<Investment>(`*[_type == "investment"][0]`, seed.investment), lang);
+}
+
+export async function getLeadership(lang: Lang): Promise<Resolved<Leader>[]> {
+  return resolve(await load<Leader[]>(`*[_type == "leader"]`, seed.leadership), lang);
+}
+
+export async function getPublications(lang: Lang): Promise<Resolved<Publication>[]> {
+  return resolve(await load<Publication[]>(`*[_type == "publication"] | order(date desc)`, seed.publications), lang);
+}
+
+export async function getHelpTopics(lang: Lang): Promise<Resolved<HelpTopic>[]> {
+  return resolve(await load<HelpTopic[]>(`*[_type == "helpTopic"]`, seed.helpTopics), lang);
+}

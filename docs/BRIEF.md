@@ -1,0 +1,99 @@
+# RSSB public website — design brief
+
+The single source of direction for everyone building this site. Read it before any task. Where it conflicts with a task spec, the spec wins; where it conflicts with the RSSB design system, ask the orchestrator.
+
+## 1. Why the site exists
+
+The current rssb.rw says little about what RSSB does. RSSB runs six schemes for 12 million+ people, four digital platforms, and Rwanda's largest investment portfolio, and almost none of it is told well. The new site tells all of it, each thing on its own page and in context, and gets every visitor to their task fast.
+
+Model: how Framer presents everything it has (features, customers, teams, stories, many page types, each with proof). RSSB is an institution, not a tool, so we borrow the presentation, never the tone of a software product.
+
+## 2. Direction (five lines)
+
+- **Product.** Rwanda's social security board: pension, health cover, maternity leave, work-injury cover and long-term savings for everyone in Rwanda, for life.
+- **Character.** Steady, generous, exact.
+- **World.** A lifetime in Rwanda: first job, family, health, work, retirement. Public record-keeping: contribution ledgers, certificates, dated statements. Kigali's built landmarks that members' money paid for.
+- **Moments** (the only places with rich colour and material):
+  1. Pictogram objects, one per scheme and audience (see §7).
+  2. Real product screens of the four platforms, shown large.
+  3. Photography of real people and RSSB-funded places.
+- **Signature.** The source stamp. Every figure on the site carries its date and source in small mono text right under it ("30 Jun 2026 · audited"). No number appears without one. It is the visual form of "exact".
+
+The idea that ties pages together: **"With you at every stage of life."** A lifeline from first job to retirement is the organising story of the homepage and the life-moment pages.
+
+## 3. Decisions already made (do not reopen)
+
+| Question | Decision |
+|---|---|
+| Stack | Next.js App Router, React 19, TypeScript, Tailwind CSS 3.4 with the RSSB preset, in `~/Documents/rssb-web` (standalone repo, design system copied in with `rssb init` / `rssb add`) |
+| Content | Typed content layer (`lib/content.ts`) shaped like the Sanity schemas; seed content in the repo until a Sanity project exists |
+| Languages | `/en` and `/rw`. English is complete. Kinyarwanda uses real human text where we have it and falls back to English; never machine-translate. French later; keep the routing ready for a third language |
+| Theme | Darker and bolder: dark indigo hero, nav, footer and selected bands; light sections between them |
+| Headlines | Serif (Newsreader) for display and section headlines only. DM Sans for everything else |
+| Menu | Schemes · Services · Portals · Impact · Resources · About. "Portals" is the name for Imisanzu, Ishema, Kwivuza and EjoHeza (plain, and matches "Sign in") |
+| Trust | Governance and trust lives under About and in the footer, plus a trust band on the homepage and the investment hub. Not a top-menu item |
+| Service pages | Launch with the P1 single-task pages only. The rest are content entries added later on the same template |
+| Portfolio | Company cards on the portfolio page at launch. No page per company yet |
+| Diaspora, French | Later |
+| Pictograms | One family. Interim: design-system two-tone icons in a designed tile. Target: 3D frosted-glass and indigo objects rendered in Blender, swapped in as image files when approved |
+| Images | Real photographs. RSSB's own first, then free-licence photos of Rwanda. Every image is logged in `public/images/CREDITS.md`. A wrong image is acceptable; an empty or labelled placeholder is not |
+| Video | RSSB's own YouTube videos, shown as a poster that loads the player on click |
+| Publishing | Local only. Local git commits as checkpoints. Nothing is pushed or deployed |
+
+## 4. Voice and copy
+
+- Plain words a member would use. "Check my contributions", not "Access contribution statements".
+- Headlines 4–10 words, sentence case, no full stop, no exclamation marks. Feature blocks 20–30 words. Menu descriptions under 10 words.
+- Say what RSSB does for the person, then how. Benefits before rules.
+- Every figure has a date and a source (the signature). A change says what it compares to.
+- No hype words (seamless, unlock, world-class, revolutionise). No claims we can't source. Never present a target as a result.
+- Facts come only from `~/Documents/rssb-web-research/content/topics/**`. Never invent a fact, a quote, a name or a number. Items marked "needs check" there are marked `check: true` in the content and show a small marker in review mode (`?review=1`).
+- Kinyarwanda and scheme names keep their own spelling: Mutuelle de Santé, EjoHeza, Imisanzu, Ishema, Kwivuza.
+
+## 5. Visual system
+
+Built on the RSSB design system (`~/Documents/rb-design-system`, rules in `AGENTS.md` and `DESIGN.md`). Semantic token classes only. No colour literals, no arbitrary values.
+
+**Colour.** One neutral ramp (the design system's) and one accent (RSSB indigo, `primary`). Dark sections use the design system's dark theme (`data-theme="dark"` on the section) over the deep indigo gradient token `--rssb-gradient-guide` (#2a1d8f → #110b3c, one hue). On dark, the primary button is light with dark text. Semantic colours only carry meaning. No other gradients, no glows, no coloured shadows, no blobs.
+
+**Type.** A small marketing layer on top of the design system, defined once in `tailwind.config.ts` (`theme.extend`) and nowhere else:
+
+| Class | Size / line | Use |
+|---|---|---|
+| `font-serif text-site-display` | 72 / 76, weight 400, tracking −0.02em | Homepage hero only (48 / 52 below 768) |
+| `font-serif text-site-h1` | 56 / 60, 400, −0.02em | Page titles (40 / 44 below 768) |
+| `font-serif text-site-h2` | 40 / 44, 400, −0.015em | Section headlines (32 / 36 below 768) |
+| `font-serif text-site-h3` | 28 / 32, 400 | Card and row headlines |
+| `font-serif text-site-figure` | 56 / 56, 400, tabular | Big numbers |
+| DM Sans via design-system classes | 18 / 28 lead, 16 / 24 body, 14 / 20 small | All other text |
+| `font-mono text-site-stamp` | 12 / 16 | The source stamp, paths, meta |
+
+Weights 400 and 500 only (700 never). Sentence case. No uppercase tracked labels, no italics for emphasis. Numbers use tabular figures in one format (`Rwf 3.9 trillion`, `12.8%`, `30 Jun 2026`).
+
+**Space.** 4px grid, design-system spacing classes. Container 1200 wide with 24 gutters (16 below 640). Section padding 96 top and bottom (64 below 768). 12-column grid, 24 gap. Space inside a group is smaller than between groups. Measured reference values are in `~/Documents/rssb-web-research/reference/PATTERNS.md`; follow them where this brief is silent.
+
+**Shape.** Design-system radii: controls 8, cards 16, large media 24. Hairline borders from the token. Depth on dark from surface steps and hairlines, not shadows.
+
+**Motion.** One easing and three durations, defined once. A short fade-and-rise on entering sections (opacity and 12px translate), quick colour changes on hover, menus fade and rise 4px. Nothing loops. No parallax, no scale on hover, no layout properties animated. Everything is visible without scripts and respects reduced motion.
+
+**Layout habits.** Long headlines align left. One primary and at most one secondary action. Split layouts give the visual at least half the width. Vary section shapes down a page; never three identical card grids in a row. Every page ends with onward links (no dead ends), then the footer, which lists the whole site.
+
+## 6. How pages present things (the Framer lessons)
+
+- A page per capability, built from templates T1–T17 in `~/Documents/rssb-web-research/sitemap/SITEMAP.md`.
+- Feature rows: headline + 20–30 words on one side, a real visual on the other, alternating.
+- Proof between sections: a figure band, a quote with a number, a story card.
+- People and organisations shown like Framer shows customers: a face or a logo, one outcome, one number, a link to the full story.
+- Hubs lead to detail pages; detail pages link sideways to siblings ("Other schemes") and up to the hub.
+- A dated "latest" item in menus and on hubs so the site reads as alive.
+
+## 7. Pictograms, images, video
+
+- **Pictograms.** Six schemes (pension, medical, Mutuelle, maternity, occupational hazards, EjoHeza) and three audiences. One component `<Pictogram name size />` reads from one map, so the art can be swapped without touching pages.
+- **Photos.** Warm, natural light, real settings in Rwanda. People looking at their life, not at the camera, where possible. Crops: 4:3 for rows, 16:9 for bands, 1:1 for people. Always `next/image` with real dimensions and alt text that says what is shown.
+- **Product screens.** Shown in a plain browser or phone frame built from tokens, large enough to read, with one number beside them.
+- **Video.** Poster + play button; the YouTube player loads only on click.
+
+## 8. Quality bar
+
+A page is done when: it matches this brief and its template; it works at 390, 768, 1024 and 1440 with no horizontal scroll; keyboard and screen reader basics pass; contrast meets WCAG AA; there are no console errors; the design-system checks pass on its files; and swapping "RSSB" for another organisation's name would make the page obviously wrong (the template test).

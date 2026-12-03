@@ -1,0 +1,54 @@
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Marketing layer (docs/BRIEF.md §5). Type sizes live in tailwind.config.ts; this file holds the
+   motion values, the layout measures and the dark band. Every length is built from RSSB tokens. */
+:root {
+  /* Motion: one easing, three durations. */
+  --site-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --site-duration-quick: 150ms; /* colour changes on hover and focus */
+  --site-duration-menu: 200ms; /* menus fade and rise 4 */
+  --site-duration-enter: 600ms; /* sections fade and rise 12 on entering */
+  --site-rise-menu: var(--rssb-space-4);
+  --site-rise-enter: var(--rssb-space-12);
+
+  /* Layout: a 1200 container (25 x 48) plus a 24 gutter each side. */
+  --site-container-content: calc(var(--rssb-space-48) * 25);
+  --site-container-max: calc(var(--site-container-content) + var(--rssb-space-48));
+  --site-section-space: var(--rssb-space-64);
+}
+
+@screen md {
+  :root {
+    --site-section-space: calc(var(--rssb-space-48) * 2); /* 96 */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --site-duration-menu: 0ms;
+    --site-duration-enter: 0ms;
+    --site-rise-menu: 0;
+    --site-rise-enter: 0;
+  }
+}
+
+@layer components {
+  .site-container {
+    max-width: var(--site-container-max);
+  }
+
+  .site-section {
+    padding-block: var(--site-section-space);
+  }
+
+  /* A dark band: the design system's dark theme (data-theme="dark" on the same element) over the
+     deep indigo gradient token. */
+  .site-tone-dark {
+    background-color: var(--rssb-bg-page);
+    background-image: var(--rssb-gradient-guide);
+  }
+}

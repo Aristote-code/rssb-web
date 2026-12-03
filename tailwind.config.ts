@@ -1,0 +1,77 @@
+import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
+import rssb from "./rssb-preset.cjs";
+
+/**
+ * The marketing layer (docs/BRIEF.md §5). It is the only extension of the RSSB preset and it is
+ * defined here, once. Phone sizes apply below 768 (the preset's `md`), desktop sizes from 768.
+ * Pair each size with its family in markup, as the brief writes it: `font-serif text-site-h2`,
+ * `font-mono text-site-stamp`.
+ */
+type SiteTypeStyle = {
+  size: string;
+  lineHeight: string;
+  mdSize?: string;
+  mdLineHeight?: string;
+  letterSpacing?: string;
+  weight: string;
+  tabular?: boolean;
+};
+
+const siteType: Record<string, SiteTypeStyle> = {
+  // Homepage hero only.
+  "site-display": { size: "48px", lineHeight: "52px", mdSize: "72px", mdLineHeight: "76px", letterSpacing: "-0.02em", weight: "400" },
+  // Page titles.
+  "site-h1": { size: "40px", lineHeight: "44px", mdSize: "56px", mdLineHeight: "60px", letterSpacing: "-0.02em", weight: "400" },
+  // Section headlines.
+  "site-h2": { size: "32px", lineHeight: "36px", mdSize: "40px", mdLineHeight: "44px", letterSpacing: "-0.015em", weight: "400" },
+  // Card and row headlines.
+  "site-h3": { size: "28px", lineHeight: "32px", weight: "400" },
+  // Big numbers.
+  "site-figure": { size: "56px", lineHeight: "56px", weight: "400", tabular: true },
+  // The source stamp, paths, meta.
+  "site-stamp": { size: "12px", lineHeight: "16px", weight: "400", tabular: true },
+};
+
+const config: Config = {
+  presets: [rssb],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        serif: ["var(--font-site-serif)", "Georgia", "serif"],
+        mono: ["var(--font-site-mono)", "ui-monospace", "monospace"],
+      },
+      siteType,
+      // Motion: one easing, three durations (values live in app/globals.css as --site-*).
+      transitionTimingFunction: { site: "var(--site-ease)" },
+      transitionDuration: {
+        "site-quick": "var(--site-duration-quick)",
+        "site-menu": "var(--site-duration-menu)",
+        "site-enter": "var(--site-duration-enter)",
+      },
+    },
+  },
+  plugins: [
+    // Turns theme.extend.siteType into the text-site-* utilities, with the 768 step.
+    plugin(({ addUtilities, theme }) => {
+      const styles = theme("siteType") as Record<string, SiteTypeStyle>;
+      const base: Record<string, Record<string, string>> = {};
+      const md: Record<string, Record<string, string>> = {};
+      for (const [name, s] of Object.entries(styles)) {
+        base[`.text-${name}`] = {
+          fontSize: s.size,
+          lineHeight: s.lineHeight,
+          fontWeight: s.weight,
+          letterSpacing: s.letterSpacing ?? "0",
+          ...(s.tabular ? { fontVariantNumeric: "tabular-nums" } : {}),
+        };
+        if (s.mdSize) md[`.text-${name}`] = { fontSize: s.mdSize, lineHeight: s.mdLineHeight ?? s.lineHeight };
+      }
+      addUtilities(base);
+      addUtilities({ [`@media (min-width: ${theme("screens.md")})`]: md });
+    }),
+  ],
+};
+
+export default config;

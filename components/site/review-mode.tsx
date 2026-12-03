@@ -1,0 +1,54 @@
+"use client";
+
+import * as React from "react";
+import { Badge } from "@/components/ui/badge";
+import { REVIEW_ATTR } from "@/lib/review";
+
+/** Review mode is on when the URL has ?review=1. Read on the client only; off on the server. */
+function subscribe(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
+const getSnapshot = () => new URLSearchParams(window.location.search).get("review") === "1";
+const getServerSnapshot = () => false;
+
+export function useReviewMode() {
+  return React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
+/** A small marker beside a stamp whose item needs checking. Renders nothing when review mode is off. */
+export function ReviewMarker({ label, text }: { label: string; text: string }) {
+  const on = useReviewMode();
+  if (!on) return null;
+  return (
+    <Badge variant="warning" size="sm" title={label}>
+      {text}
+      <span className="sr-only">: {label}</span>
+    </Badge>
+  );
+}
+
+/** A fixed corner badge with the number of items to check on the page. Only in review mode. */
+export function ReviewBadge({ label, format }: { label: string; format: { one: string; other: string } }) {
+  const on = useReviewMode();
+  const [count, setCount] = React.useState(0);
+
+  React.useEffect(() => {
+    if (!on) return;
+    const update = () => setCount(document.querySelectorAll(`[${REVIEW_ATTR}]`).length);
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [on]);
+
+  if (!on) return null;
+  const text = count === 1 ? format.one : format.other.replace("{count}", String(count));
+  return (
+    <div role="status" aria-label={label} className="fixed bottom-16 right-16 z-toast">
+      <Badge variant="warning" size="md" appearance="solid" showIcon>
+        {text}
+      </Badge>
+    </div>
+  );
+}

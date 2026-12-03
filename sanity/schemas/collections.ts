@@ -1,0 +1,206 @@
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+/* Mirrors the collection types in content/types.ts. Filled by T3 to T7. */
+
+const check = defineField({ name: "check", title: "Needs check", type: "boolean", initialValue: true });
+const figureIds = defineField({ name: "figureIds", title: "Figure ids", type: "array", of: [defineArrayMember({ type: "string" })] });
+const id = defineField({ name: "id", type: "string", validation: (r) => r.required() });
+const slug = defineField({ name: "slug", type: "string", validation: (r) => r.required() });
+
+export const scheme = defineType({
+  name: "scheme",
+  title: "Scheme",
+  type: "document",
+  fields: [
+    id,
+    slug,
+    defineField({ name: "name", type: "localeString", validation: (r) => r.required() }),
+    defineField({ name: "group", type: "string", options: { list: ["retirement-and-savings", "health", "family-and-work"] } }),
+    defineField({ name: "summary", type: "localeText" }),
+    figureIds,
+    check,
+  ],
+});
+
+export const portal = defineType({
+  name: "portal",
+  title: "Portal",
+  type: "document",
+  fields: [
+    defineField({ name: "id", type: "string", options: { list: ["imisanzu", "ishema", "kwivuza", "ejoheza", "phone-and-ussd"] } }),
+    slug,
+    defineField({ name: "name", type: "string" }),
+    defineField({ name: "promise", type: "localeString" }),
+    defineField({ name: "audience", type: "localeString" }),
+    defineField({ name: "url", type: "url" }),
+    figureIds,
+    check,
+  ],
+});
+
+export const audience = defineType({
+  name: "audience",
+  title: "Audience",
+  type: "document",
+  fields: [
+    defineField({
+      name: "id",
+      type: "string",
+      options: { list: ["individuals", "employers", "health-facilities", "pensioners", "self-employed", "diaspora"] },
+    }),
+    slug,
+    defineField({ name: "name", type: "localeString" }),
+    defineField({ name: "summary", type: "localeText" }),
+    defineField({ name: "serviceIds", type: "array", of: [defineArrayMember({ type: "string" })] }),
+  ],
+});
+
+export const service = defineType({
+  name: "service",
+  title: "Service",
+  type: "document",
+  fields: [
+    id,
+    slug,
+    defineField({ name: "audience", type: "string" }),
+    defineField({ name: "title", type: "localeString" }),
+    defineField({ name: "summary", type: "localeText" }),
+    defineField({ name: "priority", type: "string", options: { list: ["P1", "P2", "P3"] } }),
+    defineField({ name: "portalId", type: "string" }),
+    check,
+  ],
+});
+
+export const story = defineType({
+  name: "story",
+  title: "Story",
+  type: "document",
+  fields: [
+    id,
+    slug,
+    defineField({ name: "title", type: "localeString" }),
+    defineField({ name: "summary", type: "localeText" }),
+    defineField({ name: "date", type: "string" }),
+    figureIds,
+    defineField({ name: "videoUrl", type: "url" }),
+    check,
+  ],
+});
+
+export const newsItem = defineType({
+  name: "newsItem",
+  title: "News item",
+  type: "document",
+  fields: [
+    id,
+    slug,
+    defineField({ name: "title", type: "localeString" }),
+    defineField({ name: "summary", type: "localeText" }),
+    defineField({ name: "date", type: "string" }),
+    defineField({ name: "source", type: "string" }),
+    check,
+  ],
+});
+
+export const investment = defineType({
+  name: "investment",
+  title: "Investment",
+  type: "document",
+  fields: [
+    defineField({
+      name: "allocation",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "allocationRow",
+          fields: [
+            id,
+            defineField({ name: "label", type: "localeString" }),
+            defineField({ name: "share", type: "string" }),
+            defineField({ name: "amount", type: "string" }),
+            defineField({ name: "asAt", type: "string" }),
+            defineField({ name: "source", type: "localeString" }),
+            check,
+          ],
+        }),
+      ],
+    }),
+    defineField({
+      name: "companies",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "portfolioCompany",
+          fields: [
+            id,
+            slug,
+            defineField({ name: "name", type: "string" }),
+            defineField({ name: "sector", type: "localeString" }),
+            defineField({ name: "summary", type: "localeText" }),
+            check,
+          ],
+        }),
+      ],
+    }),
+  ],
+});
+
+export const leader = defineType({
+  name: "leader",
+  title: "Leader",
+  type: "document",
+  fields: [
+    id,
+    defineField({ name: "name", type: "string" }),
+    defineField({ name: "role", type: "localeString" }),
+    defineField({ name: "group", type: "string", options: { list: ["board", "management"] } }),
+    check,
+  ],
+});
+
+export const publication = defineType({
+  name: "publication",
+  title: "Publication",
+  type: "document",
+  fields: [
+    id,
+    defineField({ name: "title", type: "localeString" }),
+    defineField({
+      name: "kind",
+      type: "string",
+      options: { list: ["annual-report", "financial-statements", "law", "regulation", "guide", "other"] },
+    }),
+    defineField({ name: "date", type: "string" }),
+    defineField({ name: "url", type: "url" }),
+    check,
+  ],
+});
+
+export const helpTopic = defineType({
+  name: "helpTopic",
+  title: "Help topic",
+  type: "document",
+  fields: [
+    id,
+    slug,
+    defineField({ name: "title", type: "localeString" }),
+    defineField({ name: "schemeId", type: "string" }),
+    defineField({
+      name: "questions",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "question",
+          fields: [
+            defineField({ name: "question", type: "localeString" }),
+            defineField({ name: "answer", type: "localeText" }),
+          ],
+        }),
+      ],
+    }),
+    check,
+  ],
+});
