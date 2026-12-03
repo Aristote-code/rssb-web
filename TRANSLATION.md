@@ -9,6 +9,7 @@ until a person writes the Kinyarwanda. Never machine-translate.
 | Key | Kinyarwanda | Source |
 |---|---|---|
 | `languages` | Indimi | rw.md, header language menu |
+| `languageLabel` | Indimi | rw.md, header language menu |
 | `tollFree` | Umurongo utishyuzwa | rw.md, footer "Twandikire" block |
 | `contactUs` | Twandikire | rw.md, footer |
 | `learnMore` | Menya Byinshi | rw.md, scheme cards |
@@ -17,7 +18,12 @@ Falling back to English (need a Kinyarwanda writer):
 
 | Key | English |
 |---|---|
-| `skipToContent` | Skip to content |
+| `skipToContent` | Skip to main content |
+| `languageLabelFooter` | Language, footer |
+| `openMenu`, `mainNav`, `home` | Open the menu · Main · Rwanda Social Security Board, home |
+| `searchSite`, `searchPlaceholder`, `openSearch`, `closeSearch` | Search rssb.rw · Scheme, task or question · Search the site · Close search |
+| `signInMenu`, `newTab`, `latest`, `callFree` | Sign in to a portal · (opens in a new tab) · Latest · Call free |
+| `footerNav`, `social`, `legalNav`, `play`, `photo`, `scrollHint` | Site map · RSSB on social media · Legal · Play video · Photo · Scroll sideways to see every stage |
 | `languageSwitch` | Change language |
 | `menu` | Menu |
 | `closeMenu` | Close menu |
@@ -43,3 +49,16 @@ Translated from rssb.rw/rw, where the meaning matches the English:
 - Figures: F-01 label "Umutungo ucungwa na RSSB"; F-13 value "Miliyoni 12+" and label "Abanyamuryango bagezweho na serivisi".
 
 Falling back to English: every other nav, footer and featured title and description; the top-level menu labels except About; contact labels; portal audiences; every other figure's value, label and source; every "as at" date.
+
+## Homepage and shell (T2)
+
+Translated from RSSB's own Kinyarwanda (rssb.rw/rw, `content/raw/rssb-rw/rw.md`), where the meaning matches:
+
+- Top bar: the free line label "Umurongo utishyuzwa" (also the first help-band cell title, "Umurongo utishyuzwa 4044").
+- Nav descriptions: "Reba imisanzu yawe" keeps rssb.rw/rw's line "Genzura uko imisanzu yawe itangwa".
+- Audience tabs: Abantu ku giti cyabo, Abakoresha, Ibigo by’ubuvuzi; their task titles where rssb.rw/rw names the same task (Reba imisanzu yawe, Saba pansiyo iyo ari yo yose, Andikisha Ikigo cyawe, Saba kwishyurwa ikiruhuko cyo kubyara, Habwa icyemezo cy’ubudakemwa, Uko waba umufatanyabikorwa, Genzura ko umurwayi afite ubwishingizi, Saba kwishyurwa serivise z’ubuvuzi).
+- Hero tasks: Reba imisanzu yawe, Saba pansiyo iyo ari yo yose. Lifeline: "Apply for a pension" step.
+- Scheme names: Pansiyo, EjoHeza, RAMA, Ubwisungane mu kwivuza (Mituweli), Ikiruhuko cyo kubyara, Ibyago bikomoka ku kazi.
+- CEO: the quote is the CEO's own Kinyarwanda line "Ni mwe tubereyeho" (shown in both languages, `lang="rw"`); his title "Umuyobozi Mukuru" (rssb.rw/rw homepage).
+
+Falling back to English (need a Kinyarwanda writer): every other homepage heading, lead, task description, scheme outcome, portal summary, life-moment name and scheme list, story, news item, investment and trust line, the help band, the menu "Latest" cards, the sign-in audiences, the legal line, and the figure labels other than F-01 and F-13.

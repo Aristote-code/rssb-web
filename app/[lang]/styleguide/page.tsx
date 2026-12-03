@@ -27,8 +27,7 @@ const siteType = [
 ];
 
 const bodyType = [
-  // RSSB-GAP: token · type-lead 18/28 (BRIEF §5) · the design system has no 18/28 style; highlight-medium (18/24, 500) is the closest
-  { classes: "text-highlight-medium", spec: "Lead: 18 / 24, 500 (brief asks 18 / 28: no design-system style)", sample: "Pension, health cover, maternity leave and long-term savings for everyone in Rwanda." },
+  { classes: "text-site-lead", spec: "Lead: 18 / 28, 400 (marketing layer)", sample: "Pension, health cover, maternity leave and long-term savings for everyone in Rwanda." },
   { classes: "text-content-regular", spec: "Body: 16 / 24", sample: "Every figure on the site carries its date and source in small mono text right under it." },
   { classes: "text-caption-regular", spec: "Small: 14 / 20", sample: "Toll-free 4044 · EjoHeza 5006" },
 ];
@@ -66,7 +65,7 @@ const motion = [
   { name: "--site-ease", value: "cubic-bezier(0.16, 1, 0.3, 1)", use: "the one easing", cls: "ease-site" },
   { name: "--site-duration-quick", value: "150ms", use: "colour changes on hover and focus", cls: "duration-site-quick" },
   { name: "--site-duration-menu", value: "200ms", use: "menus fade and rise 4", cls: "duration-site-menu" },
-  { name: "--site-duration-enter", value: "600ms", use: "sections fade and rise 12 on entering", cls: "duration-site-enter" },
+  { name: "--site-duration-enter", value: "600ms", use: "sections fade and rise 8 on entering, 60ms stagger, at most 6", cls: "duration-site-enter" },
 ];
 
 function Heading({ children }: { children: React.ReactNode }) {
@@ -99,7 +98,6 @@ function Palette({ tone }: { tone: "light" | "dark" }) {
         ))}
       </div>
       <p className="font-mono text-site-stamp text-muted">Buttons: {buttonVariants.join(" · ")}</p>
-      {/* RSSB-GAP: variant · Button "light primary on dark" (BRIEF §5) · components/site styleguide · primary (indigo gradient) · the design system's dark theme keeps the primary indigo; on-brand is only for brand-gradient surfaces */}
     </div>
   );
 }
@@ -110,7 +108,7 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
   const figures = await getFigures(lang, ["F-01", "F-03"]);
 
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1} className="site-main">
       <Section tone="light">
         <Container className="flex flex-col gap-64">
           <div className="flex flex-col gap-16">
@@ -222,12 +220,22 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
         </Container>
       </Section>
 
-      <Section tone="dark" aria-labelledby="sg-colour-dark">
+      <Section tone="dark" className="bg-gradient-guide" aria-labelledby="sg-colour-dark">
         <Container className="flex flex-col gap-40">
           <Heading>
             <span id="sg-colour-dark">Colour and buttons: dark</span>
           </Heading>
           <Palette tone="dark" />
+          <div className="flex flex-col gap-16 border-t border-default pt-24">
+            <p className="text-content-regular text-secondary">
+              On a dark Section (the indigo gradient) the one primary action is on-brand; quiet actions are on-brand-ghost.
+            </p>
+            <div className="flex flex-wrap items-center gap-12">
+              <Button variant="on-brand">Check my contributions</Button>
+              <Button variant="on-brand-ghost">Call 4044</Button>
+            </div>
+            <p className="font-mono text-site-stamp text-muted">Buttons on dark: on-brand · on-brand-ghost</p>
+          </div>
           <Grid as="ul" columns={2} gap={24}>
             {figures.map((f) => (
               <li key={f.id}>

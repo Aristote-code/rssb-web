@@ -1,6 +1,88 @@
 # Unbuilt routes
 
-Routes the nav or footer links to that do not exist yet. Their links render with `aria-disabled` until the task named here builds them; remove a row when its page ships.
+Routes the nav, footer or homepage link to that do not exist yet. Their links render (so the site map is complete) but carry `aria-disabled="true"`, no `href`, and go nowhere (`components/site/site-link.tsx`; built paths are listed in `lib/routes.ts`). Remove a row and add the path to `builtPaths` when its page ships. Generated from the seed on 3 Dec 2026 (T2).
 
-| Path | Title | Task |
-|---|---|---|
+80 paths. `/search?q=` is where the search forms submit (search results are out of scope for T2).
+
+| Path | Task |
+|---|---|
+| `/about` | T7 |
+| `/about/governance-and-trust` | T7 |
+| `/about/history` | T7 |
+| `/about/leadership` | T7 |
+| `/about/partnerships` | T7 |
+| `/accessibility` | T7 |
+| `/careers` | T7 |
+| `/contact` | T7 |
+| `/diaspora` | T5 |
+| `/employers` | T5 |
+| `/health-facilities` | T5 |
+| `/help` | T7 |
+| `/impact` | T6 |
+| `/impact/community` | T6 |
+| `/impact/investment` | T6 |
+| `/impact/investment/how-we-invest` | T6 |
+| `/impact/investment/portfolio` | T6 |
+| `/impact/key-figures` | T6 |
+| `/impact/projects/pension-reform` | T6 |
+| `/impact/stories` | T6 |
+| `/individuals` | T5 |
+| `/life/having-a-baby` | T5 |
+| `/life/hurt-at-work` | T5 |
+| `/life/losing-a-loved-one` | T5 |
+| `/life/retiring` | T5 |
+| `/life/saving-on-your-own` | T5 |
+| `/life/starting-work` | T5 |
+| `/news` | T7 |
+| `/news/assets-reach-rwf-3-9-trillion` | T7 |
+| `/news/financial-statements-2024-25` | T7 |
+| `/news/pension-and-work-injury-declared-separately` | T7 |
+| `/news/rssb-buys-bk-general-insurance` | T7 |
+| `/pensioners` | T5 |
+| `/portals` | T4 |
+| `/portals/digital-transformation` | T4 |
+| `/portals/ejoheza` | T4 |
+| `/portals/imisanzu` | T4 |
+| `/portals/ishema` | T4 |
+| `/portals/kwivuza` | T4 |
+| `/portals/phone-and-ussd` | T4 |
+| `/privacy` | T7 |
+| `/publications` | T7 |
+| `/publications/laws` | T7 |
+| `/schemes` | T3 |
+| `/schemes/ejoheza` | T3 |
+| `/schemes/maternity-leave` | T3 |
+| `/schemes/medical` | T3 |
+| `/schemes/mutuelle` | T3 |
+| `/schemes/occupational-hazards` | T3 |
+| `/schemes/pension` | T3 |
+| `/search` | T7 |
+| `/self-employed` | T5 |
+| `/services` | T5 |
+| `/services/employers/claim-maternity-leave` | T5 |
+| `/services/employers/clearance-certificate` | T5 |
+| `/services/employers/compliance-status` | T5 |
+| `/services/employers/contribution-rates` | T5 |
+| `/services/employers/create-rssb-numbers` | T5 |
+| `/services/employers/declare-contributions` | T5 |
+| `/services/employers/pay-contributions` | T5 |
+| `/services/employers/register-your-business` | T5 |
+| `/services/health-facilities/add-practitioners` | T5 |
+| `/services/health-facilities/become-a-partner` | T5 |
+| `/services/health-facilities/check-eligibility` | T5 |
+| `/services/health-facilities/dispense-medicines` | T5 |
+| `/services/health-facilities/eprescription` | T5 |
+| `/services/health-facilities/get-support` | T5 |
+| `/services/health-facilities/invoice-rssb` | T5 |
+| `/services/health-facilities/visits-and-vouchers` | T5 |
+| `/services/individuals/apply-old-age-pension` | T5 |
+| `/services/individuals/apply-survivors-pension` | T5 |
+| `/services/individuals/check-contributions` | T5 |
+| `/services/individuals/declare-a-work-accident` | T5 |
+| `/services/individuals/get-rssb-number` | T5 |
+| `/services/individuals/join-and-pay-mutuelle` | T5 |
+| `/services/individuals/life-certificate` | T5 |
+| `/services/individuals/save-with-ejoheza` | T5 |
+| `/tenders` | T7 |
+| `/terms` | T7 |
+| `/videos` | T7 |

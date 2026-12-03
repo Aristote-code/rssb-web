@@ -8,16 +8,19 @@
 import "server-only";
 import type {
   Audience,
+  CeoMessage,
   Figure,
   HelpTopic,
   Homepage,
   Investment,
   Leader,
+  LifeMoment,
   NewsItem,
   Portal,
   Publication,
   Resolved,
   Scheme,
+  SchemeGroupInfo,
   Service,
   SiteSettings,
   Story,
@@ -94,8 +97,22 @@ export async function getStories(lang: Lang): Promise<Resolved<Story>[]> {
   return resolve(await load<Story[]>(`*[_type == "story"] | order(date desc)`, seed.stories), lang);
 }
 
+/** News, newest first (by sortDate). */
 export async function getNews(lang: Lang): Promise<Resolved<NewsItem>[]> {
-  return resolve(await load<NewsItem[]>(`*[_type == "newsItem"] | order(date desc)`, seed.news), lang);
+  const items = resolve(await load<NewsItem[]>(`*[_type == "newsItem"] | order(sortDate desc)`, seed.news), lang);
+  return [...items].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+}
+
+export async function getSchemeGroups(lang: Lang): Promise<Resolved<SchemeGroupInfo>[]> {
+  return resolve(await load<SchemeGroupInfo[]>(`*[_type == "schemeGroup"]`, seed.schemeGroups), lang);
+}
+
+export async function getLifeMoments(lang: Lang): Promise<Resolved<LifeMoment>[]> {
+  return resolve(await load<LifeMoment[]>(`*[_type == "lifeMoment"]`, seed.lifeMoments), lang);
+}
+
+export async function getCeoMessage(lang: Lang): Promise<Resolved<CeoMessage>> {
+  return resolve(await load<CeoMessage>(`*[_type == "ceoMessage"][0]`, seed.ceoMessage), lang);
 }
 
 export async function getInvestment(lang: Lang): Promise<Resolved<Investment>> {

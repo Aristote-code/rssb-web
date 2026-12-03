@@ -136,3 +136,13 @@ Names were matched from the file names on rssb.rw and the leadership list in the
 ## Pictogram
 
 `pictograms/pension.webp`: rendered for this project in Blender (source in `rssb-web-research/pictograms/pension/`). No third-party material.
+
+## Derived files (T2)
+
+Crops made for the homepage, from files already listed above or in `docs/VIDEOS.md`; same source and terms as the original.
+
+| File | Made from | Change |
+|---|---|---|
+| `screens/kwivuza-voucher.webp` | `screens/kwivuza-rssb-mockup.webp` (rssb.rw promotional image) | The app window only, without the blue backdrop, so it sits in the site's browser frame |
+| `posters/wY-q77l9OB4-card.webp` | `posters/wY-q77l9OB4.webp` (RSSB YouTube poster) | Letterbox bars removed |
+| `posters/ztOBk10428I-card.webp` | `posters/ztOBk10428I.webp` (RSSB YouTube poster) | Branded frame removed |

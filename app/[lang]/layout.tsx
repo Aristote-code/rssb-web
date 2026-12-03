@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ReviewBadge } from "@/components/site/review-mode";
+import { SiteFooter } from "@/components/site/shell/site-footer";
+import { SiteHeader } from "@/components/site/shell/site-header";
+import { TopBar } from "@/components/site/shell/top-bar";
+import { SkipLink } from "@/components/ui/skip-link";
 import { getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { fontVariables } from "@/lib/fonts";
@@ -17,17 +21,36 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const site = await getSiteSettings(lang);
-  return { title: { default: `${site.shortName} · ${site.name}`, template: `%s · ${site.shortName}` } };
+  return {
+    title: { default: `${site.shortName} · ${site.name}`, template: `%s · ${site.shortName}` },
+    description: site.tagline,
+  };
 }
 
+/**
+ * The shell on every page: skip link, the fixed header (government bar and nav), the page's own
+ * <main id="main">, and the footer (help band, site map, wordmark, bottom bar).
+ */
 export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const ui = getDictionary(lang);
+  const site = await getSiteSettings(lang);
   return (
     <html lang={getLanguage(lang).htmlLang} data-theme="light" className={fontVariables}>
       <body className="bg-page font-sans text-primary antialiased">
+        <SkipLink>{ui.skipToContent}</SkipLink>
+        <SiteHeader
+          lang={lang}
+          nav={site.nav}
+          portals={site.portalSignIn}
+          helpNumber={site.topBar.helpNumber}
+          helpLabel={site.topBar.helpLabel}
+          ui={ui}
+          topBar={<TopBar lang={lang} site={site} ui={ui} />}
+        />
         {children}
+        <SiteFooter lang={lang} site={site} ui={ui} />
         <ReviewBadge label={ui.review.badgeLabel} format={{ one: ui.review.badgeOne, other: ui.review.badgeOther }} />
       </body>
     </html>

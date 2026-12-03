@@ -24,11 +24,13 @@ export type NavGroup = {
 };
 
 export type NavFeatured = {
-  /** The dated "latest" item shown in the menu. */
+  /** The dated "latest" item shown in the menu: a row of topics/news-timeline.md. */
   title: Localized;
   path?: string;
-  date?: string;
-  /** TODO(T2/T7): the source news item, once news is filled. */
+  /** As printed: "1 Sep 2026", "Nov 2026". */
+  date: string;
+  /** Short kind shown above the title: "News", "Coming up". */
+  kind: Localized;
   check?: boolean;
 };
 
@@ -80,8 +82,23 @@ export type PortalSignIn = {
 
 export type TopBar = {
   organisation: Localized;
+  /** "An official website of the Government of Rwanda". */
+  official: Localized;
+  /** The shorter line for phones: "Government of Rwanda". */
+  officialShort: Localized;
   helpLabel: Localized;
   helpNumber: string;
+};
+
+/** The closing help band, at the top of the footer on every page. */
+export type HelpBand = {
+  heading: Localized;
+  cells: { id: string; icon: string; title: Localized; body: Localized; link: { label: Localized; path: string } }[];
+};
+
+export type LegalLine = {
+  copyright: Localized;
+  links: { title: Localized; path: string }[];
 };
 
 export type SiteSettings = {
@@ -95,12 +112,59 @@ export type SiteSettings = {
   contacts: Contact[];
   social: SocialLink[];
   portalSignIn: PortalSignIn[];
+  helpBand: HelpBand;
+  legal: LegalLine;
 };
+
+/** An image in public/ with its real size and what it shows. */
+export type ImageRef = {
+  src: string;
+  width: number;
+  height: number;
+  alt: Localized;
+  /** Shown in a small caption where the licence asks for it (public/images/CREDITS.md). */
+  credit?: Localized;
+};
+
+export type LinkRef = { label: Localized; path: string };
+
+/** A design-system icon name (specs/icon.spec.json). */
+export type IconRef = string;
+
+export type HomeTask = { title: Localized; path: string; icon: IconRef };
 
 export type Homepage = {
   headline: Localized;
   /** Figure ids for the proof strip, in order. */
   proofFigureIds: string[];
+  hero: {
+    /** The dated notice link above the headline. */
+    notice: LinkRef & { date: string };
+    lead: Localized;
+    searchLabel: Localized;
+    searchPlaceholder: Localized;
+    searchSubmit: Localized;
+    tasksLabel: Localized;
+    tasks: HomeTask[];
+  };
+  proof: { heading: Localized };
+  audiences: { heading: Localized; tabsLabel: Localized; hubLabel: Localized; signInLabel: Localized };
+  schemes: { heading: Localized; lead: Localized; link: LinkRef };
+  lifeline: { heading: Localized; lead: Localized; regionLabel: Localized; schemesLabel: Localized };
+  portals: { heading: Localized; lead: Localized; aboutLabel: Localized; signInLabel: Localized; forLabel: Localized };
+  stories: { heading: Localized; link: LinkRef; featuredId: string; otherIds: string[]; playLabel: Localized };
+  investment: {
+    heading: Localized;
+    lead: Localized;
+    mainFigureId: string;
+    figureIds: string[];
+    image: ImageRef;
+    portfolioHeading: Localized;
+    companyIds: string[];
+    link: LinkRef;
+  };
+  trust: { heading: Localized; auditFigureId: string; auditBody: Localized; link: LinkRef };
+  news: { heading: Localized; link: LinkRef; count: number };
 };
 
 /* ---------- Figures (filled in T1) ---------- */
@@ -125,15 +189,39 @@ export type Figure = {
 
 export type SchemeGroup = "retirement-and-savings" | "health" | "family-and-work";
 
+export type PictogramName =
+  | "pension"
+  | "medical"
+  | "mutuelle"
+  | "maternity-leave"
+  | "occupational-hazards"
+  | "ejoheza"
+  | "individuals"
+  | "employers"
+  | "health-facilities";
+
 export type Scheme = {
   id: string;
   slug: string;
   name: Localized;
   group: SchemeGroup;
   summary: Localized;
+  /** One line, 8–12 words: what you get. */
+  outcome: Localized;
+  pictogram: PictogramName;
   /** Figure ids shown on the scheme page. */
   figureIds: string[];
   check: boolean;
+};
+
+export type SchemeGroupInfo = { id: SchemeGroup; name: Localized };
+
+/** A product screen shown in a frame built from tokens. */
+export type ProductScreen = {
+  frame: "browser" | "phone";
+  image: ImageRef;
+  /** The address shown in a browser frame. */
+  address?: string;
 };
 
 export type Portal = {
@@ -142,10 +230,16 @@ export type Portal = {
   name: string;
   promise: Localized;
   audience: Localized;
+  /** 20–30 words for the homepage row. */
+  summary?: Localized;
   url?: string;
+  /** First the main screen, then an optional second (a phone beside a browser). */
+  screens?: ProductScreen[];
   figureIds: string[];
   check: boolean;
 };
+
+export type AudienceTask = { title: Localized; description: Localized; path: string };
 
 export type Audience = {
   id: "individuals" | "employers" | "health-facilities" | "pensioners" | "self-employed" | "diaspora";
@@ -153,6 +247,26 @@ export type Audience = {
   name: Localized;
   summary: Localized;
   serviceIds: string[];
+  /** The tab label on the homepage. */
+  tabLabel?: Localized;
+  /** Six top tasks, for the homepage audience switch. */
+  tasks?: AudienceTask[];
+  image?: ImageRef;
+  portalId?: PortalSignIn["id"];
+  hubLabel?: Localized;
+};
+
+/** A stage of life (services/individuals.md › Life moments). */
+export type LifeMoment = {
+  id: string;
+  slug: string;
+  title: Localized;
+  /** The design-system icon drawn in the stage's node on the lifeline. */
+  icon: IconRef;
+  /** The schemes that apply, as people name them. */
+  schemes: Localized[];
+  nextStep: LinkRef;
+  check: boolean;
 };
 
 export type Service = {
@@ -167,23 +281,40 @@ export type Service = {
 };
 
 export type Story = {
+  /** The row in topics/stories.md: "S-11". */
   id: string;
   slug: string;
   title: Localized;
+  /** The outcome, in one sentence, in RSSB's words (never an invented quote). */
   summary: Localized;
+  /** The scheme or area the story shows. */
+  topic: Localized;
+  /** Who, as given in stories.md: first names only. */
+  who: Localized;
+  role?: Localized;
   date: string;
+  source: Localized;
   /** Up to three stamped figures. */
   figureIds: string[];
-  videoUrl?: string;
+  /** RSSB's own YouTube video id, shown as a poster that loads the player on click. */
+  videoId?: string;
+  videoTitle?: string;
+  poster?: ImageRef;
+  logo?: ImageRef;
   check: boolean;
 };
 
 export type NewsItem = {
   id: string;
   slug: string;
+  /** In our words (news-timeline.md). */
   title: Localized;
+  /** One line. */
   summary: Localized;
+  /** As printed: "1 Sep 2026", "Nov 2026". */
   date: string;
+  /** For ordering: "2026-09-01", "2026-11". */
+  sortDate: string;
   source: string;
   check: boolean;
 };
@@ -204,12 +335,25 @@ export type PortfolioCompany = {
   name: string;
   sector: Localized;
   summary: Localized;
+  logo?: ImageRef;
   check: boolean;
 };
 
 export type Investment = {
   allocation: AllocationRow[];
   companies: PortfolioCompany[];
+};
+
+export type CeoMessage = {
+  /** The quote in the words it was said, and its language. */
+  quote: { text: string; lang: string };
+  /** The English (or other) rendering shown large. */
+  translation: Localized;
+  name: string;
+  role: Localized;
+  portrait: ImageRef;
+  source: Localized;
+  check: boolean;
 };
 
 export type Leader = {

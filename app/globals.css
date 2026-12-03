@@ -5,20 +5,36 @@
 @tailwind utilities;
 
 /* Marketing layer (docs/BRIEF.md §5). Type sizes live in tailwind.config.ts; this file holds the
-   motion values, the layout measures and the dark band. Every length is built from RSSB tokens. */
+   motion values, the layout measures the RSSB spacing scale has no class for, and the few drawn
+   details of the shell and the homepage. Every length is built from RSSB tokens; no colour literal. */
 :root {
   /* Motion: one easing, three durations. */
   --site-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --site-duration-quick: 150ms; /* colour changes on hover and focus */
   --site-duration-menu: 200ms; /* menus fade and rise 4 */
-  --site-duration-enter: 600ms; /* sections fade and rise 12 on entering */
+  --site-duration-menu-close: 150ms; /* menus close */
+  --site-duration-enter: 600ms; /* sections fade and rise 8 on entering */
+  --site-stagger: 60ms; /* between siblings, at most 6 */
   --site-rise-menu: var(--rssb-space-4);
-  --site-rise-enter: var(--rssb-space-12);
+  --site-rise-enter: var(--rssb-space-8);
 
   /* Layout: a 1200 container (25 x 48) plus a 24 gutter each side. */
   --site-container-content: calc(var(--rssb-space-48) * 25);
   --site-container-max: calc(var(--site-container-content) + var(--rssb-space-48));
   --site-section-space: var(--rssb-space-64);
+
+  /* Shell (PATTERNS §3): top bar 36 + nav 64 = 100. */
+  --site-topbar-height: calc(var(--rssb-space-32) + var(--rssb-space-4));
+  --site-nav-height: var(--rssb-space-64);
+  --site-header-height: calc(var(--site-topbar-height) + var(--site-nav-height));
+  /* Mega-menu (PATTERNS §3.2, RSSB recipe): groups 264 apart, featured card 280 x 160. */
+  --site-menu-group: calc(var(--rssb-space-48) * 5); /* 240 + a 24 gap = 264 apart */
+  --site-menu-featured-w: calc(var(--rssb-space-40) * 7); /* 280 */
+  --site-menu-featured-h: calc(var(--rssb-space-40) * 4); /* 160 */
+  --site-menu-row: calc(var(--rssb-space-48) + var(--rssb-space-8)); /* 56 */
+  /* Reading widths: a headline or lead (600), a wide centred line (768). */
+  --site-measure: calc(var(--rssb-space-48) * 12 + var(--rssb-space-24));
+  --site-measure-wide: calc(var(--rssb-space-48) * 16);
 }
 
 @screen md {
@@ -29,11 +45,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --site-duration-quick: 0ms;
     --site-duration-menu: 0ms;
+    --site-duration-menu-close: 0ms;
     --site-duration-enter: 0ms;
+    --site-stagger: 0ms;
     --site-rise-menu: 0;
     --site-rise-enter: 0;
   }
+}
+
+html {
+  scroll-padding-top: var(--site-header-height);
 }
 
 @layer components {
@@ -45,10 +68,235 @@
     padding-block: var(--site-section-space);
   }
 
-  /* A dark band: the design system's dark theme (data-theme="dark" on the same element) over the
-     deep indigo gradient token. */
+  .site-measure {
+    max-width: var(--site-measure);
+  }
+  .site-measure-wide {
+    max-width: var(--site-measure-wide);
+  }
+
+  /* A dark band outside <Section>: the design system's dark theme (data-theme="dark" on the same
+     element) over the one indigo gradient token. */
   .site-tone-dark {
     background-color: var(--rssb-bg-page);
     background-image: var(--rssb-gradient-guide);
   }
+
+  /* ---------- Shell ---------- */
+
+  .site-topbar {
+    height: var(--site-topbar-height);
+  }
+
+  /* The fixed header (top bar + nav). Past the top bar it slides up by the bar's height. */
+  .site-header {
+    transition: transform var(--site-duration-menu) var(--site-ease);
+  }
+  .site-header[data-collapsed="true"] {
+    transform: translateY(calc(-1 * var(--site-topbar-height)));
+  }
+
+  /* Pages start under the fixed header; a dark hero runs up behind it instead. */
+  .site-main {
+    padding-top: var(--site-header-height);
+  }
+  .site-hero {
+    margin-top: calc(-1 * var(--site-header-height));
+    padding-top: calc(var(--site-header-height) + var(--rssb-space-64));
+    padding-bottom: var(--site-section-space);
+  }
+
+  /* The nav bar: transparent over a dark hero, the dark page surface once solid. */
+  .site-nav {
+    transition: background-color var(--site-duration-menu) var(--site-ease), border-color var(--site-duration-menu) var(--site-ease);
+  }
+  .site-nav[data-solid="false"] {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  /* Menus fade and rise 4 (200 open, 150 close). Closed panels are invisible, so not focusable. */
+  .site-pop {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(var(--site-rise-menu));
+    transition:
+      opacity var(--site-duration-menu-close) var(--site-ease),
+      transform var(--site-duration-menu-close) var(--site-ease),
+      visibility 0s linear var(--site-duration-menu-close);
+  }
+  .site-pop[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--site-duration-menu) var(--site-ease),
+      transform var(--site-duration-menu) var(--site-ease),
+      visibility 0s;
+  }
+
+  /* The page dims behind an open menu (no blur). */
+  .site-dim {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--site-duration-menu-close) var(--site-ease),
+      visibility 0s linear var(--site-duration-menu-close);
+  }
+  .site-dim[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity var(--site-duration-menu) var(--site-ease), visibility 0s;
+  }
+
+  .site-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, var(--site-menu-group)));
+    column-gap: var(--rssb-space-24);
+  }
+  .site-menu-item {
+    min-height: var(--site-menu-row);
+  }
+  .site-menu-featured {
+    width: min(var(--site-menu-featured-w), 24vw);
+    min-height: var(--site-menu-featured-h);
+  }
+  .site-menu-panel {
+    padding-top: var(--rssb-space-32);
+    padding-bottom: var(--rssb-space-40);
+  }
+  .site-signin {
+    width: calc(var(--rssb-space-48) * 8); /* 384 */
+  }
+
+  /* The phone sheet scrolls inside itself. */
+  .site-sheet {
+    overscroll-behavior: contain;
+  }
+  .site-sheet-row {
+    min-height: var(--site-menu-row);
+  }
+
+  /* Footer: link rows 28 apart (a 20 line + 8). */
+  .site-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--rssb-space-40) var(--rssb-space-24);
+  }
+  @media (min-width: 1024px) {
+    .site-footer-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  /* The giant low-contrast serif wordmark (decorative). */
+  .site-wordmark {
+    /* Sized so the four letters span the container (the serif's "RSSB" is about 2.3em wide). */
+    font-size: min(calc(var(--site-container-content) / 2.3), calc((100vw - var(--rssb-space-32)) / 2.3));
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: var(--rssb-text-primary);
+    opacity: 0.06;
+    user-select: none;
+  }
+
+  /* ---------- Homepage ---------- */
+
+  /* Hero: the task search is 720 wide. */
+  .site-hero-search {
+    max-width: calc(var(--rssb-space-48) * 15);
+  }
+  .site-hero-copy {
+    max-width: calc(var(--rssb-space-48) * 15);
+  }
+  .site-hero-art {
+    width: min(100%, calc(var(--rssb-space-48) * 10)); /* 480 */
+    aspect-ratio: 1;
+  }
+  /* The quiet hairline geometry behind the hero pictogram. */
+  .site-orbit {
+    border: 1px solid var(--rssb-border-default);
+    border-radius: 9999px;
+  }
+
+  /* Lifeline: six stages along one line. */
+  .site-lifeline {
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--rssb-space-16);
+  }
+  .site-lifeline-item {
+    scroll-snap-align: start;
+    width: calc(var(--rssb-space-48) * 5); /* 240 on phones */
+  }
+  @media (min-width: 1024px) {
+    .site-lifeline-item {
+      width: auto;
+    }
+  }
+  /* The line runs through the centre of every node: 2 tall, centred on the 40 node. */
+  .site-lifeline-line {
+    top: calc(var(--rssb-space-16) + var(--rssb-space-4) - 1px);
+    height: 2px;
+    background-color: var(--rssb-border-strong);
+  }
+  .site-lifeline-node {
+    width: var(--rssb-space-40);
+    height: var(--rssb-space-40);
+    border-radius: 9999px;
+    background-color: var(--rssb-bg-page);
+    box-shadow: 0 0 0 2px var(--rssb-border-strong);
+  }
+
+  /* Portal rows: product screens on a 16:10 card. */
+  .site-screen-card {
+    aspect-ratio: 16 / 10;
+  }
+  .site-phone {
+    width: 23%;
+    aspect-ratio: 780 / 1688;
+  }
+
+  /* Six logo plates: two a row on phones, three from 768, six from 1024. */
+  .site-logo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--rssb-space-16);
+  }
+  @media (min-width: 768px) {
+    .site-logo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-logo-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--rssb-space-24);
+    }
+  }
+  .site-logo-plate {
+    height: calc(var(--rssb-space-48) * 2); /* 96 */
+  }
+
+  .site-portrait {
+    aspect-ratio: 284 / 320;
+  }
+
+  /* ---------- Entrance motion ---------- */
+  /* Content is visible without scripts. On load, the script arms only the blocks still below the
+     viewport; each fades and rises 8 once, its children 60 apart (six at most). */
+  [data-reveal="armed"] > * {
+    opacity: 0;
+    transform: translateY(var(--site-rise-enter));
+  }
+  [data-reveal="shown"] > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--site-duration-enter) var(--site-ease),
+      transform var(--site-duration-enter) var(--site-ease);
+  }
+  [data-reveal="shown"] > :nth-child(2) { transition-delay: var(--site-stagger); }
+  [data-reveal="shown"] > :nth-child(3) { transition-delay: calc(var(--site-stagger) * 2); }
+  [data-reveal="shown"] > :nth-child(4) { transition-delay: calc(var(--site-stagger) * 3); }
+  [data-reveal="shown"] > :nth-child(5) { transition-delay: calc(var(--site-stagger) * 4); }
+  [data-reveal="shown"] > :nth-child(n + 6) { transition-delay: calc(var(--site-stagger) * 5); }
 }

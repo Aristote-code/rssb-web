@@ -7,6 +7,7 @@ import type { UiDictionary } from "./en";
  */
 export const rw: Partial<UiDictionary> = {
   languages: "Indimi",
+  languageLabel: "Indimi",
   tollFree: "Umurongo utishyuzwa",
   contactUs: "Twandikire",
   learnMore: "Menya Byinshi",

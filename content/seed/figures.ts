@@ -229,4 +229,13 @@ export const figures: Figure[] = [
     check: true,
     note: "Observed, not an RSSB figure.",
   },
+  {
+    id: "S-13",
+    value: { en: "Rwf 68.9 billion" },
+    label: { en: "Inyange Industries revenue in 2025, up from Rwf 28 billion in 2021" },
+    asAt: "2025",
+    source: { en: "IGIHE" },
+    check: true,
+    note: "Not a fact-sheet row: stories.md S-13 and investment.md › Portfolio (press, IGIHE). Press, so marked for a check.",
+  },
 ];
