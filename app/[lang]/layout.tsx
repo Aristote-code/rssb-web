@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ReviewBadge } from "@/components/site/review-mode";
 import { SiteFooter } from "@/components/site/shell/site-footer";
+import { LangMarks } from "@/components/site/shell/lang-marks";
 import { SiteHeader } from "@/components/site/shell/site-header";
 import { TopBar } from "@/components/site/shell/top-bar";
 import { SkipLink } from "@/components/ui/skip-link";
@@ -9,6 +10,7 @@ import { getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { fontVariables } from "@/lib/fonts";
 import { getLanguage, isLang, languages } from "@/lib/i18n";
+import { getRwStrings } from "@/lib/rw-strings";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -51,7 +53,8 @@ export default async function LangLayout({ children, params }: { children: React
         />
         {children}
         <SiteFooter lang={lang} site={site} ui={ui} />
-        <ReviewBadge label={ui.review.badgeLabel} format={{ one: ui.review.badgeOne, other: ui.review.badgeOther }} />
+        {lang === "rw" ? <LangMarks rwStrings={getRwStrings()} /> : null}
+        <ReviewBadge label={ui.review.badgeLabel} format={{ one: ui.review.badgeOne, other: ui.review.badgeOther }} notes={{ label: ui.review.notes, href: `/${lang}/styleguide?review=1#review` }} />
       </body>
     </html>
   );

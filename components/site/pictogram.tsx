@@ -39,7 +39,7 @@ export function Pictogram({ name, size = 64, className }: PictogramProps) {
           className={cn("h-full w-full object-contain", size === 96 ? "p-8" : "p-4")}
         />
       ) : (
-        <Icon name={art.icon} variant="bulk" size={24} className={cn("text-icon-brand", size === 96 && "site-pictogram-icon")} />
+        <Icon name={art.icon} variant="bulk" size={24} className="text-icon-brand" />
       )}
     </span>
   );

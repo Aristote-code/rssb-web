@@ -26,7 +26,7 @@ export const stories: Story[] = [
     date: "11 Feb 2025",
     sortDate: "2025-02-11",
     source: en("RSSB video"),
-    figureIds: ["F-21", "F-14", "PEN-02"],
+    figureIds: ["F-21", "PEN-02"],
     videoId: "wY-q77l9OB4",
     videoTitle: "Meet Pierre Celestin, a retired NGO worker receiving his monthly pension",
     poster: {
@@ -43,14 +43,10 @@ export const stories: Story[] = [
         description: en("Pierre Celestin receives his pension every month. Watch RSSB’s video and see what the pension pays."),
       },
       paragraphs: [
-        { id: "who", text: en("Pierre Celestin worked for an NGO and is now retired. RSSB’s video, published in February 2025, meets him as he receives his pension every month.") },
+        { id: "who", text: en("Pierre Celestin worked for an NGO. Now retired, he receives his pension every month, and tells his story in RSSB’s video from February 2025.") },
         {
           id: "monthly",
           text: en("RSSB now pays pensions every month, where it used to pay every quarter. Pensioners on a monthly pension can also keep their RAMA medical cover, and their dependants’, after they retire."),
-        },
-        {
-          id: "life-certificate",
-          text: en("To keep a pension paid, pensioners confirm each January that they are alive, with a certificate from Irembo that RSSB checks through Imisanzu."),
         },
       ],
       schemeId: "pension",
@@ -59,7 +55,7 @@ export const stories: Story[] = [
         { label: en("Retiring"), path: "/life/retiring" },
         { label: en("Keep RAMA after retiring"), path: "/services/individuals/keep-medical-cover-after-retiring" },
       ],
-      sources: ["stories.md › S-11", "impact.md › Money to members", "services/individuals.md › Life certificate", "schemes/medical-rama.md › Pensioners"],
+      sources: ["stories.md › S-11", "impact.md › Money to members", "schemes/medical-rama.md › Pensioners"],
     },
   },
   {
@@ -75,7 +71,7 @@ export const stories: Story[] = [
     date: "11 Feb 2025",
     sortDate: "2025-02-10",
     source: en("RSSB video"),
-    figureIds: ["F-14", "PEN-01", "F-21"],
+    figureIds: ["F-14", "PEN-01"],
     videoId: "ztOBk10428I",
     videoTitle: "Meet Kankindi, a retired teacher who is benefiting from her pension",
     poster: {
@@ -92,14 +88,10 @@ export const stories: Story[] = [
         description: en("Kankindi, a retired teacher, is benefiting from her pension. Watch RSSB’s video and see how a pension is built."),
       },
       paragraphs: [
-        { id: "who", text: en("Kankindi was a teacher. RSSB’s video, published in February 2025, meets her in retirement, benefiting from the pension she built while she worked.") },
+        { id: "who", text: en("Kankindi was a teacher. In RSSB’s video from February 2025 she is retired, and benefiting from the pension she built over her working life.") },
         {
           id: "built",
           text: en("Every salaried worker in Rwanda builds a pension. Each month a share of salary set by law goes to RSSB, paid half by the worker and half by the employer."),
-        },
-        {
-          id: "check",
-          text: en("Members can see every contribution their employers have declared in Imisanzu, and apply for their pension there or at a branch when the time comes, then follow the application as it moves."),
         },
       ],
       schemeId: "pension",
@@ -108,7 +100,7 @@ export const stories: Story[] = [
         { label: en("Apply for an old-age pension"), path: "/services/individuals/apply-old-age-pension" },
         { label: en("Imisanzu"), path: "/portals/imisanzu" },
       ],
-      sources: ["stories.md › S-10", "schemes/pension.md › Contribution rates", "digital/imisanzu.md", "services/individuals.md › Apply for an old-age pension"],
+      sources: ["stories.md › S-10", "schemes/pension.md › Contribution rates"],
     },
   },
   {

@@ -543,7 +543,8 @@ export type PortalsOverview = {
 export type PhoneAndUssdPage = {
   meta: { title: Localized; description: Localized };
   hero: { eyebrow: Localized; title: Localized; lead: Localized; actions: LinkRef[] };
-  codes: SectionCopy & { table: RateTable };
+  /** dial: the ids of the table rows shown as large dial tiles above the table (the confirmed main codes). */
+  codes: SectionCopy & { table: RateTable; dial?: string[] };
   howTo: SectionCopy & { steps: Step[] };
   irembo: SectionCopy & { groups: ChipGroup[]; link?: LinkRef };
   faq: SectionCopy & { items: FaqItem[] };
@@ -721,6 +722,8 @@ export type ServicePageUi = {
   videoHeading: Localized;
   /** Marks a related task whose page is coming: "Page coming". */
   comingLabel: Localized;
+  /** One line above a hub's tasks that have no guide yet, listed quietly after the built ones. */
+  pendingLabel: Localized;
 };
 
 /** A dated change for one audience (topics/news-timeline.md rows marked ✓). */
@@ -924,8 +927,9 @@ export type NewsArticle = {
   meaning: { heading: Localized; items: FeatureItem[] };
   /** Where the facts come from: outlet or document, and its date. */
   sources: { id: string; label: Localized; date: string }[];
-  /** Where to go next. */
-  links: LinkRef[];
+  /** Where to go next, each with one line saying what is there. */
+  links: (LinkRef & { line?: Localized })[];
+  /** A credited photo under the headline, only where one truly fits the story (docs/ASSETS.md). */
   image?: ImageRef;
 };
 
@@ -1432,6 +1436,7 @@ export type LibraryLabels = {
   clearAll: Localized;
   empty: Localized;
   noFile: Localized;
+  noFiles?: Localized;
   archived: Localized;
   allSchemes: Localized;
   undated: Localized;

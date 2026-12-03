@@ -33,7 +33,7 @@ export function Portals({ lang, home, portals, figures }: PortalsProps) {
   const copy = home.portals;
   return (
     <Section tone="light" aria-labelledby="home-portals">
-      <Container className="flex flex-col gap-64">
+      <Container className="flex flex-col gap-40">
         <SectionHeader id="home-portals" heading={copy.heading} lead={copy.lead} />
         <ul className="flex flex-col gap-64">
           {portals.map((portal, i) => {

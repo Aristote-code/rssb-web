@@ -133,6 +133,7 @@ const labels = (extra: Partial<Record<keyof LibraryLabels, Localized>> = {}): Li
   clearAll: en("Clear filters"),
   empty: en("No documents match these filters."),
   noFile: en("File to be supplied by RSSB"),
+  noFiles: en("Files to be supplied by RSSB"),
   archived: en("An archived copy exists"),
   allSchemes: en("All of RSSB"),
   undated: en("Undated"),

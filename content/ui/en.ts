@@ -42,6 +42,8 @@ export const en = {
     /** {count} is replaced by the number. */
     badgeOther: "{count} items to check",
     badgeLabel: "Review mode is on",
+    /** Links from the badge to the styleguide's note on what the markers mean. */
+    notes: "Review notes",
   },
 };
 

@@ -29,7 +29,7 @@ export function ReviewMarker({ label, text }: { label: string; text: string }) {
 }
 
 /** A fixed corner badge with the number of items to check on the page. Only in review mode. */
-export function ReviewBadge({ label, format }: { label: string; format: { one: string; other: string } }) {
+export function ReviewBadge({ label, format, notes }: { label: string; format: { one: string; other: string }; notes?: { label: string; href: string } }) {
   const on = useReviewMode();
   const [count, setCount] = React.useState(0);
 
@@ -45,10 +45,17 @@ export function ReviewBadge({ label, format }: { label: string; format: { one: s
   if (!on) return null;
   const text = count === 1 ? format.one : format.other.replace("{count}", String(count));
   return (
-    <div role="status" aria-label={label} className="fixed bottom-16 right-16 z-toast">
-      <Badge variant="warning" size="md" appearance="solid" showIcon>
-        {text}
-      </Badge>
+    <div className="fixed bottom-16 right-16 z-toast flex items-center gap-8 rounded-lg border border-default bg-surface p-4 pr-12 shadow-float">
+      <div role="status" aria-label={label}>
+        <Badge variant="warning" size="md" appearance="solid" showIcon>
+          {text}
+        </Badge>
+      </div>
+      {notes ? (
+        <a href={notes.href} className="rounded-sm text-caption-medium text-link underline underline-offset-4 focus-visible:focus-ring">
+          {notes.label}
+        </a>
+      ) : null}
     </div>
   );
 }

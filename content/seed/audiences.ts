@@ -578,7 +578,7 @@ export const audiences: Audience[] = [
         aboutLabel: { en: "About Kwivuza" },
         screen: browser(
           "/screens/kwivuza-voucher.webp",
-          "Creating a voucher in Kwivuza: the patient’s details with an Eligible label, then the diagnosis, in sample data",
+          "Creating a voucher in Kwivuza: the four steps, then whether the patient is an in or out patient, in sample data",
           { x: 0.55, y: 0.45 },
           { x: 0.6, y: 0.45 },
           "kwivuza.rssb.rw",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { DialTiles } from "@/components/site/portals/dial-tiles";
 import { ChipList } from "@/components/site/sections/chip-list";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { Faq } from "@/components/site/sections/faq";
@@ -73,6 +74,7 @@ export default async function PhoneAndUssdPage({ params }: { params: Promise<{ l
         newTabLabel={dictionary.newTab}
       />
       <SectionBand id="codes" tone="light" heading={page.codes.heading} lead={page.codes.lead}>
+        {page.codes.dial && page.codes.dial.length > 0 ? <DialTiles table={page.codes.table} ids={page.codes.dial} /> : null}
         <RatesTable lang={lang} table={page.codes.table} />
       </SectionBand>
       <SectionBand id="how-it-works" tone="subtle" heading={page.howTo.heading} lead={page.howTo.lead}>

@@ -44,7 +44,8 @@ export function SchemeCards({ lang, schemes, groups, labels }: SchemeCardsProps)
                       </span>
                     </span>
                     <span className="font-serif text-site-h3 text-primary">
-                      <span className="sr-only">{labels.linkLabel} </span>
+                      {/* "About" has no Kinyarwanda yet: on /rw the name alone, so no sentence mixes languages. */}
+                      {lang === "en" ? <span className="sr-only">{labels.linkLabel} </span> : null}
                       {scheme.name}
                     </span>
                     <dl className="flex flex-col">

@@ -43,7 +43,7 @@ export function DoorCards({ lang, items, figures, layout = "alternate" }: DoorCa
                 </span>
               ) : figure ? (
                 <span className="site-media-door flex flex-col justify-end gap-12 p-24 md:p-40">
-                  <span className="font-serif text-site-figure tabular-nums text-primary">{figure.value}</span>
+                  <span className={cn("font-serif tabular-nums text-primary", layout === "thirds" && figure.value.length > 12 ? "text-site-h2" : "text-site-figure")}>{figure.value}</span>
                   <span className="flex flex-col gap-4">
                     <span className="text-content-regular text-secondary">{figure.label}</span>
                     <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />

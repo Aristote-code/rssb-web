@@ -44,7 +44,7 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
             {main ? (
               <div className="flex flex-col gap-8 lg:items-end lg:text-right">
                 <p className="text-caption-medium text-secondary">{main.label}</p>
-                <p className="font-serif text-site-figure text-primary">{main.value}</p>
+                <p className="whitespace-nowrap font-serif text-site-figure text-primary">{main.value}</p>
                 <SourceStamp lang={lang} asAt={main.asAt} source={main.source} sourceLong={main.sourceLong} check={main.check} />
               </div>
             ) : null}

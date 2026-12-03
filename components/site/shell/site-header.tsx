@@ -138,6 +138,10 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
     } else if (event.key === "Escape" && open) {
       event.preventDefault();
       close(true);
+    } else if (event.key === "Tab" && !event.shiftKey && open === id && id !== "search") {
+      // The panel sits after the nav in the DOM: Tab from an open menu's button goes into its panel.
+      event.preventDefault();
+      focusFirst(id);
     }
   };
 

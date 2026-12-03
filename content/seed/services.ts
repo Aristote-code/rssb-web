@@ -1890,7 +1890,7 @@ export const services: Service[] = [
             ],
             visual: {
               kind: "screen",
-              screen: browser("/screens/kwivuza-voucher.webp", "Creating a voucher in Kwivuza: the patient’s details with an Eligible label, then the diagnosis, in sample data", "kwivuza.rssb.rw", { x: 0.55, y: 0.45 }, { x: 0.6, y: 0.45 }),
+              screen: browser("/screens/kwivuza-voucher.webp", "Creating a voucher in Kwivuza: the four steps, then whether the patient is an in or out patient, in sample data", "kwivuza.rssb.rw", { x: 0.55, y: 0.45 }, { x: 0.6, y: 0.45 }),
             },
           },
         ],
@@ -2049,4 +2049,5 @@ export const servicePageUi: ServicePageUi = {
   noticeLabel: { en: "Latest change" },
   videoHeading: { en: "Watch how" },
   comingLabel: { en: "Page coming" },
+  pendingLabel: { en: "Guides on the way" },
 };

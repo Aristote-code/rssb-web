@@ -37,11 +37,13 @@ export function NumberStrip(props: NumberStripProps) {
   if (props.kind === "figures") {
     const list = props.figures.slice(0, 4);
     if (list.length === 0) return null;
+    // A long value ("Rwf 3.9 trillion") steps the whole row down to the H2 size, so no figure wraps.
+    const long = list.some((f) => f.value.length > 12);
     return (
       <Reveal as="ul" aria-label={label} className={cn("site-card grid overflow-hidden rounded-xl border border-default bg-surface md:grid-cols-2", COLUMNS[list.length], className)}>
         {list.map((f, i) => (
           <li key={f.id} className={cellClass(i, list.length)}>
-            <p className={cn("font-serif tabular-nums text-primary", list.length === 4 ? "text-site-h2" : "text-site-h1 md:text-site-figure")}>{f.value}</p>
+            <p className={cn("font-serif tabular-nums text-primary", list.length === 4 || long ? "text-site-h2" : "text-site-h1 md:text-site-figure")}>{f.value}</p>
             <div className="mt-auto flex flex-col gap-4">
               <p className="text-content-regular text-secondary">{f.label}</p>
               <SourceStamp lang={lang} asAt={f.asAt} source={f.source} sourceLong={f.sourceLong} check={f.check} />

@@ -89,6 +89,21 @@ h3,
   .site-measure {
     max-width: var(--site-measure);
   }
+
+  /* Homepage proof strip: four in a row only once the container is at its full 1200, so the widest
+     figure (Rwf 3.9 trillion) keeps one line; two by two below. */
+  @media (min-width: 1200px) {
+    .site-proof {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .site-proof > li + li {
+      border-top-width: 0;
+      border-left-width: 1px;
+    }
+    .site-proof > li {
+      padding: var(--rssb-space-24);
+    }
+  }
   .site-measure-wide {
     max-width: var(--site-measure-wide);
   }
@@ -234,9 +249,6 @@ h3,
   .site-tile-96 {
     width: calc(var(--rssb-space-48) * 2);
     height: calc(var(--rssb-space-48) * 2);
-  }
-  .site-pictogram-icon {
-    transform: scale(3); /* the 24 drawing at 72, three quarters of the tile */
   }
 
   .site-hero-art {

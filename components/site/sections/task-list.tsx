@@ -11,6 +11,11 @@ type TaskListProps = {
   items: TaskListItem[];
   /** Shown on a task whose page is not built yet ("Page coming"); its link is aria-disabled. */
   comingLabel?: string;
+  /**
+   * When set, tasks with a built page come first and the rest follow as a quiet list of names under
+   * this one line, instead of repeating comingLabel on every row (the audience hubs).
+   */
+  pendingLabel?: string;
   /** Names the list for screen readers when no heading does. */
   label?: string;
   /** Two columns from 768 (default), or one. */
@@ -23,8 +28,29 @@ type TaskListProps = {
  * row the task in the person's words, one line under it, and an arrow. A task whose page is still to
  * come keeps its row, says so, and goes nowhere (docs/UNBUILT.md).
  */
-export function TaskList({ lang, items, comingLabel, label, columns = 2, className }: TaskListProps) {
+export function TaskList({ lang, items, comingLabel, pendingLabel, label, columns = 2, className }: TaskListProps) {
   if (items.length === 0) return null;
+  if (pendingLabel) {
+    const built = items.filter((item) => isBuilt(item.path));
+    const pending = items.filter((item) => !isBuilt(item.path));
+    if (pending.length > 0) {
+      return (
+        <div className="flex flex-col gap-40">
+          {built.length > 0 ? <TaskList lang={lang} items={built} label={label} columns={columns} className={className} /> : null}
+          <div className="flex flex-col gap-12">
+            <p className="text-caption-regular text-secondary">{pendingLabel}</p>
+            <ul className="flex flex-wrap gap-x-24 gap-y-8">
+              {pending.map((item) => (
+                <li key={item.id} className="text-content-regular text-secondary">
+                  {item.title}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      );
+    }
+  }
   return (
     <ul aria-label={label} className={cn("grid gap-x-24", columns === 2 && "md:grid-cols-2", className)}>
       {items.map((item) => {

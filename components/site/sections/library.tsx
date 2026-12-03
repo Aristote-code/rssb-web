@@ -46,6 +46,8 @@ export type LibraryLabels = {
   clearAll: string;
   empty: string;
   noFile: string;
+  /** Said once above the list when some rows have no file yet: "Files to be supplied by RSSB". */
+  noFiles?: string;
   archived: string;
   allSchemes: string;
   /** "Undated", for rows without a year. */
@@ -115,6 +117,7 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
     <div className="flex flex-col gap-48">
       {ready ? <TopicFilter label={labels.filter} clearAll={labels.clearAll} count={countText} menus={menus} /> : null}
       {shown.length === 0 ? <p className="text-content-regular text-secondary">{labels.empty}</p> : null}
+      {labels.noFiles && shown.some((r) => !r.url && !r.status) ? <p className="-mt-24 font-mono text-site-stamp text-muted">{labels.noFiles}</p> : null}
       {typeOptions.map((group) => {
         const items = shown.filter((r) => r.typeId === group.value);
         if (items.length === 0) return null;
@@ -170,8 +173,10 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
                           <Icon name="export" size={16} />
                         </a>
                       </Link>
-                    ) : !row.status ? (
+                    ) : !row.status && !labels.noFiles ? (
                       <p className="font-mono text-site-stamp text-muted">{row.archived ? `${labels.noFile} · ${labels.archived}` : labels.noFile}</p>
+                    ) : !row.status && row.archived ? (
+                      <p className="font-mono text-site-stamp text-muted">{labels.archived}</p>
                     ) : null}
                   </div>
                 </li>

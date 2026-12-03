@@ -18,6 +18,8 @@ import type { ChipGroup, PhoneAndUssdPage, Portal, PortalPageUi, PortalsOverview
 
 const W = 1920;
 const H = 1200;
+// The Ishema dashboard is cut to 990: its sample "due by 15 December 2026" banner was taken out (T8).
+const DASHBOARD_H = 990;
 const PHONE_W = 780;
 const PHONE_H = 1688;
 
@@ -360,11 +362,11 @@ export const portals: Portal[] = [
       {
         frame: "browser",
         address: "ishema.rssb.rw",
-        focus: { x: 0.3, y: 0.3 },
+        focus: { x: 0.3, y: 0.15 },
         image: {
           src: "/screens/ishema-dashboard.webp",
           width: 1920,
-          height: 1200,
+          height: DASHBOARD_H,
           alt: { en: "Ishema’s employer dashboard: employees declared, contributions paid by month and recent declarations" },
         },
       },
@@ -392,10 +394,10 @@ export const portals: Portal[] = [
           "/screens/ishema-dashboard.webp",
           "Ishema’s employer dashboard: employees declared, contributions due, payments by month and recent declarations, in sample data",
           "ishema.rssb.rw",
-          { x: 0.4, y: 0.35 },
+          { x: 0.4, y: 0.21 },
+          { width: W, height: DASHBOARD_H },
           undefined,
-          undefined,
-          { x: 0.33, y: 0.3 },
+          { x: 0.33, y: 0.15 },
         ),
       },
       numbers: {
@@ -483,7 +485,7 @@ export const portals: Portal[] = [
             body: {
               en: "See your contribution history and whether you are compliant, a non-filer or partly paid. Request, view and print a clearance certificate from the same place.",
             },
-            screen: browser("/screens/ishema-dashboard.webp", "Ishema’s dashboard: contributions paid month by month and the status of recent declarations, in sample data", "ishema.rssb.rw", { x: 0.55, y: 0.75 }, undefined, undefined, { x: 0.3, y: 0.72 }),
+            screen: browser("/screens/ishema-dashboard.webp", "Ishema’s dashboard: contributions paid month by month and the status of recent declarations, in sample data", "ishema.rssb.rw", { x: 0.55, y: 0.69 }, { width: W, height: DASHBOARD_H }, undefined, { x: 0.3, y: 0.66 }),
           },
           {
             id: "register",
@@ -646,7 +648,7 @@ export const portals: Portal[] = [
           src: "/screens/kwivuza-voucher.webp",
           width: 1320,
           height: 690,
-          alt: { en: "Kwivuza creating a patient voucher: the patient is shown as eligible and the visit type is chosen" },
+          alt: { en: "Kwivuza creating a patient voucher: the four steps and the choice between an in and an out patient" },
         },
       },
     ],
@@ -729,7 +731,7 @@ export const portals: Portal[] = [
             },
             screen: browser(
               "/screens/kwivuza-rssb-mockup.webp",
-              "A patient found in Kwivuza and shown as eligible, in RSSB’s promotional image, with sample data",
+              "Creating a voucher in Kwivuza, in RSSB’s promotional image, with sample data",
               "kwivuza.rssb.rw",
               { x: 0.62, y: 0.52 },
               { width: 1600, height: 1045 },
@@ -927,8 +929,9 @@ export const portals: Portal[] = [
       },
       hero: {
         eyebrow: { en: "For savers, at home and abroad" },
-        // ejoheza.md › Kinyarwanda: the site's own headline, "Gutegura ejo heza hawe bitangirira aha".
-        title: { en: "Planning your better tomorrow starts here", rw: "Gutegura ejo heza hawe bitangirira aha" },
+        // English: plain words from ejoheza.md (account by phone number, save, check the balance).
+        // Kinyarwanda: the site's own headline, "Gutegura ejo heza hawe bitangirira aha" (ejoheza.md).
+        title: { en: "Save from your phone, whenever you can", rw: "Gutegura ejo heza hawe bitangirira aha" },
         lead: {
           en: "Open an account with your phone number, save whenever you can, see your balance grow and claim your benefits, on ejoheza.rssb.rw or by dialling *506#.",
         },
@@ -1315,6 +1318,8 @@ export const phoneAndUssd: PhoneAndUssdPage = {
   codes: {
     heading: { en: "Every code and line" },
     lead: { en: "Dial the code and follow the menu on screen. Costs on the network are not published, except for the free lines." },
+    // The four confirmed codes and lines, shown large above the table; the rest stay in the table.
+    dial: ["506", "909", "4044", "5006"],
     table: {
       id: "codes",
       caption: { en: "USSD codes and phone lines for RSSB services" },

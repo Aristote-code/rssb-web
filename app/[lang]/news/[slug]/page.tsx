@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/site/container";
@@ -94,6 +95,14 @@ export default async function NewsArticlePage({ params }: Params) {
               {article.meta.title}
             </h1>
           </header>
+          {article.image ? (
+            <figure className="site-measure-wide flex flex-col gap-12">
+              <div className="relative aspect-video overflow-hidden rounded-xl">
+                <Image src={article.image.src} alt={article.image.alt} fill priority sizes="(min-width: 816px) 768px, 100vw" className="object-cover" />
+              </div>
+              {article.image.credit ? <figcaption className="text-caption-regular text-muted">{article.image.credit}</figcaption> : null}
+            </figure>
+          ) : null}
           <ArticleBody lang={lang} article={article} figures={figures} ownFigures={article.figures} numbersLabel={ui.article.numbers} sourcesLabel={ui.article.sources} />
         </Container>
       </Section>
@@ -104,7 +113,7 @@ export default async function NewsArticlePage({ params }: Params) {
 
       {article.links.length > 0 ? (
         <SectionBand id="next" tone="light" heading={ui.article.next}>
-          <CrossLinks lang={lang} links={article.links.map((l) => ({ id: l.path, title: l.label, line: "", path: l.path }))} />
+          <CrossLinks lang={lang} links={article.links.map((l) => ({ id: l.path, title: l.label, line: l.line ?? "", path: l.path }))} />
         </SectionBand>
       ) : null}
 

@@ -35,7 +35,7 @@ type StoryFeatureProps = {
 
 /**
  * Framer's featured story card, as on the homepage: the outcome and its context on the left, the
- * person and the stamp at the bottom; the video poster on the right half (square from 1024), which
+ * person and the stamp right under them, the group centred against the media; the video poster on the right half (square from 1024), which
  * loads RSSB's YouTube player only when pressed.
  */
 export function StoryFeature({ lang, story, playLabel, headingLevel = 3 }: StoryFeatureProps) {
@@ -43,7 +43,7 @@ export function StoryFeature({ lang, story, playLabel, headingLevel = 3 }: Story
   const media = story.videoId && story.poster;
   return (
     <article aria-labelledby={`story-${story.id}`} className="site-card flex flex-col overflow-hidden rounded-xl border border-default bg-surface lg:flex-row">
-      <div className="flex flex-col gap-40 p-24 md:p-40 lg:w-1/2">
+      <div className="flex flex-col gap-40 p-24 md:p-40 lg:w-1/2 lg:justify-center">
         <div className="flex flex-col gap-24">
           <div className="flex">
             <Badge variant="neutral" size="md">
@@ -55,7 +55,7 @@ export function StoryFeature({ lang, story, playLabel, headingLevel = 3 }: Story
           </Heading>
           {story.body ? <p className="site-measure text-site-lead text-secondary">{story.body}</p> : null}
         </div>
-        <div className="mt-auto flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           {story.who ? (
             <p className="text-content-accent text-primary">
               {story.who}

@@ -36,6 +36,13 @@ export const news: NewsItem[] = [
     source: "Ishema",
     topicId: "scheme",
     article: {
+      // CREDITS.md: RSSB's own photo (rssb.rw occupational hazards page), uncredited like RSSB's other photos.
+      image: {
+        src: "/images/people/rssb-site-workers-helmets.webp",
+        width: 960,
+        height: 768,
+        alt: en("Five site workers in helmets and high-visibility vests at a housing site"),
+      },
       meta: {
         title: en("Pension and work-injury cover are now declared separately"),
         description: en("From the November 2026 declaration, employers declare and pay pension and occupational hazards as two items in Ishema, each with its own payment number and receipt."),
@@ -90,9 +97,9 @@ export const news: NewsItem[] = [
         { id: "order", label: en("Presidential Order n° 086/01 on the pension contribution rate"), date: "12 Dec 2024" },
       ],
       links: [
-        { label: en("Employer contribution rates"), path: "/services/employers/contribution-rates" },
-        { label: en("Occupational hazards"), path: "/schemes/occupational-hazards" },
-        { label: en("Pension reform 2025–2030"), path: "/impact/projects/pension-reform" },
+        { label: en("Employer contribution rates"), line: en("Every rate an employer pays, scheme by scheme"), path: "/services/employers/contribution-rates" },
+        { label: en("Occupational hazards"), line: en("Treatment and income if you are hurt at work"), path: "/schemes/occupational-hazards" },
+        { label: en("Pension reform 2025–2030"), line: en("The pension contribution rises to 20% by 2030"), path: "/impact/projects/pension-reform" },
       ],
     },
   },
@@ -156,8 +163,8 @@ export const news: NewsItem[] = [
         { id: "igihe", label: en("IGIHE, interview with RSSB’s Chief Executive Officer"), date: "Sep 2026" },
       ],
       links: [
-        { label: en("Publications"), path: "/publications" },
-        { label: en("Key figures"), path: "/impact/key-figures" },
+        { label: en("Publications"), line: en("Reports, financial statements and guides"), path: "/publications" },
+        { label: en("Key figures"), line: en("Every figure, with its date and source"), path: "/impact/key-figures" },
       ],
     },
   },
@@ -218,8 +225,8 @@ export const news: NewsItem[] = [
         { id: "strategy", label: en("The New Times, interview with RSSB’s Chief Executive Officer"), date: "Sep 2026" },
       ],
       links: [
-        { label: en("Investment"), path: "/impact/investment" },
-        { label: en("Portfolio"), path: "/impact/investment/portfolio" },
+        { label: en("Investment"), line: en("How members’ money is invested"), path: "/impact/investment" },
+        { label: en("Portfolio"), line: en("The companies and projects RSSB invests in"), path: "/impact/investment/portfolio" },
       ],
     },
   },
@@ -233,6 +240,14 @@ export const news: NewsItem[] = [
     source: "IGIHE",
     topicId: "investment",
     article: {
+      // CREDITS.md: Emmanuelkwizera, CC BY-SA 4.0. news-timeline.md: KCC is RSSB-owned (Jul 2016).
+      image: {
+        src: "/images/places/kigali-convention-centre-aerial.webp",
+        width: 1920,
+        height: 1280,
+        alt: en("The domed Kigali Convention Centre and its gardens seen from the air, with the city behind"),
+        credit: en("Kigali Convention Centre, owned by RSSB. Photo: Emmanuelkwizera, CC BY-SA 4.0"),
+      },
       meta: {
         title: en("RSSB’s assets reach Rwf 3.9 trillion"),
         description: en("At 30 June 2026 RSSB managed Rwf 3.9 trillion, more than six times its 2010 level, after a 12.8% return in the year."),
@@ -281,8 +296,8 @@ export const news: NewsItem[] = [
         { id: "fs", label: en("RSSB financial statements 2023/24 (audited)"), date: "30 Jun 2024" },
       ],
       links: [
-        { label: en("Investment"), path: "/impact/investment" },
-        { label: en("Key figures"), path: "/impact/key-figures" },
+        { label: en("Investment"), line: en("How members’ money is invested"), path: "/impact/investment" },
+        { label: en("Key figures"), line: en("Every figure, with its date and source"), path: "/impact/key-figures" },
       ],
     },
   },
@@ -353,8 +368,8 @@ export const news: NewsItem[] = [
         { id: "nt", label: en("The New Times, Vision City Phase II"), date: "Sep 2025" },
       ],
       links: [
-        { label: en("Investment"), path: "/impact/investment" },
-        { label: en("Portfolio"), path: "/impact/investment/portfolio" },
+        { label: en("Investment"), line: en("How members’ money is invested"), path: "/impact/investment" },
+        { label: en("Portfolio"), line: en("The companies and projects RSSB invests in"), path: "/impact/investment/portfolio" },
       ],
     },
   },

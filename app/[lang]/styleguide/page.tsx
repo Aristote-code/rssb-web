@@ -167,6 +167,22 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
             </Grid>
           </section>
 
+          <section id="review" className="flex flex-col gap-40" aria-labelledby="sg-review">
+            <Heading>
+              <span id="sg-review">Review mode</span>
+            </Heading>
+            <ul className="site-measure-wide flex flex-col gap-16 text-content-regular text-secondary">
+              <li>Add ?review=1 to any address to turn review mode on for that page. Nothing changes for visitors without it.</li>
+              <li>
+                A yellow “Check” marker sits beside a figure, a line or a row whose fact is marked “needs check” in the content library. It is
+                shown as written and is waiting for RSSB to confirm it.
+              </li>
+              <li>Hover the marker to read why; where the library has an open question, its number (Q-…) is in the marker’s label.</li>
+              <li>The badge in the corner counts the markers on the page. Zero means every fact on it is confirmed.</li>
+              <li>Where the questions live: rssb-web-research/content/topics (each “needs check”) and docs/CONTENT-TODO.md in the site repository.</li>
+            </ul>
+          </section>
+
           <section className="flex flex-col gap-40" aria-labelledby="sg-space">
             <Heading>
               <span id="sg-space">Spacing (4 grid)</span>

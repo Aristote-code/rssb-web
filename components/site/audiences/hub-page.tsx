@@ -109,6 +109,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
               lang={lang}
               items={hub.tasks.items.map((t) => ({ id: t.path, title: t.title, description: t.description, path: t.path }))}
               comingLabel={serviceUi.comingLabel}
+              pendingLabel={serviceUi.pendingLabel}
               className="border-b border-default"
             />
           </SectionBand>
