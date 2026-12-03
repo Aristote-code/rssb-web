@@ -569,6 +569,193 @@ export type PortalPageUi = {
 
 export type AudienceTask = { title: Localized; description: Localized; path: string };
 
+/* ---------- Services, audiences and life moments (T5) ---------- */
+
+/** Who a task is for: the three audiences with a hub and services. */
+export type ServiceAudience = "individuals" | "employers" | "health-facilities";
+
+/**
+ * Where a fact on a service page comes from: the topic file and heading in
+ * rssb-web-research/content/topics ("services/individuals.md › Tasks"). Not shown on the site; it keeps
+ * every step traceable.
+ */
+export type SourceRef = string;
+
+/** One row of a service page's "At a glance" panel. */
+export type GlanceItem = Checked & {
+  id: "where" | "cost" | "time" | "who" | "when" | "need";
+  label: Localized;
+  value: Localized;
+  /** A line under the value, in the secondary role. */
+  note?: Localized;
+  source: SourceRef;
+};
+
+/**
+ * The service page's one primary action: the place to do the task.
+ * portal: another site (a portal, Irembo), opened in a new tab, its address shown under the button.
+ * dial: a USSD code or a phone number shown large, as text to dial.
+ * place: where it happens when there is nothing to open (an employer, a branch), with an optional link.
+ */
+export type PrimaryAction =
+  | { kind: "portal"; label: Localized; url: string; host: string }
+  | { kind: "dial"; label: Localized; code: string; note?: Localized }
+  | { kind: "place"; label: Localized; text: Localized; link?: LinkRef };
+
+/** A line of a "Before you start" list: a document, a number, a condition. */
+export type ChecklistItem = Checked & { id: string; text: Localized; note?: Localized; source?: SourceRef };
+
+/** One action in a service's steps. */
+export type ServiceStep = Checked & {
+  id: string;
+  title: Localized;
+  body?: Localized;
+  link?: LinkRef;
+  source: SourceRef;
+};
+
+/** A visual beside the steps: a product screen in its frame, or a photo or graphic. */
+export type StepVisual = { kind: "screen"; screen: ProductScreen } | { kind: "image"; image: ImageRef };
+
+/** One way to do a task (Online, By phone, At a branch), with its own steps. */
+export type ServiceChannel = {
+  id: string;
+  /** The tab label: "Online", "By phone", "At a branch". */
+  label: Localized;
+  steps: ServiceStep[];
+  visual?: StepVisual;
+  /** One line after the steps. */
+  note?: { text: Localized } & Checked;
+};
+
+/** A thing that happens after the task: a time, a message, a payment. */
+export type NextItem = Checked & { id: string; title: Localized; body: Localized; source: SourceRef; link?: LinkRef };
+
+export type ServicePage = {
+  meta: { title: Localized; description: Localized };
+  /** The result, in one line under the H1. */
+  outcome: Localized;
+  primary: PrimaryAction;
+  /** A second way in, quieter (a portal's web address when the primary is a dial code). */
+  secondary?: PrimaryAction;
+  glance: GlanceItem[];
+  /** A dated change that affects the task (NoticeBar). */
+  notice?: Notice;
+  before?: SectionCopy & { items: ChecklistItem[]; table?: RateTable };
+  /** One channel, or several shown as Tabs. Empty when the page is a reference (contribution rates). */
+  steps?: SectionCopy & { channels: ServiceChannel[] };
+  /** A table that is the page's main content (contribution rates). */
+  table?: SectionCopy & { table: RateTable };
+  /** Banks and other places to pay (ChipList). */
+  places?: SectionCopy & { groups: ChipGroup[] };
+  video?: SectionCopy & { items: VideoRef[] };
+  next?: SectionCopy & { items: NextItem[] };
+  /** Questions about the task, answered from the scheme and topic files. */
+  faq?: FaqItem[];
+  /** The line to call or write to when something is wrong. */
+  support: SupportLine[];
+  related: { schemeIds: string[]; portalId?: Portal["id"]; serviceIds: string[]; lifeMomentIds?: string[] };
+  /** The topic files and headings this page is written from. */
+  sources: SourceRef[];
+};
+
+export type Service = {
+  id: string;
+  slug: string;
+  audience: ServiceAudience;
+  title: Localized;
+  /** One line for lists (8–14 words). */
+  summary: Localized;
+  priority: "P1" | "P2" | "P3";
+  portalId?: Portal["id"];
+  /** The schemes the task belongs to, for the services filter. */
+  schemeIds: string[];
+  check: boolean;
+  ref?: string;
+  /** The topic file and heading the row comes from. */
+  source: SourceRef;
+  /** The service page (SITEMAP T3), for P1 tasks. */
+  page?: ServicePage;
+};
+
+/** The services overview (SITEMAP T16). */
+export type ServicesOverview = {
+  meta: { title: Localized; description: Localized };
+  hero: { title: Localized; lead: Localized; searchLabel: Localized; searchPlaceholder: Localized; searchSubmit: Localized };
+  list: SectionCopy & {
+    /** "Filter tasks". */
+    filterLabel: Localized;
+    audienceLabel: Localized;
+    schemeLabel: Localized;
+    /** "{count} tasks" (with {count} replaced). */
+    countOne: Localized;
+    countOther: Localized;
+    clearLabel: Localized;
+    emptyLabel: Localized;
+    /** Marks a task whose page is coming: "Page coming". */
+    comingLabel: Localized;
+    hubLabel: Localized;
+  };
+  moments: SectionCopy;
+};
+
+/** Words the service pages print around the content. */
+export type ServicePageUi = {
+  breadcrumbHome: Localized;
+  breadcrumbServices: Localized;
+  glanceHeading: Localized;
+  stepLabel: Localized;
+  /** Names the channel tabs: "Ways to do it". */
+  channelsLabel: Localized;
+  stepsHeading: Localized;
+  beforeHeading: Localized;
+  nextHeading: Localized;
+  problemsHeading: Localized;
+  somethingWrong: Localized;
+  relatedHeading: Localized;
+  relatedSchemesLabel: Localized;
+  relatedTasksLabel: Localized;
+  /** Read before a dial code: "Dial". */
+  dialLabel: Localized;
+  noticeLabel: Localized;
+  videoHeading: Localized;
+  /** Marks a related task whose page is coming: "Page coming". */
+  comingLabel: Localized;
+};
+
+/** A dated change for one audience (topics/news-timeline.md rows marked ✓). */
+export type DatedChange = Milestone;
+
+export type AudienceHub = {
+  meta: { title: Localized; description: Localized };
+  hero: {
+    eyebrow: Localized;
+    title: Localized;
+    lead: Localized;
+    /** "See your tasks": jumps to the task list. */
+    tasksLabel: Localized;
+    image?: ImageRef;
+    screen?: ProductScreen;
+  };
+  tasks: SectionCopy & { items: AudienceTask[]; link: LinkRef };
+  schemes: SectionCopy & { schemeIds: string[] };
+  portal: SectionCopy & { body: Localized; figureId: string; screen: ProductScreen; aboutLabel: Localized };
+  changes: SectionCopy & { items: DatedChange[] };
+  /** One public story or video, or a band of stamped figures. */
+  proof:
+    | (SectionCopy & { kind: "story"; storyId: string })
+    | (SectionCopy & { kind: "video"; videos: VideoRef[]; figureIds: string[] })
+    | (SectionCopy & { kind: "figures"; figureIds: string[] });
+  /** Duties and rights, in plain words. */
+  duties: SectionCopy & {
+    columns: (SectionCopy & { id: string; items: ChecklistItem[] })[];
+    table?: RateTable & SectionCopy;
+  };
+  faq: SectionCopy & { items: FaqItem[] };
+  support: SupportLine[];
+  more: SectionCopy & { lifeMoments?: boolean; audiencesLabel: Localized };
+};
+
 export type Audience = {
   id: "individuals" | "employers" | "health-facilities" | "pensioners" | "self-employed" | "diaspora";
   slug: string;
@@ -582,6 +769,35 @@ export type Audience = {
   image?: ImageRef;
   portalId?: PortalSignIn["id"];
   hubLabel?: Localized;
+  pictogram?: PictogramName;
+  /** The hub page (SITEMAP T4). */
+  hub?: AudienceHub;
+};
+
+/** One thing RSSB does at a stage of life: a scheme, what you get, the one rule that matters. */
+export type MomentCover = Checked & {
+  id: string;
+  schemeId: string;
+  /** The scheme as people name it here: "Survivors’ pension". */
+  title: Localized;
+  body: Localized;
+  /** The one figure or rule that matters, large: "75%", "8 of 14". */
+  value: Localized;
+  valueLabel: Localized;
+  stamp: Stamp;
+  link: LinkRef;
+};
+
+export type LifeMomentPage = {
+  meta: { title: Localized; description: Localized };
+  hero: { title: Localized; lead: Localized; image: ImageRef };
+  cover: SectionCopy & { items: MomentCover[] };
+  steps: SectionCopy & { items: Step[] };
+  goodToKnow: SectionCopy & { items: FeatureItem[] };
+  /** A public story for this moment, when the library has one. */
+  storyId?: string;
+  storyHeading?: Localized;
+  sources: SourceRef[];
 };
 
 /** A stage of life (services/individuals.md › Life moments). */
@@ -595,17 +811,24 @@ export type LifeMoment = {
   schemes: Localized[];
   nextStep: LinkRef;
   check: boolean;
+  /** The life-moment page (SITEMAP T6). */
+  page?: LifeMomentPage;
 };
 
-export type Service = {
-  id: string;
-  slug: string;
-  audience: Audience["id"];
-  title: Localized;
-  summary: Localized;
-  priority: "P1" | "P2" | "P3";
-  portalId?: Portal["id"];
-  check: boolean;
+/** Words the hubs and life-moment pages print around the content. */
+export type AudiencePageUi = {
+  breadcrumbHome: Localized;
+  signInLabel: Localized;
+  /** Names the life-moment line: "Stages of life". */
+  momentsLabel: Localized;
+  previousLabel: Localized;
+  nextLabel: Localized;
+  /** "You are here", read on the current stage. */
+  currentLabel: Localized;
+  stepLabel: Localized;
+  storyHeading: Localized;
+  otherAudiencesLabel: Localized;
+  lifeMomentsLabel: Localized;
 };
 
 export type Story = {

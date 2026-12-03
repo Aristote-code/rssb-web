@@ -8,7 +8,7 @@ import type { Lang } from "@/lib/i18n";
 
 /**
  * Lifeline (dark), the page's signature: six stages of life on one continuous line, a node per
- * stage, each naming the schemes that apply and one next step. On phones the line scrolls sideways
+ * stage, each linking to its life-moment page and naming the schemes that apply and one next step. On phones the line scrolls sideways
  * with snap; the region is focusable so the keyboard can scroll it.
  */
 export function Lifeline({ lang, home, moments }: { lang: Lang; home: Resolved<Homepage>; moments: Resolved<LifeMoment>[] }) {
@@ -38,7 +38,15 @@ export function Lifeline({ lang, home, moments }: { lang: Lang; home: Resolved<H
                 </span>
                 <div className="flex flex-col gap-16">
                   <p className="font-mono text-site-stamp text-muted">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="font-serif text-site-h3 text-primary">{moment.title}</h3>
+                  <h3 className="font-serif text-site-h3 text-primary">
+                    <SiteLink
+                      lang={lang}
+                      path={`/life/${moment.slug}`}
+                      className="rounded-sm underline-offset-4 transition-colors duration-site-quick ease-site hover:underline focus-visible:focus-ring focus-visible:focus-ring-inverse"
+                    >
+                      {moment.title}
+                    </SiteLink>
+                  </h3>
                   <div className="flex flex-col gap-4">
                     <p className="sr-only">{copy.schemesLabel}</p>
                     <ul className="flex flex-col gap-4">

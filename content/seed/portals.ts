@@ -35,7 +35,7 @@ function phone(src: string, alt: string, focus: { x: number; y: number } = { x: 
 
 const kinyarwanda = { en: "Kinyarwanda" };
 
-const videos: Record<string, VideoRef> = {
+export const videos: Record<string, VideoRef> = {
   introIshema: {
     id: "zuE8h3gaIYo",
     title: "Introducing Ishema - a new online platform for filing payroll taxes",

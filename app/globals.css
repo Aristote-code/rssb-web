@@ -503,6 +503,48 @@ h3,
     grid-template-columns: repeat(var(--site-columns), minmax(0, 1fr));
   }
 
+  /* ---------- Services, audience hubs and life moments (T5) ---------- */
+
+  /* A step's number: the lifeline's 40 ring, a hairline, the number in full strength. */
+  .site-step-number {
+    width: var(--rssb-space-40);
+    height: var(--rssb-space-40);
+    box-shadow: inset 0 0 0 1px var(--rssb-border-strong);
+  }
+  /* The screen beside a task's steps: 4:3, square from 1024 so a phone screen shows its top half. */
+  .site-shot-step {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 1024px) {
+    .site-shot-step {
+      aspect-ratio: 1;
+    }
+  }
+  /* The lifeline in a life-moment hero: a segment from each node to the next; the last node ends it. */
+  .site-moments-item {
+    flex: 1 1 0%;
+  }
+  .site-moments-item:last-child {
+    flex: none;
+  }
+  .site-moments-item:last-child .site-lifeline-line {
+    display: none;
+  }
+  /* This stage's node: the brand ring, filled with the on-brand step on indigo (no neutral grey). */
+  .site-moment-current {
+    background-color: var(--rssb-bg-primary-subtle);
+    box-shadow: inset 0 0 0 2px var(--rssb-border-primary);
+  }
+  [data-theme="dark"] .site-moment-current {
+    background-color: var(--rssb-bg-on-brand-pressed);
+  }
+  /* The moments strip: hairlines between the cells, drawn inside a rounded box that clips the outer ones. */
+  .site-moments-cell {
+    box-shadow:
+      1px 0 0 var(--rssb-border-default),
+      0 1px 0 var(--rssb-border-default);
+  }
+
   /* ---------- Entrance motion ---------- */
   /* Content is visible without scripts. On load, the script arms only the blocks still below the
      viewport; each fades and rises 8 once, its children 60 apart (six at most). */

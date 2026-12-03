@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { isLang } from "@/lib/i18n";
 import { PortalSectionsDemo } from "./portal-sections";
 import { SectionsDemo } from "./sections";
+import { ServiceSectionsDemo } from "./service-sections";
 
 /*
  * The foundation check page (internal, not linked from the site). Its labels describe the system,
@@ -250,6 +251,7 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
 
       <SectionsDemo lang={lang} />
       <PortalSectionsDemo lang={lang} />
+      <ServiceSectionsDemo lang={lang} />
     </main>
   );
 }

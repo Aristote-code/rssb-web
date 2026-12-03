@@ -1,8 +1,8 @@
 # Unbuilt routes
 
-Routes the nav, footer or homepage link to that do not exist yet. Their links render (so the site map is complete) but carry `aria-disabled="true"`, no `href`, and go nowhere (`components/site/site-link.tsx`; built paths are listed in `lib/routes.ts`). Remove a row and add the path to `builtPaths` when its page ships. Generated from the seed on 3 Dec 2026 (T2); updated in T3, when the schemes overview and the six scheme pages shipped and the scheme pages added five service links; updated in T4, when the portals overview, the four portal pages and phone and USSD shipped and the Imisanzu page added one service link (`/portals/digital-transformation` stays unbuilt).
+Routes the nav, footer or homepage link to that do not exist yet. Their links render (so the site map is complete) but carry `aria-disabled="true"`, no `href`, and go nowhere (`components/site/site-link.tsx`; built paths are listed in `lib/routes.ts`). Remove a row and add the path to `builtPaths` when its page ships. Generated from the seed on 3 Dec 2026 (T2); updated in T3, when the schemes overview and the six scheme pages shipped and the scheme pages added five service links; updated in T4, when the portals overview, the four portal pages and phone and USSD shipped and the Imisanzu page added one service link (`/portals/digital-transformation` stays unbuilt); updated in T5, when the services overview, the 17 P1 service pages, the three audience hubs and the six life-moment pages shipped. The P2 and P3 service pages are content entries on the same template, added later (`content/seed/services.ts` lists every task; give one a `page` and add its path to `builtPaths`). `/pensioners`, `/self-employed` and `/diaspora` are P2/P3 hubs.
 
-73 paths. `/search?q=` is where the search forms submit (search results are out of scope for T2).
+57 paths. `/search?q=` is where the search forms submit (search results are out of scope for T2).
 
 | Path | Task |
 |---|---|
@@ -15,8 +15,6 @@ Routes the nav, footer or homepage link to that do not exist yet. Their links re
 | `/careers` | T7 |
 | `/contact` | T7 |
 | `/diaspora` | T5 |
-| `/employers` | T5 |
-| `/health-facilities` | T5 |
 | `/help` | T7 |
 | `/impact` | T6 |
 | `/impact/community` | T6 |
@@ -26,13 +24,6 @@ Routes the nav, footer or homepage link to that do not exist yet. Their links re
 | `/impact/key-figures` | T6 |
 | `/impact/projects/pension-reform` | T6 |
 | `/impact/stories` | T6 |
-| `/individuals` | T5 |
-| `/life/having-a-baby` | T5 |
-| `/life/hurt-at-work` | T5 |
-| `/life/losing-a-loved-one` | T5 |
-| `/life/retiring` | T5 |
-| `/life/saving-on-your-own` | T5 |
-| `/life/starting-work` | T5 |
 | `/news` | T7 |
 | `/news/assets-reach-rwf-3-9-trillion` | T7 |
 | `/news/financial-statements-2024-25` | T7 |
@@ -45,37 +36,30 @@ Routes the nav, footer or homepage link to that do not exist yet. Their links re
 | `/publications/laws` | T7 |
 | `/search` | T7 |
 | `/self-employed` | T5 |
-| `/services` | T5 |
-| `/services/employers/claim-maternity-leave` | T5 |
-| `/services/employers/clearance-certificate` | T5 |
-| `/services/employers/compliance-status` | T5 |
-| `/services/employers/contribution-rates` | T5 |
-| `/services/employers/create-rssb-numbers` | T5 |
-| `/services/employers/declare-a-work-accident` | T5 |
-| `/services/employers/declare-contributions` | T5 |
-| `/services/employers/join-medical-scheme` | T5 |
-| `/services/employers/pay-contributions` | T5 |
-| `/services/employers/register-your-business` | T5 |
-| `/services/health-facilities/add-practitioners` | T5 |
-| `/services/health-facilities/become-a-partner` | T5 |
-| `/services/health-facilities/check-eligibility` | T5 |
-| `/services/health-facilities/dispense-medicines` | T5 |
-| `/services/health-facilities/eprescription` | T5 |
-| `/services/health-facilities/get-support` | T5 |
-| `/services/health-facilities/invoice-rssb` | T5 |
-| `/services/health-facilities/visits-and-vouchers` | T5 |
-| `/services/individuals/apply-old-age-pension` | T5 |
-| `/services/individuals/apply-survivors-pension` | T5 |
-| `/services/individuals/check-contributions` | T5 |
-| `/services/individuals/claim-ejoheza-benefits` | T5 |
-| `/services/individuals/declare-a-work-accident` | T5 |
-| `/services/individuals/get-rssb-number` | T5 |
-| `/services/individuals/join-and-pay-mutuelle` | T5 |
-| `/services/individuals/life-certificate` | T5 |
-| `/services/individuals/medicines-at-home` | T5 |
-| `/services/individuals/report-missing-contributions` | T5 |
-| `/services/individuals/save-with-ejoheza` | T5 |
-| `/services/individuals/use-cover-at-a-facility` | T5 |
+| `/services/employers/arrears-and-penalties` | T5 (P2/P3) |
+| `/services/employers/audits` | T5 (P2/P3) |
+| `/services/employers/compliance-status` | T5 (P2/P3) |
+| `/services/employers/declare-a-work-accident` | T5 (P2/P3) |
+| `/services/employers/join-medical-scheme` | T5 (P2/P3) |
+| `/services/employers/manage-users` | T5 (P2/P3) |
+| `/services/employers/public-employers` | T5 (P2/P3) |
+| `/services/health-facilities/add-practitioners` | T5 (P2/P3) |
+| `/services/health-facilities/dispense-medicines` | T5 (P2/P3) |
+| `/services/health-facilities/eprescription` | T5 (P2/P3) |
+| `/services/health-facilities/get-support` | T5 (P2/P3) |
+| `/services/health-facilities/invoice-rssb` | T5 (P2/P3) |
+| `/services/health-facilities/visits-and-vouchers` | T5 (P2/P3) |
+| `/services/individuals/apply-invalidity-pension` | T5 (P2/P3) |
+| `/services/individuals/claim-ejoheza-benefits` | T5 (P2/P3) |
+| `/services/individuals/declare-a-work-accident` | T5 (P2/P3) |
+| `/services/individuals/estimate-pension` | T5 (P2/P3) |
+| `/services/individuals/join-voluntary-pension` | T5 (P2/P3) |
+| `/services/individuals/keep-medical-cover-after-retiring` | T5 (P2/P3) |
+| `/services/individuals/medicines-at-home` | T5 (P2/P3) |
+| `/services/individuals/report-missing-contributions` | T5 (P2/P3) |
+| `/services/individuals/share-data-with-bank` | T5 (P2/P3) |
+| `/services/individuals/update-details` | T5 (P2/P3) |
+| `/services/individuals/use-cover-at-a-facility` | T5 (P2/P3) |
 | `/tenders` | T7 |
 | `/terms` | T7 |
 | `/videos` | T7 |

@@ -19,14 +19,41 @@ export const builtPaths: ReadonlySet<string> = new Set([
   "/portals/kwivuza",
   "/portals/ejoheza",
   "/portals/phone-and-ussd",
+  "/services",
+  "/services/individuals/get-rssb-number",
+  "/services/individuals/check-contributions",
+  "/services/individuals/download-contribution-record",
+  "/services/individuals/apply-old-age-pension",
+  "/services/individuals/apply-survivors-pension",
+  "/services/individuals/life-certificate",
+  "/services/individuals/join-and-pay-mutuelle",
+  "/services/individuals/save-with-ejoheza",
+  "/services/employers/register-your-business",
+  "/services/employers/create-rssb-numbers",
+  "/services/employers/declare-contributions",
+  "/services/employers/pay-contributions",
+  "/services/employers/contribution-rates",
+  "/services/employers/clearance-certificate",
+  "/services/employers/claim-maternity-leave",
+  "/services/health-facilities/become-a-partner",
+  "/services/health-facilities/check-eligibility",
+  "/individuals",
+  "/employers",
+  "/health-facilities",
+  "/life/starting-work",
+  "/life/having-a-baby",
+  "/life/hurt-at-work",
+  "/life/saving-on-your-own",
+  "/life/retiring",
+  "/life/losing-a-loved-one",
 ]);
 
 /**
  * Pages that open on a dark hero band (the home hero, PageHero tone="dark"): the nav sits over it,
- * transparent, until the page scrolls. Language-free paths; "/schemes/*" covers every scheme page and
- * "/portals/*" every portal page.
+ * transparent, until the page scrolls. Language-free paths; "/schemes/*" covers every scheme page,
+ * "/portals/*" every portal page and "/life/*" every life-moment page. Service pages open on a light hero.
  */
-const darkHeroPaths = ["/", "/schemes", "/schemes/*", "/portals", "/portals/*"];
+const darkHeroPaths = ["/", "/schemes", "/schemes/*", "/portals", "/portals/*", "/services", "/individuals", "/employers", "/health-facilities", "/life/*"];
 
 /** True when the language-free `path` opens on a dark hero. */
 export function hasDarkHero(path: string): boolean {

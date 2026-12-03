@@ -78,6 +78,9 @@ export const audience = defineType({
     defineField({ name: "name", type: "localeString" }),
     defineField({ name: "summary", type: "localeText" }),
     defineField({ name: "serviceIds", type: "array", of: [defineArrayMember({ type: "string" })] }),
+    defineField({ name: "portalId", type: "string" }),
+    // The hub page (AudienceHub in content/types.ts) and the life-moment pages are read from the seed
+    // (content/seed/audiences.ts, life-moments.ts) until the Sanity project exists.
   ],
 });
 
@@ -93,7 +96,12 @@ export const service = defineType({
     defineField({ name: "summary", type: "localeText" }),
     defineField({ name: "priority", type: "string", options: { list: ["P1", "P2", "P3"] } }),
     defineField({ name: "portalId", type: "string" }),
+    defineField({ name: "schemeIds", type: "array", of: [defineArrayMember({ type: "string" })] }),
+    defineField({ name: "source", type: "string", description: "The topic file and heading the task comes from" }),
     check,
+    // The service page (ServicePage in content/types.ts) and the services overview are read from the
+    // seed (content/seed/services.ts) until the Sanity project exists; their schemas are added with
+    // the Studio migration.
   ],
 });
 

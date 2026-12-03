@@ -8,6 +8,7 @@
 import "server-only";
 import type {
   Audience,
+  AudiencePageUi,
   CeoMessage,
   Figure,
   HelpTopic,
@@ -27,6 +28,8 @@ import type {
   SchemePageUi,
   SchemesOverview,
   Service,
+  ServicePageUi,
+  ServicesOverview,
   SiteSettings,
   Story,
 } from "@/content/types";
@@ -122,8 +125,29 @@ export async function getAudiences(lang: Lang): Promise<Resolved<Audience>[]> {
   return resolve(await load<Audience[]>(`*[_type == "audience"]`, seed.audiences), lang);
 }
 
+export async function getAudience(lang: Lang, slug: string): Promise<Resolved<Audience> | undefined> {
+  return (await getAudiences(lang)).find((a) => a.slug === slug);
+}
+
+export async function getAudiencePageUi(lang: Lang): Promise<Resolved<AudiencePageUi>> {
+  return resolve(await load(`*[_type == "audiencePageUi"][0]`, seed.audiencePageUi), lang);
+}
+
 export async function getServices(lang: Lang): Promise<Resolved<Service>[]> {
   return resolve(await load<Service[]>(`*[_type == "service"]`, seed.services), lang);
+}
+
+/** One task by its audience and slug (two audiences can share a slug: "declare-a-work-accident"). */
+export async function getService(lang: Lang, audience: string, slug: string): Promise<Resolved<Service> | undefined> {
+  return (await getServices(lang)).find((s) => s.audience === audience && s.slug === slug);
+}
+
+export async function getServicesOverview(lang: Lang): Promise<Resolved<ServicesOverview>> {
+  return resolve(await load(`*[_type == "servicesOverview"][0]`, seed.servicesOverview), lang);
+}
+
+export async function getServicePageUi(lang: Lang): Promise<Resolved<ServicePageUi>> {
+  return resolve(await load(`*[_type == "servicePageUi"][0]`, seed.servicePageUi), lang);
 }
 
 export async function getStories(lang: Lang): Promise<Resolved<Story>[]> {
@@ -142,6 +166,10 @@ export async function getSchemeGroups(lang: Lang): Promise<Resolved<SchemeGroupI
 
 export async function getLifeMoments(lang: Lang): Promise<Resolved<LifeMoment>[]> {
   return resolve(await load<LifeMoment[]>(`*[_type == "lifeMoment"]`, seed.lifeMoments), lang);
+}
+
+export async function getLifeMoment(lang: Lang, slug: string): Promise<Resolved<LifeMoment> | undefined> {
+  return (await getLifeMoments(lang)).find((m) => m.slug === slug);
 }
 
 export async function getCeoMessage(lang: Lang): Promise<Resolved<CeoMessage>> {

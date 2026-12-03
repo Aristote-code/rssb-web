@@ -94,3 +94,27 @@ Kinyarwanda used only where RSSB's own text exists:
 - Video titles are shown as published, in Kinyarwanda, with `lang="rw"` on the title in every language.
 
 Falling back to English: every other line of the portals overview, the four portal pages and the phone and USSD page (heroes, figures' labels, before and after, features, roles, steps, chips, help, questions). The portals' own Kinyarwanda interface text (`raw/portals/*locale-rw*`, the Imisanzu text catalogue) is human-written and is the best source for a writer translating these pages.
+
+## Services, audience hubs and life moments (T5)
+
+Kinyarwanda used only where RSSB publishes its own text for the same task or audience (rssb.rw/rw, `content/raw/rssb-rw/rw.md` and `rw__get-rssb-number.md`); two spacing slips in the source were closed ("ukowatangiwe", "ubwishingizibw’indwara"):
+
+| Where | Kinyarwanda | Source |
+|---|---|---|
+| Get an RSSB number: title and outcome | Tunga nomero yawe ya RSSB · Iyi nomero ni yo ikuranga mu buryo bwihariye, … mu buzima bwawe bwose. | rw__get-rssb-number.md |
+| Check my contributions: title and line | Reba imisanzu yawe · Genzura uko imisanzu yawe itangwa | rw.md (as in T2) |
+| Register your business: title and line | Andikisha Ikigo cyawe · Tangira ukoreshe serivisi za RSSB zigenewe abakoresha | rw.md |
+| Create RSSB numbers: title and line | Nomero iranga umukozi itangwa na RSSB · Saba nimero iranga umukozi itangwa na RSSB | rw.md |
+| Get a clearance certificate | Habwa icyemezo cy’ubudakemwa | rw.md |
+| Claim maternity leave: title and line | Saba kwishyurwa ikiruhuko cyo kubyara · Tanga ubusabe bwo kwishyurwa amafaranga y’ikiruhuko cyo kubyara | rw.md |
+| Join the medical scheme (P2, listed) | Injira mu bwishingizi bw’indwara | rw.md |
+| Join the voluntary pension (P2, listed) | Gutanga pansiyo ku bushake | rw.md |
+| Update my details (P2, listed) | Kosora imyirondoro yawe | rw.md |
+| Become a partner: title and line | Uko waba umufatanyabikorwa · Saba kuba umufatanyabikorwa ufitanye amasezerano n’ubwishingizi bw’indwara | rw.md |
+| Check patient eligibility: title and line | Genzura ko umurwayi afite ubwishingizi · Genzura niba umuntu yemerewe gukoresha ubwishingizi bw’indwara | rw.md |
+| Invoice RSSB (P2, listed) | Saba kwishyurwa serivise z’ubuvuzi | rw.md |
+| Hub names (eyebrow, badge, breadcrumb) | Abantu ku giti cyabo · Abakoresha · Ibigo by’ubuvuzi | rw.md (as in T2) |
+
+Not used, because the meaning differs: "Saba pansiyo iyo ari yo yose" (apply for any pension) is kept for the general "Apply for a pension" links, not as the old-age pension page's title; "Menyekanisha unishyure imisanzu" (declare and pay) covers two pages, so neither takes it; "Manura icyemezo cy’imisanzu yawe" names only half of the record-or-certificate page.
+
+Falling back to English (need a Kinyarwanda writer): the services overview, every other service page line (outcomes, the At a glance panel, checklists, steps, what happens next, questions), the three hubs (titles, leads, tasks, duties, changes, questions), the six life-moment pages, and the words around the sections (At a glance, Steps, Page coming, Before this, After this).
