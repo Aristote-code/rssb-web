@@ -251,7 +251,7 @@ export type Notice = Checked & {
 export type FeatureItem = Checked & { id: string; title: Localized; body: Localized; link?: LinkRef };
 
 /** A ruled sub-point under a feature row. */
-export type FeaturePoint = Checked & { title: Localized; body: Localized };
+export type FeaturePoint = Checked & { title: Localized; body: Localized; /** A point that states a number carries its stamp. */ stamp?: Stamp };
 
 /** A diagram drawn from tokens beside a feature row. */
 export type Diagram =
@@ -831,21 +831,27 @@ export type AudiencePageUi = {
   lifeMomentsLabel: Localized;
 };
 
+/** Which scheme or area a story shows: its tag and the stories filter. */
+export type StoryTopic = "pension" | "mutuelle" | "investment" | "portals";
+
 export type Story = {
-  /** The row in topics/stories.md: "S-11". */
+  /** The row in topics/stories.md ("S-11"), or a story idea built from public figures ("I-01"). */
   id: string;
   slug: string;
   title: Localized;
-  /** The outcome, in one sentence, in RSSB's words (never an invented quote). */
+  /** The outcome, in one sentence, in RSSB's words (never an invented quote): the story page's H1. */
   summary: Localized;
   /** Two or three lines of context from stories.md, under the outcome. */
   body?: Localized;
   /** The scheme or area the story shows. */
   topic: Localized;
+  topicId: StoryTopic;
   /** Who, as given in stories.md: first names only. */
   who: Localized;
   role?: Localized;
   date: string;
+  /** For ordering: "2025-02-11". */
+  sortDate: string;
   source: Localized;
   /** Up to three stamped figures. */
   figureIds: string[];
@@ -853,8 +859,27 @@ export type Story = {
   videoId?: string;
   videoTitle?: string;
   poster?: ImageRef;
+  /** A photo for the story page when there is no video. */
+  image?: ImageRef;
   logo?: ImageRef;
   check: boolean;
+  ref?: string;
+  /** The story page (SITEMAP T7): three short paragraphs from the library only, and where to go next. */
+  page?: StoryPage;
+};
+
+export type StoryPage = {
+  meta: { title: Localized; description: Localized };
+  /** Each paragraph 30–70 words, every fact from topics/**. */
+  paragraphs: (Checked & { id: string; text: Localized })[];
+  /** The scheme the story belongs to (its page is linked). */
+  schemeId?: string;
+  /** The one task a reader of this story most likely wants. */
+  task?: LinkRef;
+  /** Other places to go: a portal, the portfolio. */
+  links?: LinkRef[];
+  /** Where the facts come from (not shown; keeps each paragraph traceable). */
+  sources: SourceRef[];
 };
 
 export type NewsItem = {
@@ -872,29 +897,89 @@ export type NewsItem = {
   check: boolean;
 };
 
-export type AllocationRow = {
+/** A point of a dated series (Money by year, Return by year): its own stamp, because sources differ by year. */
+export type SeriesPoint = Checked & {
+  id: string;
+  /** The period: "FY2023/24", "2003". */
+  label: string;
+  value: number;
+  /** As printed: "Rwf 2,482.5 billion", "12.8%". */
+  display: Localized;
+  /** The date or period it is true for: "30 Jun 2024". */
+  asAt: string;
+  /** Short: "audited", "RSSB CEO in IGIHE". */
+  source: Localized;
+  sourceLong?: Localized;
+  /** audited: financial statements; official: rssb.rw or a portal; press: RSSB in the press; plan: a strategic plan. */
+  confidence: "audited" | "official" | "press" | "plan";
+};
+
+/** A series of values over time, drawn once as a chart or a list and always given as a table. */
+export type Series = {
+  id: string;
+  title: Localized;
+  /** One sentence with the point, with numbers (read with the chart). */
+  summary: Localized;
+  /** The table's first column: "Financial year". */
+  categoryLabel: Localized;
+  /** The table's value column: "Total assets". */
+  valueLabel: Localized;
+  /** Written before each value in the chart: "Rwf bn". */
+  unit?: string;
+  valueFormat?: "number" | "percent";
+  points: SeriesPoint[];
+  /** One line under the table: what the series counts, what is missing. */
+  note?: Localized;
+};
+
+/** One part of the assets, by class. `share` is a number out of 100. */
+export type AllocationPart = Checked & {
   id: string;
   label: Localized;
-  share: string;
-  amount: string;
-  asAt: string;
-  source: Localized;
-  check: boolean;
+  share: number;
+  /** As printed: "63%". */
+  display: string;
+  /** As printed: "Rwf 2.4 trillion". */
+  amount: Localized;
+  /** What is in it, one line. */
+  body: Localized;
 };
+
+export type Allocation = { parts: AllocationPart[]; stamp: Stamp; note?: Localized };
+
+export type PortfolioSector = { id: string; name: Localized };
 
 export type PortfolioCompany = {
   id: string;
   slug: string;
   name: string;
+  /** company, a fund RSSB invests through, or a project RSSB owns or develops. */
+  kind: "company" | "fund" | "project";
+  sectorId: string;
   sector: Localized;
+  /** What it is, or RSSB's part in it, in one line. */
   summary: Localized;
+  /** RSSB's stake or role, only where public and sourced: "100%". */
+  position?: Localized;
+  /** Since when, as printed: "Aug 2026". */
+  since?: string;
   logo?: ImageRef;
+  /** The source of the card's facts. */
+  stamp?: Stamp;
   check: boolean;
+  ref?: string;
 };
 
 export type Investment = {
-  allocation: AllocationRow[];
+  allocation: Allocation;
+  /** Assets by year (the hub's one chart) and return by year (a ranked list). */
+  series: Series[];
+  sectors: PortfolioSector[];
   companies: PortfolioCompany[];
+  /** Landmark projects, as photo-led feature rows. */
+  landmarks: FeatureRow[];
+  /** 2026 acquisitions and deals, dated. */
+  deals: Milestone[];
 };
 
 export type CeoMessage = {
@@ -933,6 +1018,188 @@ export type HelpTopic = {
   schemeId?: string;
   questions: { question: Localized; answer: Localized }[];
   check: boolean;
+};
+
+/* ---------- Impact, investment, key figures, stories and projects (T6) ---------- */
+
+/** Meta every T6 page carries. */
+export type PageMeta = { title: Localized; description: Localized };
+
+/** A large door into a part of a section: one stamped figure or one photo, a title and a line. */
+export type DoorCard = {
+  id: string;
+  title: Localized;
+  line: Localized;
+  path: string;
+  /** The figure shown large on the card (a Figure id). */
+  figureId?: string;
+  /** Or a photo. */
+  image?: ImageRef;
+};
+
+/** A cell of a four-cell proof strip: a sentence with its number set apart, and a stamp. */
+export type StripCell = Checked & {
+  id: string;
+  /** The number, in full strength: "Rwf 68.9 billion". */
+  value: Localized;
+  /** The rest of the sentence: "Inyange’s revenue in 2025". */
+  text: Localized;
+  stamp: Stamp;
+  path?: string;
+};
+
+/** The Impact section overview (SITEMAP T16). */
+export type ImpactOverview = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized; bigNumber: { figureId: string; line: Localized; link: LinkRef } };
+  doors: SectionCopy & { items: DoorCard[] };
+  outcomes: SectionCopy & { cells: StripCell[] };
+  latest: SectionCopy & { newsIds: string[]; link: LinkRef };
+  projects: SectionCopy;
+  explore: SectionCopy & { links: (LinkRef & { line: Localized; pictogram?: PictogramName })[] };
+};
+
+/** The investment hub (SITEMAP T9). */
+export type InvestmentHub = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized; image: ImageRef; actions: LinkRef[] };
+  numbers: SectionCopy & { figureIds: string[] };
+  growth: SectionCopy & { seriesId: string; points: Localized[]; pointsStamp: Stamp };
+  returns: SectionCopy & { seriesId: string };
+  allocation: SectionCopy & { sectorsLabel: Localized; sectors: Localized[]; sectorsStamp: Stamp };
+  landmarks: SectionCopy & { link: LinkRef };
+  deals: SectionCopy & { strategy: Localized; strategyStamp: Stamp };
+  portfolio: SectionCopy & { companyIds: string[]; link: LinkRef };
+  governance: SectionCopy & { items: FeatureItem[] };
+};
+
+/** The portfolio page: every company and project the public record names. */
+export type PortfolioPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  count: SectionCopy & { figureId: string; note: Localized; noteRef: string };
+  list: SectionCopy & {
+    filterLabel: Localized;
+    sectorLabel: Localized;
+    /** "{count} companies and projects". */
+    countOne: Localized;
+    countOther: Localized;
+    clearLabel: Localized;
+    emptyLabel: Localized;
+    positionLabel: Localized;
+    sinceLabel: Localized;
+  };
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+/** How RSSB invests. */
+export type HowWeInvestPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  process: SectionCopy & { steps: Step[]; stamp: Stamp };
+  turnaround: SectionCopy & { items: FeatureItem[]; stamp: Stamp };
+  classes: SectionCopy & { table: RateTable };
+  policy: SectionCopy & { table: RateTable; points: FeatureItem[] };
+  oversight: SectionCopy & { items: FeatureItem[] };
+  strategy: SectionCopy & { body: Localized; stamp: Stamp };
+  documents: SectionCopy & { items: DocumentRef[] };
+  explore: SectionCopy & { links: (LinkRef & { line: Localized })[] };
+};
+
+/** A group of headline figures on the key figures page. */
+export type FigureGroup = { id: string; heading: Localized; figureIds: string[] };
+
+/** The key figures page (SITEMAP T17). */
+export type KeyFiguresPage = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  groups: FigureGroup[];
+  chart: SectionCopy & { seriesId: string };
+  /** Series shown as tables, in order. */
+  tables: SectionCopy & { seriesIds: string[] };
+  /** Money by year, every column, as one plain table. */
+  ledger: SectionCopy & { table: RateTable };
+  reading: SectionCopy & { items: FeatureItem[] };
+};
+
+/** The stories hub (SITEMAP T7). */
+export type StoriesHub = {
+  meta: PageMeta;
+  hero: { title: Localized; lead: Localized };
+  featuredId: string;
+  strip: StripCell[];
+  list: SectionCopy & {
+    filterLabel: Localized;
+    topicLabel: Localized;
+    countOne: Localized;
+    countOther: Localized;
+    clearLabel: Localized;
+    emptyLabel: Localized;
+    readLabel: Localized;
+  };
+  topics: { id: StoryTopic; name: Localized }[];
+};
+
+/** What a project page reuses from a scheme page, by id, so no text is written twice. */
+export type SchemeReuse = {
+  schemeId: string;
+  /** "benefits" rows (FeatureRows) by id. */
+  rowIds?: string[];
+  /** Contribution tables by id. */
+  tableIds?: string[];
+  /** The scheme's trend bars. */
+  trend?: boolean;
+  documentIds?: string[];
+  faqIds?: string[];
+};
+
+/** A reform or project page (SITEMAP T8). */
+export type Project = {
+  id: string;
+  slug: string;
+  /** Short, for cards and menus. */
+  name: Localized;
+  meta: PageMeta;
+  hero: { eyebrow: Localized; title: Localized; lead: Localized; date: string; status: Localized; pictogram?: PictogramName; actions: LinkRef[] };
+  why: SectionCopy & { body: Localized; check?: boolean; ref?: string };
+  changes: SectionCopy & { items: FeatureItem[] };
+  timeline: SectionCopy & { items: Milestone[] };
+  figures?: SectionCopy & { figureIds: string[] };
+  reuse: SectionCopy & SchemeReuse;
+  documents: SectionCopy;
+  faq: SectionCopy;
+  sources: SourceRef[];
+};
+
+/** Words the T6 pages print around the content. */
+export type ImpactPageUi = {
+  breadcrumbHome: Localized;
+  breadcrumbImpact: Localized;
+  breadcrumbInvestment: Localized;
+  breadcrumbStories: Localized;
+  breadcrumbProjects: Localized;
+  playLabel: Localized;
+  readStory: Localized;
+  /** Read before a figure's value in a strip: "", or a label. */
+  sourceLabel: Localized;
+  stepLabel: Localized;
+  /** The stamped-table column headers. */
+  sourceColumn: Localized;
+  asAtColumn: Localized;
+  confidence: { audited: Localized; official: Localized; press: Localized; plan: Localized };
+  /** A story page's sections. */
+  storyNumbers: Localized;
+  storyScheme: Localized;
+  storyMore: Localized;
+  storyTask: Localized;
+  storyRelated: Localized;
+  /** A project page's sections. */
+  projectSources: Localized;
+  otherProjects: Localized;
+  noticeLabel: Localized;
+  /** The allocation bar's name for screen readers. */
+  allocationLabel: Localized;
+  latestSource: Localized;
 };
 
 /* ---------- Resolution ---------- */

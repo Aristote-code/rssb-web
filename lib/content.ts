@@ -8,6 +8,14 @@
 import "server-only";
 import type {
   Audience,
+  HowWeInvestPage,
+  ImpactOverview,
+  ImpactPageUi,
+  InvestmentHub,
+  KeyFiguresPage,
+  PortfolioPage,
+  Project,
+  StoriesHub,
   AudiencePageUi,
   CeoMessage,
   Figure,
@@ -150,8 +158,14 @@ export async function getServicePageUi(lang: Lang): Promise<Resolved<ServicePage
   return resolve(await load(`*[_type == "servicePageUi"][0]`, seed.servicePageUi), lang);
 }
 
+/** Stories, newest first (by sortDate). */
 export async function getStories(lang: Lang): Promise<Resolved<Story>[]> {
-  return resolve(await load<Story[]>(`*[_type == "story"] | order(date desc)`, seed.stories), lang);
+  const items = resolve(await load<Story[]>(`*[_type == "story"] | order(sortDate desc)`, seed.stories), lang);
+  return [...items].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+}
+
+export async function getStory(lang: Lang, slug: string): Promise<Resolved<Story> | undefined> {
+  return (await getStories(lang)).find((s) => s.slug === slug);
 }
 
 /** News, newest first (by sortDate). */
@@ -190,4 +204,42 @@ export async function getPublications(lang: Lang): Promise<Resolved<Publication>
 
 export async function getHelpTopics(lang: Lang): Promise<Resolved<HelpTopic>[]> {
   return resolve(await load<HelpTopic[]>(`*[_type == "helpTopic"]`, seed.helpTopics), lang);
+}
+
+/* ---------- Impact (T6) ---------- */
+
+export async function getImpactOverview(lang: Lang): Promise<Resolved<ImpactOverview>> {
+  return resolve(await load(`*[_type == "impactOverview"][0]`, seed.impactOverview), lang);
+}
+
+export async function getInvestmentHub(lang: Lang): Promise<Resolved<InvestmentHub>> {
+  return resolve(await load(`*[_type == "investmentHub"][0]`, seed.investmentHub), lang);
+}
+
+export async function getPortfolioPage(lang: Lang): Promise<Resolved<PortfolioPage>> {
+  return resolve(await load(`*[_type == "portfolioPage"][0]`, seed.portfolioPage), lang);
+}
+
+export async function getHowWeInvest(lang: Lang): Promise<Resolved<HowWeInvestPage>> {
+  return resolve(await load(`*[_type == "howWeInvest"][0]`, seed.howWeInvest), lang);
+}
+
+export async function getKeyFiguresPage(lang: Lang): Promise<Resolved<KeyFiguresPage>> {
+  return resolve(await load(`*[_type == "keyFiguresPage"][0]`, seed.keyFiguresPage), lang);
+}
+
+export async function getStoriesHub(lang: Lang): Promise<Resolved<StoriesHub>> {
+  return resolve(await load(`*[_type == "storiesHub"][0]`, seed.storiesHub), lang);
+}
+
+export async function getProjects(lang: Lang): Promise<Resolved<Project>[]> {
+  return resolve(await load<Project[]>(`*[_type == "project"]`, seed.projects), lang);
+}
+
+export async function getProject(lang: Lang, slug: string): Promise<Resolved<Project> | undefined> {
+  return (await getProjects(lang)).find((p) => p.slug === slug);
+}
+
+export async function getImpactPageUi(lang: Lang): Promise<Resolved<ImpactPageUi>> {
+  return resolve(await load(`*[_type == "impactPageUi"][0]`, seed.impactPageUi), lang);
 }

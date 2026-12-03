@@ -49,3 +49,15 @@ What the homepage uses as a stand-in today, and what would replace it. Sources a
 | Life-moment photos | Builders carrying bricks (starting work), a pregnant woman with friends (having a baby), builders at a wall (hurt at work), a moto taxi rider (saving on your own), elders playing igisoro (retiring), misty hills near Kinigi (losing a loved one); all free-licence, credited | Consented photos for each moment: a young person on their first day at work, a mother with a newborn, a worker in recovery or back at work, an informal-sector saver with a phone, a pensioner at home, a family together (quiet and respectful) |
 | Kwivuza voucher screen | Design-system sample with the patient name "Sheldon Cooper" | A real Kwivuza screen with test data and a plausible Rwandan name |
 | Proof | Individuals hub: Pierre Celestin; retiring: Kankindi; employers: Introducing Ishema; facilities: stamped figures only | Consented stories for every life moment (stories.md › Gaps, Q-03): a first job, a mother on maternity leave, an injured worker, an EjoHeza saver; a health facility on Kwivuza |
+
+## From T6 (Impact)
+
+| Slot | In use now | Wanted |
+|---|---|---|
+| Investment hub hero | Kigali Convention Centre from the air (Emmanuelkwizera, CC BY-SA 4.0, credited) | RSSB's own aerial of the Convention Centre, licensed for the site |
+| Landmark rows: Vision City, Heza Estate, Kigali Golf Course, e-buses, retail complexes | Text and stamped figures only (no free-licence photo exists) | Photos RSSB owns of each: Vision City phases I and II, Heza Estate in Batsinda, the golf course, the electric buses, one retail complex |
+| Portfolio cards | Logos for Inyange, BK Group, TDB, MTN Rwanda, Safaricom, Zipline, Katapult, Rwanda Ultimate Golf Course, Akagera Medicines; the rest as name plates | Logos (with permission) for Ruliba Clays, BK General Insurance, SONARWA, KCB, Bralirwa, EABL, Cimerwa, Ultimate Developers, Akagera Game Lodge, UFCL, Horizon Sopyrwa, Virunga Africa Fund, SME Growth Fund; a clean Inyange logo without its grey square |
+| Inyange story | Number-led (no photo) | A photo of the Inyange plant or products, with permission |
+| Mutuelle at 25 story | rssb.rw's father-and-child photo | A Mutuelle member at a health centre, with consent |
+| Impact door: Investment | Kigali Convention Centre dome (Schlawgclart, CC0) | — |
+| Reform pages | Interim pictogram tiles | The rendered scheme pictograms (A2) |

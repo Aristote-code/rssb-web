@@ -118,3 +118,12 @@ Kinyarwanda used only where RSSB publishes its own text for the same task or aud
 Not used, because the meaning differs: "Saba pansiyo iyo ari yo yose" (apply for any pension) is kept for the general "Apply for a pension" links, not as the old-age pension page's title; "Menyekanisha unishyure imisanzu" (declare and pay) covers two pages, so neither takes it; "Manura icyemezo cy’imisanzu yawe" names only half of the record-or-certificate page.
 
 Falling back to English (need a Kinyarwanda writer): the services overview, every other service page line (outcomes, the At a glance panel, checklists, steps, what happens next, questions), the three hubs (titles, leads, tasks, duties, changes, questions), the six life-moment pages, and the words around the sections (At a glance, Steps, Page coming, Before this, After this).
+
+## Impact section (T6)
+
+Translated from rssb.rw/rw (`raw/rssb-rw/rw__rssb-investment.md`), where the meaning matches:
+
+- "Ishoramari" (investment): the investment breadcrumb, the Investment door on `/impact`, the Investment group on key figures, the Investment story filter and the portfolio's explore links (already the nav and footer title).
+- "Ishoramari rya RSSB": the investment hub's page title (the rssb.rw/rw page title).
+
+Everything else in the Impact section (the overview, the investment hub copy, portfolio cards, how we invest, key figures, stories and the four reform pages) falls back to English. The rssb.rw/rw investment page's figures (32 companies, 37% in government, sector shares) are older or unverified (K-06, C-22) and are not used. Do not use the Notion Kinyarwanda investment script (it translates "equity" as "UBUJURA", C-03).

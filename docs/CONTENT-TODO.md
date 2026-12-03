@@ -37,3 +37,44 @@ Pages built on what the content library (`rssb-web-research/content/topics`) hol
 - Processing times: only maternity reimbursement (30 days), facility payment (23 days) and the partner review target (about 5 working days) are in the library.
 - Step-by-step menu paths inside Imisanzu, Ishema and Kwivuza: the library names features, not menu labels, so steps say what to do, not which button to press. The one exception is IremboApp's "Make payments → Mutuelle de santé".
 - P2 and P3 tasks (24): listed on `/services` and the hubs with "Page coming"; their facts are in the library and each needs a page entry in `content/seed/services.ts`.
+
+## From T6 (Impact: investment, key figures, stories, reforms)
+
+### Questions for the Investment team
+
+| Where | Gap | Question |
+|---|---|---|
+| Investment hub › Where the money is; key figures F-08 | The 63% / 28% / 9% split by asset class has no date, so the bar is stamped "Undated" | Q-23: the date of this split, and a current split by sector (the 11 sectors) |
+| Portfolio › count; every "Named in RSSB's portfolio" card | 35+ companies is the FY2024 count, before the 2026 acquisitions; 12 named holdings have no published stake or sector | Q-20: the current count and list by sector; RSSB's stakes in BK Group, MTN Rwanda, Bralirwa and the others; confirm the plain sector given on each card (Banking, Beverages, Cement, Tourism, Telecoms, Medicines, Forestry, Agro-processing) |
+| Portfolio, Inyange story | Inyange at 100% after 27 Aug 2026 (one outlet reports a Brookside stake) | Q-21: a one-line confirmation |
+| Investment hub › How decisions are checked; how we invest › Who oversees it | No public description of who approves a deal (board, investment committee, thresholds); the press asked for the Inyange and Ruliba prices | Q-27: how deals are approved, and what RSSB will say about the 2026 deal prices |
+| Portfolio › Akagera Medicines, Ultimate Forests Company | Legal names and stakes | Q-26, Q-29 |
+| Portfolio › SME Growth Fund | Is the Rwf 30bn SME fund from the pension reform the same as the US$30m Enko fund? | Q-28 |
+| Portfolio › Kigali Green Complex | Left out until its status is confirmed | Q-24 |
+| Returns by year | No return for FY2019/20, FY2021/22, FY2022/23; FY2024/25 is 15.06% (press, post-audit) against 14.2% pre-audit | Q-22, K-31: the audited returns for every year |
+| Key figures › Money by year; total assets chart | FY2018/19–FY2023/24 were read by OCR from scanned statements; FY2024/25 statements could not be opened | Q-83: the PDFs (or a public link) to check every digit, and the FY2024/25 audited figures |
+| How we invest › The investment policy | The IPS date "12/04/2020" is ambiguous; the medical-scheme IPS copy is truncated | The exact date, and whether a newer policy has replaced it |
+| Investment hub › Landmarks | Regional retail complexes (Musanze, Karongi, Nyanza, Rwamagana, Kigali) come from the beta site, undated | Confirm the list and names |
+| Impact claim | "300,000 jobs" from portfolio companies is not used | Q-25: source and method |
+
+### Questions for Communications
+
+| Where | Gap | Question |
+|---|---|---|
+| Stories | Only five stories can run: two RSSB pensioner videos, Inyange (a company fact), and two told with public figures (Mutuelle at 25, Zero paper, zero trip) | Q-03: consent for S-01 to S-09; commission a mother on maternity leave, an injured worker, an EjoHeza saver (informal sector, diaspora) and a health facility on Kwivuza |
+| Pensioner stories | No quote is published for Kankindi or Pierre Celestin, so the pages carry none | A short quote each, in their own words, approved by them |
+| "Faces of RSSB" (S-12) | Left out: no name, photo or detail in the library | The staff stories as published on LinkedIn, with consent |
+| Key figures | Net Promoter Score 52.9 (target 70) left out | Q-12: may it be published? |
+| Key figures › Members | "12 million+" adds overlapping scheme counts | Q-01: a dated count of people, and what it counts |
+| `/impact/community` | Left unbuilt: no community work dated 2025–26 | Q-11 and csr.md gaps: recent community giving, with dates |
+| `/impact` › Latest | Uses three news items (BK General Insurance, Rwf 3.9 trillion, Heza Estate); their pages are T7 | — |
+
+### Content that could not be placed
+
+- The equity split by sector for FY2022/23 (financial services 45%, real estate 18%, hospitality 8%): too old to show as today's (K-12).
+- The rssb.rw "by destination" split (sums to 101%, C-22) and the rssb.rw/rw shares (37% government, 35% finance, 12% housing…): not used.
+- The 2010 total assets (Frw 628bn, beta.rssb.rw): eight years before the audited series begins, so it is left out of the chart rather than drawn with a gap.
+- Net assets for benefits and net income: in the Money by year table only.
+- Facility partners over time (RAMA 810 → 1,152; CBHI 953 → 1,182) and Ishema employers (11,000+ → 21,846): shown as their latest figures, not as series.
+- The approved Notion investment script ("How your contribution works", "RSSB as a catalyst"): its figures are out of date (C-13).
+- Story pages keep their sources (topic files and headings) in the seed, not on the page.

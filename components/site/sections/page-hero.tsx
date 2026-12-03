@@ -37,6 +37,8 @@ type PageHeroProps = {
   titleAs?: "h1" | "h2";
   /** A dark hero at the top of a page runs up under the fixed nav (default); elsewhere it is a plain band. */
   underNav?: boolean;
+  /** More of the hero under the copy (and under the photo or screen): the Impact overview's big number. */
+  children?: React.ReactNode;
 };
 
 /**
@@ -63,6 +65,7 @@ export function PageHero({
   id = "page-title",
   titleAs: Title = "h1",
   underNav = true,
+  children,
 }: PageHeroProps) {
   const [main, second] = actions ?? [];
   const dark = tone === "dark";
@@ -154,7 +157,7 @@ export function PageHero({
                   {actionLink(main)}
                 </Button>
                 {second ? (
-                  <Button asChild variant="on-brand-ghost" size="lg" trailingIcon="arrow-down">
+                  <Button asChild variant="on-brand-ghost" size="lg" trailingIcon={second.path.includes("#") ? "arrow-down" : "arrow-right"}>
                     {actionLink(second)}
                   </Button>
                 ) : null}
@@ -162,6 +165,7 @@ export function PageHero({
             ) : null,
           )}
           {shot ?? photo}
+          {children}
         </Container>
       </section>
     );
@@ -178,7 +182,7 @@ export function PageHero({
                 </SiteLink>
               </Button>
               {second ? (
-                <Button asChild variant="outline" size="lg" trailingIcon="arrow-down">
+                <Button asChild variant="outline" size="lg" trailingIcon={second.path.includes("#") ? "arrow-down" : "arrow-right"}>
                   <SiteLink lang={lang} path={second.path}>
                     {second.label}
                   </SiteLink>
@@ -188,6 +192,7 @@ export function PageHero({
           ) : null,
         )}
         {photo}
+        {children}
       </Container>
     </section>
   );

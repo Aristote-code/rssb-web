@@ -46,14 +46,44 @@ export const builtPaths: ReadonlySet<string> = new Set([
   "/life/saving-on-your-own",
   "/life/retiring",
   "/life/losing-a-loved-one",
+  "/impact",
+  "/impact/investment",
+  "/impact/investment/portfolio",
+  "/impact/investment/how-we-invest",
+  "/impact/key-figures",
+  "/impact/stories",
+  "/impact/stories/pierre-celestin",
+  "/impact/stories/kankindi",
+  "/impact/stories/inyange-industries",
+  "/impact/stories/mutuelle-at-25",
+  "/impact/stories/zero-paper-zero-trip",
+  "/impact/projects/pension-reform",
+  "/impact/projects/mutuelle-reform-2026",
+  "/impact/projects/maternity-law-2024",
+  "/impact/projects/eprescription-and-home-delivery",
 ]);
 
 /**
  * Pages that open on a dark hero band (the home hero, PageHero tone="dark"): the nav sits over it,
  * transparent, until the page scrolls. Language-free paths; "/schemes/*" covers every scheme page,
- * "/portals/*" every portal page and "/life/*" every life-moment page. Service pages open on a light hero.
+ * "/portals/*" every portal page and "/life/*" every life-moment page. Service pages open on a light hero, as do the
+ * Impact section's reading pages (portfolio, how we invest, key figures, a story, a project).
  */
-const darkHeroPaths = ["/", "/schemes", "/schemes/*", "/portals", "/portals/*", "/services", "/individuals", "/employers", "/health-facilities", "/life/*"];
+const darkHeroPaths = [
+  "/",
+  "/schemes",
+  "/schemes/*",
+  "/portals",
+  "/portals/*",
+  "/services",
+  "/individuals",
+  "/employers",
+  "/health-facilities",
+  "/life/*",
+  "/impact",
+  "/impact/investment",
+  "/impact/stories",
+];
 
 /** True when the language-free `path` opens on a dark hero. */
 export function hasDarkHero(path: string): boolean {

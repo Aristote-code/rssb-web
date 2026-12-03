@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { VideoPoster } from "@/components/site/media/video-poster";
+import { SiteLink } from "@/components/site/site-link";
 import { SourceStamp } from "@/components/site/source-stamp";
+import { Link } from "@/components/ui/link";
 import { Badge } from "@/components/ui/badge";
 import type { ImageRef, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -19,6 +21,8 @@ export type StoryFeatureData = {
   videoId?: string;
   videoTitle?: string;
   poster?: Resolved<ImageRef>;
+  /** The story's own page, when it has one. */
+  link?: { label: string; path: string };
 };
 
 type StoryFeatureProps = {
@@ -59,6 +63,15 @@ export function StoryFeature({ lang, story, playLabel, headingLevel = 3 }: Story
             </p>
           ) : null}
           <SourceStamp lang={lang} asAt={story.date} source={story.source} check={story.check} />
+          {story.link ? (
+            <div className="flex pt-16">
+              <Link asChild variant="standalone" size="md" arrow="forward">
+                <SiteLink lang={lang} path={story.link.path}>
+                  {story.link.label}
+                </SiteLink>
+              </Link>
+            </div>
+          ) : null}
         </div>
       </div>
       {media ? (

@@ -7,3 +7,7 @@ export { portals, portalsOverview, phoneAndUssd, portalPageUi } from "./portals"
 export { services, servicesOverview, servicePageUi } from "./services";
 export { audiences, audiencePageUi } from "./audiences";
 export { lifeMoments } from "./life-moments";
+export { investment } from "./investment";
+export { stories } from "./stories";
+export { projects } from "./projects";
+export { impactOverview, investmentHub, portfolioPage, howWeInvest, keyFiguresPage, storiesHub, impactPageUi } from "./impact";

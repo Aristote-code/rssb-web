@@ -545,6 +545,28 @@ h3,
       0 1px 0 var(--rssb-border-default);
   }
 
+  /* ---------- Impact (T6) ---------- */
+
+  /* A door card's photo or figure panel: 16:10 on phones, a fixed 320 from 1024 so both cards of a row
+     line up whatever their width (PATTERNS §5.4). */
+  .site-media-door {
+    aspect-ratio: 16 / 10;
+  }
+  @media (min-width: 1024px) {
+    .site-media-door {
+      aspect-ratio: auto;
+      height: calc(var(--rssb-space-64) * 5);
+    }
+  }
+  /* A story's video or photo: 896 wide, wider than the 648 reading column (PATTERNS §1.1). */
+  .site-story-media {
+    max-width: calc(var(--rssb-space-64) * 14);
+  }
+  /* A company's logo plate on the portfolio cards: 128 tall, the logo inset 24. */
+  .site-logo-plate-lg {
+    height: calc(var(--rssb-space-64) * 2);
+  }
+
   /* ---------- Entrance motion ---------- */
   /* Content is visible without scripts. On load, the script arms only the blocks still below the
      viewport; each fades and rises 8 once, its children 60 apart (six at most). */

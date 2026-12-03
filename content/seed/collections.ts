@@ -1,4 +1,4 @@
-import type { CeoMessage, HelpTopic, Investment, Leader, NewsItem, Publication, SchemeGroupInfo, Story } from "@/content/types";
+import type { CeoMessage, HelpTopic, Leader, NewsItem, Publication, SchemeGroupInfo } from "@/content/types";
 
 /*
  * Card-level content for the homepage (T2), from rssb-web-research/content/topics/**. Later tasks
@@ -19,131 +19,7 @@ export const schemeGroups: SchemeGroupInfo[] = [
 // The audiences and their hubs live in ./audiences.ts, the life moments in ./life-moments.ts and the
 // services in ./services.ts (T5).
 
-// stories.md: only RSSB-published stories (S-10, S-11) and a company fact (S-13). First names only,
-// as given there. No quotes: none is published for these people.
-export const stories: Story[] = [
-  {
-    id: "S-11",
-    slug: "pierre-celestin",
-    title: { en: "Meet Pierre Celestin" },
-    summary: { en: "Pierre Celestin, a retired NGO worker, receives his pension every month" },
-    // stories.md › Story ideas (Pensioners) and S-09: pensions are now monthly, and RAMA continues after retirement.
-    body: { en: "RSSB now pays pensions every month, and pensioners can keep their RAMA medical cover after they retire. Pierre Celestin tells his story in an RSSB video." },
-    topic: { en: "Pension" },
-    who: { en: "Pierre Celestin" },
-    role: { en: "Retired NGO worker" },
-    date: "11 Feb 2025",
-    source: { en: "RSSB video" },
-    figureIds: [],
-    videoId: "wY-q77l9OB4",
-    videoTitle: "Meet Pierre Celestin, a retired NGO worker receiving his monthly pension",
-    poster: {
-      // The YouTube poster without its letterbox bars (cropped from posters/wY-q77l9OB4.webp).
-      src: "/posters/wY-q77l9OB4-card.webp",
-      width: 1280,
-      height: 608,
-      alt: { en: "Pierre Celestin outdoors, looking into the distance" },
-    },
-    check: false,
-  },
-  {
-    id: "S-10",
-    slug: "kankindi",
-    title: { en: "Meet Kankindi" },
-    summary: { en: "Kankindi, a retired teacher, is benefiting from her pension" },
-    topic: { en: "Pension" },
-    who: { en: "Kankindi" },
-    role: { en: "Retired teacher" },
-    date: "11 Feb 2025",
-    source: { en: "RSSB video" },
-    figureIds: [],
-    videoId: "ztOBk10428I",
-    videoTitle: "Meet Kankindi, a retired teacher who is benefiting from her pension",
-    poster: {
-      // The YouTube poster without its branded frame (cropped from posters/ztOBk10428I.webp).
-      src: "/posters/ztOBk10428I-card.webp",
-      width: 1200,
-      height: 650,
-      alt: { en: "Kankindi, in glasses, listening during her interview" },
-    },
-    check: false,
-  },
-  {
-    id: "S-13",
-    slug: "inyange-industries",
-    title: { en: "Inyange Industries" },
-    summary: { en: "Inyange Industries, an RSSB portfolio company, more than doubled its revenue in four years" },
-    topic: { en: "Investment" },
-    who: { en: "Inyange Industries" },
-    role: { en: "Food and beverages" },
-    date: "2025",
-    source: { en: "IGIHE" },
-    figureIds: ["S-13"],
-    logo: { src: "/images/portfolio/inyange.webp", width: 228, height: 200, alt: { en: "" } },
-    check: true,
-  },
-];
-
-// investment.md › Portfolio (public information only). Logos: public/images/portfolio/ (CREDITS.md).
-export const investment: Investment = {
-  allocation: [],
-  companies: [
-    {
-      id: "inyange",
-      slug: "inyange-industries",
-      name: "Inyange Industries",
-      sector: { en: "Food and beverages" },
-      summary: { en: "Co-investor since 2014" },
-      logo: { src: "/images/portfolio/inyange.webp", width: 228, height: 200, alt: { en: "Inyange Industries" } },
-      check: false,
-    },
-    {
-      id: "bank-of-kigali",
-      slug: "bank-of-kigali",
-      name: "Bank of Kigali",
-      sector: { en: "Financial services" },
-      summary: { en: "In the portfolio through BK Group" },
-      logo: { src: "/images/portfolio/bank-of-kigali.svg", width: 81, height: 41, alt: { en: "Bank of Kigali" } },
-      check: false,
-    },
-    {
-      id: "mtn-rwanda",
-      slug: "mtn-rwanda",
-      name: "MTN Rwanda",
-      sector: { en: "Telecoms" },
-      summary: { en: "Named in the portfolio" },
-      logo: { src: "/images/portfolio/mtn-rwanda.svg", width: 81, height: 40, alt: { en: "MTN Rwanda" } },
-      check: false,
-    },
-    {
-      id: "zipline",
-      slug: "zipline",
-      name: "Zipline",
-      sector: { en: "Drone logistics" },
-      summary: { en: "Investor since 2016" },
-      logo: { src: "/images/portfolio/zipline.svg", width: 81, height: 41, alt: { en: "Zipline" } },
-      check: false,
-    },
-    {
-      id: "katapult",
-      slug: "katapult-africa",
-      name: "Katapult Africa",
-      sector: { en: "Venture capital" },
-      summary: { en: "Co-lead investor since 2022" },
-      logo: { src: "/images/portfolio/katapult.webp", width: 424, height: 200, alt: { en: "Katapult Africa" } },
-      check: false,
-    },
-    {
-      id: "tdb",
-      slug: "tdb",
-      name: "Trade and Development Bank",
-      sector: { en: "Development finance" },
-      summary: { en: "Named in the portfolio" },
-      logo: { src: "/images/portfolio/tdb.webp", width: 271, height: 186, alt: { en: "Trade and Development Bank" } },
-      check: false,
-    },
-  ],
-};
+// The stories live in ./stories.ts and the investment collection in ./investment.ts (T6).
 
 // about.md › Member-first culture: the CEO's line "Ni mwe tubereyeho!" ("We exist for you!"); the
 // "!" is dropped per BRIEF §4. Title in Kinyarwanda from rssb.rw/rw ("Umuyobozi Mukuru").
@@ -205,6 +81,16 @@ export const news: NewsItem[] = [
     date: "30 Jun 2026",
     sortDate: "2026-06-30",
     source: "IGIHE",
+    check: false,
+  },
+  {
+    id: "2026-05-heza-estate",
+    slug: "heza-estate-unveiled",
+    title: { en: "Heza Estate unveiled in Batsinda" },
+    summary: { en: "548 middle-income homes from RSSB, near completion." },
+    date: "7 May 2026",
+    sortDate: "2026-05-07",
+    source: "KT Press",
     check: false,
   },
 ];

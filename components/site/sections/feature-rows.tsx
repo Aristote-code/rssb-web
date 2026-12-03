@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CheckMark } from "@/components/site/check-mark";
 import { Reveal } from "@/components/site/reveal";
 import { Diagram } from "@/components/site/sections/diagram";
+import { SourceStamp } from "@/components/site/source-stamp";
 import type { FeaturePoint, FeatureRow, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -48,6 +49,9 @@ function Points({ lang, points }: { lang: Lang; points: Resolved<FeaturePoint>[]
             {point.title} <CheckMark lang={lang} check={point.check} refId={point.ref} />
           </p>
           <p className="text-content-regular text-secondary">{point.body}</p>
+          {point.stamp ? (
+            <SourceStamp lang={lang} asAt={point.stamp.asAt} source={point.stamp.source} sourceLong={point.stamp.sourceLong} check={point.stamp.check} className="pt-4" />
+          ) : null}
         </li>
       ))}
     </ul>
