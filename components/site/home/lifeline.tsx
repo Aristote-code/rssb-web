@@ -26,13 +26,13 @@ export function Lifeline({ lang, home, moments }: { lang: Lang; home: Resolved<H
           role="region"
           aria-label={copy.regionLabel}
           tabIndex={0}
-          className="site-lifeline -mx-16 overflow-x-auto px-16 pb-8 focus-visible:focus-ring sm:-mx-24 sm:px-24 lg:mx-0 lg:overflow-visible lg:px-0"
+          className="site-lifeline -mx-16 overflow-x-auto px-16 pb-8 focus-visible:focus-ring focus-visible:focus-ring-inverse sm:-mx-24 sm:px-24 lg:mx-0 lg:overflow-visible lg:px-0"
         >
           <Reveal as="ol" className="relative flex w-max lg:grid lg:w-full lg:grid-cols-6">
             {moments.map((moment, i) => (
               <li key={moment.id} className="site-lifeline-item relative flex flex-col gap-24 pr-24">
                 {/* The line: drawn under every node, so it runs unbroken from the first stage to the container's edge. */}
-                <span aria-hidden="true" className="site-lifeline-line absolute left-0 right-0 block" />
+                <span aria-hidden="true" className="site-lifeline-line absolute block" />
                 <span aria-hidden="true" className="site-lifeline-node relative flex items-center justify-center">
                   <Icon name={moment.icon as IconName} variant="bulk" size={20} className="text-icon-brand" />
                 </span>
@@ -52,7 +52,7 @@ export function Lifeline({ lang, home, moments }: { lang: Lang; home: Resolved<H
                   <SiteLink
                     lang={lang}
                     path={moment.nextStep.path}
-                    className="w-fit rounded-sm text-caption-medium text-primary underline underline-offset-4 transition-colors duration-site-quick ease-site hover:text-secondary focus-visible:focus-ring"
+                    className="w-fit rounded-sm text-caption-medium text-primary underline underline-offset-4 transition-colors duration-site-quick ease-site hover:text-secondary focus-visible:focus-ring focus-visible:focus-ring-inverse"
                   >
                     {moment.nextStep.label}
                   </SiteLink>

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Container } from "@/components/site/container";
 import { HeroSearch } from "@/components/site/home/hero-search";
 import { SiteLink } from "@/components/site/site-link";
-import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/ui/icon";
 import type { Homepage, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -23,9 +22,9 @@ export function Hero({ lang, home }: { lang: Lang; home: Resolved<Homepage> }) {
           <SiteLink
             lang={lang}
             path={hero.notice.path}
-            className="inline-flex w-fit items-center gap-8 rounded-full border border-default px-12 py-4 text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring"
+            className="inline-flex w-fit items-center gap-8 rounded-xl border border-default px-12 py-4 md:rounded-full text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
           >
-            <span className="font-mono text-site-stamp text-muted">{hero.notice.date}</span>
+            <span className="whitespace-nowrap font-mono text-site-stamp text-muted">{hero.notice.date}</span>
             <span>{hero.notice.label}</span>
             <Icon name="arrow-right" size={16} />
           </SiteLink>
@@ -43,11 +42,15 @@ export function Hero({ lang, home }: { lang: Lang; home: Resolved<Homepage> }) {
             <ul aria-labelledby="home-tasks" className="flex flex-wrap gap-8">
               {hero.tasks.map((task) => (
                 <li key={task.path}>
-                  <Button asChild variant="outline" size="md" leadingIcon={task.icon as IconName}>
-                    <SiteLink lang={lang} path={task.path}>
-                      {task.title}
-                    </SiteLink>
-                  </Button>
+                  {/* Quiet chips, like the notice above: hairline, no fill, the icon in the muted role. */}
+                  <SiteLink
+                    lang={lang}
+                    path={task.path}
+                    className="inline-flex min-h-control-md-height items-center gap-8 rounded-full border border-default px-16 text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:bg-on-brand-hover hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
+                  >
+                    <Icon name={task.icon as IconName} size={16} className="text-icon-default" />
+                    {task.title}
+                  </SiteLink>
                 </li>
               ))}
             </ul>
@@ -60,7 +63,7 @@ export function Hero({ lang, home }: { lang: Lang; home: Resolved<Homepage> }) {
           <span className="absolute inset-x-0 top-1/2 border-t border-default" />
           <span className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between">
             {NODES.map((n) => (
-              <span key={n} className="h-8 w-8 rounded-full border border-default bg-page" />
+              <span key={n} className="site-dot h-8 w-8 rounded-full" />
             ))}
           </span>
           <Image

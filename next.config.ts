@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   devIndicators: false,
+  // 90 for the pictogram renders on their 96 tiles; 75 (the default) for photos and screens.
+  images: { qualities: [75, 90] },
   async redirects() {
     return [{ source: "/", destination: "/en", permanent: false }];
   },

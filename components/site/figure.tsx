@@ -16,7 +16,7 @@ export function Figure({ lang, figure, className }: FigureProps) {
       <p className="font-serif text-site-figure text-primary">{figure.value}</p>
       <div className="flex flex-col gap-4">
         <p className="text-content-regular text-secondary">{figure.label}</p>
-        <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} check={figure.check} />
+        <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
       </div>
     </div>
   );

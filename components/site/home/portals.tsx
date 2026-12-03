@@ -13,16 +13,16 @@ import { cn } from "@/lib/cn";
 
 type PortalsProps = { lang: Lang; home: Resolved<Homepage>; portals: Resolved<Portal>[]; figures: Resolved<Figure>[] };
 
-/** The product screens on a 16:10 card: a browser running past the card's edge, a phone beside it. */
+/** One product screen per row, on a calm 16:10 tile: every frame has the same outer size and padding. */
 function ScreenCard({ portal }: { portal: Resolved<Portal> }) {
-  const [main, second] = portal.screens ?? [];
+  const screen = portal.screens?.[0];
   return (
-    <div className="site-screen-card relative overflow-hidden rounded-xl bg-muted">
-      {main?.frame === "browser" ? (
-        <BrowserFrame screen={main} sizes="(min-width: 1024px) 720px, 100vw" className="absolute left-32 top-32 w-full md:left-40 md:top-40" />
-      ) : null}
-      {second?.frame === "phone" ? (
-        <PhoneFrame screen={second} sizes="(min-width: 1024px) 200px, 30vw" className="site-phone absolute right-24 top-48 md:right-40" />
+    <div className="site-screen-card overflow-hidden rounded-xl bg-muted p-24 md:p-40">
+      {screen?.frame === "browser" ? <BrowserFrame screen={screen} sizes="(min-width: 1024px) 620px, 100vw" className="h-full w-full" /> : null}
+      {screen?.frame === "phone" ? (
+        <div className="flex h-full justify-center">
+          <PhoneFrame screen={screen} sizes="(min-width: 1024px) 180px, 40vw" />
+        </div>
       ) : null}
     </div>
   );
@@ -56,7 +56,7 @@ export function Portals({ lang, home, portals, figures }: PortalsProps) {
                       <div className="flex flex-col gap-4 border-l border-default pl-16">
                         <p className="font-serif text-site-h2 tabular-nums text-primary">{figure.value}</p>
                         <p className="text-caption-regular text-secondary">{figure.label}</p>
-                        <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} check={figure.check} />
+                        <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
                       </div>
                     ) : null}
                     <div className="flex flex-wrap items-center gap-x-24 gap-y-12">

@@ -59,6 +59,14 @@ html {
   scroll-padding-top: var(--site-header-height);
 }
 
+/* Headlines and leads break into even lines, site-wide. */
+h1,
+h2,
+h3,
+.text-site-lead {
+  text-wrap: balance;
+}
+
 @layer components {
   .site-container {
     max-width: var(--site-container-max);
@@ -106,12 +114,20 @@ html {
     padding-bottom: var(--site-section-space);
   }
 
-  /* The nav bar: transparent over a dark hero, the dark page surface once solid. */
+  /* Every shell surface (top bar, nav, menus, search, sign-in, phone sheet) paints the one indigo
+     gradient token fixed to the viewport, so the fixed surfaces join without seams and match the
+     hero and the footer: one dark, not two. */
+  .site-shell-surface {
+    background-attachment: fixed;
+  }
+
+  /* The nav bar: transparent over a dark hero, the indigo surface once solid. */
   .site-nav {
     transition: background-color var(--site-duration-menu) var(--site-ease), border-color var(--site-duration-menu) var(--site-ease);
   }
   .site-nav[data-solid="false"] {
     background-color: transparent;
+    background-image: none;
     border-color: transparent;
   }
 
@@ -190,10 +206,6 @@ html {
   }
   /* The giant low-contrast serif wordmark (decorative). */
   .site-wordmark {
-    /* Sized so the four letters span the container (the serif's "RSSB" is about 2.3em wide). */
-    font-size: min(calc(var(--site-container-content) / 2.3), calc((100vw - var(--rssb-space-32)) / 2.3));
-    line-height: 0.8;
-    letter-spacing: -0.04em;
     color: var(--rssb-text-primary);
     opacity: 0.06;
     user-select: none;
@@ -208,11 +220,24 @@ html {
   .site-hero-copy {
     max-width: calc(var(--rssb-space-48) * 15);
   }
+  /* The 96 pictogram tile on scheme cards; icons fill it until their renders arrive (A2). */
+  .site-tile-96 {
+    width: calc(var(--rssb-space-48) * 2);
+    height: calc(var(--rssb-space-48) * 2);
+  }
+  .site-pictogram-icon {
+    transform: scale(3); /* the 24 drawing at 72, three quarters of the tile */
+  }
+
   .site-hero-art {
     width: min(100%, calc(var(--rssb-space-48) * 10)); /* 480 */
     aspect-ratio: 1;
   }
   /* The quiet hairline geometry behind the hero pictogram. */
+  /* A bead on the hero's hairline, in the hairline's own colour. */
+  .site-dot {
+    background-color: var(--rssb-border-default);
+  }
   .site-orbit {
     border: 1px solid var(--rssb-border-default);
     border-radius: 9999px;
@@ -232,18 +257,23 @@ html {
       width: auto;
     }
   }
-  /* The line runs through the centre of every node: 2 tall, centred on the 40 node. */
+  /* The line: one segment per stage, from 8 after its node to 8 before the next, centred on the 40
+     nodes, so the open rings stay clear; the last runs on to the container's edge. */
   .site-lifeline-line {
     top: calc(var(--rssb-space-16) + var(--rssb-space-4) - 1px);
+    left: calc(var(--rssb-space-40) + var(--rssb-space-8));
+    right: var(--rssb-space-8);
     height: 2px;
     background-color: var(--rssb-border-strong);
+  }
+  .site-lifeline-item:last-child .site-lifeline-line {
+    right: 0;
   }
   .site-lifeline-node {
     width: var(--rssb-space-40);
     height: var(--rssb-space-40);
     border-radius: 9999px;
-    background-color: var(--rssb-bg-page);
-    box-shadow: 0 0 0 2px var(--rssb-border-strong);
+    box-shadow: inset 0 0 0 2px var(--rssb-border-strong);
   }
 
   /* Portal rows: product screens on a 16:10 card. */
@@ -251,7 +281,6 @@ html {
     aspect-ratio: 16 / 10;
   }
   .site-phone {
-    width: 23%;
     aspect-ratio: 780 / 1688;
   }
 

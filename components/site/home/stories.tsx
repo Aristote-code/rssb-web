@@ -50,16 +50,21 @@ export function Stories({ lang, home, stories, figures }: StoriesProps) {
         />
         {featured ? (
           <article aria-labelledby={`story-${featured.id}`} className="flex flex-col overflow-hidden rounded-xl border border-default bg-surface lg:flex-row">
-            <div className="flex flex-col justify-between gap-40 p-24 md:p-40 lg:w-1/2">
-              <div className="flex">
-                <Badge variant="neutral" size="md">
-                  {featured.topic}
-                </Badge>
+            <div className="flex flex-col gap-40 p-24 md:p-40 lg:w-1/2">
+              <div className="flex flex-col gap-24">
+                <div className="flex">
+                  <Badge variant="neutral" size="md">
+                    {featured.topic}
+                  </Badge>
+                </div>
+                <h3 id={`story-${featured.id}`} className="site-measure font-serif text-site-h2 text-primary">
+                  {featured.summary}
+                </h3>
+                {featured.body ? <p className="site-measure text-site-lead text-secondary">{featured.body}</p> : null}
               </div>
-              <h3 id={`story-${featured.id}`} className="max-w-measure-narrow font-serif text-site-h2 text-primary">
-                {featured.summary}
-              </h3>
-              <Who lang={lang} story={featured} />
+              <div className="mt-auto">
+                <Who lang={lang} story={featured} />
+              </div>
             </div>
             {featured.videoId && featured.poster ? (
               <VideoPoster
@@ -79,8 +84,8 @@ export function Stories({ lang, home, stories, figures }: StoriesProps) {
               const figure = figures.find((f) => story.figureIds.includes(f.id));
               return (
                 <li key={story.id} className="grid">
-                  <article aria-labelledby={`story-${story.id}`} className="flex flex-col overflow-hidden rounded-xl border border-default bg-surface">
-                    {story.videoId && story.poster ? (
+                  {story.videoId && story.poster ? (
+                    <article aria-labelledby={`story-${story.id}`} className="flex flex-col overflow-hidden rounded-xl border border-default bg-surface">
                       <VideoPoster
                         videoId={story.videoId}
                         title={story.videoTitle ?? story.title}
@@ -89,33 +94,51 @@ export function Stories({ lang, home, stories, figures }: StoriesProps) {
                         sizes="(min-width: 1024px) 588px, 100vw"
                         className="aspect-video"
                       />
-                    ) : story.logo ? (
-                      <div className="flex aspect-video items-center justify-center border-b border-default bg-surface">
-                        <Image src={story.logo.src} alt={story.logo.alt} width={story.logo.width} height={story.logo.height} className="h-auto w-1/4" />
-                      </div>
-                    ) : null}
-                    <div className="flex flex-1 flex-col gap-24 p-24 md:p-32">
-                      <div className="flex">
-                        <Badge variant="neutral" size="md">
-                          {story.topic}
-                        </Badge>
-                      </div>
-                      <h3 id={`story-${story.id}`} className="font-serif text-site-h3 text-primary">
-                        {story.summary}
-                      </h3>
-                      {figure ? (
-                        <div className="flex flex-col gap-4 border-l border-default pl-16">
-                          <p className="font-serif text-site-h2 tabular-nums text-primary">{figure.value}</p>
-                          <p className="text-caption-regular text-secondary">{figure.label}</p>
-                          <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} check={figure.check} />
+                      <div className="flex flex-1 flex-col gap-24 p-24 md:p-32">
+                        <div className="flex">
+                          <Badge variant="neutral" size="md">
+                            {story.topic}
+                          </Badge>
                         </div>
-                      ) : (
+                        <h3 id={`story-${story.id}`} className="font-serif text-site-h3 text-primary">
+                          {story.summary}
+                        </h3>
                         <div className="mt-auto">
                           <Who lang={lang} story={story} />
                         </div>
-                      )}
-                    </div>
-                  </article>
+                      </div>
+                    </article>
+                  ) : (
+                    /* A figure-led card: the stamped number is the moment; the logo sits small beside the name. */
+                    <article aria-labelledby={`story-${story.id}`} className="flex flex-col justify-between gap-40 rounded-xl border border-default bg-surface p-24 md:p-32">
+                      <div className="flex flex-col gap-24">
+                        <div className="flex">
+                          <Badge variant="neutral" size="md">
+                            {story.topic}
+                          </Badge>
+                        </div>
+                        <div className="flex items-center gap-12">
+                          {story.logo ? (
+                            <Image src={story.logo.src} alt="" width={story.logo.width} height={story.logo.height} className="h-40 w-auto" />
+                          ) : null}
+                          <p className="flex flex-col">
+                            <span className="text-content-accent text-primary">{story.who}</span>
+                            {story.role ? <span className="text-caption-regular text-secondary">{story.role}</span> : null}
+                          </p>
+                        </div>
+                      </div>
+                      {figure ? (
+                        <div className="flex flex-col gap-8">
+                          <p className="font-serif text-site-figure tabular-nums text-primary">{figure.value}</p>
+                          <p className="text-content-regular text-secondary">{figure.label}</p>
+                          <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
+                        </div>
+                      ) : null}
+                      <h3 id={`story-${story.id}`} className="font-serif text-site-h3 text-primary">
+                        {story.summary}
+                      </h3>
+                    </article>
+                  )}
                 </li>
               );
             })}

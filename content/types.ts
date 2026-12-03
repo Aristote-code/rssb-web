@@ -163,7 +163,7 @@ export type Homepage = {
     companyIds: string[];
     link: LinkRef;
   };
-  trust: { heading: Localized; auditFigureId: string; auditBody: Localized; link: LinkRef };
+  trust: { heading: Localized; auditFigureId: string; auditHeading: Localized; auditLine: Localized; auditBody: Localized; link: LinkRef };
   news: { heading: Localized; link: LinkRef; count: number };
 };
 
@@ -177,8 +177,10 @@ export type Figure = {
   label: Localized;
   /** The date or period the figure is true for: "30 Jun 2026", "FY2025/26". */
   asAt: string;
-  /** Short, for the stamp: "press and rssb.rw", "audited". */
+  /** Short, for the stamp, so it stays on one line: "RSSB", "RSSB results", "audited". */
   source: Localized;
+  /** The full source, shown as the stamp's title (tooltip) when it differs from the short one. */
+  sourceLong?: Localized;
   /** True when the figure is not audited or official, or the fact sheet asks for a check. */
   check: boolean;
   /** Why it needs checking, from the fact sheet (not shown on the site). */
@@ -287,6 +289,8 @@ export type Story = {
   title: Localized;
   /** The outcome, in one sentence, in RSSB's words (never an invented quote). */
   summary: Localized;
+  /** Two or three lines of context from stories.md, under the outcome. */
+  body?: Localized;
   /** The scheme or area the story shows. */
   topic: Localized;
   /** Who, as given in stories.md: first names only. */

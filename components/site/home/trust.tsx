@@ -20,7 +20,7 @@ export function Trust({ lang, home, ceo, audit }: TrustProps) {
         </h2>
         <div className="flex flex-col gap-24 lg:flex-row">
           <figure className="flex flex-col gap-32 rounded-xl border border-default bg-surface p-24 md:flex-row md:items-end md:p-40 lg:w-7/12">
-            <div className="site-portrait relative w-full max-w-measure-narrow shrink-0 overflow-hidden rounded-xl bg-muted md:w-5/12">
+            <div className="site-portrait relative w-full max-w-measure-narrow shrink-0 overflow-hidden rounded-xl bg-muted md:w-4/12">
               <Image src={ceo.portrait.src} alt={ceo.portrait.alt} fill sizes="(min-width: 768px) 280px, 100vw" className="object-cover object-top" />
             </div>
             <div className="flex flex-col gap-24">
@@ -38,19 +38,17 @@ export function Trust({ lang, home, ceo, audit }: TrustProps) {
           </figure>
           {audit ? (
             <div className="flex flex-col justify-between gap-32 rounded-xl border border-default bg-surface p-24 md:p-40 lg:w-5/12">
-              <div className="flex flex-col gap-8">
-                <p className="text-caption-medium text-secondary">{audit.label}</p>
-                <p className="font-serif text-site-figure text-primary">{audit.value}</p>
-                <SourceStamp lang={lang} asAt={audit.asAt} source={audit.source} check={audit.check} />
+              <div className="flex flex-col gap-12">
+                <h3 className="font-serif text-site-h2 text-primary">{copy.auditHeading}</h3>
+                <p className="text-site-lead text-secondary">{copy.auditLine}</p>
+                <SourceStamp lang={lang} asAt={audit.asAt} source={audit.source} sourceLong={audit.sourceLong} check={audit.check} />
               </div>
-              <div className="flex flex-col gap-16">
-                <p className="text-content-regular text-secondary">{copy.auditBody}</p>
-                <Link asChild variant="standalone" size="md" arrow="forward">
-                  <SiteLink lang={lang} path={copy.link.path}>
-                    {copy.link.label}
-                  </SiteLink>
-                </Link>
-              </div>
+              <p className="border-t border-default pt-24 text-content-regular text-secondary">{copy.auditBody}</p>
+              <Link asChild variant="standalone" size="md" arrow="forward">
+                <SiteLink lang={lang} path={copy.link.path}>
+                  {copy.link.label}
+                </SiteLink>
+              </Link>
             </div>
           ) : null}
         </div>

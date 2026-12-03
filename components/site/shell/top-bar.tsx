@@ -12,7 +12,7 @@ type TopBarProps = { lang: Lang; site: Resolved<SiteSettings>; ui: UiDictionary 
 export function TopBar({ lang, site, ui }: TopBarProps) {
   const { topBar } = site;
   return (
-    <div data-theme="dark" className="site-topbar border-b border-default bg-page text-secondary">
+    <div data-theme="dark" className="site-topbar site-shell-surface border-b border-default bg-page bg-gradient-guide text-secondary">
       <Container className="flex h-full items-center justify-between gap-16">
         <p className="flex min-w-0 items-center gap-8 text-caption-regular">
           <Flag code="RW" size={16} />
@@ -22,7 +22,7 @@ export function TopBar({ lang, site, ui }: TopBarProps) {
         <div className="flex items-center gap-24">
           <a
             href={`tel:${topBar.helpNumber}`}
-            className="hidden items-center gap-8 rounded-sm text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring md:inline-flex"
+            className="hidden items-center gap-8 rounded-sm text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse md:inline-flex"
           >
             <Icon name="call" size={16} />
             <span>

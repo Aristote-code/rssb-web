@@ -45,7 +45,7 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
               <div className="flex flex-col gap-8 lg:items-end lg:text-right">
                 <p className="text-caption-medium text-secondary">{main.label}</p>
                 <p className="font-serif text-site-figure text-primary">{main.value}</p>
-                <SourceStamp lang={lang} asAt={main.asAt} source={main.source} check={main.check} />
+                <SourceStamp lang={lang} asAt={main.asAt} source={main.source} sourceLong={main.sourceLong} check={main.check} />
               </div>
             ) : null}
           </div>
@@ -62,7 +62,7 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
               <li key={f.id} className="flex flex-col gap-8">
                 <p className="font-serif text-site-figure text-primary">{f.value}</p>
                 <p className="text-content-regular text-secondary">{f.label}</p>
-                <SourceStamp lang={lang} asAt={f.asAt} source={f.source} check={f.check} />
+                <SourceStamp lang={lang} asAt={f.asAt} source={f.source} sourceLong={f.sourceLong} check={f.check} />
               </li>
             ))}
           </Reveal>

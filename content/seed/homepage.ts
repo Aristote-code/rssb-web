@@ -16,7 +16,7 @@ export const homepage: Homepage = {
     // about.md › Summary.
     lead: { en: "Pensions, health insurance, maternity leave, work-injury cover and long-term savings for everyone in Rwanda." },
     searchLabel: { en: "What do you need to do today?" },
-    searchPlaceholder: { en: "For example, my contributions" },
+    searchPlaceholder: { en: "For example, pension" },
     searchSubmit: { en: "Search" },
     tasksLabel: { en: "Popular tasks" },
     // services/individuals.md › What people come to the site for; services/employers.md › Tasks.
@@ -87,6 +87,9 @@ export const homepage: Homepage = {
   trust: {
     heading: { en: "Member first, and open to scrutiny" },
     auditFigureId: "F-23",
+    // about.md › Governance and trust; fact-sheet F-23 (FY2024/25, RSSB's first unqualified opinion).
+    auditHeading: { en: "A clean audit opinion" },
+    auditLine: { en: "RSSB’s first unqualified audit opinion, for the 2024/25 financial year." },
     // about.md › Governance and trust.
     auditBody: { en: "RSSB’s accounts are audited by the Office of the Auditor General." },
     link: { label: { en: "Governance and trust" }, path: "/about/governance-and-trust" },

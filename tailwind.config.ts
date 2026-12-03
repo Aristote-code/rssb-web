@@ -31,6 +31,9 @@ const siteType: Record<string, SiteTypeStyle> = {
   "site-figure": { size: "56px", lineHeight: "56px", weight: "400", tabular: true },
   // Lead paragraph under a headline (DM Sans).
   "site-lead": { size: "18px", lineHeight: "28px", weight: "400" },
+  // The footer's giant wordmark: scales with the viewport so "RSSB" (about 2.4em wide) always fits
+  // the container, from 390 to 1440 (48 = both gutters; 490 x 2.45 = the 1200 container).
+  "site-wordmark": { size: "clamp(96px, calc((100vw - 48px) / 2.45), 490px)", lineHeight: "1", letterSpacing: "-0.04em", weight: "400" },
   // The source stamp, paths, meta.
   "site-stamp": { size: "12px", lineHeight: "16px", weight: "400", tabular: true },
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import * as React from "react";
 import { Container } from "@/components/site/container";
 import { Logo } from "@/components/site/shell/logo";
@@ -9,7 +9,7 @@ import { MobileSheet } from "@/components/site/shell/mobile-sheet";
 import { SiteLink } from "@/components/site/site-link";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { SearchField } from "@/components/ui/search-field";
+import { SiteSearch } from "@/components/site/site-search";
 import type { NavMenu, PortalSignIn, Resolved } from "@/content/types";
 import type { UiDictionary } from "@/content/ui/en";
 import type { Lang } from "@/lib/i18n";
@@ -39,7 +39,6 @@ const INTENT_CLOSE = 150;
  */
 export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topBar }: SiteHeaderProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const darkHero = pathname === `/${lang}` || pathname === `/${lang}/`;
 
   const [open, setOpen] = React.useState<Open>(null);
@@ -51,7 +50,6 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
   const triggerRefs = React.useRef(new Map<string, HTMLElement>());
   const panelRefs = React.useRef(new Map<string, HTMLElement>());
   const searchRef = React.useRef<HTMLInputElement>(null);
-  const searchFormRef = React.useRef<HTMLFormElement>(null);
   const openedBy = React.useRef<"hover" | "click" | "key" | null>(null);
   const timer = React.useRef<number | undefined>(undefined);
 
@@ -182,8 +180,6 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
     else panelRefs.current.delete(id);
   };
 
-  const submitSearch = () => searchFormRef.current?.requestSubmit();
-
   return (
     <>
       <div aria-hidden="true" data-open={open !== null} onClick={() => close()} className="site-dim fixed inset-0 z-sticky bg-scrim" />
@@ -196,7 +192,7 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
         className="site-header fixed inset-x-0 top-0 z-sticky"
       >
         {topBar}
-        <div data-theme="dark" data-solid={solid} className="site-nav relative h-64 border-b border-default bg-page">
+        <div data-theme="dark" data-solid={solid} className="site-nav site-shell-surface relative h-64 border-b border-default bg-page bg-gradient-guide">
           <Container className="flex h-full items-center gap-24">
             <Logo lang={lang} label={ui.home} priority />
             <nav aria-label={ui.mainNav} className="hidden lg:block">
@@ -205,7 +201,7 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
                   <li key={menu.id}>
                     <Button
                       ref={setTrigger(menu.id)}
-                      variant="ghost"
+                      variant="on-brand-ghost"
                       size="sm"
                       trailingIcon="chevron-down"
                       aria-expanded={open === menu.id}
@@ -223,7 +219,7 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
             <div className="ml-auto flex items-center gap-8">
               <Button
                 ref={setTrigger("search")}
-                variant="ghost"
+                variant="on-brand-ghost"
                 size="sm"
                 iconOnly
                 aria-label={ui.openSearch}
@@ -235,22 +231,23 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
               >
                 <Icon name="search-normal" />
               </Button>
+              <span className="hidden rounded-md border border-default lg:inline-flex">
+                <Button
+                  ref={setTrigger("signin")}
+                  variant="on-brand-ghost"
+                  size="sm"
+                  trailingIcon="chevron-down"
+                  aria-expanded={open === "signin"}
+                  aria-controls="menu-signin"
+                  onClick={() => onTriggerClick("signin")}
+                  onPointerEnter={onTriggerPointerEnter("signin")}
+                  onKeyDown={onTriggerKeyDown("signin")}
+                >
+                  {ui.signIn}
+                </Button>
+              </span>
               <Button
-                ref={setTrigger("signin")}
-                variant="secondary"
-                size="sm"
-                trailingIcon="chevron-down"
-                aria-expanded={open === "signin"}
-                aria-controls="menu-signin"
-                onClick={() => onTriggerClick("signin")}
-                onPointerEnter={onTriggerPointerEnter("signin")}
-                onKeyDown={onTriggerKeyDown("signin")}
-                className="hidden lg:inline-flex"
-              >
-                {ui.signIn}
-              </Button>
-              <Button
-                variant="ghost"
+                variant="on-brand-ghost"
                 size="md"
                 leadingIcon="menu"
                 aria-expanded={sheetOpen}
@@ -282,21 +279,10 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
             ref={setPanel("search")}
             data-open={open === "search"}
             onKeyDown={onPanelKeyDown}
-            className="site-pop absolute inset-x-0 top-full hidden border-b border-default bg-page lg:block"
+            className="site-pop site-shell-surface absolute inset-x-0 top-full hidden border-b border-default bg-page bg-gradient-guide lg:block"
           >
             <Container className="site-menu-panel">
-              <form ref={searchFormRef} action={`/${lang}/search`} method="get" className="site-hero-search">
-                <SearchField
-                  ref={searchRef}
-                  name="q"
-                  size="lg"
-                  label={ui.searchSite}
-                  hideLabel={false}
-                  placeholder={ui.searchPlaceholder}
-                  submitLabel={ui.search}
-                  onSearch={submitSearch}
-                />
-              </form>
+              <SiteSearch ref={searchRef} lang={lang} id="panel-search" label={ui.searchSite} placeholder={ui.searchPlaceholder} submit={ui.search} className="site-hero-search" />
             </Container>
           </div>
 
@@ -306,7 +292,7 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
               ref={setPanel("signin")}
               data-open={open === "signin"}
               onKeyDown={onPanelKeyDown}
-              className="site-pop site-signin absolute end-16 top-full hidden rounded-xl border border-default bg-raised p-8 shadow-float sm:end-24 lg:block"
+              className="site-pop site-signin site-shell-surface absolute end-16 top-full hidden rounded-xl border border-default bg-page bg-gradient-guide p-8 shadow-float sm:end-24 lg:block"
             >
               <p className="px-12 pb-8 pt-12 text-caption-regular text-muted">{ui.signInMenu}</p>
               <ul data-menu-col="">
@@ -316,7 +302,7 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
                       lang={lang}
                       path={p.url}
                       data-menu-item=""
-                      className="flex items-center justify-between gap-16 rounded-lg p-12 transition-colors duration-site-quick ease-site hover:bg-subtle focus-visible:focus-ring"
+                      className="flex items-center justify-between gap-16 rounded-lg p-12 transition-colors duration-site-quick ease-site hover:bg-on-brand-hover focus-visible:focus-ring focus-visible:focus-ring-inverse"
                     >
                       <span className="flex flex-col">
                         <span className="text-content-accent text-primary">{p.name}</span>
@@ -340,8 +326,7 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
         helpNumber={helpNumber}
         helpLabel={helpLabel}
         ui={ui}
-        onSearch={(q) => router.push(`/${lang}/search?q=${encodeURIComponent(q)}`)}
-      />
+              />
     </>
   );
 }
@@ -365,7 +350,7 @@ function MegaMenu({ lang, menu, open, latestLabel, panelRef, onKeyDown }: MegaMe
       ref={panelRef}
       data-open={open}
       onKeyDown={onKeyDown}
-      className="site-pop absolute inset-x-0 top-full hidden border-b border-default bg-page lg:block"
+      className="site-pop site-shell-surface absolute inset-x-0 top-full hidden border-b border-default bg-page bg-gradient-guide lg:block"
     >
       <Container className="site-menu-panel flex items-start justify-between gap-24">
         <div className="site-menu-grid min-w-0 flex-1">
@@ -381,7 +366,7 @@ function MegaMenu({ lang, menu, open, latestLabel, panelRef, onKeyDown }: MegaMe
                         lang={lang}
                         path={item.path}
                         data-menu-item=""
-                        className="site-menu-item -mx-12 flex flex-col justify-center rounded-md px-12 transition-colors duration-site-quick ease-site hover:bg-subtle focus-visible:focus-ring"
+                        className="site-menu-item -mx-12 flex flex-col justify-center rounded-md px-12 transition-colors duration-site-quick ease-site hover:bg-on-brand-hover focus-visible:focus-ring focus-visible:focus-ring-inverse"
                       >
                         <span className="text-content-regular text-primary">{item.title}</span>
                         <span className="text-caption-regular text-secondary">{item.description}</span>
@@ -397,7 +382,7 @@ function MegaMenu({ lang, menu, open, latestLabel, panelRef, onKeyDown }: MegaMe
                     lang={lang}
                     path={item.path}
                     data-menu-item=""
-                    className="mt-12 inline-flex w-fit items-center gap-4 rounded-sm text-caption-medium text-primary underline underline-offset-4 transition-colors duration-site-quick ease-site hover:text-secondary focus-visible:focus-ring"
+                    className="mt-12 inline-flex w-fit items-center gap-4 rounded-sm text-caption-medium text-primary underline underline-offset-4 transition-colors duration-site-quick ease-site hover:text-secondary focus-visible:focus-ring focus-visible:focus-ring-inverse"
                   >
                     {item.title}
                     <Icon name="arrow-right" size={16} />
@@ -413,10 +398,10 @@ function MegaMenu({ lang, menu, open, latestLabel, panelRef, onKeyDown }: MegaMe
               lang={lang}
               path={menu.featured.path ?? "/news"}
               data-menu-item=""
-              className="site-menu-featured flex flex-col justify-between gap-16 rounded-xl border border-default bg-surface p-24 transition-colors duration-site-quick ease-site hover:bg-raised focus-visible:focus-ring"
+              className="site-menu-featured flex flex-col justify-between gap-16 rounded-xl border border-default p-24 transition-colors duration-site-quick ease-site hover:bg-on-brand-hover focus-visible:focus-ring focus-visible:focus-ring-inverse"
             >
               <span className="flex flex-col gap-8">
-                <span className="font-mono text-site-stamp text-muted">
+                <span className="font-mono text-site-stamp text-secondary">
                   {menu.featured.kind} · {menu.featured.date}
                 </span>
                 <span className="text-content-accent text-primary">{menu.featured.title}</span>
@@ -437,7 +422,7 @@ function MegaMenu({ lang, menu, open, latestLabel, panelRef, onKeyDown }: MegaMe
                     lang={lang}
                     path={item.path}
                     data-menu-item=""
-                    className="rounded-sm text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring"
+                    className="rounded-sm text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
                   >
                     {item.title}
                   </SiteLink>

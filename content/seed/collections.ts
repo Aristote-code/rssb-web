@@ -123,15 +123,6 @@ export const portals: Portal[] = [
           alt: { en: "Imisanzu on a computer: the page for sending your yearly life certificate" },
         },
       },
-      {
-        frame: "phone",
-        image: {
-          src: "/screens/imisanzu-home-phone.webp",
-          width: 780,
-          height: 1688,
-          alt: { en: "Imisanzu on a phone: a member’s home screen with their RSSB number and pension savings" },
-        },
-      },
     ],
     figureIds: [],
     check: false,
@@ -178,7 +169,7 @@ export const portals: Portal[] = [
         image: {
           src: "/screens/kwivuza-voucher.webp",
           width: 1320,
-          height: 792,
+          height: 690,
           alt: { en: "Kwivuza creating a patient voucher: the patient is shown as eligible and the visit type is chosen" },
         },
       },
@@ -197,16 +188,6 @@ export const portals: Portal[] = [
     },
     url: "https://ejoheza.rssb.rw",
     screens: [
-      {
-        frame: "browser",
-        address: "ejoheza.rssb.rw",
-        image: {
-          src: "/screens/ejoheza-live-landing.webp",
-          width: 1920,
-          height: 1200,
-          alt: { en: "The EjoHeza website’s home page" },
-        },
-      },
       {
         frame: "phone",
         image: {
@@ -431,6 +412,8 @@ export const stories: Story[] = [
     slug: "pierre-celestin",
     title: { en: "Meet Pierre Celestin" },
     summary: { en: "Pierre Celestin, a retired NGO worker, receives his pension every month" },
+    // stories.md › Story ideas (Pensioners) and S-09: pensions are now monthly, and RAMA continues after retirement.
+    body: { en: "RSSB now pays pensions every month, and pensioners can keep their RAMA medical cover after they retire. Pierre Celestin tells his story in an RSSB video." },
     topic: { en: "Pension" },
     who: { en: "Pierre Celestin" },
     role: { en: "Retired NGO worker" },

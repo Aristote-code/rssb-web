@@ -32,7 +32,7 @@ export function Schemes({ lang, home, schemes, groups }: SchemesProps) {
         <Reveal className="grid gap-40 lg:grid-cols-3 lg:gap-24">
           {groups.map((group) => (
             <section key={group.id} aria-labelledby={`group-${group.id}`} className="flex flex-col gap-12">
-              <h3 id={`group-${group.id}`} className="text-caption-medium text-secondary">
+              <h3 id={`group-${group.id}`} className="border-t border-strong pt-16 text-caption-medium text-secondary">
                 {group.name}
               </h3>
               <ul className="grid gap-16 md:grid-cols-2 lg:grid-cols-1 lg:gap-24">
@@ -45,7 +45,7 @@ export function Schemes({ lang, home, schemes, groups }: SchemesProps) {
                         path={`/schemes/${scheme.slug}`}
                         className="group flex flex-col gap-24 rounded-xl border border-default bg-surface p-32 transition-colors duration-site-quick ease-site hover:border-strong focus-visible:focus-ring"
                       >
-                        <Pictogram name={scheme.pictogram} size={64} />
+                        <Pictogram name={scheme.pictogram} size={96} />
                         <span className="flex flex-1 flex-col gap-8">
                           <span className="font-serif text-site-h3 text-primary">{scheme.name}</span>
                           <span className="text-content-regular text-secondary">{scheme.outcome}</span>

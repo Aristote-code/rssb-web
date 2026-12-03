@@ -22,7 +22,7 @@ function LinkList({ lang, column }: { lang: Lang; column: Resolved<FooterColumn>
           <SiteLink
             lang={lang}
             path={link.path}
-            className="rounded-sm text-caption-regular text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring"
+            className="rounded-sm text-caption-regular text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
           >
             {link.title}
           </SiteLink>
@@ -127,7 +127,7 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
           </Accordion>
         </nav>
 
-        <p aria-hidden="true" className="site-wordmark overflow-hidden whitespace-nowrap font-serif">
+        <p aria-hidden="true" className="site-wordmark whitespace-nowrap font-serif text-site-wordmark">
           {site.shortName}
         </p>
 
@@ -142,7 +142,7 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
                       {/* RSSB-GAP: icon · social network marks (LinkedIn, X, YouTube, Facebook, Instagram) · components/site/shell/site-footer.tsx · the network's name as text · the icon set has no brand marks */}
                       <a
                         href={s.url}
-                        className="rounded-sm text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring"
+                        className="rounded-sm text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
                       >
                         {s.label}
                       </a>
@@ -163,7 +163,7 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
                       <SiteLink
                         lang={lang}
                         path={l.path}
-                        className="rounded-sm text-caption-regular text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring"
+                        className="rounded-sm text-caption-regular text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
                       >
                         {l.title}
                       </SiteLink>
@@ -174,7 +174,7 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
             </div>
             <a
               href={`tel:${site.topBar.helpNumber}`}
-              className="flex items-center gap-8 rounded-sm text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring"
+              className="flex items-center gap-8 rounded-sm text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
             >
               <Icon name="call" size={16} />
               <span>
