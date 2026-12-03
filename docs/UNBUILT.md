@@ -1,8 +1,8 @@
 # Unbuilt routes
 
-Routes the nav, footer or homepage link to that do not exist yet. Their links render (so the site map is complete) but carry `aria-disabled="true"`, no `href`, and go nowhere (`components/site/site-link.tsx`; built paths are listed in `lib/routes.ts`). Remove a row and add the path to `builtPaths` when its page ships. Generated from the seed on 3 Dec 2026 (T2); updated in T3, when the schemes overview and the six scheme pages shipped and the scheme pages added five service links.
+Routes the nav, footer or homepage link to that do not exist yet. Their links render (so the site map is complete) but carry `aria-disabled="true"`, no `href`, and go nowhere (`components/site/site-link.tsx`; built paths are listed in `lib/routes.ts`). Remove a row and add the path to `builtPaths` when its page ships. Generated from the seed on 3 Dec 2026 (T2); updated in T3, when the schemes overview and the six scheme pages shipped and the scheme pages added five service links; updated in T4, when the portals overview, the four portal pages and phone and USSD shipped and the Imisanzu page added one service link (`/portals/digital-transformation` stays unbuilt).
 
-78 paths. `/search?q=` is where the search forms submit (search results are out of scope for T2).
+73 paths. `/search?q=` is where the search forms submit (search results are out of scope for T2).
 
 | Path | Task |
 |---|---|
@@ -39,13 +39,7 @@ Routes the nav, footer or homepage link to that do not exist yet. Their links re
 | `/news/pension-and-work-injury-declared-separately` | T7 |
 | `/news/rssb-buys-bk-general-insurance` | T7 |
 | `/pensioners` | T5 |
-| `/portals` | T4 |
 | `/portals/digital-transformation` | T4 |
-| `/portals/ejoheza` | T4 |
-| `/portals/imisanzu` | T4 |
-| `/portals/ishema` | T4 |
-| `/portals/kwivuza` | T4 |
-| `/portals/phone-and-ussd` | T4 |
 | `/privacy` | T7 |
 | `/publications` | T7 |
 | `/publications/laws` | T7 |
@@ -79,6 +73,7 @@ Routes the nav, footer or homepage link to that do not exist yet. Their links re
 | `/services/individuals/join-and-pay-mutuelle` | T5 |
 | `/services/individuals/life-certificate` | T5 |
 | `/services/individuals/medicines-at-home` | T5 |
+| `/services/individuals/report-missing-contributions` | T5 |
 | `/services/individuals/save-with-ejoheza` | T5 |
 | `/services/individuals/use-cover-at-a-facility` | T5 |
 | `/tenders` | T7 |

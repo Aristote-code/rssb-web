@@ -84,3 +84,13 @@ RSSB's own Kinyarwanda from the scheme pages on rssb.rw/rw (`content/raw/rssb-rw
 Typos the library flags in nearby rw text ("ushoborea", "rysange", "cumin a bine") are not in any string used here.
 
 Falling back to English (need a Kinyarwanda writer): every scheme page's meta description, the hero leads of occupational hazards and EjoHeza, the notices, every section heading and lead, the figures' labels, who-it's-for cells, benefit rows other than those above, tables, steps, documents, FAQ questions and answers, the proof cards, the schemes overview (title, lead, cards, compare table, where-to-start strip), and the words around the sections (Home, Step, Latest change).
+
+## Portals (T4)
+
+Kinyarwanda used only where RSSB's own text exists:
+
+- EjoHeza portal headline: "Gutegura ejo heza hawe bitangirira aha" (ejoheza.rssb.rw's own headline, `topics/digital/ejoheza.md` › Kinyarwanda); the English H1 renders it as "Planning your better tomorrow starts here".
+- Step and task titles that rssb.rw/rw names the same way (already used in T2): Reba imisanzu yawe, Saba pansiyo iyo ari yo yose, Andikisha Ikigo cyawe, Saba kwishyurwa ikiruhuko cyo kubyara, Uko waba umufatanyabikorwa, Genzura ko umurwayi afite ubwishingizi, Saba kwishyurwa serivise z’ubuvuzi.
+- Video titles are shown as published, in Kinyarwanda, with `lang="rw"` on the title in every language.
+
+Falling back to English: every other line of the portals overview, the four portal pages and the phone and USSD page (heroes, figures' labels, before and after, features, roles, steps, chips, help, questions). The portals' own Kinyarwanda interface text (`raw/portals/*locale-rw*`, the Imisanzu text catalogue) is human-written and is the best source for a writer translating these pages.

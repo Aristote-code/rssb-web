@@ -14,13 +14,15 @@ type VideoPosterProps = {
   sizes: string;
   /** Classes for the box: its aspect ratio and radius. */
   className?: string;
+  /** Drawn instead of the poster image (a cropped product screen). */
+  cover?: React.ReactNode;
 };
 
 /**
  * An RSSB YouTube video as its poster and a Play button. The player (youtube-nocookie) loads only
  * after the press, so the page carries no video weight and sets no cookies until then.
  */
-export function VideoPoster({ videoId, title, poster, playLabel, sizes, className }: VideoPosterProps) {
+export function VideoPoster({ videoId, title, poster, playLabel, sizes, className, cover }: VideoPosterProps) {
   const [playing, setPlaying] = React.useState(false);
   const frameRef = React.useRef<HTMLIFrameElement>(null);
 
@@ -41,7 +43,7 @@ export function VideoPoster({ videoId, title, poster, playLabel, sizes, classNam
         />
       ) : (
         <>
-          <Image src={poster.src} alt={poster.alt} fill sizes={sizes} className="object-cover" />
+          {cover ?? <Image src={poster.src} alt={poster.alt} fill sizes={sizes} className="object-cover" />}
           <div className="absolute inset-0 flex items-center justify-center">
             <Button variant="primary" size="lg" leadingIcon="play" aria-label={`${playLabel}: ${title}`} onClick={() => setPlaying(true)}>
               {playLabel}

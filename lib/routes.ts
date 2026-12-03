@@ -13,13 +13,20 @@ export const builtPaths: ReadonlySet<string> = new Set([
   "/schemes/mutuelle",
   "/schemes/maternity-leave",
   "/schemes/occupational-hazards",
+  "/portals",
+  "/portals/imisanzu",
+  "/portals/ishema",
+  "/portals/kwivuza",
+  "/portals/ejoheza",
+  "/portals/phone-and-ussd",
 ]);
 
 /**
  * Pages that open on a dark hero band (the home hero, PageHero tone="dark"): the nav sits over it,
- * transparent, until the page scrolls. Language-free paths; "/schemes/*" covers every scheme page.
+ * transparent, until the page scrolls. Language-free paths; "/schemes/*" covers every scheme page and
+ * "/portals/*" every portal page.
  */
-const darkHeroPaths = ["/", "/schemes", "/schemes/*"];
+const darkHeroPaths = ["/", "/schemes", "/schemes/*", "/portals", "/portals/*"];
 
 /** True when the language-free `path` opens on a dark hero. */
 export function hasDarkHero(path: string): boolean {

@@ -392,10 +392,20 @@ export type ProductScreen = {
   image: ImageRef;
   /** The address shown in a browser frame. */
   address?: string;
+  /**
+   * The point to keep in view when the frame shows only part of the screen, as shares (0–1) of the
+   * image's width and height. Browser screens are never drawn smaller than three quarters of their
+   * size, so their text stays legible; a narrow frame crops around this point instead (T4).
+   */
+  focus?: { x: number; y: number };
+  /** The focus below 768, where only about a third of a browser screen's width fits. */
+  focusSmall?: { x: number; y: number };
+  /** Draws a screen larger than that floor (RSSB's promotional mock-ups, whose UI sits small in the image). */
+  zoom?: number;
 };
 
 export type Portal = {
-  id: PortalSignIn["id"] | "phone-and-ussd";
+  id: PortalSignIn["id"];
   slug: string;
   name: string;
   promise: Localized;
@@ -407,6 +417,154 @@ export type Portal = {
   screens?: ProductScreen[];
   figureIds: string[];
   check: boolean;
+  /** Three things you can do there, for the portals overview chooser. */
+  tasks?: Localized[];
+  /** The portal page (SITEMAP T5). */
+  page?: PortalPage;
+};
+
+/* ---------- Portal pages (T4): the data the new sections take ---------- */
+
+/** One row of a before-and-after comparison: what it took before, what it takes now. */
+export type BeforeAfterItem = Checked & {
+  id: string;
+  /** What is measured, when the row compares two values ("Manual steps to file"). */
+  label?: Localized;
+  before: Localized;
+  after: Localized;
+  /** Big values for a figure comparison ("23" → "2"). */
+  beforeValue?: Localized;
+  afterValue?: Localized;
+  stamp?: Stamp;
+};
+
+/** A feature of a portal, shown with its own product screen (ScreenShowcase). */
+export type PortalFeature = Checked & {
+  id: string;
+  title: Localized;
+  /** 20–30 words. */
+  body: Localized;
+  screen: ProductScreen;
+};
+
+/** A role that uses a portal, and what it does there (RoleGrid). */
+export type Role = Checked & {
+  id: string;
+  title: Localized;
+  /** A design-system icon name, drawn in the brand role. */
+  icon: IconRef;
+  tasks: Localized[];
+};
+
+/** An RSSB YouTube video (docs/VIDEOS.md, public/posters/videos.json). */
+export type VideoRef = {
+  /** The YouTube id. */
+  id: string;
+  /** The title as published, in its own language. */
+  title: string;
+  titleLang: "en" | "rw";
+  /** What it explains, in the reader's language. */
+  about: Localized;
+  /** As printed: "25 Mar 2025". */
+  date: string;
+  /** "Kinyarwanda", "English". */
+  language: Localized;
+  poster: ImageRef;
+  /** Shown as the poster instead, cropped to its legible part, when the video's own thumbnail repeats
+   *  another video's (docs/VIDEOS.md: the Ishema tutorials share one 640×480 thumbnail). */
+  screen?: ProductScreen;
+};
+
+/** A labelled group of plain text chips: the systems, banks and partners a portal works with. */
+export type ChipGroup = { id: string; label: Localized; chips: (Checked & { label: Localized })[] };
+
+/** A dated step on a milestone line (topics/news-timeline.md rows marked ✓). */
+export type Milestone = Checked & {
+  id: string;
+  /** As printed: "31 Jan 2023". */
+  date: string;
+  title: Localized;
+  body: Localized;
+  source: Localized;
+  icon: IconRef;
+};
+
+/** A way to get help: a number, an address or a guide. */
+export type SupportLine = Checked & {
+  id: string;
+  label: Localized;
+  /** As shown: "4044", "info@rssb.rw". */
+  value: Localized;
+  /** tel:, mailto: or a page. */
+  href?: string;
+  note?: Localized;
+};
+
+export type PortalPage = {
+  meta: { title: Localized; description: Localized };
+  hero: {
+    /** Who it is for, after the name: "For members, pensioners and survivors". */
+    eyebrow: Localized;
+    /** The plain promise: the H1. */
+    title: Localized;
+    lead: Localized;
+    /** "See what you can do": jumps to the features. */
+    featuresLabel: Localized;
+    screen: ProductScreen;
+  };
+  numbers: SectionCopy & { figureIds: string[] };
+  beforeAfter: SectionCopy & { beforeLabel: Localized; afterLabel: Localized; items: BeforeAfterItem[] };
+  features: SectionCopy & { listLabel: Localized; items: PortalFeature[] };
+  roles: SectionCopy & { items: Role[] };
+  start: SectionCopy & { steps: Step[] };
+  videos?: SectionCopy & { items: VideoRef[] };
+  worksWith: SectionCopy & { groups: ChipGroup[] };
+  help: SectionCopy & { lines: SupportLine[]; faqHeading: Localized; faq: FaqItem[] };
+  explore: SectionCopy & { portalsLabel: Localized; schemesLabel: Localized; schemeIds: string[] };
+  /** schema.org WebApplication: its category. */
+  applicationCategory: string;
+  /** The languages the portal speaks, as BCP 47 codes. */
+  languages: string[];
+};
+
+/** The portals overview (SITEMAP T16). */
+export type PortalsOverview = {
+  meta: { title: Localized; description: Localized };
+  hero: { title: Localized; lead: Localized };
+  chooser: SectionCopy & { tasksLabel: Localized; aboutLabel: Localized };
+  offline: SectionCopy & { lines: SupportLine[]; link: LinkRef };
+  milestones: SectionCopy & { items: Milestone[] };
+  change: SectionCopy & { beforeLabel: Localized; afterLabel: Localized; items: BeforeAfterItem[] };
+  faq: SectionCopy & { items: FaqItem[] };
+  explore: SectionCopy & { links: (LinkRef & { line: Localized; pictogram?: PictogramName })[] };
+};
+
+/** The phone and USSD page. */
+export type PhoneAndUssdPage = {
+  meta: { title: Localized; description: Localized };
+  hero: { eyebrow: Localized; title: Localized; lead: Localized; actions: LinkRef[] };
+  codes: SectionCopy & { table: RateTable };
+  howTo: SectionCopy & { steps: Step[] };
+  irembo: SectionCopy & { groups: ChipGroup[]; link?: LinkRef };
+  faq: SectionCopy & { items: FaqItem[] };
+  explore: SectionCopy;
+};
+
+/** Words the portal pages print around the content. */
+export type PortalPageUi = {
+  breadcrumbHome: Localized;
+  breadcrumbPortals: Localized;
+  /** Read before each step's number: "Step". */
+  stepLabel: Localized;
+  /** "Sign in to" (+ the portal's name). */
+  signInLabel: Localized;
+  /** "About" (+ the portal's name). */
+  aboutLabel: Localized;
+  /** Read before a figure comparison's old and new values: "Before", "Now". */
+  beforeLabel: Localized;
+  afterLabel: Localized;
+  /** Names the language of a video: "In". */
+  videoLanguageLabel: Localized;
 };
 
 export type AudienceTask = { title: Localized; description: Localized; path: string };

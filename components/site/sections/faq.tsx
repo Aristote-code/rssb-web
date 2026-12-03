@@ -3,18 +3,18 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import type { FaqItem, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 
-type FaqProps = { lang: Lang; items: Resolved<FaqItem>[] };
+type FaqProps = { lang: Lang; items: Resolved<FaqItem>[]; /** 3 under a section's H2 (default); 4 under an H3. */ headingLevel?: 3 | 4 };
 
 /**
  * Questions people ask, answered plainly: the design-system Accordion (flush rows, Up and Down move
  * between questions, Enter and Space open them) in the 648 reading column.
  */
-export function Faq({ lang, items }: FaqProps) {
+export function Faq({ lang, items, headingLevel = 3 }: FaqProps) {
   if (items.length === 0) return null;
   return (
     <Accordion variant="flush" toggleAll={false} className="site-reading">
       {items.map((item) => (
-        <AccordionItem key={item.id} value={item.id} headingLevel={3}>
+        <AccordionItem key={item.id} value={item.id} headingLevel={headingLevel}>
           <AccordionTrigger>{item.question}</AccordionTrigger>
           <AccordionContent>
             <p>

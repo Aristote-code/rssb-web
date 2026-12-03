@@ -24,3 +24,16 @@ What the homepage uses as a stand-in today, and what would replace it. Sources a
 | Scheme proof | Pension: Pierre Celestin video; RAMA: RSSB Connect EP1; EjoHeza: Iteganyirize na EjoHeza EP1; Mutuelle: the coverage trend instead of a story | Consented stories (stories.md › Gaps, Q-03): a mother who used maternity leave, a worker injured on the job, an EjoHeza saver; and consent for the Mutuelle at 25 stories S-01 to S-06 |
 | Scheme pictograms on the hero and cards | Pension render; interim icons for the other five | The five A2 renders (unchanged need) |
 | Documents | No row links: rssb.rw documents sit behind a sign-in (C-20, C-31) | Hosted PDFs of Order 086/01, Laws 05/2015, 24/2001, 03/2015, 049/2024, 29/2017, the pension reform FAQs and the 2026 Mutuelle premium order |
+
+## From T4 (portals overview, portal pages, phone and USSD)
+
+| Slot | In use now | Wanted |
+|---|---|---|
+| Portal heroes | Imisanzu: RSSB's promotional dashboard image (cropped inside its gradient); Ishema: the design-system dashboard; Kwivuza and EjoHeza: today's public landing pages | Signed-in screenshots of each live portal with test data at 1440×900, captured at 2× (2880 wide) so crops stay sharp |
+| Feature screens | Design-system example screens and RSSB promotional images, each cropped to one area. Kwivuza has only two (from one promotional image and its crop), so its page shows two features | Per portal, one real screen per feature: Imisanzu (contribution history, statement download, pension application status, claim form, bank consent); Ishema (declaration, invoice, payment receipt, compliance status, clearance certificate, maternity claim); Kwivuza (eligibility, voucher, ePrescription, dispensing, month-end invoice, practitioners); EjoHeza (dashboard with real-looking data, calculator, benefit claim, saving group) |
+| Phone screens | Design-system phone screens at 780 wide | The same flows from the live portals at 390×844, 2× |
+| Design-system sample text in crops | Two crops show sample copy that is not verified: Ishema's registration hub ("Call 4044, Monday to Friday 8:00 to 17:00") and EjoHeza's saving screen ("Government top-up (50%)") | Real screens, or replacement crops that leave those lines out |
+| Ishema tutorials | Three Kinyarwanda tutorials share one 640×480 YouTube thumbnail, so their cards show a crop of the screen each one teaches | RSSB's own 1280×720 thumbnails for each tutorial; English subtitles |
+| Imisanzu and Kwivuza videos | None (the Watch section is left out) | A short tutorial or explainer for each |
+| Partner marks on "Works with" | Names as text chips | Logos with permission (RRA, MIFOTRA, MINECOFIN, BNR, NIDA, banks, MTN, Airtel, Irembo, KASHA, Access to Finance Rwanda, Mobicash) |
+| Proof | No consented portal story | A health facility on Kwivuza (stories.md › Gaps), S-07 (school accountant on Ishema) and S-08 (retired professor on Imisanzu) once consent is given (Q-03) |

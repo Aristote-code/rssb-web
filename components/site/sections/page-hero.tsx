@@ -1,11 +1,12 @@
 import Image from "next/image";
 import type * as React from "react";
 import { Container } from "@/components/site/container";
+import { BrowserWindow } from "@/components/site/media/screen-crop";
 import { Pictogram } from "@/components/site/pictogram";
 import { SiteLink } from "@/components/site/site-link";
 import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
-import type { ImageRef, LinkRef, PictogramName, Resolved } from "@/content/types";
+import type { ImageRef, LinkRef, PictogramName, ProductScreen, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
@@ -27,6 +28,10 @@ type PageHeroProps = {
   actions?: Resolved<LinkRef>[];
   /** A large real photo under the copy: 16:9 (4:3 on phones). */
   image?: Resolved<ImageRef>;
+  /** Instead of a photo, a product screen in a browser window rising from the foot of the band (T4). */
+  screen?: Resolved<ProductScreen>;
+  /** Read after an action that opens another site in a new tab: "(opens in a new tab)". */
+  newTabLabel?: string;
   id?: string;
   /** The title's element: h1 on a page; h2 where the hero is shown as a sample (the styleguide). */
   titleAs?: "h1" | "h2";
@@ -37,7 +42,9 @@ type PageHeroProps = {
 /**
  * The page hero (PATTERNS T2 and T16): breadcrumbs, the pictogram tile and name, the serif H1 on the
  * left; the lead and up to two actions on the right half (Harvey Vault); then the photo across the
- * container. Dark by default: the nav sits over it, transparent, until the page scrolls.
+ * container, or a product screen in a browser window rising from the band's foot (the portal pages).
+ * Dark by default: the nav sits over it, transparent, until the page scrolls. An action to another site
+ * (a portal's sign-in) opens in a new tab, with an icon and words that say so.
  */
 export function PageHero({
   lang,
@@ -51,12 +58,27 @@ export function PageHero({
   lead,
   actions,
   image,
+  screen,
+  newTabLabel = "(opens in a new tab)",
   id = "page-title",
   titleAs: Title = "h1",
   underNav = true,
 }: PageHeroProps) {
   const [main, second] = actions ?? [];
   const dark = tone === "dark";
+  /* An action to another site (a portal's sign-in) opens in a new tab and says so. */
+  const newTab = (path: string) => /^https?:/.test(path);
+  const actionLink = (action: Resolved<LinkRef>) =>
+    newTab(action.path) ? (
+      <SiteLink lang={lang} path={action.path} target="_blank" rel="noopener noreferrer">
+        {action.label}
+        <span className="sr-only"> {newTabLabel}</span>
+      </SiteLink>
+    ) : (
+      <SiteLink lang={lang} path={action.path}>
+        {action.label}
+      </SiteLink>
+    );
 
   const trail =
     breadcrumbs && breadcrumbs.length > 0 ? (
@@ -104,6 +126,10 @@ export function PageHero({
     </div>
   );
 
+  const shot = screen ? (
+    <BrowserWindow screen={screen} cut="bottom" priority sizes="(min-width: 1248px) 1200px, 1080px" viewClassName="site-shot-hero" />
+  ) : null;
+
   const photo = image ? (
     <figure className="flex flex-col gap-8">
       <div className="site-media-hero relative overflow-hidden rounded-xl">
@@ -115,27 +141,27 @@ export function PageHero({
 
   if (dark) {
     return (
-      <section data-theme="dark" aria-labelledby={id} className={cn(underNav ? "site-hero" : "site-section", "bg-page bg-gradient-guide text-primary")}>
+      <section
+        data-theme="dark"
+        aria-labelledby={id}
+        className={cn(underNav ? "site-hero" : "site-section", shot && "pb-0 md:pb-0", "bg-page bg-gradient-guide text-primary")}
+      >
         <Container className="site-hero-gap flex flex-col">
           {copy(
             main ? (
               <div className="flex flex-wrap gap-12">
-                <Button asChild variant="on-brand" size="lg">
-                  <SiteLink lang={lang} path={main.path}>
-                    {main.label}
-                  </SiteLink>
+                <Button asChild variant="on-brand" size="lg" trailingIcon={newTab(main.path) ? "export" : undefined}>
+                  {actionLink(main)}
                 </Button>
                 {second ? (
                   <Button asChild variant="on-brand-ghost" size="lg" trailingIcon="arrow-down">
-                    <SiteLink lang={lang} path={second.path}>
-                      {second.label}
-                    </SiteLink>
+                    {actionLink(second)}
                   </Button>
                 ) : null}
               </div>
             ) : null,
           )}
-          {photo}
+          {shot ?? photo}
         </Container>
       </section>
     );

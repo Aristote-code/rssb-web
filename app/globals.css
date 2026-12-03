@@ -35,6 +35,16 @@
   /* Reading widths: a headline or lead (600), a wide centred line (768). */
   --site-measure: calc(var(--rssb-space-48) * 12 + var(--rssb-space-24));
   --site-measure-wide: calc(var(--rssb-space-48) * 16);
+
+  /* Product screens (T4): where a cropped screen keeps its focus (shares of the image), the image's
+     height over its width, and how much larger than the legibility floor it is drawn. Set per screen. */
+  --site-fx: 0.5;
+  --site-fy: 0;
+  --site-fx-sm: 0.5;
+  --site-fy-sm: 0;
+  --site-ratio: 0.625;
+  --site-zoom: 1;
+  --site-columns: 6;
 }
 
 @screen md {
@@ -391,6 +401,106 @@ h3,
       background-color: var(--rssb-bg-surface);
       box-shadow: inset -1px 0 0 var(--rssb-border-default);
     }
+  }
+
+  /* ---------- Portal pages (T4) ---------- */
+
+  /* A product screen cropped, never shrunk. A browser screen (captured at 1440) is drawn at least
+     1080 wide, three quarters of its size, so its smallest text stays near 9; a narrower frame shows
+     the part around the screen's focus point instead. A phone screen fills its frame's width. */
+  .site-shot {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+    --site-shot-floor: calc(var(--rssb-space-48) * 22.5); /* 1080 */
+  }
+  .site-shot-phone {
+    --site-shot-floor: 0%;
+  }
+  .site-shot-img {
+    --site-shot-w: max(100cqw, calc(var(--site-shot-floor) * var(--site-zoom)));
+    position: absolute;
+    max-width: none;
+    width: var(--site-shot-w);
+    height: auto;
+    left: clamp(calc(100cqw - var(--site-shot-w)), calc(50cqw - var(--site-fx) * var(--site-shot-w)), 0%);
+    top: clamp(calc(100% - var(--site-shot-w) * var(--site-ratio)), calc(50% - var(--site-fy) * var(--site-shot-w) * var(--site-ratio)), 0%);
+  }
+
+  /* Below 768 a crop keeps its small-screen focus. */
+  @media (max-width: 767px) {
+    .site-shot-img {
+      left: clamp(calc(100cqw - var(--site-shot-w)), calc(50cqw - var(--site-fx-sm) * var(--site-shot-w)), 0%);
+      top: clamp(calc(100% - var(--site-shot-w) * var(--site-ratio)), calc(50% - var(--site-fy-sm) * var(--site-shot-w) * var(--site-ratio)), 0%);
+    }
+  }
+
+  /* A browser window's bar on indigo: the band's colour, drawn by its hairlines (no grey fill). */
+  [data-theme="dark"] .site-window-bar {
+    background-color: transparent;
+  }
+
+  /* The hero's screen rises from the bottom of the band: 4:3 on phones, 16:9 on tablets, 2:1 from 1024. */
+  .site-shot-hero {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 768px) {
+    .site-shot-hero {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-shot-hero {
+      aspect-ratio: 2 / 1;
+    }
+  }
+  /* A feature's tile: square on phones, 4:3 on tablets, 16:10 from 1024. */
+  .site-shot-tile {
+    aspect-ratio: 1;
+  }
+  @media (min-width: 768px) {
+    .site-shot-tile {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-shot-tile {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  /* A phone rising from the bottom of its tile: 320 wide (the screen at four fifths of its size). */
+  .site-phone-rise {
+    width: min(100%, calc(var(--rssb-space-40) * 8));
+  }
+  /* A chooser card's screen: a calm 16:9 crop. */
+  .site-shot-card {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* The sticky feature list beside the screens (PATTERNS §2, Framer CMS): 260 wide from 1024. */
+  @media (min-width: 1024px) {
+    .site-showcase-nav {
+      width: calc(var(--rssb-space-48) * 5 + var(--rssb-space-16) + var(--rssb-space-4)); /* 260 */
+      flex-shrink: 0;
+    }
+    .site-showcase-list {
+      position: sticky;
+      top: calc(var(--site-nav-height) + var(--rssb-space-32));
+    }
+  }
+  /* The current feature: a brand bar at the start of its row. */
+  .site-showcase-link[aria-current="true"] {
+    box-shadow: inset var(--rssb-space-2) 0 0 var(--rssb-border-primary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(.site-showcase) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Milestones reuse the lifeline's line and nodes; their column count follows the item count. */
+  .site-milestones {
+    grid-template-columns: repeat(var(--site-columns), minmax(0, 1fr));
   }
 
   /* ---------- Entrance motion ---------- */

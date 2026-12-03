@@ -6,7 +6,6 @@ import type {
   Leader,
   LifeMoment,
   NewsItem,
-  Portal,
   Publication,
   SchemeGroupInfo,
   Service,
@@ -27,108 +26,7 @@ export const schemeGroups: SchemeGroupInfo[] = [
 
 // The six schemes and their pages live in ./schemes.ts (T3).
 
-// digital/*.md › Summary and Facts. Screens: docs/ASSETS.md › Slots (design-system example screens).
-export const portals: Portal[] = [
-  {
-    id: "imisanzu",
-    slug: "imisanzu",
-    name: "Imisanzu",
-    promise: { en: "Contribution transparency, secure future" },
-    audience: { en: "Members, pensioners and survivors" },
-    summary: {
-      en: "See every contribution, employer by employer and year by year. Apply for a pension, download certificates, and get an alert when an employer misses a payment.",
-    },
-    url: "https://imisanzu.rssb.rw",
-    screens: [
-      {
-        frame: "browser",
-        address: "imisanzu.rssb.rw",
-        image: {
-          src: "/screens/imisanzu-life-certificate.webp",
-          width: 1920,
-          height: 1200,
-          alt: { en: "Imisanzu on a computer: the page for sending your yearly life certificate" },
-        },
-      },
-    ],
-    figureIds: [],
-    check: false,
-  },
-  {
-    id: "ishema",
-    slug: "ishema",
-    name: "Ishema",
-    promise: { en: "Zero paper, zero trip" },
-    audience: { en: "Employers" },
-    summary: {
-      en: "Upload your payroll once. Ishema works out what is due for each scheme and PAYE, issues one invoice, and lets you pay by bank or mobile money.",
-    },
-    url: "https://ishema.rssb.rw",
-    screens: [
-      {
-        frame: "browser",
-        address: "ishema.rssb.rw",
-        image: {
-          src: "/screens/ishema-dashboard.webp",
-          width: 1920,
-          height: 1200,
-          alt: { en: "Ishema’s employer dashboard: employees declared, contributions paid by month and recent declarations" },
-        },
-      },
-    ],
-    figureIds: ["F-18"],
-    check: false,
-  },
-  {
-    id: "kwivuza",
-    slug: "kwivuza",
-    name: "Kwivuza",
-    promise: { en: "Intelligent Health Benefits System" },
-    audience: { en: "Health facilities" },
-    summary: {
-      en: "Check eligibility, record care, prescribe and invoice RSSB on one platform, with no paper. Every facility treating Mutuelle or RAMA patients uses it.",
-    },
-    url: "https://kwivuza.rssb.rw",
-    screens: [
-      {
-        frame: "browser",
-        address: "kwivuza.rssb.rw",
-        image: {
-          src: "/screens/kwivuza-voucher.webp",
-          width: 1320,
-          height: 690,
-          alt: { en: "Kwivuza creating a patient voucher: the patient is shown as eligible and the visit type is chosen" },
-        },
-      },
-    ],
-    figureIds: ["F-19"],
-    check: false,
-  },
-  {
-    id: "ejoheza",
-    slug: "ejoheza",
-    name: "EjoHeza",
-    promise: { en: "Save any amount, any time" },
-    audience: { en: "Savers, at home and abroad" },
-    summary: {
-      en: "Open an account with a phone number, save any amount, check your balance and claim benefits. Anyone can do the same by USSD with *506#.",
-    },
-    url: "https://ejoheza.rssb.rw",
-    screens: [
-      {
-        frame: "phone",
-        image: {
-          src: "/screens/ejoheza-saving-phone.webp",
-          width: 780,
-          height: 1688,
-          alt: { en: "EjoHeza on a phone: saving an amount by mobile money" },
-        },
-      },
-    ],
-    figureIds: ["F-16"],
-    check: false,
-  },
-];
+// The four portals and their pages live in ./portals.ts (T4).
 
 // services/*.md › Tasks. Photos: docs/ASSETS.md › Audience tab.
 export const audiences: Audience[] = [

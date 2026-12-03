@@ -12,10 +12,11 @@ export type SiteLinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 
 /**
  * Every link on the site. Built pages get a next/link; a page that does not exist yet keeps its
  * link (so the site map is complete) but is aria-disabled, focusable and goes nowhere
- * (docs/UNBUILT.md). External addresses are plain anchors.
+ * (docs/UNBUILT.md). External addresses and same-page anchors ("#features") are plain anchors.
  */
 export const SiteLink = React.forwardRef<HTMLAnchorElement, SiteLinkProps>(function SiteLink({ lang, path, children, ...props }, ref) {
-  if (isExternal(path)) {
+  // External addresses, and anchors on the same page ("#features"), are plain links.
+  if (isExternal(path) || path.startsWith("#")) {
     return (
       <a ref={ref} href={path} {...props}>
         {children}

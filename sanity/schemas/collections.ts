@@ -49,14 +49,18 @@ export const portal = defineType({
   title: "Portal",
   type: "document",
   fields: [
-    defineField({ name: "id", type: "string", options: { list: ["imisanzu", "ishema", "kwivuza", "ejoheza", "phone-and-ussd"] } }),
+    defineField({ name: "id", type: "string", options: { list: ["imisanzu", "ishema", "kwivuza", "ejoheza"] } }),
     slug,
     defineField({ name: "name", type: "string" }),
     defineField({ name: "promise", type: "localeString" }),
     defineField({ name: "audience", type: "localeString" }),
     defineField({ name: "url", type: "url" }),
+    defineField({ name: "tasks", type: "array", of: [defineArrayMember({ type: "localeString" })] }),
     figureIds,
     check,
+    // The portal page (PortalPage in content/types.ts), the portals overview and the phone and USSD
+    // page are read from the seed (content/seed/portals.ts) until the Sanity project exists; their
+    // schemas are added with the Studio migration.
   ],
 });
 

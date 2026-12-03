@@ -16,7 +16,10 @@ import type {
   Leader,
   LifeMoment,
   NewsItem,
+  PhoneAndUssdPage,
   Portal,
+  PortalPageUi,
+  PortalsOverview,
   Publication,
   Resolved,
   Scheme,
@@ -97,6 +100,22 @@ export async function getSchemePageUi(lang: Lang): Promise<Resolved<SchemePageUi
 
 export async function getPortals(lang: Lang): Promise<Resolved<Portal>[]> {
   return resolve(await load<Portal[]>(`*[_type == "portal"]`, seed.portals), lang);
+}
+
+export async function getPortal(lang: Lang, slug: string): Promise<Resolved<Portal> | undefined> {
+  return (await getPortals(lang)).find((p) => p.slug === slug);
+}
+
+export async function getPortalsOverview(lang: Lang): Promise<Resolved<PortalsOverview>> {
+  return resolve(await load(`*[_type == "portalsOverview"][0]`, seed.portalsOverview), lang);
+}
+
+export async function getPhoneAndUssd(lang: Lang): Promise<Resolved<PhoneAndUssdPage>> {
+  return resolve(await load(`*[_type == "phoneAndUssd"][0]`, seed.phoneAndUssd), lang);
+}
+
+export async function getPortalPageUi(lang: Lang): Promise<Resolved<PortalPageUi>> {
+  return resolve(await load(`*[_type == "portalPageUi"][0]`, seed.portalPageUi), lang);
 }
 
 export async function getAudiences(lang: Lang): Promise<Resolved<Audience>[]> {
