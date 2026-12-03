@@ -21,6 +21,8 @@ import type {
   Resolved,
   Scheme,
   SchemeGroupInfo,
+  SchemePageUi,
+  SchemesOverview,
   Service,
   SiteSettings,
   Story,
@@ -79,6 +81,18 @@ export async function getFigure(lang: Lang, id: string): Promise<Resolved<Figure
 
 export async function getSchemes(lang: Lang): Promise<Resolved<Scheme>[]> {
   return resolve(await load<Scheme[]>(`*[_type == "scheme"]`, seed.schemes), lang);
+}
+
+export async function getScheme(lang: Lang, slug: string): Promise<Resolved<Scheme> | undefined> {
+  return (await getSchemes(lang)).find((s) => s.slug === slug);
+}
+
+export async function getSchemesOverview(lang: Lang): Promise<Resolved<SchemesOverview>> {
+  return resolve(await load(`*[_type == "schemesOverview"][0]`, seed.schemesOverview), lang);
+}
+
+export async function getSchemePageUi(lang: Lang): Promise<Resolved<SchemePageUi>> {
+  return resolve(await load(`*[_type == "schemePageUi"][0]`, seed.schemePageUi), lang);
 }
 
 export async function getPortals(lang: Lang): Promise<Resolved<Portal>[]> {

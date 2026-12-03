@@ -62,3 +62,25 @@ Translated from RSSB's own Kinyarwanda (rssb.rw/rw, `content/raw/rssb-rw/rw.md`)
 - CEO: the quote is the CEO's own Kinyarwanda line "Ni mwe tubereyeho" (shown in both languages, `lang="rw"`); his title "Umuyobozi Mukuru" (rssb.rw/rw homepage).
 
 Falling back to English (need a Kinyarwanda writer): every other homepage heading, lead, task description, scheme outcome, portal summary, life-moment name and scheme list, story, news item, investment and trust line, the help band, the menu "Latest" cards, the sign-in audiences, the legal line, and the figure labels other than F-01 and F-13.
+
+## Schemes overview and scheme pages (T3)
+
+RSSB's own Kinyarwanda from the scheme pages on rssb.rw/rw (`content/raw/rssb-rw/rw__schemes__*.md`, quoted in `topics/schemes/*.md › Kinyarwanda`). Each rw hero is RSSB's own headline for the same page, not a word-for-word translation of the English promise:
+
+| Where | Kinyarwanda | Source |
+|---|---|---|
+| Pension hero title | Teganyiriza ejo hazaza hawe, Uyu munsi | rw__schemes__pension-scheme.md (final full stop dropped, BRIEF §4; the capital "Uyu" is RSSB's, for a Kinyarwanda editor to confirm) |
+| Pension hero lead | Fata icyemezo cyo guteganyiriza ejo hazaza hawe … zo mu gihe cy’izabukuru. | idem |
+| Pension benefit rows | Pansiyo y’izabukuru · Pansiyo y’ubumuga cyangwa uburwayi · Pansiyo y’abasizwe n’uwiteganyirije | idem, benefit cards |
+| RAMA hero title and lead | Ubuzima bwacu, Ahazaza hacu · Ubuzima bwawe ni ingenzi. Twiyemeje … n’abawe. | rw__schemes__medical-scheme.md |
+| RAMA 85% row, body | RSSB yishyura 85% by’ikiguzi … yishyura 15% bisigaye. | idem |
+| Mutuelle hero title and lead | Ubuvuzi kuri bose · Buri wese akwiye kubona ubuvuzi … ku banyarwanda bose. | rw__schemes__cbhi-scheme.md |
+| Maternity hero title and lead | Turagushyigikira kuri Buri ntambwe · Dukora ibishoboka byose … uri gukura. | rw__schemes__maternity-leave-scheme.md |
+| Maternity 14-week row, body | Umukoresha akomeza guhemba … by’icyo kiruhuko. | idem |
+| Occupational hazards hero title | Kurinda ubuzima n’umutekano ku kazi | rw__schemes__oh-scheme.md |
+| EjoHeza hero title | Gutegura ejo heza hawe bitangirira aha | ejoheza.rssb.rw (ejoheza__home.md) |
+| Breadcrumb "Schemes" | Gahunda z’ubwiteganyirize | rw.md (as the footer column title) |
+
+Typos the library flags in nearby rw text ("ushoborea", "rysange", "cumin a bine") are not in any string used here.
+
+Falling back to English (need a Kinyarwanda writer): every scheme page's meta description, the hero leads of occupational hazards and EjoHeza, the notices, every section heading and lead, the figures' labels, who-it's-for cells, benefit rows other than those above, tables, steps, documents, FAQ questions and answers, the proof cards, the schemes overview (title, lead, cards, compare table, where-to-start strip), and the words around the sections (Home, Step, Latest change).

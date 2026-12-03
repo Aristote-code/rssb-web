@@ -185,6 +185,8 @@ export type Figure = {
   check: boolean;
   /** Why it needs checking, from the fact sheet (not shown on the site). */
   note?: string;
+  /** The open question or conflict behind `check` (OPEN-QUESTIONS.md, conflicts.md): "Q-35", "K-33". */
+  ref?: string;
 };
 
 /* ---------- Collections filled by later tasks (typed now, empty) ---------- */
@@ -210,10 +212,176 @@ export type Scheme = {
   summary: Localized;
   /** One line, 8–12 words: what you get. */
   outcome: Localized;
+  /** One line: who it covers (the schemes overview cards). */
+  covers: Localized;
+  /** The contribution in one line, with its stamp (the schemes overview cards). */
+  contribution: { text: Localized } & Stamp;
   pictogram: PictogramName;
   /** Figure ids shown on the scheme page. */
   figureIds: string[];
   check: boolean;
+  /** The scheme page (SITEMAP T2). */
+  page: SchemePage;
+};
+
+/* ---------- Page sections (T3): the data each reusable section in components/site/sections takes ---------- */
+
+/** The date and source of a fact: the signature stamp. `ref` keeps the open question (Q-xx, K-xx). */
+export type Stamp = {
+  asAt: string;
+  source: Localized;
+  sourceLong?: Localized;
+  check: boolean;
+  ref?: string;
+};
+
+/** Marks a piece of copy that rests on an open question. */
+export type Checked = { check?: boolean; ref?: string };
+
+/** A dated change, shown in a NoticeBar: "1 Jan 2027 · The pension contribution rises to 14%". */
+export type Notice = Checked & {
+  date: string;
+  /** Short kind: "Coming up", "New", "Proposed". */
+  kind: Localized;
+  text: Localized;
+  link?: LinkRef;
+};
+
+/** A cell of a FeatureGrid: a title and a few words. */
+export type FeatureItem = Checked & { id: string; title: Localized; body: Localized; link?: LinkRef };
+
+/** A ruled sub-point under a feature row. */
+export type FeaturePoint = Checked & { title: Localized; body: Localized };
+
+/** A diagram drawn from tokens beside a feature row. */
+export type Diagram =
+  | {
+      kind: "weeks";
+      /** "Week". */
+      unit: Localized;
+      total: number;
+      /** Consecutive runs of weeks, in order; `to` is the last week of the run. */
+      segments: { to: number; label: Localized; accent: boolean }[];
+      stamp: Stamp;
+    }
+  | {
+      kind: "split";
+      /** Shares of one whole, in order; `share` is a number out of 100. */
+      parts: { label: Localized; share: number; display: string; accent: boolean }[];
+      stamp: Stamp;
+    };
+
+/** One Harvey feature row: a rule, an H3, its paragraph, then a visual and ruled sub-points. */
+export type FeatureRow = Checked & {
+  id: string;
+  title: Localized;
+  /** 20–30 words. */
+  body: Localized;
+  points: FeaturePoint[];
+  image?: ImageRef;
+  diagram?: Diagram;
+};
+
+export type TableColumn = { id: string; label: Localized; align?: "start" | "end" };
+
+export type TableRowData = Checked & {
+  id: string;
+  /** One value per column id. */
+  cells: Record<string, Localized>;
+  /** A status word for the row ("In force", "Next"), shown as a Badge after the first cell. */
+  status?: { label: Localized; tone: "primary" | "neutral" };
+};
+
+/** A bar of a small token-built chart (a rate timeline, a coverage history). */
+export type Bar = { id: string; label: string; value: number; display: Localized; current?: boolean };
+
+export type RateTable = {
+  id: string;
+  /** Names the table for screen readers (the section heading names it on screen). */
+  caption: Localized;
+  columns: TableColumn[];
+  rows: TableRowData[];
+  stamp: Stamp;
+  /** One line under the table: who pays, what the base is. */
+  note?: Localized;
+  /** "numeric" (default): short values that fit any width. "text": sentences in the cells, so the
+   *  table keeps a readable minimum width and scrolls sideways inside its own region on phones. */
+  layout?: "numeric" | "text";
+  /** The rate over time, as bars above the table. */
+  timeline?: { label: Localized; bars: Bar[] };
+};
+
+export type Step = Checked & { id: string; title: Localized; body: Localized; link?: LinkRef };
+
+export type DocumentRef = Checked & {
+  id: string;
+  title: Localized;
+  /** "Law", "Presidential order", "Guide". */
+  kind: Localized;
+  issuer?: Localized;
+  /** As printed: "12 Dec 2024". */
+  date: string;
+  /** "In force", "Amended", "To confirm". */
+  status?: Localized;
+  path?: string;
+};
+
+export type FaqItem = Checked & { id: string; question: Localized; answer: Localized };
+
+/** A proof card that is not a member story: an RSSB video or a recognition. */
+export type ProofCard = {
+  topic: Localized;
+  title: Localized;
+  body?: Localized;
+  who?: Localized;
+  role?: Localized;
+  date: string;
+  source: Localized;
+  check: boolean;
+  ref?: string;
+  videoId?: string;
+  videoTitle?: string;
+  poster?: ImageRef;
+};
+
+export type SectionCopy = { heading: Localized; lead?: Localized };
+
+export type SchemePage = {
+  meta: { title: Localized; description: Localized };
+  hero: { title: Localized; lead: Localized; image: ImageRef; actions: LinkRef[] };
+  notice?: Notice;
+  numbers: SectionCopy & { figureIds: string[] };
+  audience: SectionCopy & { items: FeatureItem[] };
+  benefits: SectionCopy & { rows: FeatureRow[]; table?: RateTable & SectionCopy };
+  contributions: SectionCopy & { tables: RateTable[]; points?: FeatureItem[]; diagram?: Diagram };
+  howTo: SectionCopy & { steps: Step[] };
+  /** A Story id from the stories collection, or a card of its own. Left out when the library has none. */
+  proof?: SectionCopy & { storyId?: string; card?: ProofCard };
+  /** A trend drawn as bars (Mutuelle's coverage since 2003). */
+  trend?: SectionCopy & { bars: Bar[]; stamp: Stamp; note?: Localized };
+  documents: SectionCopy & { items: DocumentRef[]; link?: LinkRef };
+  faq: SectionCopy & { items: FaqItem[] };
+  related: SectionCopy;
+};
+
+/** The schemes overview (SITEMAP T16). */
+export type SchemesOverview = {
+  meta: { title: Localized; description: Localized };
+  hero: { title: Localized; lead: Localized };
+  latest: Notice;
+  cards: { coversLabel: Localized; getLabel: Localized; payLabel: Localized; linkLabel: Localized };
+  compare: SectionCopy & { table: RateTable };
+  guide: SectionCopy & { audiences: FeatureItem[]; momentsLabel: Localized; moments: LinkRef[] };
+};
+
+/** Words the scheme pages print around the content. */
+export type SchemePageUi = {
+  breadcrumbHome: Localized;
+  breadcrumbSchemes: Localized;
+  /** Read before each step's number: "Step". */
+  stepLabel: Localized;
+  /** Names a NoticeBar for screen readers: "Latest change". */
+  noticeLabel: Localized;
 };
 
 export type SchemeGroupInfo = { id: SchemeGroup; name: Localized };

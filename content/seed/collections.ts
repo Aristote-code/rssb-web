@@ -8,7 +8,6 @@ import type {
   NewsItem,
   Portal,
   Publication,
-  Scheme,
   SchemeGroupInfo,
   Service,
   Story,
@@ -26,79 +25,7 @@ export const schemeGroups: SchemeGroupInfo[] = [
   { id: "family-and-work", name: { en: "Family and work" } },
 ];
 
-// schemes/*.md › Summary. `outcome` is one line of what you get.
-export const schemes: Scheme[] = [
-  {
-    id: "pension",
-    slug: "pension",
-    name: { en: "Pension", rw: "Pansiyo" },
-    group: "retirement-and-savings",
-    summary: {
-      en: "If you work for a salary in Rwanda, you and your employer save part of your pay with RSSB every month. After 15 years of contributions, it becomes a monthly pension for life from 60.",
-    },
-    outcome: { en: "A monthly pension for life from 60, and cover for your family" },
-    pictogram: "pension",
-    figureIds: ["F-14", "F-21"],
-    check: false,
-  },
-  {
-    id: "ejoheza",
-    slug: "ejoheza",
-    name: { en: "EjoHeza", rw: "EjoHeza" },
-    group: "retirement-and-savings",
-    summary: { en: "A voluntary savings plan for everyone, especially people without a salaried job. Save any amount, whenever you like, by phone." },
-    outcome: { en: "Save any amount, any time, for a pension from 55" },
-    pictogram: "ejoheza",
-    figureIds: ["F-16", "F-17"],
-    check: false,
-  },
-  {
-    id: "medical",
-    slug: "medical",
-    name: { en: "Medical scheme (RAMA)", rw: "RAMA" },
-    group: "health",
-    summary: { en: "Health insurance for employees and their families. You and your employer each pay 7.5% of your basic salary." },
-    outcome: { en: "RSSB pays 85% of your care and medicines; you pay 15%" },
-    pictogram: "medical",
-    figureIds: ["F-20"],
-    check: false,
-  },
-  {
-    id: "mutuelle",
-    slug: "mutuelle",
-    name: { en: "Mutuelle de Santé", rw: "Ubwisungane mu kwivuza (Mituweli)" },
-    group: "health",
-    summary: {
-      en: "Rwanda's solidarity health insurance. Every household pays a yearly contribution per person, set by its income category; the poorest pay nothing.",
-    },
-    outcome: { en: "Care from Rwf 200 a visit at public health centres" },
-    pictogram: "mutuelle",
-    figureIds: ["F-10", "F-12"],
-    check: false,
-  },
-  {
-    id: "maternity-leave",
-    slug: "maternity-leave",
-    name: { en: "Maternity leave", rw: "Ikiruhuko cyo kubyara" },
-    group: "family-and-work",
-    summary: { en: "New mothers get 14 weeks of leave on full salary. RSSB reimburses the employer for the last 8 weeks." },
-    outcome: { en: "14 weeks of leave on full salary when you have a baby" },
-    pictogram: "maternity-leave",
-    figureIds: ["F-15"],
-    check: false,
-  },
-  {
-    id: "occupational-hazards",
-    slug: "occupational-hazards",
-    name: { en: "Occupational hazards", rw: "Ibyago bikomoka ku kazi" },
-    group: "family-and-work",
-    summary: { en: "If you are hurt at work, or your job makes you ill, RSSB pays for your treatment and replaces your income." },
-    outcome: { en: "Treatment and income if you are hurt at work" },
-    pictogram: "occupational-hazards",
-    figureIds: ["F-14"],
-    check: false,
-  },
-];
+// The six schemes and their pages live in ./schemes.ts (T3).
 
 // digital/*.md › Summary and Facts. Screens: docs/ASSETS.md › Slots (design-system example screens).
 export const portals: Portal[] = [

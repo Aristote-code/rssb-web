@@ -5,6 +5,7 @@ import { Reveal } from "@/components/site/reveal";
 import { Section } from "@/components/site/section";
 import { SectionHeader } from "@/components/site/section-header";
 import { SiteLink } from "@/components/site/site-link";
+import { StoryFeature } from "@/components/site/sections/story-feature";
 import { SourceStamp } from "@/components/site/source-stamp";
 import { Badge } from "@/components/ui/badge";
 import { Grid } from "@/components/ui/grid";
@@ -49,34 +50,24 @@ export function Stories({ lang, home, stories, figures }: StoriesProps) {
           }
         />
         {featured ? (
-          <article aria-labelledby={`story-${featured.id}`} className="flex flex-col overflow-hidden rounded-xl border border-default bg-surface lg:flex-row">
-            <div className="flex flex-col gap-40 p-24 md:p-40 lg:w-1/2">
-              <div className="flex flex-col gap-24">
-                <div className="flex">
-                  <Badge variant="neutral" size="md">
-                    {featured.topic}
-                  </Badge>
-                </div>
-                <h3 id={`story-${featured.id}`} className="site-measure font-serif text-site-h2 text-primary">
-                  {featured.summary}
-                </h3>
-                {featured.body ? <p className="site-measure text-site-lead text-secondary">{featured.body}</p> : null}
-              </div>
-              <div className="mt-auto">
-                <Who lang={lang} story={featured} />
-              </div>
-            </div>
-            {featured.videoId && featured.poster ? (
-              <VideoPoster
-                videoId={featured.videoId}
-                title={featured.videoTitle ?? featured.title}
-                poster={featured.poster}
-                playLabel={copy.playLabel}
-                sizes="(min-width: 1024px) 600px, 100vw"
-                className="aspect-video lg:aspect-square lg:w-1/2"
-              />
-            ) : null}
-          </article>
+          <StoryFeature
+            lang={lang}
+            playLabel={copy.playLabel}
+            story={{
+              id: featured.id,
+              topic: featured.topic,
+              title: featured.summary,
+              body: featured.body,
+              who: featured.who,
+              role: featured.role,
+              date: featured.date,
+              source: featured.source,
+              check: featured.check,
+              videoId: featured.videoId,
+              videoTitle: featured.videoTitle ?? featured.title,
+              poster: featured.poster,
+            }}
+          />
         ) : null}
         <Reveal>
           <Grid as="ul" columns={2} gap={24} aria-label={copy.heading}>

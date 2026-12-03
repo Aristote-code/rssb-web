@@ -1,8 +1,8 @@
 # Unbuilt routes
 
-Routes the nav, footer or homepage link to that do not exist yet. Their links render (so the site map is complete) but carry `aria-disabled="true"`, no `href`, and go nowhere (`components/site/site-link.tsx`; built paths are listed in `lib/routes.ts`). Remove a row and add the path to `builtPaths` when its page ships. Generated from the seed on 3 Dec 2026 (T2).
+Routes the nav, footer or homepage link to that do not exist yet. Their links render (so the site map is complete) but carry `aria-disabled="true"`, no `href`, and go nowhere (`components/site/site-link.tsx`; built paths are listed in `lib/routes.ts`). Remove a row and add the path to `builtPaths` when its page ships. Generated from the seed on 3 Dec 2026 (T2); updated in T3, when the schemes overview and the six scheme pages shipped and the scheme pages added five service links.
 
-80 paths. `/search?q=` is where the search forms submit (search results are out of scope for T2).
+78 paths. `/search?q=` is where the search forms submit (search results are out of scope for T2).
 
 | Path | Task |
 |---|---|
@@ -49,13 +49,6 @@ Routes the nav, footer or homepage link to that do not exist yet. Their links re
 | `/privacy` | T7 |
 | `/publications` | T7 |
 | `/publications/laws` | T7 |
-| `/schemes` | T3 |
-| `/schemes/ejoheza` | T3 |
-| `/schemes/maternity-leave` | T3 |
-| `/schemes/medical` | T3 |
-| `/schemes/mutuelle` | T3 |
-| `/schemes/occupational-hazards` | T3 |
-| `/schemes/pension` | T3 |
 | `/search` | T7 |
 | `/self-employed` | T5 |
 | `/services` | T5 |
@@ -64,7 +57,9 @@ Routes the nav, footer or homepage link to that do not exist yet. Their links re
 | `/services/employers/compliance-status` | T5 |
 | `/services/employers/contribution-rates` | T5 |
 | `/services/employers/create-rssb-numbers` | T5 |
+| `/services/employers/declare-a-work-accident` | T5 |
 | `/services/employers/declare-contributions` | T5 |
+| `/services/employers/join-medical-scheme` | T5 |
 | `/services/employers/pay-contributions` | T5 |
 | `/services/employers/register-your-business` | T5 |
 | `/services/health-facilities/add-practitioners` | T5 |
@@ -78,11 +73,14 @@ Routes the nav, footer or homepage link to that do not exist yet. Their links re
 | `/services/individuals/apply-old-age-pension` | T5 |
 | `/services/individuals/apply-survivors-pension` | T5 |
 | `/services/individuals/check-contributions` | T5 |
+| `/services/individuals/claim-ejoheza-benefits` | T5 |
 | `/services/individuals/declare-a-work-accident` | T5 |
 | `/services/individuals/get-rssb-number` | T5 |
 | `/services/individuals/join-and-pay-mutuelle` | T5 |
 | `/services/individuals/life-certificate` | T5 |
+| `/services/individuals/medicines-at-home` | T5 |
 | `/services/individuals/save-with-ejoheza` | T5 |
+| `/services/individuals/use-cover-at-a-facility` | T5 |
 | `/tenders` | T7 |
 | `/terms` | T7 |
 | `/videos` | T7 |

@@ -9,6 +9,7 @@ import { Grid } from "@/components/ui/grid";
 import { getFigures } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { isLang } from "@/lib/i18n";
+import { SectionsDemo } from "./sections";
 
 /*
  * The foundation check page (internal, not linked from the site). Its labels describe the system,
@@ -245,6 +246,8 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
           </Grid>
         </Container>
       </Section>
+
+      <SectionsDemo lang={lang} />
     </main>
   );
 }

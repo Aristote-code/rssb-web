@@ -13,6 +13,7 @@ import { SiteSearch } from "@/components/site/site-search";
 import type { NavMenu, PortalSignIn, Resolved } from "@/content/types";
 import type { UiDictionary } from "@/content/ui/en";
 import type { Lang } from "@/lib/i18n";
+import { hasDarkHero } from "@/lib/routes";
 
 export type SiteHeaderProps = {
   lang: Lang;
@@ -39,7 +40,7 @@ const INTENT_CLOSE = 150;
  */
 export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topBar }: SiteHeaderProps) {
   const pathname = usePathname();
-  const darkHero = pathname === `/${lang}` || pathname === `/${lang}/`;
+  const darkHero = hasDarkHero(pathname.slice(`/${lang}`.length) || "/");
 
   const [open, setOpen] = React.useState<Open>(null);
   const [scrolled, setScrolled] = React.useState(false);

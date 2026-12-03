@@ -17,8 +17,30 @@ export const scheme = defineType({
     defineField({ name: "name", type: "localeString", validation: (r) => r.required() }),
     defineField({ name: "group", type: "string", options: { list: ["retirement-and-savings", "health", "family-and-work"] } }),
     defineField({ name: "summary", type: "localeText" }),
+    defineField({ name: "outcome", type: "localeString" }),
+    defineField({ name: "covers", type: "localeString" }),
+    defineField({
+      name: "contribution",
+      type: "object",
+      fields: [
+        defineField({ name: "text", type: "localeString" }),
+        defineField({ name: "asAt", type: "string" }),
+        defineField({ name: "source", type: "localeString" }),
+        defineField({ name: "sourceLong", type: "localeString" }),
+        check,
+        defineField({ name: "ref", type: "string" }),
+      ],
+    }),
+    defineField({
+      name: "pictogram",
+      type: "string",
+      options: { list: ["pension", "medical", "mutuelle", "maternity-leave", "occupational-hazards", "ejoheza"] },
+    }),
     figureIds,
     check,
+    // The scheme page (SchemePage in content/types.ts: hero, notice, sections, tables, FAQ) is read
+    // from the seed (content/seed/schemes.ts) until the Sanity project exists; its schema is added
+    // with the Studio migration.
   ],
 });
 

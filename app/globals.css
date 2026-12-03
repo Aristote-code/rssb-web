@@ -309,6 +309,70 @@ h3,
     aspect-ratio: 284 / 320;
   }
 
+  /* ---------- Page sections (components/site/sections, T3) ---------- */
+
+  /* The reading column for answers and articles (PATTERNS §1.1: 648). */
+  .site-reading {
+    max-width: calc(var(--rssb-space-48) * 13 + var(--rssb-space-24)); /* 648 */
+  }
+  /* A page hero's large photo: 4:3 on phones, 16:9 from 768 (PATTERNS T2). */
+  .site-media-hero {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 768px) {
+    .site-media-hero {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  /* A feature row's photo (PATTERNS §1.5: 4:3). */
+  .site-media-row {
+    aspect-ratio: 4 / 3;
+  }
+  /* A page hero's space between the copy and its photo (PATTERNS T2: 60). */
+  .site-hero-gap {
+    row-gap: calc(var(--rssb-space-48) + var(--rssb-space-12));
+  }
+  /* Small token-built charts: bars rise from one baseline in a 160 frame. */
+  .site-bars {
+    height: calc(var(--rssb-space-40) * 4);
+  }
+  .site-bar {
+    min-height: var(--rssb-space-4);
+  }
+  /* A quiet bar or week: filled with the ramp's hairline colour, as the hero's beads are, so it reads
+     on light and dark without a grey fill on indigo. */
+  .site-quiet-fill {
+    background-color: var(--rssb-border-default);
+  }
+  /* On indigo the dark hairline is a neutral grey, so a quiet bar is drawn as an outline instead. */
+  [data-theme="dark"] .site-quiet-fill {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--rssb-border-strong);
+  }
+  /* A split section's heading stays in view beside long content, from 1024. */
+  @media (min-width: 1024px) {
+    .site-sticky-head {
+      position: sticky;
+      top: calc(var(--site-nav-height) + var(--rssb-space-32));
+      align-self: flex-start;
+    }
+  }
+  /* A card or a hovered row on a dark band keeps the indigo: no neutral surface on the gradient
+     (plan.md review log, T2). */
+  [data-theme="dark"] .site-card {
+    background-color: transparent;
+  }
+  [data-theme="dark"] .site-row:hover {
+    background-color: transparent;
+  }
+
+  /* A table of sentences keeps a readable width (864) and scrolls inside its region on phones. */
+  @media (max-width: 1023px) {
+    .site-table-text [data-part="region"] > table {
+      min-width: calc(var(--rssb-space-48) * 18);
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* Content is visible without scripts. On load, the script arms only the blocks still below the
      viewport; each fades and rises 8 once, its children 60 apart (six at most). */
