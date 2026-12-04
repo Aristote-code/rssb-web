@@ -2,7 +2,7 @@
 
 New to this project? Start with [`docs/handover/HANDOVER.md`](docs/handover/HANDOVER.md). The full prompt-and-answer record is in [`docs/handover/CONVERSATION.md`](docs/handover/CONVERSATION.md).
 
-Next.js (App Router, React 19, TypeScript) and Tailwind CSS 3.4 on the RSSB design system. Local only: nothing is pushed or deployed. Direction: `docs/BRIEF.md`.
+Next.js (App Router, React 19, TypeScript) and Tailwind CSS 3.4 on the RSSB design system. Code: github.com/Aristote-code/rssb-web (private). Live: https://rssb-web.vercel.app; every push to `main` deploys there. Direction: `docs/BRIEF.md`.
 
 ## Run
 
