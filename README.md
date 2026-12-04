@@ -1,5 +1,7 @@
 # rssb.rw (new public website)
 
+New to this project? Start with [`docs/handover/HANDOVER.md`](docs/handover/HANDOVER.md). The full prompt-and-answer record is in [`docs/handover/CONVERSATION.md`](docs/handover/CONVERSATION.md).
+
 Next.js (App Router, React 19, TypeScript) and Tailwind CSS 3.4 on the RSSB design system. Local only: nothing is pushed or deployed. Direction: `docs/BRIEF.md`.
 
 ## Run

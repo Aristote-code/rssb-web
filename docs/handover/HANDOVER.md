@@ -1,0 +1,103 @@
+# Handover: the new rssb.rw
+
+Read this first if you are picking this project up, whether you are a person or Claude. It says what the project is, where it stands on 4 Dec 2026, what was decided, and where everything lives. The full record of what the owner asked for and what Claude answered is in [CONVERSATION.md](CONVERSATION.md).
+
+## What this is
+
+A ground-up rebuild of the public website of the Rwanda Social Security Board (rssb.rw). The old site is a Webflow site that says little about what RSSB does, is broken on phones and has dead links. The owner, Aristote (RSSB digital team), wants one site that tells everything RSSB does, each thing on its own page and in context, presented the way Framer presents its features, customers and teams. RSSB is an institution, not a software product: borrow Framer's presentation, never its tone.
+
+## Where it stands
+
+| | |
+|---|---|
+| Live (public link, not indexed) | https://rssb-web.vercel.app |
+| Code | https://github.com/Aristote-code/rssb-web (private). Every push to `main` deploys to production on Vercel |
+| Built | 74 pages in English (`/en`) and the same in Kinyarwanda (`/rw`, English where no Kinyarwanda text exists) |
+| Not built | 34 linked pages, listed in [`../UNBUILT.md`](../UNBUILT.md) |
+| Waiting on | The owner's review of the first build. Nothing after the first build has been reviewed by a person |
+
+It is a first build. Three things lower its quality most: product screens are design-system examples with made-up data (Kwivuza has no real screen); few real people (two pensioner videos, stand-in photos without consent from the people shown); and a slow first paint on phones because of the headline font.
+
+## How the work was done
+
+1. **Content first** (2 Dec). Everything RSSB does was collected from RSSB's Notion, rssb.rw, the four portals, official documents and laws, press and social media, then checked and corrected. Every fact keeps its source and date. Conflicts between sources and corrections were logged.
+2. **Sitemap.** The content was mapped onto 112 proposed pages built from 17 templates, modelled on Framer, Harvey, Legora, Mistral and Wabi.
+3. **Build** (3 Dec, overnight, the owner asleep and Claude making the decisions). An orchestrator wrote a brief and a plan, ran one builder at a time, reviewed screenshots of each wave and sent work back until it met the bar.
+4. **Push and deploy** (4 Dec).
+
+## Standing instructions from the owner
+
+- Act as a senior brand strategist and senior product, UI/UX and web designer. Make decisions; don't ask a string of questions. The bar is "best of the best".
+- Framer is the model for how things are presented. Also on the inspiration list: Harvey, Legora, Mistral, Wabi, Rox, and a 3D pictogram reference.
+- To take anything from another website, use the `extract-site` tool (github.com/stephenhungg/extract-site).
+- Apply the `unslop` rules to everything: no odd colours, no sloppy spacing.
+- Use Mobbin and awwwards.com for references.
+- Tell the story well. Use images (a wrong image is fine; it will be swapped) and place RSSB's videos where they help.
+- Go step by step. It is a long project; don't rush.
+- Never invent a fact, number, quote or name. Never machine-translate Kinyarwanda.
+
+## Decisions already made
+
+The full list with reasons is in [`../BRIEF.md`](../BRIEF.md) §3 and the review log at the end of `.claude/orchestration/2026-12-03-site-build/plan.md`. The main ones:
+
+- **Story:** "With you at every stage of life". A lifeline from first job to retirement ties the homepage and the six life-moment pages together.
+- **Signature:** every number shows its date and source in small type under it.
+- **Look:** dark indigo hero, menus and footer; light sections between; one accent colour; serif (Newsreader) headlines; DM Sans for everything else.
+- **Menu:** Schemes · Services · Portals · Impact · Resources · About. "Portals" means Imisanzu, Ishema, Kwivuza and EjoHeza.
+- **Stack:** Next.js (App Router), Tailwind CSS 3.4 on the RSSB design system, typed content files shaped for Sanity (the CMS is only partly wired: see [`../CMS.md`](../CMS.md)).
+- **Scope at launch:** 17 single-task service pages; portfolio companies as cards, not pages; trust and governance under About; diaspora, French, tenders and terms later.
+- **Pictograms:** nine frosted-glass and indigo objects rendered in Blender, always on an indigo tile.
+- **Left off on purpose:** targets shown as results, unsourced claims, stale job adverts, unconfirmed branch addresses, member stories without consent.
+
+## Where everything lives
+
+In this repository:
+
+| Path | What it is |
+|---|---|
+| `docs/BRIEF.md` | The design direction. Binding for anyone building |
+| `docs/REVIEW.md` | How to run and review the build; what is real and what is a stand-in |
+| `docs/UNBUILT.md`, `docs/CONTENT-TODO.md`, `docs/ASSETS-TODO.md` | What is not built, and what RSSB teams must supply |
+| `docs/AUDIT-T8.md`, `docs/CMS.md`, `docs/ASSETS.md`, `docs/VIDEOS.md` | The final audit, the CMS state, the asset map, the video list |
+| `.claude/orchestration/2026-12-03-site-build/plan.md` | The build plan and the review log of every wave |
+| `content/seed/**` | All site content, typed. Pages hold no copy |
+| `components/site/sections/**` | The kit of reusable page sections, shown at `/en/styleguide` |
+| `README.md` | Structure, content model, how to add a page, a figure or a language |
+
+Outside this repository:
+
+| Where | What it is |
+|---|---|
+| Notion, workspace `rssb-digital`, page "RSSB Website Redesign" | The owner's brief and inspiration list, the **RSSB content library** (one page per topic, open questions by team, conflicts, corrections) and the **Proposed sitemap** |
+| https://claude.ai/artifact/KXTEDxuCfWveeoWXwSiUfX | The owner's review page for the first build (private to the owner) |
+| https://claude.ai/artifact/TJPG13L5JPGVE4DQfySvCg | The interactive sitemap (private to the owner) |
+| The owner's Mac, `~/Documents/rssb-web-research/` | The master copy of the research: `content/` (topics, raw sources, conflicts, corrections), `sitemap/`, `reference/PATTERNS.md` (measured layout and motion from the reference sites), `pictograms/` (Blender script and files). **Not in this repository.** Ask the owner for it, or use the Notion content library |
+| The owner's Mac, `~/Documents/rb-design-system/` and github.com/Aristote-code/rssb-design-system | The RSSB design system this site is built on |
+
+## Run it
+
+```sh
+npm install
+npm run dev -- --port 3320
+```
+
+Open http://localhost:3320/en. Add `?review=1` to any address to see which facts RSSB still has to confirm (412 across 60 pages).
+
+## What comes next
+
+Nothing is decided beyond the owner's review. The likely next steps, in order of how much they lift the site:
+
+1. Real signed-in screenshots of the four portals.
+2. Consent for member stories, and RSSB's own photographs.
+3. Trim the headline font to fix the slow first paint on phones.
+4. Answers from RSSB teams to the open questions (`docs/CONTENT-TODO.md`; the full list by team is in Notion).
+5. The 34 unbuilt pages.
+6. Finish the Sanity CMS wiring and move content into it.
+7. Professional Kinyarwanda copy.
+
+## Things that will trip you up
+
+- The design system's dark theme is blue-grey and clashes with the indigo brand gradient. Dark bands use the `bg-gradient-guide` class, `on-brand` buttons and no neutral fills.
+- The design-system checker is not a dependency (hosted builds can't reach it). See "Design-system checker" in the README.
+- The Notion API integration called "Antigravity" cannot see the `rssb-digital` workspace; use a Notion connector signed in as the owner.
+- The link is public to anyone who has it, and the build still carries unverified facts, sample screens and stand-in photos. Be careful who it is sent to.
