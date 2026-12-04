@@ -1,0 +1,4 @@
+.claude
+docs
+*.md
+!README.md
