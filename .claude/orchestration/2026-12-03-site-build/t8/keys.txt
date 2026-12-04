@@ -1,0 +1,17 @@
+PASS skip link is first stop: A  Skip to main content
+PASS skip link moves focus to main: MAIN main 1 Jan 2027The pension contribu
+PASS Schemes menu opens with Enter
+PASS Tab moves into the open menu: A  PensionA monthly income from 6
+PASS Escape closes the menu
+PASS focus returns to the menu button: BUTTON  Schemes
+PASS search: opens with Enter (focus INPUT panel-search ), closes with Escape
+PASS signin: opens with Enter (focus BUTTON  Sign in), closes with Escape
+PASS audience tabs move with ArrowRight
+PASS video poster loads the player with Enter
+PASS FAQ accordion opens with Enter
+PASS services filter menu opens with Enter, closes with Escape
+PASS publications filter menu opens with Enter, closes with Escape
+PASS mobile sheet opens with Enter
+PASS focus stays inside the sheet over 60 Tabs
+PASS Escape closes the sheet
+PASS focus returns to the menu button: BUTTON site-menu-button Open the menu

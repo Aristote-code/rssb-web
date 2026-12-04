@@ -11,3 +11,6 @@ next-env.d.ts
 
 # Orchestration screenshots (local review material only)
 .claude/orchestration/**/shots/
+
+# Lighthouse reports from QA (large, local only)
+.claude/orchestration/**/lh/

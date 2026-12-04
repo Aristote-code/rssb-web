@@ -79,3 +79,13 @@ npm run lint:usage -- "$PWD/../../rssb-web/app/**/*.tsx" "$PWD/../../rssb-web/co
 ```
 
 The marketing layer's classes (`font-serif`, `text-site-*`, `ease-site`, `duration-site-*`) are reported as `unknown-class`: they are the brief's one allowed extension. `app/globals.css` is skipped by the linter because of its name; it passes when linted under another name.
+
+## Design-system checker (local tooling)
+
+The `rssb` checker (`npx rssb init`, `add`, `check`) is not a dependency of this repo, because it lives in the design-system repository and hosted builds can't reach it. To use it on a machine that has the design system beside this folder:
+
+```sh
+npm install --no-save ../rb-design-system/checker
+```
+
+The site builds and runs without it.
