@@ -10,6 +10,6 @@ The full record of what the owner asked for and what Claude answered is in `docs
 
 Rules that always apply here:
 
-- Never invent a fact, number, quote or name. Site content comes only from the RSSB content library; every figure carries its date and source.
+- Never invent a fact, number, quote or name. Site content comes only from the RSSB content library in `research/content/topics/` (see `research/README.md`); every figure carries its date and source.
 - Never machine-translate Kinyarwanda.
 - Every push to `main` deploys to the public site. Use a branch for anything the owner has not seen.

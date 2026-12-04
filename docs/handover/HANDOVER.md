@@ -63,6 +63,7 @@ In this repository:
 | `content/seed/**` | All site content, typed. Pages hold no copy |
 | `components/site/sections/**` | The kit of reusable page sections, shown at `/en/styleguide` |
 | `README.md` | Structure, content model, how to add a page, a figure or a language |
+| `research/` | The content library (**the source of every fact on the site**), the proposed sitemap, the pattern book and the pictogram scripts. Start with `research/README.md` |
 
 Outside this repository:
 
@@ -71,7 +72,7 @@ Outside this repository:
 | Notion, workspace `rssb-digital`, page "RSSB Website Redesign" | The owner's brief and inspiration list, the **RSSB content library** (one page per topic, open questions by team, conflicts, corrections) and the **Proposed sitemap** |
 | https://claude.ai/artifact/KXTEDxuCfWveeoWXwSiUfX | The owner's review page for the first build (private to the owner) |
 | https://claude.ai/artifact/TJPG13L5JPGVE4DQfySvCg | The interactive sitemap (private to the owner) |
-| The owner's Mac, `~/Documents/rssb-web-research/` | The master copy of the research: `content/` (topics, raw sources, conflicts, corrections), `sitemap/`, `reference/PATTERNS.md` (measured layout and motion from the reference sites), `pictograms/` (Blender script and files). **Not in this repository.** Ask the owner for it, or use the Notion content library |
+| The owner's Mac, `~/Documents/rssb-web-research/` | The working folder the research was done in. Its content, sitemap, pattern book and pictogram scripts are now in `research/` in this repository. Only the extracted reference sites (about 685 MB), the Blender scene files and the screenshots remain there alone |
 | The owner's Mac, `~/Documents/rb-design-system/` and github.com/Aristote-code/rssb-design-system | The RSSB design system this site is built on |
 
 ## Run it
@@ -90,7 +91,7 @@ Nothing is decided beyond the owner's review. The likely next steps, in order of
 1. Real signed-in screenshots of the four portals.
 2. Consent for member stories, and RSSB's own photographs.
 3. Trim the headline font to fix the slow first paint on phones.
-4. Answers from RSSB teams to the open questions (`docs/CONTENT-TODO.md`; the full list by team is in Notion).
+4. Answers from RSSB teams to the open questions (`docs/CONTENT-TODO.md`; the full list by team is in `research/content/OPEN-QUESTIONS.md` and in Notion).
 5. The 34 unbuilt pages.
 6. Finish the Sanity CMS wiring and move content into it.
 7. Professional Kinyarwanda copy.

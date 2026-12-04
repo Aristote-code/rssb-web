@@ -1,0 +1,9 @@
+- **Mobbin live search**: every call failed with an expired sign-in token ("refresh_token_already_used"). It needs `npx mobbin-mcp auth` run by the account owner. Refero and the live sites were used for the pattern library instead. The local Mobbin library holds phone app screens only, so it was not useful for website sections.
+- **Awwwards**: there is no Awwwards connector. The listings were read on awwwards.com and the sites opened directly.
+- **Smithsonian (si.edu)**: showed a bot verification page, so it was not inspected.
+- **Europace (europace.de)**: did not load in time; no screenshot.
+- **CPP Investments**: the screenshot worked (`_shots/cpp-home-*.jpg`); the measurement probe failed, so there are no measured values for it.
+- **Framer careers and pricing**: screenshot and measured (`_shots/`, `_measure/`, `_rhythm/framer-careers.txt`) but not run through extract-site, to keep the queue to 12 pages at about 12 minutes each.
+- **Framer stories hub and the Zapier story**: extract-site found one section for the whole page, so there are no useful per-section crops; use the tiles in `_crops/` instead. The same is true of Legora home and the Harvey story (one section each).
+- **extract-site layout trees** are captured at phone width (390). Desktop geometry in PATTERNS.md comes from the probe scripts in `_tools/`.
+- **Spring timing**: Framer drives hovers and entrances from JavaScript, so CSS reports `0s` for most hovers. Entrance timing is taken from the captured `linear()` spring curves (400ms and 1000ms); spring stiffness and damping are not measured.
