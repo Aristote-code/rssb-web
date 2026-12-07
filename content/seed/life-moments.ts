@@ -445,13 +445,13 @@ export const lifeMoments: LifeMoment[] = [
           {
             id: "rama",
             title: { en: "Choose to keep RAMA" },
-            body: { en: "You do it in the same application." },
+            body: { en: "You do it in the same application" },
             link: { label: { en: "Keep RAMA after retiring" }, path: "/services/individuals/keep-medical-cover-after-retiring" },
           },
           {
             id: "life",
             title: { en: "Each January, confirm you are alive" },
-            body: { en: "Through Irembo; Imisanzu checks it for you." },
+            body: { en: "Through Irembo; Imisanzu checks it for you" },
             link: { label: { en: "Send your life certificate" }, path: "/services/individuals/life-certificate" },
           },
         ],

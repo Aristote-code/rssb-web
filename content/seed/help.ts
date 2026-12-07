@@ -28,9 +28,9 @@ export const helpPage: HelpPage = {
     title: en("How can we help?"),
     lead: en("Search for a task or a question, find the answer by scheme, or call RSSB free on 4044."),
     searchLabel: en("Search the site"),
-    placeholder: en("Scheme, task or question"),
+    placeholder: en("Search"),
     submit: en("Search"),
-    popularLabel: en("People often look for"),
+    popularLabel: en("Popular"),
     popular,
   },
   asked: {
@@ -103,7 +103,7 @@ export const contactPage: ContactPage = {
 
 export const searchPage: SearchPage = {
   meta: { title: en("Search"), description: en("Search every page of rssb.rw: tasks, schemes, portals and more.") },
-  hero: { title: en("Search rssb.rw"), searchLabel: en("Search the site"), placeholder: en("Scheme, task or question"), submit: en("Search") },
+  hero: { title: en("Search rssb.rw"), searchLabel: en("Search the site"), placeholder: en("Search"), submit: en("Search") },
   groups: [
     { id: "tasks", name: en("Tasks") },
     { id: "schemes", name: en("Schemes") },
@@ -117,7 +117,7 @@ export const searchPage: SearchPage = {
     emptyBody: en("Try another word, such as the name of a scheme or what you want to do. Or call 4044 free."),
     startTitle: en("What are you looking for?"),
     startBody: en("Type a scheme, a task or a question."),
-    popularLabel: en("People often look for"),
+    popularLabel: en("Popular"),
   },
   popular,
   help: { label: en("Go to the help centre"), path: "/help" },
@@ -127,9 +127,9 @@ export const notFoundPage: NotFoundPage = {
   title: en("This page doesn’t exist"),
   lead: en("The address may be mistyped, or the page may have moved. Search for what you need, or start from one of these."),
   searchLabel: en("Search the site"),
-  placeholder: en("Scheme, task or question"),
+  placeholder: en("Search"),
   submit: en("Search"),
-  popularLabel: en("People often look for"),
+  popularLabel: en("Popular"),
   popular,
   home: { label: en("Go to the homepage"), path: "/" },
 };

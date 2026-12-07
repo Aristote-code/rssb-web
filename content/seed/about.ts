@@ -271,7 +271,7 @@ export const aboutPage: AboutPage = {
     },
   },
   mission: {
-    heading: en("What we are here for"),
+    heading: en("RSSB’s mission, vision and values"),
     missionLabel: en("Mission"),
     mission: {
       en: "To manage and promote comprehensive social security that safeguards the well-being of members while contributing to Rwanda’s sustainable socio-economic development.",
@@ -323,7 +323,7 @@ export const aboutPage: AboutPage = {
   leadership: {
     heading: en("Who leads RSSB"),
     lead: en("Regis Rugemanshuro has been Chief Executive Officer since 2020, with seven executives beside him."),
-    boardLine: en("A board of directors oversees RSSB."),
+    boardLine: en("A board of directors oversees RSSB"),
     link: { label: en("Leadership and board"), path: "/about/leadership" },
   },
   governance: {
@@ -392,18 +392,18 @@ export const governancePage: GovernancePage = {
   oversight: {
     heading: en("Who oversees RSSB"),
     items: [
-      { id: "board", title: en("The board of directors"), body: en("Oversees RSSB as Law n° 009/2021 provides."), link: { label: en("The board"), path: "/about/leadership" } },
+      { id: "board", title: en("The board of directors"), body: en("Oversees RSSB as Law n° 009/2021 provides"), link: { label: en("The board"), path: "/about/leadership" } },
       { id: "minecofin", title: en("The Ministry of Finance"), body: en("The Ministry of Finance and Economic Planning (MINECOFIN) supervises RSSB.") },
       {
         id: "auditor",
         title: en("The Auditor General"),
         body: en("Audits RSSB’s financial statements every year. It also audited how pensions were managed from July 2015 to March 2025; Parliament reviewed that audit in 2026."),
       },
-      { id: "bnr", title: en("The National Bank of Rwanda"), body: en("Supervises the pension sector.") },
+      { id: "bnr", title: en("The National Bank of Rwanda"), body: en("Supervises the pension sector") },
     ],
   },
   topics: {
-    heading: en("Your data, your complaints, our numbers"),
+    heading: en("Data, complaints, fraud and how we source figures"),
     items: [
       {
         id: "data",
@@ -575,7 +575,7 @@ export const careersPage: CareersPage = {
       {
         id: "values",
         title: en("Values you can hold us to"),
-        body: en("Integrity, collaboration, accountability, respect and excellence."),
+        body: en("Integrity, collaboration, accountability, respect and excellence"),
         link: { label: en("About RSSB"), path: "/about" },
       },
     ],
@@ -602,10 +602,10 @@ export const careersPage: CareersPage = {
   process: {
     heading: en("How hiring works"),
     steps: [
-      { id: "review", title: en("Application review"), body: en("Your application is reviewed against the role.") },
-      { id: "technical", title: en("Technical interview"), body: en("Where the role calls for one.") },
-      { id: "interview", title: en("Interviews"), body: en("In person.") },
-      { id: "offer", title: en("Offer"), body: en("For the successful candidate.") },
+      { id: "review", title: en("Application review"), body: en("Your application is reviewed against the role") },
+      { id: "technical", title: en("Technical interview"), body: en("Where the role calls for one") },
+      { id: "interview", title: en("Interviews"), body: en("In person") },
+      { id: "offer", title: en("Offer"), body: en("For the successful candidate") },
     ],
     stamp: stamp("2 Dec 2026", "rssb.rw, Careers"),
   },

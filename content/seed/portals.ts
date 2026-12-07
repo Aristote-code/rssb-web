@@ -1148,7 +1148,7 @@ export const portalsOverview: PortalsOverview = {
   },
   // digital/ussd.md › Codes and lines.
   offline: {
-    heading: { en: "No smartphone, no internet, no problem" },
+    heading: { en: "RSSB from any phone, by short code or free call" },
     lead: { en: "Save, pay for Mutuelle de Santé and reach RSSB from any phone, with a short code or a free call." },
     lines: [
       { id: "506", label: { en: "Save in EjoHeza" }, value: { en: "*506#" }, note: { en: "MTN and Airtel" } },
@@ -1183,7 +1183,7 @@ export const portalsOverview: PortalsOverview = {
         id: "maternity",
         date: "10 Jan 2025",
         title: { en: "Maternity claims move online" },
-        body: { en: "Employers claim maternity leave reimbursements in Ishema." },
+        body: { en: "Employers claim maternity leave reimbursements in Ishema" },
         source: { en: "The New Times" },
         icon: "people",
       },
@@ -1437,7 +1437,7 @@ export const phoneAndUssd: PhoneAndUssdPage = {
       {
         id: "networks",
         question: { en: "Which networks does *506# work on?" },
-        answer: { en: "MTN and Airtel." },
+        answer: { en: "MTN and Airtel" },
       },
     ],
   },

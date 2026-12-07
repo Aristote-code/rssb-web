@@ -299,7 +299,7 @@ export const services: Service[] = [
           question: { en: "Phone numbers on my account aren’t mine" },
           answer: { en: "Dial *125# to remove phone numbers registered in your name that aren’t yours." },
         },
-        { id: "birth-date", question: { en: "My date of birth is wrong" }, answer: { en: "Correct it with a claim in Imisanzu." } },
+        { id: "birth-date", question: { en: "My date of birth is wrong" }, answer: { en: "Correct it with a claim in Imisanzu" } },
         {
           id: "ussd",
           question: { en: "Can I check by USSD?" },
@@ -435,7 +435,7 @@ export const services: Service[] = [
             id: "online",
             label: { en: "Online" },
             steps: [
-              { id: "check", title: { en: "Check your contribution history in Imisanzu" }, body: { en: "Make sure every employer’s payments are there." }, source: "schemes/pension.md › How to apply" },
+              { id: "check", title: { en: "Check your contribution history in Imisanzu" }, body: { en: "Make sure every employer’s payments are there" }, source: "schemes/pension.md › How to apply" },
               {
                 id: "alive",
                 title: { en: "Get your certificate of being alive from Irembo" },
@@ -499,7 +499,7 @@ export const services: Service[] = [
           {
             id: "yearly",
             title: { en: "Once a year, confirm you are alive" },
-            body: { en: "Pensioners send a life certificate each January." },
+            body: { en: "Pensioners send a life certificate each January" },
             link: { label: { en: "Send your life certificate" }, path: "/services/individuals/life-certificate" },
             source: "schemes/pension.md › Documents",
           },
@@ -560,7 +560,7 @@ export const services: Service[] = [
       ],
       before: {
         heading: { en: "What you need" },
-        lead: { en: "Civil certificates come from Irembo." },
+        lead: { en: "Civil certificates come from Irembo" },
         items: [
           { id: "deceased", text: { en: "The ID or RSSB number of the person who died, and the death certificate" }, source: "schemes/pension.md › Documents" },
           { id: "family", text: { en: "Marriage, birth, guardianship or adoption documents" }, source: "schemes/pension.md › Documents" },
@@ -616,14 +616,14 @@ export const services: Service[] = [
       next: {
         heading: { en: "Who is paid, and for how long" },
         items: [
-          { id: "spouse", title: { en: "A husband or wife" }, body: { en: "For life, or until they remarry." }, source: "schemes/pension.md › What you get" },
+          { id: "spouse", title: { en: "A husband or wife" }, body: { en: "For life, or until they remarry" }, source: "schemes/pension.md › What you get" },
           {
             id: "children",
             title: { en: "Children" },
             body: { en: "Until adulthood, or from 18 to 25 while in school, or longer if disabled." },
             source: "schemes/pension.md › What you get",
           },
-          { id: "parents", title: { en: "Dependent parents" }, body: { en: "When there is no spouse or child." }, source: "schemes/pension.md › What you get" },
+          { id: "parents", title: { en: "Dependent parents" }, body: { en: "When there is no spouse or child" }, source: "schemes/pension.md › What you get" },
         ],
       },
       faq: [
@@ -711,7 +711,7 @@ export const services: Service[] = [
               {
                 id: "apply",
                 title: { en: "Ask Irembo for a certificate of being alive" },
-                body: { en: "On irembo.gov.rw or in IremboApp." },
+                body: { en: "On irembo.gov.rw or in IremboApp" },
                 source: "digital/ussd.md › Codes and lines",
               },
               {
@@ -871,19 +871,19 @@ export const services: Service[] = [
               {
                 id: "mtn",
                 title: { en: "On MTN, *876# works too" },
-                body: { en: "Including payment in instalments." },
+                body: { en: "Including payment in instalments" },
                 source: "digital/ussd.md › Codes and lines; schemes/cbhi-mutuelle.md › How to join and pay",
                 check: true,
                 ref: "Q-50",
               },
-              { id: "momo", title: { en: "Or pay by mobile money" }, body: { en: "MTN or Airtel." }, source: "schemes/cbhi-mutuelle.md › How to join and pay" },
+              { id: "momo", title: { en: "Or pay by mobile money" }, body: { en: "MTN or Airtel" }, source: "schemes/cbhi-mutuelle.md › How to join and pay" },
             ],
           },
           {
             id: "app",
             label: { en: "In IremboApp" },
             steps: [
-              { id: "open", title: { en: "Open IremboApp" }, body: { en: "Or irembo.gov.rw on the web." }, source: "digital/ussd.md › Codes and lines" },
+              { id: "open", title: { en: "Open IremboApp" }, body: { en: "Or irembo.gov.rw on the web" }, source: "digital/ussd.md › Codes and lines" },
               { id: "menu", title: { en: "Choose Make payments, then Mutuelle de santé" }, source: "schemes/cbhi-mutuelle.md › How to join and pay" },
               { id: "pay", title: { en: "Pay for each member of your household" }, source: "schemes/cbhi-mutuelle.md › How to join and pay" },
             ],
@@ -897,7 +897,7 @@ export const services: Service[] = [
                 title: { en: "Go to an Irembo agent, an Umurenge SACCO, a Mobicash agent or a bank" },
                 source: "schemes/cbhi-mutuelle.md › How to join and pay",
               },
-              { id: "bulk", title: { en: "Paying for several households?" }, body: { en: "Banks take one payment for several households." }, source: "schemes/cbhi-mutuelle.md › How to join and pay" },
+              { id: "bulk", title: { en: "Paying for several households?" }, body: { en: "Banks take one payment for several households" }, source: "schemes/cbhi-mutuelle.md › How to join and pay" },
             ],
           },
         ],
@@ -996,7 +996,7 @@ export const services: Service[] = [
             label: { en: "By phone" },
             steps: [
               { id: "dial", title: { en: "Dial *506#" }, body: { en: "On MTN or Airtel. No internet needed." }, source: "digital/ussd.md › Codes and lines" },
-              { id: "open", title: { en: "Open an account" }, body: { en: "For yourself, or for a child." }, source: "digital/ussd.md › Codes and lines" },
+              { id: "open", title: { en: "Open an account" }, body: { en: "For yourself, or for a child" }, source: "digital/ussd.md › Codes and lines" },
               { id: "save", title: { en: "Save any amount" }, body: { en: "Come back to the same code to check your savings." }, source: "digital/ussd.md › Codes and lines; schemes/ejoheza.md › How it works" },
             ],
           },
@@ -1004,11 +1004,11 @@ export const services: Service[] = [
             id: "online",
             label: { en: "Online" },
             steps: [
-              { id: "open", title: { en: "Go to ejoheza.rssb.rw" }, body: { en: "In Kinyarwanda, English or French." }, source: "digital/ejoheza.md › Summary; Facts" },
+              { id: "open", title: { en: "Go to ejoheza.rssb.rw" }, body: { en: "In Kinyarwanda, English or French" }, source: "digital/ejoheza.md › Summary; Facts" },
               {
                 id: "register",
                 title: { en: "Register with your phone number" },
-                body: { en: "From abroad, choose your country’s flag first." },
+                body: { en: "From abroad, choose your country’s flag first" },
                 source: "digital/ejoheza.md › Facts",
               },
               {
@@ -1152,7 +1152,7 @@ export const services: Service[] = [
         {
           id: "language",
           question: { en: "Which languages does Ishema use?" },
-          answer: { en: "Kinyarwanda, English and French." },
+          answer: { en: "Kinyarwanda, English and French" },
         },
       ],
       support: [line4044, lineEmail],
@@ -1269,7 +1269,7 @@ export const services: Service[] = [
                 body: { en: "Only the first time: Ishema stores the list for the months after." },
                 source: "digital/ishema.md › Features",
               },
-              { id: "calculate", title: { en: "Check what Ishema has worked out" }, body: { en: "It calculates each scheme’s contribution, with PAYE." }, source: "digital/ishema.md › Features" },
+              { id: "calculate", title: { en: "Check what Ishema has worked out" }, body: { en: "It calculates each scheme’s contribution, with PAYE" }, source: "digital/ishema.md › Features" },
               { id: "file", title: { en: "File the declaration" }, body: { en: "One click files every scheme, and Ishema issues one invoice." }, source: "digital/ishema.md › Features" },
               {
                 id: "pay",
@@ -1347,8 +1347,8 @@ export const services: Service[] = [
                 link: { label: { en: "Declare contributions" }, path: "/services/employers/declare-contributions" },
                 source: "services/employers.md › Tasks",
               },
-              { id: "choose", title: { en: "Choose how to pay" }, body: { en: "A bank, internet banking or mobile money." }, source: "services/employers.md › Tasks; Payment channels" },
-              { id: "confirm", title: { en: "Pay, and see the confirmation" }, body: { en: "Ishema confirms the payment in real time." }, source: "digital/ishema.md › Features" },
+              { id: "choose", title: { en: "Choose how to pay" }, body: { en: "A bank, internet banking or mobile money" }, source: "services/employers.md › Tasks; Payment channels" },
+              { id: "confirm", title: { en: "Pay, and see the confirmation" }, body: { en: "Ishema confirms the payment in real time" }, source: "digital/ishema.md › Features" },
             ],
             visual: {
               kind: "screen",
@@ -1790,16 +1790,16 @@ export const services: Service[] = [
       },
       steps: {
         heading: { en: "The application" },
-        lead: { en: "Six parts, the same for both schemes." },
+        lead: { en: "Six parts, the same for both schemes" },
         channels: [
           {
             id: "online",
             label: { en: "Online" },
             steps: [
-              { id: "facility", title: { en: "Facility information" }, body: { en: "Name, location, ownership and contacts." }, source: "services/health-facilities.md › Partner application steps" },
-              { id: "services", title: { en: "Services" }, body: { en: "Specialities, departments and level of care." }, source: "services/health-facilities.md › Partner application steps" },
+              { id: "facility", title: { en: "Facility information" }, body: { en: "Name, location, ownership and contacts" }, source: "services/health-facilities.md › Partner application steps" },
+              { id: "services", title: { en: "Services" }, body: { en: "Specialities, departments and level of care" }, source: "services/health-facilities.md › Partner application steps" },
               { id: "licence", title: { en: "Operating licence" }, source: "services/health-facilities.md › Partner application steps" },
-              { id: "documents", title: { en: "Supporting documents" }, body: { en: "Accreditation, approvals and compliance." }, source: "services/health-facilities.md › Partner application steps" },
+              { id: "documents", title: { en: "Supporting documents" }, body: { en: "Accreditation, approvals and compliance" }, source: "services/health-facilities.md › Partner application steps" },
               { id: "representative", title: { en: "Your representative’s ID" }, source: "services/health-facilities.md › Partner application steps" },
               { id: "bank", title: { en: "Bank details" }, source: "services/health-facilities.md › Partner application steps" },
             ],
@@ -2007,7 +2007,7 @@ export const servicesOverview: ServicesOverview = {
     title: { en: "What do you need to do?" },
     lead: { en: "Every task for members, employers and health facilities. Most are online, and the rest are a phone call or a branch away." },
     searchLabel: { en: "Search for a task" },
-    searchPlaceholder: { en: "Pension, Mutuelle, declaration" },
+    searchPlaceholder: { en: "Search" },
     searchSubmit: { en: "Search" },
   },
   list: {
@@ -2019,7 +2019,7 @@ export const servicesOverview: ServicesOverview = {
     countOne: { en: "1 task" },
     countOther: { en: "{count} tasks" },
     clearLabel: { en: "Clear all" },
-    emptyLabel: { en: "No task matches both filters." },
+    emptyLabel: { en: "No task matches both filters" },
     comingLabel: { en: "Page coming" },
     hubLabel: { en: "Everything for" },
   },

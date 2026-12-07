@@ -16,7 +16,7 @@ export const en = {
   home: "Rwanda Social Security Board, home",
   search: "Search",
   searchSite: "Search rssb.rw",
-  searchPlaceholder: "Scheme, task or question",
+  searchPlaceholder: "Search",
   openSearch: "Search the site",
   closeSearch: "Close search",
   signIn: "Sign in",

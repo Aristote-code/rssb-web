@@ -16,9 +16,9 @@ export const homepage: Homepage = {
     // about.md › Summary.
     lead: { en: "Pensions, health insurance, maternity leave, work-injury cover and long-term savings for everyone in Rwanda." },
     searchLabel: { en: "What do you need to do today?" },
-    searchPlaceholder: { en: "For example, pension" },
+    searchPlaceholder: { en: "Search" },
     searchSubmit: { en: "Search" },
-    tasksLabel: { en: "Popular tasks" },
+    tasksLabel: { en: "Popular" },
     // services/individuals.md › What people come to the site for; services/employers.md › Tasks.
     tasks: [
       { title: { en: "Check my contributions", rw: "Reba imisanzu yawe" }, path: "/services/individuals/check-contributions", icon: "chart" },
@@ -36,7 +36,7 @@ export const homepage: Homepage = {
     signInLabel: { en: "Sign in to" },
   },
   schemes: {
-    heading: { en: "Six schemes, one board" },
+    heading: { en: "The six schemes RSSB runs" },
     // about.md › Summary.
     lead: { en: "Each scheme covers a different part of life, from a visit to the health centre to retirement." },
     link: { label: { en: "Compare the schemes" }, path: "/schemes" },
@@ -49,7 +49,7 @@ export const homepage: Homepage = {
     schemesLabel: { en: "What covers you" },
   },
   portals: {
-    heading: { en: "Do it online, without paper or a trip" },
+    heading: { en: "RSSB’s four online portals" },
     // about.md › Organisation (Digital Factory).
     lead: { en: "Four portals built by RSSB’s own Digital Factory: for members, employers, health facilities and savers." },
     aboutLabel: { en: "About" },
@@ -57,7 +57,7 @@ export const homepage: Homepage = {
     forLabel: { en: "For" },
   },
   stories: {
-    heading: { en: "Real people, real cover" },
+    heading: { en: "Members, pensioners and the companies RSSB invests in" },
     link: { label: { en: "All stories" }, path: "/impact/stories" },
     // stories.md: S-10 and S-11 are RSSB-published; S-13 is a company fact.
     featuredId: "S-11",
@@ -65,7 +65,7 @@ export const homepage: Homepage = {
     playLabel: { en: "Play video" },
   },
   investment: {
-    heading: { en: "Members’ money at work" },
+    heading: { en: "Where members’ contributions are invested" },
     // investment.md › Summary.
     lead: {
       en: "RSSB invests contributions so that pensions and benefits can be paid for decades to come. It is Rwanda’s largest institutional investor.",
@@ -85,7 +85,7 @@ export const homepage: Homepage = {
     link: { label: { en: "How RSSB invests" }, path: "/impact/investment" },
   },
   trust: {
-    heading: { en: "Member first, and open to scrutiny" },
+    heading: { en: "Who leads RSSB, and who checks its accounts" },
     auditFigureId: "F-23",
     // about.md › Governance and trust; fact-sheet F-23 (FY2024/25, RSSB's first unqualified opinion).
     auditHeading: { en: "A clean audit opinion" },

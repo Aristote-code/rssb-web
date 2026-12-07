@@ -122,7 +122,7 @@ export const news: NewsItem[] = [
       paragraphs: [
         {
           id: "year",
-          heading: en("A record year"),
+          heading: en("Contributions up 34% on the year before"),
           text: en("RSSB first presented the year’s results on 10 September 2025. Contributions reached Rwf 515 billion, 34% more than the Rwf 388 billion of the year before, driven by the new pension rate and more voluntary savers. Benefits paid came to Rwf 223 billion."),
         },
         {
@@ -464,7 +464,7 @@ export const news: NewsItem[] = [
   {
     id: "2025-09-vision-city",
     title: en("Work starts on Vision City’s second phase"),
-    summary: en("About 1,500 homes in Gacuriro."),
+    summary: en("About 1,500 homes in Gacuriro"),
     date: "Sep 2025",
     sortDate: "2025-09",
     source: "The New Times",
@@ -503,7 +503,7 @@ export const news: NewsItem[] = [
   {
     id: "2025-01-maternity-digital",
     title: en("Maternity leave claims go online"),
-    summary: en("Employers claim maternity leave benefits in Ishema."),
+    summary: en("Employers claim maternity leave benefits in Ishema"),
     date: "10 Jan 2025",
     sortDate: "2025-01-10",
     source: "The New Times",
@@ -553,7 +553,7 @@ export const news: NewsItem[] = [
   {
     id: "2024-01-basketball",
     title: en("EjoHeza 3x3 youth basketball"),
-    summary: en("A youth tournament with The Hoops Rwanda."),
+    summary: en("A youth tournament with The Hoops Rwanda"),
     date: "Jan 2024",
     sortDate: "2024-01",
     source: "rssb.rw",
@@ -562,7 +562,7 @@ export const news: NewsItem[] = [
   {
     id: "2023-09-rwf-2-trillion",
     title: en("Assets pass Rwf 2 trillion"),
-    summary: en("22% more than a year earlier."),
+    summary: en("22% more than a year earlier"),
     date: "14 Sep 2023",
     sortDate: "2023-09-14",
     source: "The New Times",
@@ -699,7 +699,7 @@ export const news: NewsItem[] = [
   {
     id: "2020-02-cbhi-subsidies",
     title: en("Order on Mutuelle subsidies"),
-    summary: en("How the government funds Mutuelle de Santé."),
+    summary: en("How the government funds Mutuelle de Santé"),
     date: "13 Feb 2020",
     sortDate: "2020-02-13",
     source: "Prime Minister’s Order 034/01",
@@ -730,7 +730,7 @@ export const newsPage: NewsPage = {
     countOne: en("1 update"),
     countOther: en("{count} updates"),
     clearAll: en("Clear filters"),
-    empty: en("No updates on this topic yet."),
+    empty: en("No updates on this topic yet"),
     more: en("Show older updates"),
     shownOf: en("Showing {shown} of {total}"),
     shownAll: en("Showing all {total}"),

@@ -136,7 +136,7 @@ export const audiences: Audience[] = [
       },
       changes: {
         heading: { en: "What’s changing for you" },
-        lead: { en: "Dated, from RSSB’s announcements." },
+        lead: { en: "Dated, from RSSB’s announcements" },
         items: [
           {
             id: "pension-14",
@@ -168,11 +168,11 @@ export const audiences: Audience[] = [
         kind: "story",
         storyId: "S-11",
         heading: { en: "A pension paid every month" },
-        lead: { en: "Told in RSSB’s own video." },
+        lead: { en: "Told in RSSB’s own video" },
       },
       duties: {
         heading: { en: "Your rights, and what’s asked of you" },
-        lead: { en: "In plain words, from the scheme rules." },
+        lead: { en: "In plain words, from the scheme rules" },
         columns: [
           {
             id: "rights",
@@ -330,7 +330,7 @@ export const audiences: Audience[] = [
       },
       schemes: {
         heading: { en: "The schemes you pay into" },
-        lead: { en: "Four schemes, declared together each month." },
+        lead: { en: "Four schemes, declared together each month" },
         schemeIds: ["pension", "medical", "maternity-leave", "occupational-hazards"],
       },
       portal: {
@@ -351,7 +351,7 @@ export const audiences: Audience[] = [
       },
       changes: {
         heading: { en: "What’s changing for employers" },
-        lead: { en: "Changes to plan your payroll around." },
+        lead: { en: "Changes to plan your payroll around" },
         items: [
           {
             id: "separate",
@@ -381,7 +381,7 @@ export const audiences: Audience[] = [
       },
       proof: {
         kind: "video",
-        heading: { en: "Filing that takes minutes" },
+        heading: { en: "One declaration instead of one per scheme" },
         lead: { en: "Ishema replaced a filing for each scheme with one declaration." },
         videos: [videos.introIshema],
         figureIds: ["ISH-02", "ISH-01"],
@@ -565,7 +565,7 @@ export const audiences: Audience[] = [
       },
       schemes: {
         heading: { en: "The schemes your patients use" },
-        lead: { en: "One partnership application covers either, or both." },
+        lead: { en: "One partnership application covers either, or both" },
         schemeIds: ["medical", "mutuelle"],
       },
       portal: {
@@ -617,7 +617,7 @@ export const audiences: Audience[] = [
       proof: {
         kind: "figures",
         heading: { en: "Paid in weeks, not months" },
-        lead: { en: "Since claims moved from paper to Kwivuza." },
+        lead: { en: "Since claims moved from paper to Kwivuza" },
         figureIds: ["F-19", "F-20"],
       },
       duties: {

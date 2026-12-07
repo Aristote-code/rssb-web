@@ -141,7 +141,7 @@ export const investmentHub: InvestmentHub = {
     actions: [{ label: en("See the portfolio"), path: "/impact/investment/portfolio" }],
   },
   numbers: {
-    heading: en("Members’ money at work"),
+    heading: en("Where members’ contributions are invested"),
     lead: en("What RSSB manages, what it earned in its last financial year, and how much of it stays in Rwanda."),
     figureIds: ["F-01", "F-02", "F-09"],
   },
@@ -254,7 +254,7 @@ export const portfolioPage: PortfolioPage = {
     countOne: en("1 company or project"),
     countOther: en("{count} companies and projects"),
     clearLabel: en("Clear all"),
-    emptyLabel: en("Nothing in this sector yet."),
+    emptyLabel: en("Nothing in this sector yet"),
     positionLabel: en("RSSB’s part"),
     sinceLabel: en("Since"),
   },
@@ -330,9 +330,9 @@ export const howWeInvest: HowWeInvestPage = {
     // investment.md › How RSSB invests: Process (rssb.rw).
     steps: [
       { id: "identify", title: en("Find the opportunity"), body: en("Identify opportunities, and check that they fit RSSB’s sustainability goals.") },
-      { id: "research", title: en("Research the risk"), body: en("Study the market and assess the risks.") },
-      { id: "diversify", title: en("Spread the money"), body: en("Diversify, and back new ideas.") },
-      { id: "invest", title: en("Invest"), body: en("Invest with confidence, under strong governance.") },
+      { id: "research", title: en("Research the risk"), body: en("Study the market and assess the risks") },
+      { id: "diversify", title: en("Spread the money"), body: en("Diversify, and back new ideas") },
+      { id: "invest", title: en("Invest"), body: en("Invest with confidence, under strong governance") },
     ],
     stamp: stamp("Dec 2026", "rssb.rw"),
   },
@@ -343,8 +343,8 @@ export const howWeInvest: HowWeInvestPage = {
     items: [
       { id: "long-term", title: en("A long-term focus"), body: en("More of the money in long-term fixed income.") },
       { id: "viability", title: en("A strict viability test"), body: en("Every new investment has to pass it before it goes ahead.") },
-      { id: "turn-round", title: en("Fixing what did badly"), body: en("Investments that under-performed were turned round.") },
-      { id: "exits", title: en("Selling at the right time"), body: en("Mature investments were sold at a profit.") },
+      { id: "turn-round", title: en("Fixing what did badly"), body: en("Investments that under-performed were turned round") },
+      { id: "exits", title: en("Selling at the right time"), body: en("Mature investments were sold at a profit") },
     ],
     stamp: stamp("Sep 2025", "RSSB CEO, in the press"),
   },
@@ -358,7 +358,7 @@ export const howWeInvest: HowWeInvestPage = {
     lead: en("The Investment Policy Statement for the pension scheme, adopted in 2020, sets a target share for each kind of investment."),
     table: policy2020,
     points: [
-      { id: "no-hedge", title: en("No hedge funds"), body: en("The policy rules them out.") },
+      { id: "no-hedge", title: en("No hedge funds"), body: en("The policy rules them out") },
       { id: "active", title: en("An active owner"), body: en("RSSB aims to be an active equity investor in the companies it holds.") },
     ],
   },
@@ -369,7 +369,7 @@ export const howWeInvest: HowWeInvestPage = {
     items: [
       { id: "board", title: en("Board of Directors"), body: en("RSSB’s board, under its acting chair Marcel Mukeshimana, oversees the organisation."), check: true, ref: "Q-04" },
       { id: "deputy-ceo", title: en("Deputy CEO, Investments"), body: en("Michelle Umurungi has led RSSB’s investments since June 2026.") },
-      { id: "risk", title: en("Chief Risk Officer"), body: en("Lise Mugisha leads risk management across RSSB.") },
+      { id: "risk", title: en("Chief Risk Officer"), body: en("Lise Mugisha leads risk management across RSSB") },
       { id: "supervision", title: en("Government supervision"), body: en("The Ministry of Finance supervises RSSB; the National Bank of Rwanda supervises the pension sector.") },
       { id: "audit", title: en("Independent audit"), body: en("The Office of the Auditor General audits the accounts. For 2024/25 RSSB received its first unqualified opinion.") },
       { id: "deals", title: en("How deals are approved"), body: en("Each deal is assessed for viability and risk before RSSB commits members’ money."), check: true, ref: "Q-27" },
@@ -530,7 +530,7 @@ export const storiesHub: StoriesHub = {
     countOne: en("1 story"),
     countOther: en("{count} stories"),
     clearLabel: en("Clear all"),
-    emptyLabel: en("No stories for this scheme yet."),
+    emptyLabel: en("No stories for this scheme yet"),
     readLabel: en("Read story"),
   },
   topics: [
