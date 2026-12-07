@@ -92,3 +92,6 @@ After each build task the orchestrator looks at the screenshots and either appro
 
 ## Status at hand-over (2026-12-03)
 74 routes per language built and committed locally on `main` (12 commits, no remote). Next, after the owner's review: real portal screenshots, consented stories and photos, font subsetting for mobile performance, the 34 unbuilt pages, Sanity migration (`docs/CMS.md`), Kinyarwanda copy.
+
+## Unslop full run (2026-12-07, branch `unslop`)
+- **Approved by the orchestrator, awaiting the owner** (commits 845d9f7, b4dc9a9, bb8b530; pushed to `origin/unslop`, preview https://rssb-web-git-unslop-aristote-codes-projects.vercel.app, not merged). Audit: docs/AUDIT-UNSLOP.md (21 findings + 10 found during the pass). One solid indigo (#1c1364, `bg-site-dark`), no gradients, no scroll reveal, mono only for stamps and codes, pills and decorative icons removed, lists as ruled rows, pictograms in four places only, 17 headings/placeholders rewritten. QA: 592 loads clean, keyboard 17/17, a11y 96–97 (the faint footer wordmark now fails contrast). Carry into the beautify phase: empty band in the homepage hero between the links and the notice; scheme rows misaligned across columns when a title wraps; footer wordmark; weakest pages /services, /news, /impact/key-figures.
