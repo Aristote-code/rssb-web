@@ -29,6 +29,8 @@ const siteType: Record<string, SiteTypeStyle> = {
   "site-h3": { size: "28px", lineHeight: "32px", weight: "400" },
   // Big numbers.
   "site-figure": { size: "56px", lineHeight: "56px", weight: "400", tabular: true },
+  // The big numbers on the homepage hero's number tiles: about a third of the tile's height.
+  "site-figure-xl": { size: "88px", lineHeight: "88px", mdSize: "144px", mdLineHeight: "144px", letterSpacing: "-0.02em", weight: "400", tabular: true },
   // Lead paragraph under a headline (DM Sans).
   "site-lead": { size: "18px", lineHeight: "28px", weight: "400" },
   // The footer's giant wordmark: scales with the viewport so "RSSB" (about 2.4em wide) always fits

@@ -1,0 +1,16 @@
+import { chromium } from '/Users/ariga/.claude/skills/extract-site/node_modules/playwright/index.mjs';
+const b = await chromium.launch(); const out = process.argv[2];
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('http://localhost:3320/en', { waitUntil: 'networkidle' });
+const navSolid0 = await p.$eval('.site-nav', e => e.dataset.solid);
+const topbar0 = await p.$eval('.site-topbar', e => getComputedStyle(e).backgroundColor);
+await p.click('button[aria-controls="menu-schemes"]'); await p.waitForTimeout(500);
+await p.screenshot({ path: out + '/menu-open-top-1440.png' });
+const topbarOpen = await p.$eval('.site-topbar', e => getComputedStyle(e).backgroundColor);
+await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+await p.mouse.wheel(0, 600); await p.waitForTimeout(800);
+const navSolid1 = await p.$eval('.site-nav', e => e.dataset.solid);
+const navBg1 = await p.$eval('.site-nav', e => getComputedStyle(e).backgroundColor);
+await p.screenshot({ path: out + '/scrolled-nav-1440.png', clip: { x: 0, y: 0, width: 1440, height: 200 } });
+console.log({ navSolid0, topbar0, topbarOpen, navSolid1, navBg1 });
+await b.close();

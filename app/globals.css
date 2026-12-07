@@ -23,6 +23,21 @@
      token names a page band in deep indigo; bg-page in the dark theme is neutral-900, a blue-grey. */
   --site-dark: var(--rssb-bg-guide-pill);
 
+  /* The homepage hero's fade (docs/HERO.md, the owner's Figma stops), the site's one gradient
+     surface: near-black indigo to white through the primary ramp, mixed in oklab so it lifts evenly.
+     RSSB-GAP: token · a primary-950 step for the fade's top · app/globals.css · primary-900 mixed
+     with neutral-950 · the ramp ends at primary-900 (#110b3c). */
+  --site-hero-fade: linear-gradient(
+    in oklab 180deg,
+    color-mix(in oklab, var(--rssb-primary-900) 55%, var(--rssb-neutral-950)) 0%,
+    var(--rssb-primary-900) 12.65%,
+    var(--rssb-primary-800) 29.96%,
+    var(--rssb-primary-700) 48.7%,
+    var(--rssb-primary-400) 68%,
+    var(--rssb-primary-75) 86%,
+    var(--rssb-white) 100%
+  );
+
   /* Layout: a 1200 container (25 x 48) plus a 24 gutter each side. */
   --site-container-content: calc(var(--rssb-space-48) * 25);
   --site-container-max: calc(var(--site-container-content) + var(--rssb-space-48));
@@ -50,6 +65,23 @@
   --site-ratio: 0.625;
   --site-zoom: 1;
   --site-columns: 6;
+}
+
+/* Phones: the hero is shorter and the words take more of it, so the dark part runs further down
+   (the words stay on indigo, AA) before the same lift to white behind the one row of tiles. */
+@media (max-width: 767px) {
+  :root {
+    --site-hero-fade: linear-gradient(
+      in oklab 180deg,
+      color-mix(in oklab, var(--rssb-primary-900) 55%, var(--rssb-neutral-950)) 0%,
+      var(--rssb-primary-900) 15%,
+      var(--rssb-primary-800) 36%,
+      var(--rssb-primary-700) 57%,
+      var(--rssb-primary-400) 75%,
+      var(--rssb-primary-75) 90%,
+      var(--rssb-white) 100%
+    );
+  }
 }
 
 @screen md {
@@ -236,18 +268,230 @@ h3,
   .site-hero-search {
     max-width: calc(var(--rssb-space-48) * 15);
   }
-  .site-hero-copy {
-    max-width: calc(var(--rssb-space-48) * 15);
-  }
   /* The 96 pictogram tile on scheme cards; icons fill it until their renders arrive (A2). */
   .site-tile-96 {
     width: calc(var(--rssb-space-48) * 2);
     height: calc(var(--rssb-space-48) * 2);
   }
 
-  .site-hero-art {
-    width: min(100%, calc(var(--rssb-space-48) * 10)); /* 480 */
-    aspect-ratio: 1;
+  /* ---------- Homepage hero (the owner's design, docs/HERO.md) ----------
+     The one place on the site with a gradient and continuous motion, by the owner's decision: the
+     fade from near-black indigo to white, and the two drifting rows of tiles. Everything else in the
+     hero follows the site's rules (no pills, glows, badges or decorative icons). */
+
+  .site-home-hero {
+    background-image: var(--site-hero-fade);
+    /* Words start 104 under the nav (96 to 110 in the Figma frame); the fade reaches white 176 under
+       the last row, so the proof strip starts on white. */
+    margin-top: calc(-1 * var(--site-header-height));
+    padding-top: calc(var(--site-header-height) + var(--rssb-space-64));
+    padding-bottom: var(--rssb-space-48);
+  }
+  @media (min-width: 768px) {
+    .site-home-hero {
+      padding-top: calc(var(--site-header-height) + var(--rssb-space-64) + var(--rssb-space-40)); /* 104 */
+      /* 24 + the credits line (20) + 132 = 176 of fade under the last row. */
+      padding-bottom: calc(var(--rssb-space-64) * 2 + var(--rssb-space-4));
+    }
+  }
+  /* On the homepage the top bar is clear with the nav, so bar, nav and fade join with no seam; it
+     turns solid with the nav (on scroll or with a menu open). */
+  body:has(.site-home-hero) .site-topbar {
+    transition: background-color var(--site-duration-menu) var(--site-ease);
+  }
+  body:has(.site-home-hero) .site-header:has(.site-nav[data-solid="false"]) .site-topbar {
+    background-color: transparent;
+  }
+
+  /* The photo credits sit on the white end of the fade, inside the dark-themed hero: the light
+     theme's muted text. RSSB-GAP: token · a light-theme text role inside a data-theme="dark" block ·
+     app/globals.css · --rssb-neutral-600 (the light text-secondary value; muted's 500 is 4.4:1 on the fade's last lilac) · a nested data-theme="light"
+     does not reset the tokens (tokens.css sets light on :root only). */
+  .site-hero-credits {
+    color: var(--rssb-neutral-600);
+  }
+
+  /* The words: headline two lines at most, a 540 lead, a 560 search. */
+  .site-home-lead {
+    max-width: calc(var(--rssb-space-48) * 11 + var(--rssb-space-12)); /* 540 */
+  }
+  .site-home-search {
+    max-width: calc(var(--rssb-space-48) * 11 + var(--rssb-space-32)); /* 560 */
+  }
+  .site-home-search > label {
+    text-align: center;
+  }
+  .site-gap-20 {
+    margin-top: calc(var(--rssb-space-16) + var(--rssb-space-4));
+  }
+
+  /* The carousel: 112 under the words (Figma 110), rows 448 tall, 12 apart. */
+  .site-carousel {
+    --site-tile-h: calc(var(--rssb-space-40) * 7); /* 280 on phones */
+    --site-tile-wide: calc(var(--rssb-space-64) * 7); /* 448 */
+    --site-tile-medium: calc(var(--rssb-space-48) * 7 + var(--rssb-space-40)); /* 376 */
+    --site-tile-phone: calc(var(--rssb-space-48) * 3 + var(--rssb-space-12)); /* 156 */
+    --site-tile-gap: var(--rssb-space-12);
+    margin-top: var(--rssb-space-64);
+  }
+  @media (min-width: 768px) {
+    .site-carousel {
+      --site-tile-h: calc(var(--rssb-space-64) * 7); /* 448 */
+      --site-tile-wide: calc(var(--rssb-space-48) * 15); /* 720 */
+      --site-tile-medium: calc(var(--rssb-space-48) * 12 + var(--rssb-space-24)); /* 600 */
+      --site-tile-phone: calc(var(--rssb-space-48) * 5 + var(--rssb-space-8)); /* 248 */
+      margin-top: calc(var(--rssb-space-64) + var(--rssb-space-48)); /* 112 */
+    }
+  }
+  /* A row is clipped by the viewport, no edge mask. 4 of room above and below for the focus ring. */
+  .site-carousel-row {
+    overflow-x: clip;
+    padding-block: var(--rssb-space-4);
+  }
+  .site-carousel-row + .site-carousel-row {
+    margin-top: calc(var(--site-tile-gap) - var(--rssb-space-8));
+  }
+  .site-carousel-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  /* A right-moving row rests one list-width left, so its real list (second) is the one on screen. */
+  .site-carousel-track[data-dir="right"] {
+    transform: translate3d(-50%, 0, 0);
+  }
+  .site-carousel-list {
+    display: flex;
+    gap: var(--site-tile-gap);
+    padding-inline-end: var(--site-tile-gap);
+  }
+  /* Reduced motion: no drift; each row scrolls by hand and snaps, without the repeated copy. */
+  @media (prefers-reduced-motion: reduce) {
+    .site-carousel-row {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--rssb-space-16);
+      overscroll-behavior-x: contain;
+    }
+    .site-carousel-track {
+      transform: none !important;
+      will-change: auto;
+      padding-inline: var(--rssb-space-16);
+    }
+    .site-carousel-copy {
+      display: none;
+    }
+    .site-carousel-list > li {
+      scroll-snap-align: start;
+    }
+  }
+  /* Phones: one row that swipes and snaps; never drifts. */
+  .site-carousel-phone {
+    display: flex;
+    gap: var(--site-tile-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--rssb-space-16);
+    padding: var(--rssb-space-4) var(--rssb-space-16);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .site-carousel-phone > li {
+    scroll-snap-align: start;
+  }
+
+  /* A tile: a fixed box (no shift while media loads), radius 16, a white 10% hairline drawn over the
+     media. Screens on white get a dark hairline as well, so they do not glare on the pale fade. */
+  .site-tile {
+    position: relative;
+    display: block;
+    height: var(--site-tile-h);
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: var(--rssb-radius-xl);
+    background-color: var(--site-dark);
+    isolation: isolate;
+  }
+  .site-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--rssb-border-action-edge);
+    pointer-events: none;
+  }
+  .site-tile[data-kind="product"]::after {
+    box-shadow:
+      inset 0 0 0 1px var(--rssb-border-action-edge),
+      inset 0 0 0 1px color-mix(in oklab, var(--rssb-neutral-950) 12%, transparent);
+  }
+  .site-tile[data-kind="product"] {
+    background-color: var(--rssb-white);
+  }
+  .site-tile[data-shape="wide"] {
+    width: var(--site-tile-wide);
+  }
+  .site-tile[data-shape="medium"] {
+    width: var(--site-tile-medium);
+  }
+  .site-tile[data-shape="phone"] {
+    width: var(--site-tile-phone);
+  }
+  /* Focus: a white ring inside a brand ring, so it reads on the dark top and on the white end. */
+  .site-tile:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--rssb-white),
+      0 0 0 4px var(--rssb-primary-600);
+  }
+  .site-tile-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Stills: a slow zoom, 1 to 1.06 over 12s and back (transform only); none with reduced motion. */
+  @keyframes site-zoom {
+    to {
+      transform: scale(1.06);
+    }
+  }
+  .site-tile-zoom {
+    animation: site-zoom 12s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-tile-zoom {
+      animation: none;
+    }
+  }
+  /* The caption sits on a soft dark scrim from transparent, under the caption only (the hero's
+     second allowed gradient). The scrim grows with the caption: every line of text sits on at least
+     72%, and it fades out over the 40 above the first line. */
+  .site-tile-caption {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: calc(var(--rssb-space-40) + var(--rssb-space-8)) var(--rssb-space-16) var(--rssb-space-16);
+    background-image: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--rssb-neutral-950) 82%, transparent) 0%,
+      color-mix(in oklab, var(--rssb-neutral-950) 72%, transparent) calc(100% - var(--rssb-space-48)),
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+  .site-tile-arrow {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--rssb-space-4)));
+    transition:
+      opacity var(--site-duration-quick) var(--site-ease),
+      transform var(--site-duration-quick) var(--site-ease);
+  }
+  .site-tile:hover .site-tile-arrow,
+  .site-tile:focus-visible .site-tile-arrow {
+    opacity: 1;
+    transform: none;
   }
 
   /* Lifeline: six stages along one line. */

@@ -56,7 +56,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
   return (
     <main id="main" tabIndex={-1} className="site-main">
-      <Hero lang={lang} home={home} />
+      <Hero lang={lang} home={home} figures={figures} />
       <ProofStrip lang={lang} heading={home.proof.heading} figures={pick(home.proofFigureIds)} />
       <AudienceSwitch lang={lang} home={home} audiences={audiences} portals={site.portalSignIn} />
       <Schemes lang={lang} home={home} schemes={schemes} groups={groups} />

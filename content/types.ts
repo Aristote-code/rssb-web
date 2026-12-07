@@ -133,12 +133,61 @@ export type IconRef = string;
 
 export type HomeTask = { title: Localized; path: string; icon: IconRef };
 
+/** What a hero tile shows: a person, a portal screen, a figure, a place or a scheme's pictogram. */
+export type HeroTileKind = "person" | "product" | "number" | "place" | "pictogram";
+/** The tile's width at a fixed height: wide (720), medium (600) or phone (248) at 448 tall. */
+export type HeroTileShape = "wide" | "medium" | "phone";
+
+/**
+ * One tile of the homepage hero's carousel (docs/HERO.md › The tiles). Files live in public/hero/
+ * (public/hero/manifest.json). A tile is a looping clip (`video`), a still with a slow zoom
+ * (`image`) or, for `number`, a figure from figures.ts counted up in code (`figureId`).
+ */
+export type HeroTile = {
+  /** The row in docs/HERO.md (1–13). */
+  id: number;
+  row: 1 | 2;
+  kind: HeroTileKind;
+  shape: HeroTileShape;
+  /** A still: person and place tiles (2× the tile size). */
+  image?: { src: string; width: number; height: number };
+  /** A muted loop with its poster: product and pictogram tiles. */
+  video?: { webm: string; mp4: string; poster: string; width: number; height: number };
+  /** The one short line on the tile (for a number tile, the label under the figure). */
+  caption: Localized;
+  /**
+   * What the tile shows, for its accessible name (from the manifest's alt text). Number tiles have
+   * none: their name is the figure and its label.
+   */
+  alt?: Localized;
+  /** Where the tile goes. */
+  path: string;
+  /** Number tiles: the figure shown large (figures.ts id). */
+  figureId?: string;
+  /** The figure the caption quotes (figures.ts id), so a check can hold the two together. */
+  captionFigureId?: string;
+  /** Required by the photo's licence (public/images/CREDITS.md); listed under the carousel. */
+  credit?: Localized;
+};
+
 export type Homepage = {
   headline: Localized;
+  /** The hero carousel (docs/HERO.md): two rows from 768, one row of `phoneTileIds` below. */
+  heroTiles: {
+    /** Names of the two rows, for screen readers. */
+    rowLabels: [Localized, Localized];
+    /** The phone row's label. */
+    phoneLabel: Localized;
+    /** "Photo credits", before the licence credits under the carousel. */
+    creditsLabel: Localized;
+    /** The seven tiles of the single phone row, in order. */
+    phoneTileIds: number[];
+    tiles: HeroTile[];
+  };
   /** Figure ids for the proof strip, in order. */
   proofFigureIds: string[];
   hero: {
-    /** The dated notice link above the headline. */
+    /** The dated notice: a quiet text link under the Popular line. */
     notice: LinkRef & { date: string };
     lead: Localized;
     searchLabel: Localized;

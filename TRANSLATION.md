@@ -128,6 +128,15 @@ Translated from rssb.rw/rw (`raw/rssb-rw/rw__rssb-investment.md`), where the mea
 
 Everything else in the Impact section (the overview, the investment hub copy, portfolio cards, how we invest, key figures, stories and the four reform pages) falls back to English. The rssb.rw/rw investment page's figures (32 companies, 37% in government, sector shares) are older or unverified (K-06, C-22) and are not used. Do not use the Notion Kinyarwanda investment script (it translates "equity" as "UBUJURA", C-03).
 
+## Homepage hero carousel (7 Dec 2026)
+
+New English strings in `content/seed/homepage.ts › heroTiles`, all falling back to English on `/rw` (no RSSB Kinyarwanda exists for them; need a Kinyarwanda writer):
+
+- Tile captions: A pension every month, for life · Check every contribution · Care from Rwf 200 a visit · Of Rwanda covered by Mutuelle · Pension · From 23 manual steps to 2 · Rwf 3.9 trillion invested for members · 4.7 million registered savers · 14 weeks of paid leave · Facilities paid in 23 days · Retired, and paid on the first · About 90% of assets invested in Rwanda · Years of social protection.
+- Tile descriptions (screen readers only): the 11 `alt` lines, from `public/hero/manifest.json`.
+- Row names (screen readers only): What RSSB does for you · What your contributions build · What RSSB does, and what your contributions build.
+- "Photo credits" and the three credit lines (names and licences stay as written).
+
 ## About, resources and help (T7)
 
 Translated from RSSB's own Kinyarwanda (rssb.rw/rw), where the meaning matches:

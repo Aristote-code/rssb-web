@@ -20,3 +20,8 @@ next-env.d.ts
 .claude/orchestration/2026-12-07-unslop/after/
 .claude/orchestration/2026-12-07-unslop/compare/
 .claude/orchestration/2026-12-07-unslop/data/*.json
+
+# Hero carousel QA (local review material only)
+.claude/orchestration/2026-12-07-hero/shots/
+.claude/orchestration/2026-12-07-hero/lh/
+.claude/orchestration/2026-12-07-hero/data/

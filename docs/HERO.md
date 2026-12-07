@@ -121,3 +121,33 @@ In `public/hero/` with `manifest.json` (ids match the tables above). Clips are 2
 Flat background of the two pictogram clips: `#1c1364` (the site dark), so they sit as tiles of the site's own colour.
 
 Known weak points: tile 12 is a general view of Kigali, not Heza Estate or Vision City (no photo of either exists), so its caption must not present the picture as those homes; tiles 1 and 11 are enlarged video stills (soft at 2×) until real clips are approved; the product clips use design-system example screens with sample data; the Kwivuza clip is a pan over a promotional image, not a recording.
+
+## Built (7 Dec 2026, branch `hero`)
+
+Code: `components/site/home/hero.tsx` (the words, the credits), `components/site/home/hero-carousel.tsx` (rows, tiles, drift, clips, count-up), styles under "Homepage hero" in `app/globals.css`, content in `content/seed/homepage.ts › heroTiles` (type `HeroTile` in `content/types.ts`). The old split hero, its large pension pictogram and the CSS only it used (`.site-hero-copy`, `.site-hero-art`) are gone; `Pictogram` and `HeroSearch` stay (other pages use them).
+
+**The fade** (`--site-hero-fade`, mixed in oklab; tokens only):
+
+| Stop | 768 and up | Below 768 |
+|---|---|---|
+| `primary-900` 55% + `neutral-950` (≈ #0e0c2b) | 0% | 0% |
+| `primary-900` #110b3c | 12.65% | 15% |
+| `primary-800` #1c1364 | 29.96% | 36% |
+| `primary-700` #2c1e9f | 48.7% | 57% |
+| `primary-400` #877cdd | 68% | 75% |
+| `primary-75` #e6e7f7 (easing stop added) | 86% | 90% |
+| `white` | 100% | 100% |
+
+The `primary-75` stop keeps the last stretch from reading as a lilac band and lands the fade on the page's white. On phones the hero is shorter and the words take more of it, so the dark stops sit lower to keep every line of text AA. On the homepage the top bar is transparent with the nav (it turns solid with the nav on scroll or when a menu opens), so bar, nav and fade meet with no seam.
+
+**Spacing and sizes.** Words start 104 under the nav (64 on phones). Headline `text-site-display`, at most 768 wide (two balanced lines); 20 to the lead (540 wide, `text-secondary`); 20 to the search (560, the existing `SiteSearch`, label centred); 16 to the Popular line; 12 to the dated notice, kept as a quiet text link under the Popular line (it fits there without crowding). 112 to the first row (64 on phones). Rows 448 tall, 12 apart, tiles 720 / 600 / 248 wide (4px grid; 448 not 450), radius 16, a white 10% hairline (`border-action-edge`) drawn over the media, plus a faint dark hairline on product tiles so white screens don't glare on the pale fade. After the last row: 24, the credits line, then the fade ends 176 under the row. Phones: one row, tiles 280 tall (448 / 376 / 156 wide).
+
+**Motion.** Top row left, bottom row right, 30 px/s (measured 29.98), time-based, transform only, on a list followed by an `aria-hidden`, `inert` copy (copy first in the right-moving row, which rests at −50%, so the real tiles are the ones on screen). A row eases to a stop (time constant 100ms, settled in about 300ms) while the pointer is over it or focus is inside it; a tile that takes focus off screen is moved into view, and the row doesn't wrap while focus is inside. Each row stops while it is off screen or the tab is hidden. Reduced motion: no drift, no zoom, no clips, no count-up; each row scrolls by hand with scroll-snap and the copy is hidden. Below 768: no drift, swipe with snap.
+
+**Tiles.** Clips mount only when their tile is on screen (no video request before), play while on screen and the tab is visible, pause otherwise; never below 768, with reduced motion or with Save-Data (posters only). Stills and posters are optimised by next/image (`getImageProps`); the first three tiles of the top row (and the first phone tile) load eagerly with `fetchpriority="high"` inside a `<picture>` whose blank source stops them loading at the other breakpoint; the rest are lazy. Stills zoom 1 to 1.06 over 12s and back. Number tiles: the site dark, the figure in `text-site-figure-xl` (144 / 88 on phones, tabular), counted up once on first view from `figures.ts` (F-10, F-24); a screen reader reads the final value. Captions: 16/24 medium (14/20 on phone-width tiles), on a dark scrim that grows with the caption (82% to 72% under the text, fading out above it); on hover or focus an arrow appears. Lowest caption contrast measured: 7.35:1.
+
+**Changes from the tables above.** Tile 12 shows the Kigali view, captioned "About 90% of assets invested in Rwanda" (F-09), linking to `/impact/investment`. Tile 8 reads "4.7 million registered savers": F-16 counts registered savers, and K-25 asks that we always say registered or active. Tile 3's "Rwf 200 a visit" comes from the Mutuelle scheme seed (`schemes.ts`), not `figures.ts`.
+
+**Phone row** (seven tiles): 11 Kankindi (person), 2 Imisanzu (product), 4 88.3% (number), 7 Convention Centre (place), 5 pension (pictogram), 6 Ishema (product), 1 Pierre Celestin (person). Two phone-width tiles lead, so the third shows at 390 as a cue to swipe.
+
+**Photo credits** (CC BY-SA, required): one small line under the carousel on the white end of the fade.
