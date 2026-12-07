@@ -1,0 +1,245 @@
+{
+ "generated": "2026-12-07",
+ "tileCssSizes": {
+  "wide": [
+   720,
+   450
+  ],
+  "medium": [
+   600,
+   450
+  ],
+  "phone": [
+   250,
+   450
+  ]
+ },
+ "pixelRatio": 2,
+ "pictogramBackground": "#1c1364",
+ "tiles": [
+  {
+   "id": 1,
+   "row": 1,
+   "kind": "person",
+   "shape": "wide",
+   "motion": "zoom",
+   "image": "/hero/pierre-celestin.webp",
+   "width": 1440,
+   "height": 900,
+   "bytes": {
+    "image": 16012
+   },
+   "alt": "Pierre Celestin, a retired NGO worker, looking up against a pale sky",
+   "credit": "RSSB video still",
+   "note": "Still from RSSB's own video (1280 wide source, enlarged). Replace with a clip once approved."
+  },
+  {
+   "id": 2,
+   "row": 1,
+   "kind": "product",
+   "shape": "phone",
+   "motion": "video",
+   "mp4": "/hero/imisanzu.mp4",
+   "webm": "/hero/imisanzu.webm",
+   "poster": "/hero/imisanzu.webp",
+   "width": 500,
+   "height": 900,
+   "duration": 7.0,
+   "fps": 24,
+   "bytes": {
+    "mp4": 99104,
+    "webm": 93222,
+    "poster": 20552
+   },
+   "alt": "A member's contribution statement scrolling on a phone",
+   "note": "Design-system example screen (statement), sample data. Slow scroll down and back."
+  },
+  {
+   "id": 3,
+   "row": 1,
+   "kind": "place",
+   "shape": "medium",
+   "motion": "zoom",
+   "image": "/hero/health-post.webp",
+   "width": 1200,
+   "height": 900,
+   "bytes": {
+    "image": 266290
+   },
+   "alt": "The health post in Rugobagoba",
+   "credit": "Photo: Patricia Debinta, CC BY-SA 4.0"
+  },
+  {
+   "id": 4,
+   "row": 1,
+   "kind": "number",
+   "shape": "wide",
+   "motion": "count",
+   "figure": "F-10",
+   "alt": ""
+  },
+  {
+   "id": 5,
+   "row": 1,
+   "kind": "pictogram",
+   "shape": "phone",
+   "motion": "video",
+   "mp4": "/hero/pension-loop.mp4",
+   "webm": "/hero/pension-loop.webm",
+   "poster": "/hero/pension-loop.webp",
+   "width": 500,
+   "height": 900,
+   "duration": 6.92,
+   "fps": 24,
+   "bytes": {
+    "mp4": 132921,
+    "webm": 115522,
+    "poster": 9064
+   },
+   "background": "#1c1364",
+   "alt": "",
+   "note": "Blender render, sway of 16 degrees each way, ping-pong loop, flat indigo background."
+  },
+  {
+   "id": 6,
+   "row": 1,
+   "kind": "product",
+   "shape": "wide",
+   "motion": "video",
+   "mp4": "/hero/ishema.mp4",
+   "webm": "/hero/ishema.webm",
+   "poster": "/hero/ishema.webp",
+   "width": 1440,
+   "height": 900,
+   "duration": 7.0,
+   "fps": 24,
+   "bytes": {
+    "mp4": 79558,
+    "webm": 125803,
+    "poster": 36752
+   },
+   "alt": "An employer's payroll file uploading in the monthly declaration",
+   "note": "Design-system example screen (monthly declaration). The upload progress is driven on the real component; the sample due date is hidden."
+  },
+  {
+   "id": 7,
+   "row": 2,
+   "kind": "place",
+   "shape": "wide",
+   "motion": "zoom",
+   "image": "/hero/convention-centre.webp",
+   "width": 1440,
+   "height": 900,
+   "bytes": {
+    "image": 373098
+   },
+   "alt": "The Kigali Convention Centre from the air",
+   "credit": "Photo: Emmanuelkwizera, CC BY-SA 4.0"
+  },
+  {
+   "id": 8,
+   "row": 2,
+   "kind": "product",
+   "shape": "phone",
+   "motion": "video",
+   "mp4": "/hero/ejoheza.mp4",
+   "webm": "/hero/ejoheza.webm",
+   "poster": "/hero/ejoheza.webp",
+   "width": 500,
+   "height": 900,
+   "duration": 7.0,
+   "fps": 24,
+   "bytes": {
+    "mp4": 39207,
+    "webm": 53266,
+    "poster": 17344
+   },
+   "alt": "An amount being typed into the EjoHeza saving screen on a phone",
+   "note": "Design-system example screen (saving in EjoHeza). The 'Your saving' card with the unconfirmed 50% top-up is hidden."
+  },
+  {
+   "id": 9,
+   "row": 2,
+   "kind": "pictogram",
+   "shape": "medium",
+   "motion": "video",
+   "mp4": "/hero/maternity-loop.mp4",
+   "webm": "/hero/maternity-loop.webm",
+   "poster": "/hero/maternity-loop.webp",
+   "width": 1200,
+   "height": 900,
+   "duration": 6.92,
+   "fps": 24,
+   "bytes": {
+    "mp4": 172507,
+    "webm": 132504,
+    "poster": 13618
+   },
+   "background": "#1c1364",
+   "alt": "",
+   "note": "Blender render, sway of 14 degrees each way, ping-pong loop, flat indigo background."
+  },
+  {
+   "id": 10,
+   "row": 2,
+   "kind": "product",
+   "shape": "wide",
+   "motion": "video",
+   "mp4": "/hero/kwivuza.mp4",
+   "webm": "/hero/kwivuza.webm",
+   "poster": "/hero/kwivuza.webp",
+   "width": 1440,
+   "height": 900,
+   "duration": 7.0,
+   "fps": 24,
+   "bytes": {
+    "mp4": 388587,
+    "webm": 255268,
+    "poster": 24358
+   },
+   "alt": "The Kwivuza screen for creating a patient's voucher",
+   "note": "Slow pan over RSSB's own Kwivuza mock-up image (no design-system Kwivuza screen exists). The sample user chip is painted out."
+  },
+  {
+   "id": 11,
+   "row": 2,
+   "kind": "person",
+   "shape": "phone",
+   "motion": "zoom",
+   "image": "/hero/kankindi.webp",
+   "width": 500,
+   "height": 900,
+   "bytes": {
+    "image": 17844
+   },
+   "alt": "Kankindi, a retired teacher",
+   "credit": "RSSB video still",
+   "note": "Still from RSSB's own video, enlarged. Replace with a clip once approved."
+  },
+  {
+   "id": 12,
+   "row": 2,
+   "kind": "place",
+   "shape": "wide",
+   "motion": "zoom",
+   "image": "/hero/kigali.webp",
+   "width": 1440,
+   "height": 900,
+   "bytes": {
+    "image": 258392
+   },
+   "alt": "Kigali from the air, with a building under construction beside an avenue",
+   "credit": "Photo: Emmanuelkwizera, CC BY-SA 4.0",
+   "note": "NOT Heza Estate or Vision City: no photo of either exists in the repo. The caption must not imply these are the homes."
+  },
+  {
+   "id": 13,
+   "row": 2,
+   "kind": "number",
+   "shape": "medium",
+   "motion": "count",
+   "figure": "F-24",
+   "alt": ""
+  }
+ ]
+}

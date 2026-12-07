@@ -158,3 +158,21 @@ Crops made for the homepage, from files already listed above or in `docs/VIDEOS.
 | `screens/kwivuza-voucher.webp` | `screens/kwivuza-rssb-mockup.webp` (rssb.rw promotional image) | The app window only, without the blue backdrop, so it sits in the site's browser frame |
 | `posters/wY-q77l9OB4-card.webp` | `posters/wY-q77l9OB4.webp` (RSSB YouTube poster) | Letterbox bars removed |
 | `posters/ztOBk10428I-card.webp` | `posters/ztOBk10428I.webp` (RSSB YouTube poster) | Branded frame removed |
+
+## Homepage hero tiles (`public/hero/`, 7 Dec 2026)
+
+Made for RSSB for the hero carousel. Sizes, durations and alt text are in `public/hero/manifest.json`.
+
+| File | What it is | Source and terms |
+|---|---|---|
+| `hero/pension-loop.{mp4,webm,webp}` | The pension hourglass swaying, on flat indigo | Rendered in Blender for RSSB (script `build_loop.py`, kept with the pictogram scripts in the working folder `rssb-web-research/pictograms/`), 7 Dec 2026 |
+| `hero/maternity-loop.{mp4,webm,webp}` | The maternity cradle swaying, on flat indigo | Rendered in Blender for RSSB, 7 Dec 2026 |
+| `hero/imisanzu.{mp4,webm,webp}` | A member's contribution statement scrolling on a phone | Recorded from the RSSB design system's example screen (sample data), 7 Dec 2026 |
+| `hero/ishema.{mp4,webm,webp}` | A payroll file uploading in the monthly declaration | Recorded from the RSSB design system's example screen (sample data; the sample due date is hidden), 7 Dec 2026 |
+| `hero/ejoheza.{mp4,webm,webp}` | An amount typed into the EjoHeza saving screen | Recorded from the RSSB design system's example screen (sample data; the "Your saving" card is hidden), 7 Dec 2026 |
+| `hero/kwivuza.{mp4,webm,webp}` | Slow pan over the Kwivuza voucher screen | From `screens/kwivuza-rssb-mockup.webp` (rssb.rw promotional image); the sample user chip is painted out |
+| `hero/pierre-celestin.webp` | Pierre Celestin | Crop of `posters/wY-q77l9OB4-card.webp` (RSSB YouTube poster), enlarged |
+| `hero/kankindi.webp` | Kankindi | Crop of `posters/ztOBk10428I-card.webp` (RSSB YouTube poster), enlarged |
+| `hero/health-post.webp` | Health post in Rugobagoba | Resize of `images/places/health-post-rugobagoba.webp`: Patricia Debinta, CC BY-SA 4.0 (credit required; same licence) |
+| `hero/convention-centre.webp` | Kigali Convention Centre from the air | Crop of `images/places/kigali-convention-centre-aerial.webp`: Emmanuelkwizera, CC BY-SA 4.0 (credit required; same licence) |
+| `hero/kigali.webp` | Kigali from the air | Crop of `images/places/kigali-city-aerial.webp`: Emmanuelkwizera, CC BY-SA 4.0 (credit required; same licence). Not a photo of Heza Estate or Vision City |
