@@ -3,9 +3,9 @@ import { ReviewBadge } from "@/components/site/review-mode";
 import { NotFoundView } from "@/components/site/not-found-view";
 import { SiteFooter } from "@/components/site/shell/site-footer";
 import { SiteHeader } from "@/components/site/shell/site-header";
-import { TopBar } from "@/components/site/shell/top-bar";
 import { SkipLink } from "@/components/ui/skip-link";
 import { getSiteSettings } from "@/lib/content";
+import { getFeaturedImages } from "@/lib/featured-images";
 import { getDictionary } from "@/lib/dictionary";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
@@ -20,6 +20,7 @@ export default async function GlobalNotFound() {
   const lang = "en" as const;
   const ui = getDictionary(lang);
   const site = await getSiteSettings(lang);
+  const featuredImages = await getFeaturedImages(lang, site.nav);
   return (
     <html lang="en" data-theme="light" className={fontVariables}>
       <body className="bg-page font-sans text-primary antialiased">
@@ -31,7 +32,7 @@ export default async function GlobalNotFound() {
           helpNumber={site.topBar.helpNumber}
           helpLabel={site.topBar.helpLabel}
           ui={ui}
-          topBar={<TopBar lang={lang} site={site} ui={ui} />}
+          featuredImages={featuredImages}
         />
         <NotFoundView lang={lang} />
         <SiteFooter lang={lang} site={site} ui={ui} />

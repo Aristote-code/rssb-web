@@ -551,6 +551,7 @@ export const siteSettings: SiteSettings = {
       { title: { en: "Privacy and data protection", rw: "Politiki y’Ibanga" }, path: "/privacy" },
       { title: { en: "Terms of use" }, path: "/terms" },
       { title: { en: "Accessibility" }, path: "/accessibility" },
+      { title: { en: "Image credits" }, path: "/image-credits" },
     ],
   },
 };

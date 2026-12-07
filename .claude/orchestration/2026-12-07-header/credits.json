@@ -1,0 +1,35 @@
+{
+ "routes": 75,
+ "textHitsOutsideCredits": [],
+ "creditedInSeeds": 21,
+ "listedOnCreditsPage": 21,
+ "inSeedsNotListed": [],
+ "listedNotInSeeds": [],
+ "shownButNotListedUnderThatPage": [],
+ "groups": [
+  "/ (6)",
+  "/schemes/pension (3)",
+  "/schemes/ejoheza (2)",
+  "/schemes/medical (1)",
+  "/schemes/mutuelle (1)",
+  "/schemes/maternity-leave (1)",
+  "/schemes/occupational-hazards (1)",
+  "/individuals (2)",
+  "/health-facilities (2)",
+  "/life/starting-work (1)",
+  "/life/having-a-baby (1)",
+  "/life/hurt-at-work (1)",
+  "/life/saving-on-your-own (1)",
+  "/life/retiring (1)",
+  "/life/losing-a-loved-one (1)",
+  "/news/assets-reach-rwf-3-9-trillion (1)",
+  "/impact (1)",
+  "/impact/investment (2)",
+  "/about (1)",
+  "/about/history (1)"
+ ],
+ "footerLink": [
+  "English",
+  "Image credits"
+ ]
+}

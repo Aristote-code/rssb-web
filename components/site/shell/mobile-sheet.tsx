@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { LanguageLinks } from "@/components/site/shell/language-links";
 import { Logo } from "@/components/site/shell/logo";
 import { SiteLink } from "@/components/site/site-link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -25,8 +26,8 @@ type MobileSheetProps = {
 const FOCUSABLE = 'a[href], a[tabindex="0"], button:not([disabled]), input:not([disabled]), [tabindex="0"]';
 
 /**
- * The menu below 1024: a full-screen sheet with the search, the six menus as accordion rows, the
- * portals and the free line. Focus is trapped inside while it is open, Escape closes it and puts
+ * The menu below 1024: a full-screen sheet with the search, the six menus as accordion rows, Sign in
+ * (the four portals), the language and the free line. Focus is trapped inside while it is open, Escape closes it and puts
  * focus back on the menu button, and the page behind does not scroll.
  */
 export function MobileSheet({ lang, open, onClose, nav, portals, helpNumber, helpLabel, ui }: MobileSheetProps) {
@@ -89,9 +90,9 @@ export function MobileSheet({ lang, open, onClose, nav, portals, helpNumber, hel
       data-theme="dark"
       data-open={open}
       onKeyDown={onKeyDown}
-      className="site-pop site-sheet fixed inset-0 z-overlay overflow-y-auto bg-site-dark text-primary lg:hidden"
+      className="site-pop site-sheet site-shell fixed inset-0 z-overlay overflow-y-auto text-primary lg:hidden"
     >
-      <div className=" sticky top-0 z-sticky border-b border-default bg-site-dark">
+      <div className="site-shell sticky top-0 z-sticky border-b border-default">
         <div className="flex h-64 items-center justify-between px-16 sm:px-24">
           <Logo lang={lang} label={ui.home} />
           <Button ref={closeRef} variant="on-brand-ghost" size="md" leadingIcon="close" onClick={onClose}>
@@ -165,6 +166,13 @@ export function MobileSheet({ lang, open, onClose, nav, portals, helpNumber, hel
               </li>
             ))}
           </ul>
+        </section>
+
+        <section aria-labelledby="sheet-language" className="flex flex-col gap-12">
+          <h2 id="sheet-language" className="text-caption-regular text-muted">
+            {ui.languageLabel}
+          </h2>
+          <LanguageLinks lang={lang} label={ui.languageLabelSheet} />
         </section>
 
         <a href={`tel:${helpNumber}`} className="flex items-center gap-8 rounded-md text-content-regular text-secondary focus-visible:focus-ring focus-visible:focus-ring-inverse">

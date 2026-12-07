@@ -80,6 +80,8 @@ export type PortalSignIn = {
   url: string;
 };
 
+/** Who runs the site and the free line. The top bar is gone (7 Dec 2026): the government line is in the
+ * footer's bottom bar, the free line in the footer and the phone sheet. The name is kept for the CMS. */
 export type TopBar = {
   organisation: Localized;
   /** "An official website of the Government of Rwanda". */
@@ -122,7 +124,7 @@ export type ImageRef = {
   width: number;
   height: number;
   alt: Localized;
-  /** Shown in a small caption where the licence asks for it (public/images/CREDITS.md). */
+  /** The licence credit (public/images/CREDITS.md). Listed on /image-credits, never under the image. */
   credit?: Localized;
 };
 
@@ -166,7 +168,7 @@ export type HeroTile = {
   figureId?: string;
   /** The figure the caption quotes (figures.ts id), so a check can hold the two together. */
   captionFigureId?: string;
-  /** Required by the photo's licence (public/images/CREDITS.md); listed under the carousel. */
+  /** Required by the photo's licence (public/images/CREDITS.md); listed on /image-credits. */
   credit?: Localized;
 };
 
@@ -178,13 +180,15 @@ export type Homepage = {
    * in a language for the rotation to show there; otherwise the static headline shows.
    */
   headlineRotation?: { lead: Localized; words: Localized[] };
+  /** One short line under the hero headline (after Ishema's "Five Minutes, One Payroll And You're Done"). */
+  heroSubheading?: Localized;
   /** The hero carousel (docs/HERO.md): two rows from 768, one row of `phoneTileIds` below. */
   heroTiles: {
     /** Names of the two rows, for screen readers. */
     rowLabels: [Localized, Localized];
     /** The phone row's label. */
     phoneLabel: Localized;
-    /** "Photo credits", before the licence credits under the carousel. */
+    /** "Photo credits". Not shown since 7 Dec 2026: the credits are on /image-credits. Kept for the CMS. */
     creditsLabel: Localized;
     /** The seven tiles of the single phone row, in order. */
     phoneTileIds: number[];

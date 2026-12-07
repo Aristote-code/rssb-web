@@ -99,7 +99,6 @@ export default async function NewsArticlePage({ params }: Params) {
               <div className="relative aspect-video overflow-hidden rounded-xl">
                 <Image src={article.image.src} alt={article.image.alt} fill priority sizes="(min-width: 816px) 768px, 100vw" className="object-cover" />
               </div>
-              {article.image.credit ? <figcaption className="text-caption-regular text-muted">{article.image.credit}</figcaption> : null}
             </figure>
           ) : null}
           <ArticleBody lang={lang} article={article} figures={figures} ownFigures={article.figures} numbersLabel={ui.article.numbers} sourcesLabel={ui.article.sources} />

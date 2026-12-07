@@ -4,9 +4,9 @@ import { ReviewBadge } from "@/components/site/review-mode";
 import { SiteFooter } from "@/components/site/shell/site-footer";
 import { LangMarks } from "@/components/site/shell/lang-marks";
 import { SiteHeader } from "@/components/site/shell/site-header";
-import { TopBar } from "@/components/site/shell/top-bar";
 import { SkipLink } from "@/components/ui/skip-link";
 import { getSiteSettings } from "@/lib/content";
+import { getFeaturedImages } from "@/lib/featured-images";
 import { getDictionary } from "@/lib/dictionary";
 import { fontVariables } from "@/lib/fonts";
 import { getLanguage, isLang, languages } from "@/lib/i18n";
@@ -30,14 +30,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 /**
- * The shell on every page: skip link, the fixed header (government bar and nav), the page's own
- * <main id="main">, and the footer (help band, site map, wordmark, bottom bar).
+ * The shell on every page: skip link, the fixed header (one bar, after harvey.ai), the page's own
+ * <main id="main">, and the footer (help band, site map, wordmark, bottom bar with the government line).
  */
 export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const ui = getDictionary(lang);
   const site = await getSiteSettings(lang);
+  const featuredImages = await getFeaturedImages(lang, site.nav);
   return (
     <html lang={getLanguage(lang).htmlLang} data-theme="light" className={fontVariables}>
       <body className="bg-page font-sans text-primary antialiased">
@@ -49,7 +50,7 @@ export default async function LangLayout({ children, params }: { children: React
           helpNumber={site.topBar.helpNumber}
           helpLabel={site.topBar.helpLabel}
           ui={ui}
-          topBar={<TopBar lang={lang} site={site} ui={ui} />}
+          featuredImages={featuredImages}
         />
         {children}
         <SiteFooter lang={lang} site={site} ui={ui} />

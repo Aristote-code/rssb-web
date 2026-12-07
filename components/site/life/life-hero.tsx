@@ -51,7 +51,6 @@ export function LifeHero({ lang, breadcrumbs, eyebrow, title, lead, image, line 
             <div className="site-media-row relative overflow-hidden rounded-xl">
               <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
             </div>
-            {image.credit ? <figcaption className="text-caption-regular text-muted">{image.credit}</figcaption> : null}
           </figure>
         </div>
       </Container>

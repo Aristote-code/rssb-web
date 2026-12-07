@@ -150,7 +150,7 @@ The `primary-75` stop keeps the last stretch from reading as a lilac band and la
 
 **Phone row** (seven tiles): 11 Kankindi (person), 2 Imisanzu (product), 4 88.3% (number), 7 Convention Centre (place), 5 pension (pictogram), 6 Ishema (product), 1 Pierre Celestin (person). Two phone-width tiles lead, so the third shows at 390 as a cue to swipe.
 
-**Photo credits** (CC BY-SA, required): one small line under the carousel on the white end of the fade.
+**Photo credits** (CC BY-SA, required): ~~one small line under the carousel~~ moved to /image-credits on 7 Dec 2026 (see the header section at the end).
 
 ### Owner's change (7 Dec 2026)
 The owner removed the lead line, the search (label, field and button), the Popular links and the dated notice from the hero. The hero is now the headline alone over the fade, then the carousel 72 below it. The seed fields for those items stay in `content/seed/homepage.ts` for now; nothing renders them in the hero.
@@ -178,3 +178,14 @@ The top bar and transparent nav still sit on the fade's top with no seam; the so
 **Spacing** (owner's request, after Ishema and the Figma frame; supersedes "52 under the nav" and "72 to the first row" above). Headline top under the nav: 96 from 1280, 80 from 1024, 72 from 768, 56 on phones. First tiles under the headline's last line: 112 from 1280, 96 from 768, 72 on phones (the carousel's margin is 4 less, for the row's focus-ring room). Measured at 1440 × 900: nav bottom 100, headline 196 to 348, first row 460 (440 of it on the first screen), last row ends 1368, hero ends 1548 (180 of fade under the last row, then the proof strip as before). At 390 × 844: headline 156 to 312, first row 384, hero ends 820.
 
 **Contrast** (measured on the rendered hero, text hidden, lightest pixel behind each line): white headline 13.9:1 or more, gold word 9.1:1 or more (lowest at 390, on the purple), photo credits 7.0:1 or more.
+
+### Header, credits, line break and subheading (owner's requests, 7 Dec 2026, branch `header`)
+The top bar is gone and the header is one 72 bar after harvey.ai (64 below 1024; docs/BRIEF.md › Shell), so the hero's spacing is now measured from that bar: the headline still starts 96 under the bar from 1280 (80 from 1024, 72 from 768, 56 on phones). The bar is clear over the fade and turns solid Ishema navy (the fade's top colour) on scroll or with a menu open, so bar and hero join with no seam.
+
+**Credits.** The photo credits line under the carousel is gone: the credits for tiles 3, 7 and 12 (and every other credited photo) are on /image-credits, linked from the footer. The fade still ends 176 under the last row from 768 (152 under the phone row).
+
+**Line break.** Line 1 "With you at every stage", line 2 "of" (white) + the gold word, at every width (forced; on phones line 1 wraps once). The second line is a one-cell grid holding an invisible copy of its longest form ("of your savings") and the live words centred across it, and "of" is redrawn with each word, so a new word never moves anything: measured layout shift 0 over a full rotation at 1440, 1024, 768 and 390. The h1's accessible name is still "With you at every stage of life".
+
+**Subheading** (`homepage.heroSubheading`, English only): "Pensions, health cover, maternity leave and savings, for everyone in Rwanda", after Ishema's line under its title. Centred, white (`text-primary` on the dark), `text-highlight-medium` (18/24 Semibold: the nearest design-system size to the asked 20/28; RSSB-GAP, no 20/28 Semibold class), 24 under the headline, one line from 768 (768 wide at most), two on phones. The carousel now sits 112 under the subheading from 1280 (96 from 768, 72 on phones).
+
+Measured at 1440 × 900: bar bottom 72; headline 168 to 320 (line 1 168 to 244, line 2 244 to 320); subheading 344 to 368; first tiles at 480, 420 of the first row on the first screen. At 390 × 844: bar bottom 64; headline 120 to 276 (lines 1 and 2 at 120 to 224, the "of" line 224 to 276); subheading 300 to 348; first tiles at 420 (280 tall, all on screen). At 1024 × 768: headline 152 to 304, subheading 328 to 352, first tiles 448. At 768 × 1024: headline 136 to 364, subheading 388 to 412, first tiles 508.

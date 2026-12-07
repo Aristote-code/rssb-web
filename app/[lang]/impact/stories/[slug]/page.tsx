@@ -113,7 +113,6 @@ export default async function StoryPage({ params }: Params) {
                 <div className="relative aspect-video overflow-hidden rounded-xl">
                   <Image src={story.image.src} alt={story.image.alt} fill priority sizes="(min-width: 944px) 896px, 100vw" className="object-cover" />
                 </div>
-                {story.image.credit ? <figcaption className="text-caption-regular text-muted">{story.image.credit}</figcaption> : null}
               </figure>
             ) : figures.length > 0 ? (
               <NumberStrip lang={lang} kind="figures" figures={figures} label={ui.storyNumbers} />

@@ -1,0 +1,202 @@
+{
+ "1440x900": {
+  "first": {
+   "bar": 72,
+   "h1": [
+    168,
+    320,
+    336,
+    1104
+   ],
+   "lines": [
+    [
+     168,
+     244,
+     336,
+     1104
+    ],
+    [
+     244,
+     320,
+     336,
+     1104
+    ]
+   ],
+   "sub": [
+    344,
+    368,
+    405,
+    1035
+   ],
+   "firstTileTop": 480,
+   "visibleOfFirstRow": 420,
+   "word": "life",
+   "wordColour": "rgb(255, 199, 104)",
+   "ofColour": "rgb(249, 249, 251)",
+   "name": "With you at every stage of life"
+  },
+  "words": [
+   "life",
+   "your career",
+   "your family",
+   "your savings"
+  ],
+  "h1Sizes": [
+   "168,320,336,1104"
+  ],
+  "subTops": [
+   344
+  ],
+  "cls": 0
+ },
+ "390x844": {
+  "first": {
+   "bar": 64,
+   "h1": [
+    120,
+    276,
+    16,
+    374
+   ],
+   "lines": [
+    [
+     120,
+     224,
+     16,
+     374
+    ],
+    [
+     224,
+     276,
+     16,
+     374
+    ]
+   ],
+   "sub": [
+    300,
+    348,
+    16,
+    374
+   ],
+   "firstTileTop": 420,
+   "visibleOfFirstRow": 280,
+   "word": "life",
+   "wordColour": "rgb(255, 199, 104)",
+   "ofColour": "rgb(249, 249, 251)",
+   "name": "With you at every stage of life"
+  },
+  "words": [
+   "life",
+   "your career",
+   "your family",
+   "your savings"
+  ],
+  "h1Sizes": [
+   "120,276,16,374"
+  ],
+  "subTops": [
+   300
+  ],
+  "cls": 0
+ },
+ "768x1024": {
+  "first": {
+   "bar": 64,
+   "h1": [
+    136,
+    364,
+    24,
+    744
+   ],
+   "lines": [
+    [
+     136,
+     288,
+     24,
+     744
+    ],
+    [
+     288,
+     364,
+     24,
+     744
+    ]
+   ],
+   "sub": [
+    388,
+    412,
+    69,
+    699
+   ],
+   "firstTileTop": 508,
+   "visibleOfFirstRow": 448,
+   "word": "life",
+   "wordColour": "rgb(255, 199, 104)",
+   "ofColour": "rgb(249, 249, 251)",
+   "name": "With you at every stage of life"
+  },
+  "words": [
+   "life",
+   "your career",
+   "your family",
+   "your savings"
+  ],
+  "h1Sizes": [
+   "136,364,24,744"
+  ],
+  "subTops": [
+   388
+  ],
+  "cls": 0
+ },
+ "1024x768": {
+  "first": {
+   "bar": 72,
+   "h1": [
+    152,
+    304,
+    128,
+    896
+   ],
+   "lines": [
+    [
+     152,
+     228,
+     128,
+     896
+    ],
+    [
+     228,
+     304,
+     128,
+     896
+    ]
+   ],
+   "sub": [
+    328,
+    352,
+    197,
+    827
+   ],
+   "firstTileTop": 448,
+   "visibleOfFirstRow": 320,
+   "word": "life",
+   "wordColour": "rgb(255, 199, 104)",
+   "ofColour": "rgb(249, 249, 251)",
+   "name": "With you at every stage of life"
+  },
+  "words": [
+   "life",
+   "your career",
+   "your family",
+   "your savings"
+  ],
+  "h1Sizes": [
+   "152,304,128,896"
+  ],
+  "subTops": [
+   328
+  ],
+  "cls": 0
+ }
+}

@@ -78,6 +78,7 @@ export const builtPaths: ReadonlySet<string> = new Set([
   "/search",
   "/careers",
   "/privacy",
+  "/image-credits",
 ]);
 
 /**

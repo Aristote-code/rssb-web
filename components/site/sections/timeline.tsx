@@ -64,7 +64,6 @@ export function Timeline({ lang, eras, figures = [] }: TimelineProps) {
                         <div className="site-media-entry relative overflow-hidden rounded-lg">
                           <Image src={entry.image.src} alt={entry.image.alt} fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
                         </div>
-                        {entry.image.credit ? <figcaption className="text-caption-regular text-muted">{entry.image.credit}</figcaption> : null}
                       </figure>
                     ) : null}
                     <div className="flex flex-wrap items-center gap-x-24 gap-y-8">

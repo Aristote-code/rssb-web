@@ -20,6 +20,8 @@ Falling back to English (need a Kinyarwanda writer):
 |---|---|
 | `skipToContent` | Skip to main content |
 | `languageLabelFooter` | Language, footer |
+| `languageLabelSheet` | Language, menu |
+| `imageCredits.*` (the /image-credits page) | Image credits · Who took the photographs on this site, and the licence each is shared under. · Author · Licence · Source · Public domain · Every other picture on this site is RSSB’s own or was made for RSSB. |
 | `openMenu`, `mainNav`, `home` | Open the menu · Main · Rwanda Social Security Board, home |
 | `searchSite`, `searchPlaceholder`, `openSearch`, `closeSearch` | Search rssb.rw · Scheme, task or question · Search the site · Close search |
 | `signInMenu`, `newTab`, `latest`, `callFree` | Sign in to a portal · (opens in a new tab) · Latest · Call free |
@@ -41,7 +43,7 @@ Falling back to English (need a Kinyarwanda writer):
 
 Translated from rssb.rw/rw, where the meaning matches the English:
 
-- Site name and top bar: "Urwego rw’Ubwiteganyirize mu Rwanda" (rw__about-rssb.md).
+- Site name (and the former top bar): "Urwego rw’Ubwiteganyirize mu Rwanda" (rw__about-rssb.md).
 - Tagline and homepage headline: "Buri cyiciro cy’ubuzima tukigendanamo" (rw.md, "Duteza imbere imibereho myiza y’abaturage"; the source ends with "!", dropped per BRIEF §4).
 - Nav and footer titles: Pansiyo, EjoHeza, RAMA, Ubwisungane mu kwivuza (Mituweli), Ikiruhuko cyo kubyara, Ibyago bikomoka ku kazi, Reba imisanzu yawe, Saba pansiyo iyo ari yo yose, Andikisha Ikigo cyawe, Saba kwishyurwa ikiruhuko cyo kubyara, Habwa icyemezo cy’ubudakemwa, Genzura ko umurwayi afite ubwishingizi, Uko waba umufatanyabikorwa, Saba kwishyurwa serivise z’ubuvuzi, Ibyerekeye RSSB, Ubuyobozi, Ishoramari, Akazi, Amasoko, Inyandiko zatangajwe, Politiki y’Ibanga, Twandikire; group names Abantu ku giti cyabo, Abakoresha, Ibigo by’ubuvuzi; footer column titles Gahunda z’ubwiteganyirize, RSSB.
 - Nav descriptions for Pension, EjoHeza, RAMA and Mutuelle (rw.md header). One spacing typo in the source was fixed: "kubanyamuryango" → "ku banyamuryango".
@@ -49,6 +51,10 @@ Translated from rssb.rw/rw, where the meaning matches the English:
 - Figures: F-01 label "Umutungo ucungwa na RSSB"; F-13 value "Miliyoni 12+" and label "Abanyamuryango bagezweho na serivisi".
 
 Falling back to English: every other nav, footer and featured title and description; the top-level menu labels except About; contact labels; portal audiences; every other figure's value, label and source; every "as at" date.
+
+## Homepage hero subheading (7 Dec 2026)
+
+Falling back to English (need a Kinyarwanda writer): `homepage.heroSubheading`, "Pensions, health cover, maternity leave and savings, for everyone in Rwanda". The seed has `en` only, so /rw shows the English line under its Kinyarwanda headline (marked `lang="en"`), as every other fallback does.
 
 ## Homepage and shell (T2)
 

@@ -55,7 +55,6 @@ export function DoorCards({ lang, items, figures, layout = "alternate" }: DoorCa
                 <span className="flex min-w-0 flex-col gap-8">
                   <span className="text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{item.title}</span>
                   <span className="text-content-regular text-secondary">{item.line}</span>
-                  {item.image?.credit ? <span className="text-caption-regular text-muted">{item.image.credit}</span> : null}
                 </span>
                 <Icon name="arrow-right" size={24} className="shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" />
               </span>

@@ -1,0 +1,112 @@
+{
+ "hoverAt40ms": "false",
+ "hoverAt200ms": "true",
+ "swapSamples": [
+  {
+   "schemes": "true",
+   "services": "false",
+   "servicesOpacity": "0",
+   "dim": "0.945645",
+   "swap": "false"
+  },
+  {
+   "schemes": "true",
+   "services": "false",
+   "servicesOpacity": "0",
+   "dim": "0.971791",
+   "swap": "false"
+  },
+  {
+   "schemes": "true",
+   "services": "false",
+   "servicesOpacity": "0",
+   "dim": "0.986027",
+   "swap": "false"
+  },
+  {
+   "schemes": "true",
+   "services": "false",
+   "servicesOpacity": "0",
+   "dim": "0.997679",
+   "swap": "false"
+  },
+  {
+   "schemes": "false",
+   "services": "true",
+   "servicesOpacity": "1",
+   "dim": "0.999931",
+   "swap": "true"
+  },
+  {
+   "schemes": "false",
+   "services": "true",
+   "servicesOpacity": "1",
+   "dim": "1",
+   "swap": "true"
+  }
+ ],
+ "dimNeverDropped": true,
+ "closedAfterLeave": "false",
+ "clickOpens": "true",
+ "escapeCloses": true,
+ "focusAfterEscape": "menu-impact",
+ "arrowRightTo": "menu-services",
+ "arrowDownOpens": "true",
+ "firstItem": "Check my contributionsEvery employer, ev",
+ "secondItem": "Apply for a pensionOnline, on Imisanzu",
+ "nextColumnFirst": "Register your businessOn Ishema, with yo",
+ "end": "Losing a loved one",
+ "oneOpen": [
+  "menu-signin"
+ ],
+ "signinPortals": [
+  [
+   "Imisanzu",
+   "https://imisanzu.rssb.rw"
+  ],
+  [
+   "Ishema",
+   "https://ishema.rssb.rw"
+  ],
+  [
+   "Kwivuza",
+   "https://kwivuza.rssb.rw"
+  ],
+  [
+   "EjoHeza",
+   "https://ejoheza.rssb.rw"
+  ]
+ ],
+ "solidSwitch": {
+  "before": {
+   "h": 72,
+   "solid": "false",
+   "logo": 32,
+   "nav": 428.96875,
+   "shifts": 0
+  },
+  "after": {
+   "h": 72,
+   "solid": "true",
+   "logo": 32,
+   "nav": 428.96875,
+   "shifts": 0
+  },
+  "newShiftEntries": 0
+ },
+ "langLinks": [
+  [
+   "English",
+   "/en/schemes/pension",
+   "true"
+  ],
+  [
+   "Kinyarwanda",
+   "/rw/schemes/pension",
+   null
+  ]
+ ],
+ "afterSwitch": "/rw/schemes/pension",
+ "langButtonAfter": "Indimi: RWKinyarwanda",
+ "errors": []
+}

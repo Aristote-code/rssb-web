@@ -92,7 +92,6 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
           <div className="site-media-hero relative overflow-hidden rounded-xl">
             <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1248px) 1200px, 100vw" className="object-cover" />
           </div>
-          {image.credit ? <figcaption className="text-caption-regular text-muted">{image.credit}</figcaption> : null}
         </figure>
       </PageHero>
 

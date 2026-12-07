@@ -124,7 +124,6 @@ export function FeatureRows({ lang, rows }: FeatureRowsProps) {
                   ) : row.diagram ? (
                     <Diagram lang={lang} diagram={row.diagram} />
                   ) : null}
-                  {row.image?.credit ? <p className="pt-8 text-caption-regular text-muted">{row.image.credit}</p> : null}
                 </div>
                 <div className="lg:w-1/2">
                   <Points lang={lang} points={row.points} />

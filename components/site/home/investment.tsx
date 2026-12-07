@@ -53,7 +53,6 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
             <div className="relative aspect-video overflow-hidden rounded-xl">
               <Image src={copy.image.src} alt={copy.image.alt} fill sizes="(min-width: 1248px) 1200px, 100vw" className="object-cover" />
             </div>
-            {copy.image.credit ? <figcaption className="text-caption-regular text-muted">{copy.image.credit}</figcaption> : null}
           </figure>
 
           <ul className="grid gap-24 border-t border-default pt-32 md:grid-cols-2">

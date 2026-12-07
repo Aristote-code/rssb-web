@@ -6,9 +6,10 @@ export const en = {
   skipToContent: "Skip to main content",
   languages: "Languages",
   languageSwitch: "Change language",
-  /** The landmark name of the language links (top bar and footer). */
+  /** The language menu's name and heading (header, phone sheet). */
   languageLabel: "Language",
   languageLabelFooter: "Language, footer",
+  languageLabelSheet: "Language, menu",
   menu: "Menu",
   openMenu: "Open the menu",
   closeMenu: "Close menu",
@@ -34,6 +35,16 @@ export const en = {
   legalNav: "Legal",
   play: "Play video",
   photo: "Photo",
+  /** The licence credits page (/image-credits). */
+  imageCredits: {
+    title: "Image credits",
+    lead: "Who took the photographs on this site, and the licence each is shared under.",
+    author: "Author",
+    licence: "Licence",
+    source: "Source",
+    noLicence: "Public domain",
+    rssbNote: "Every other picture on this site is RSSB’s own or was made for RSSB.",
+  },
   scrollHint: "Scroll sideways to see every stage",
   review: {
     marker: "Check",

@@ -4,6 +4,7 @@ import { LanguageLinks } from "@/components/site/shell/language-links";
 import { SiteLink } from "@/components/site/site-link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Flag } from "@/components/ui/flag";
 import type { FooterColumn, Resolved, SiteSettings } from "@/content/types";
 import type { UiDictionary } from "@/content/ui/en";
 import type { Lang } from "@/lib/i18n";
@@ -46,7 +47,8 @@ function HelpCellText({ cell }: { cell: HelpCell }) {
 
 /**
  * The footer (dark, the one solid indigo): the closing help band, the whole site map in six
- * columns (accordions on phones), the giant wordmark and the bottom bar.
+ * columns (accordions on phones), the giant wordmark and the bottom bar (logo, social, languages; the
+ * government line, copyright, legal links with the image credits, and the free line).
  */
 export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
   const byId = new Map(site.footer.map((c) => [c.id, c]));
@@ -153,6 +155,10 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-16">
             <div className="flex flex-wrap items-center gap-x-24 gap-y-8">
+              <p className="flex items-center gap-8 text-caption-regular text-muted">
+                <Flag code="RW" size={16} />
+                {site.topBar.official}
+              </p>
               <p className="text-caption-regular text-muted">{site.legal.copyright}</p>
               <nav aria-label={ui.legalNav}>
                 <ul className="flex flex-wrap items-center gap-x-24 gap-y-8">

@@ -11,9 +11,10 @@ const HOLD_MS = 3100;
  * and the new one's letters each fade in, rise and unblur, 50ms apart. Purely visual: the h1 carries
  * the full sentence for assistive tech, so this is aria-hidden. The server and no-JS render the first
  * word at rest. No rotation with reduced motion; paused while the tab is hidden. The word sits on its
- * own centred line, so a change never moves the words before it or the height of the headline.
+ * centred second line after its prefix ("of"); the line keeps the width of its longest form, so a
+ * change never moves the words before it or the height of the headline.
  */
-export function HeroWord({ words }: { words: string[] }) {
+export function HeroWord({ words, prefix }: { words: string[]; prefix?: string }) {
   const [index, setIndex] = useState(0);
   // The first word is at rest at first paint (the headline's own entrance covers it); later words animate in.
   const [moved, setMoved] = useState(false);
@@ -51,13 +52,18 @@ export function HeroWord({ words }: { words: string[] }) {
   }, [words.length]);
 
   // Remounted per word (key) so every letter's entrance runs; a space keeps its width as a no-break space.
+  // The prefix ("of", white) is inside the remounted part: when a word of another length centres the
+  // line again, new nodes are drawn instead of old ones moving, so nothing counts as a layout shift.
   return (
-    <span aria-hidden="true" className="site-hero-word" data-moved={moved || undefined} key={index}>
-      {Array.from(words[index]).map((ch, i) => (
-        <span key={i} className="site-hero-letter" style={{ "--site-letter": i } as CSSProperties}>
-          {ch === " " ? " " : ch}
-        </span>
-      ))}
+    <span aria-hidden="true" key={index}>
+      {prefix ? `${prefix} ` : null}
+      <span className="site-hero-word" data-moved={moved || undefined}>
+        {Array.from(words[index]).map((ch, i) => (
+          <span key={i} className="site-hero-letter" style={{ "--site-letter": i } as CSSProperties}>
+            {ch === " " ? " " : ch}
+          </span>
+        ))}
+      </span>
     </span>
   );
 }

@@ -15,6 +15,9 @@ export const homepage: Homepage = {
     lead: { en: "With you at every stage of" },
     words: [{ en: "life" }, { en: "your career" }, { en: "your family" }, { en: "your savings" }],
   },
+  // Owner's wording (7 Dec 2026), under the headline as Ishema has a line under its title. English only
+  // (TRANSLATION.md): /rw shows the English line until a Kinyarwanda one is written.
+  heroSubheading: { en: "Pensions, health cover, maternity leave and savings, for everyone in Rwanda" },
   // Assets (F-01), members (F-13), Mutuelle coverage (F-10), years of social protection (F-24).
   proofFigureIds: ["F-01", "F-13", "F-10", "F-24"],
   // docs/HERO.md › The tiles (owner's Figma frame, 7 Dec 2026). Files and alt text: public/hero/

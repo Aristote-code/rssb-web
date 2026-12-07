@@ -52,14 +52,17 @@
   --site-container-max: calc(var(--site-container-content) + var(--rssb-space-48));
   --site-section-space: var(--rssb-space-64);
 
-  /* Shell (PATTERNS §3): top bar 36 + nav 64 = 100. */
-  --site-topbar-height: calc(var(--rssb-space-32) + var(--rssb-space-4));
+  /* Shell (after harvey.ai, owner's request 7 Dec 2026): one fixed bar, 64 tall below 1024 and 72
+     from 1024 (set below); no top bar. --site-header-height is what pages start under. */
   --site-nav-height: var(--rssb-space-64);
-  --site-header-height: calc(var(--site-topbar-height) + var(--site-nav-height));
-  /* Mega-menu (PATTERNS §3.2, RSSB recipe): groups 264 apart, featured card 280 x 160. */
-  --site-menu-group: calc(var(--rssb-space-48) * 5); /* 240 + a 24 gap = 264 apart */
-  --site-menu-featured-w: calc(var(--rssb-space-40) * 7); /* 280 */
-  --site-menu-featured-h: calc(var(--rssb-space-40) * 4); /* 160 */
+  --site-header-height: var(--site-nav-height);
+  /* The bar's side margin: 16 on phones, 24 from 640 (the container's gutter), 32 from 1024 (Harvey). */
+  --site-bar-edge: var(--rssb-space-16);
+  /* The shell's solid surface (the bar once solid, its menus, the phone sheet): the hero fade's top
+     colour, Ishema navy, so the bar and the hero join (owner's brief, 7 Dec 2026). Literal value:
+     see the RSSB-GAP on --site-ishema-navy below. */
+  --site-shell: var(--site-ishema-navy);
+  /* Mega-menu rows: a title and a one-line description (two 20 lines) and 8 above and below = 56. */
   --site-menu-row: calc(var(--rssb-space-48) + var(--rssb-space-8)); /* 56 */
   /* Reading widths: a headline or lead (600), a wide centred line (768). */
   --site-measure: calc(var(--rssb-space-48) * 12 + var(--rssb-space-24));
@@ -93,9 +96,22 @@
   }
 }
 
+@screen sm {
+  :root {
+    --site-bar-edge: var(--rssb-space-24);
+  }
+}
+
 @screen md {
   :root {
     --site-section-space: calc(var(--rssb-space-48) * 2); /* 96 */
+  }
+}
+
+@screen lg {
+  :root {
+    --site-nav-height: calc(var(--rssb-space-64) + var(--rssb-space-8)); /* 72 */
+    --site-bar-edge: var(--rssb-space-32);
   }
 }
 
@@ -160,19 +176,7 @@ h3,
 
   /* ---------- Shell ---------- */
 
-  .site-topbar {
-    height: var(--site-topbar-height);
-  }
-
-  /* The fixed header (top bar + nav). Past the top bar it slides up by the bar's height. */
-  .site-header {
-    transition: transform var(--site-duration-menu) var(--site-ease);
-  }
-  .site-header[data-collapsed="true"] {
-    transform: translateY(calc(-1 * var(--site-topbar-height)));
-  }
-
-  /* Pages start under the fixed header; a dark hero runs up behind it instead. */
+  /* The fixed header: one bar (no top bar). Pages start under it; a dark hero runs up behind it. */
   .site-main {
     padding-top: var(--site-header-height);
   }
@@ -182,13 +186,95 @@ h3,
     padding-bottom: var(--site-section-space);
   }
 
-  /* The nav bar: transparent over a dark hero, the indigo surface once solid. */
-  .site-nav {
-    transition: background-color var(--site-duration-menu) var(--site-ease), border-color var(--site-duration-menu) var(--site-ease);
+  /* The bar, full-bleed (not in the 1200 container): the logo and the actions sit --site-bar-edge from
+     the viewport's edges. Clear over a dark hero; the navy surface with a 1px hairline at its foot once
+     the page has scrolled 80 or a menu is open. The hairline is always drawn (transparent while clear),
+     so turning solid never moves anything. */
+  .site-bar {
+    height: var(--site-nav-height);
+    padding-inline: var(--site-bar-edge);
+    background-color: var(--site-shell);
+    border-bottom: var(--rssb-border-width) solid var(--rssb-border-action-edge);
+    transition:
+      background-color var(--site-duration-menu) var(--site-ease),
+      border-color var(--site-duration-menu) var(--site-ease);
   }
-  .site-nav[data-solid="false"] {
+  .site-bar[data-solid="false"] {
     background-color: transparent;
-    border-color: transparent;
+    border-bottom-color: transparent;
+  }
+  /* The shell's solid surface on menus, panels and the phone sheet. */
+  .site-shell {
+    background-color: var(--site-shell);
+  }
+
+  /* The six menus, centred in the viewport from 1280 (Harvey); between 1024 and 1280 they follow the
+     logo, so they never run into the actions. */
+  .site-menubar {
+    height: 100%;
+    margin-inline-start: var(--rssb-space-40);
+  }
+  .site-menubar > ul {
+    column-gap: var(--rssb-space-24);
+  }
+  @media (min-width: 1280px) {
+    .site-menubar {
+      position: absolute;
+      inset-block: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-inline-start: 0;
+    }
+  }
+  @media (min-width: 1440px) {
+    .site-menubar > ul {
+      column-gap: var(--rssb-space-32);
+    }
+  }
+  /* A menu trigger: the word, then a 16 chevron 4 after it; muted at rest, white on hover and while its
+     menu is open. The open one gets a 1px white rule flush with the bar's foot, as wide as word and
+     chevron, and its chevron turns up. */
+  .site-menu-trigger {
+    position: relative;
+    height: 100%;
+  }
+  .site-menu-trigger::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(-1 * var(--rssb-border-width));
+    height: var(--rssb-border-width);
+    background-color: transparent;
+  }
+  .site-menu-trigger[aria-expanded="true"]::after {
+    background-color: var(--rssb-text-primary);
+  }
+  .site-flip svg:last-of-type {
+    transition: transform var(--site-duration-menu) var(--site-ease);
+  }
+  .site-flip[aria-expanded="true"] svg:last-of-type {
+    transform: rotate(180deg);
+  }
+  /* The language button reads "EN" between 1024 and 1280 (room for the menus) and "English" from 1280.
+     The preset has no 1280 breakpoint. */
+  .site-xl-show {
+    display: none;
+  }
+  @media (min-width: 1280px) {
+    .site-xl-show {
+      display: inline;
+    }
+    .site-xl-hide {
+      display: none;
+    }
+  }
+  /* The language button's outline: a 1px light edge drawn inside it (inset), so it stays 36 tall like
+     the Sign in button beside it. RSSB-GAP: variant · Button "outline" for a dark surface (a clear
+     button with a light 1px edge) · app/globals.css · on-brand-ghost inside this edge
+     (border-on-brand-edge, white at 60%) · the outline variant fills with bg-surface. */
+  .site-outlined {
+    border-radius: var(--rssb-button-radius);
+    box-shadow: inset 0 0 0 var(--rssb-border-width) var(--rssb-border-on-brand-edge);
   }
 
   /* Menus fade and rise 4 (200 open, 150 close). Closed panels are invisible, so not focusable. */
@@ -210,11 +296,19 @@ h3,
       transform var(--site-duration-menu) var(--site-ease),
       visibility 0s;
   }
+  /* Moving from one open menu to the next swaps the panels at once: no close-and-open flash. */
+  .site-header[data-swap="true"] .site-pop {
+    transition: none;
+  }
 
-  /* The page dims behind an open menu (no blur). */
+  /* The page behind an open menu is blurred and dimmed (Harvey). With reduced transparency or reduced
+     motion it is only dimmed. */
   .site-dim {
     visibility: hidden;
     opacity: 0;
+    background-color: color-mix(in oklab, var(--rssb-bg-scrim) 60%, transparent);
+    -webkit-backdrop-filter: blur(var(--rssb-space-16));
+    backdrop-filter: blur(var(--rssb-space-16));
     transition:
       opacity var(--site-duration-menu-close) var(--site-ease),
       visibility 0s linear var(--site-duration-menu-close);
@@ -224,25 +318,67 @@ h3,
     opacity: 1;
     transition: opacity var(--site-duration-menu) var(--site-ease), visibility 0s;
   }
+  @media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) {
+    .site-dim {
+      background-color: var(--rssb-bg-scrim);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
 
-  .site-menu-grid {
+  /* The mega-menu (Harvey): full-bleed, four equal columns split by full-height hairlines; a group
+     with more rows than fit spans two columns and flows into both. 40 above, 32 below; the first
+     column's text lines up with the logo. */
+  .site-mega-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, var(--site-menu-group)));
-    column-gap: var(--rssb-space-24);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .site-mega-col {
+    padding: var(--rssb-space-40) var(--site-bar-edge) var(--rssb-space-32);
+  }
+  .site-mega-col + .site-mega-col {
+    border-inline-start: var(--rssb-border-width) solid var(--rssb-border-action-edge);
+  }
+  .site-mega-span-2 {
+    grid-column: span 2;
+  }
+  .site-mega-span-2 > ul {
+    columns: 2;
+    column-gap: calc(var(--site-bar-edge) * 2);
+  }
+  .site-mega-span-2 > ul > li {
+    break-inside: avoid;
+  }
+  .site-mega-strip {
+    padding: var(--rssb-space-16) var(--site-bar-edge);
+    border-top: var(--rssb-border-width) solid var(--rssb-border-action-edge);
   }
   .site-menu-item {
     min-height: var(--site-menu-row);
   }
-  .site-menu-featured {
-    width: min(var(--site-menu-featured-w), 24vw);
-    min-height: var(--site-menu-featured-h);
-  }
-  .site-menu-panel {
-    padding-top: var(--rssb-space-32);
-    padding-bottom: var(--rssb-space-40);
+  /* The last column's featured card: a 16:9 picture, radius 4. */
+  .site-mega-media {
+    aspect-ratio: 16 / 9;
   }
   .site-signin {
     width: calc(var(--rssb-space-48) * 8); /* 384 */
+  }
+  .site-lang-menu {
+    width: calc(var(--rssb-space-48) * 4); /* 192 */
+  }
+  /* Full-bleed panels start under the bar's hairline, so the hairline and the open item's rule show. */
+  .site-under-bar {
+    top: calc(100% + var(--rssb-border-width));
+  }
+  /* The small menus hang from the bar's right edge, lined up with the actions. */
+  .site-menu-end {
+    inset-inline-end: var(--site-bar-edge);
+  }
+
+  /* The image credits page: a 96 wide 4:3 thumbnail beside each credit. */
+  .site-credit-thumb {
+    width: calc(var(--rssb-space-48) * 2);
+    aspect-ratio: 4 / 3;
   }
 
   /* The phone sheet scrolls inside itself. */
@@ -290,19 +426,19 @@ h3,
 
   .site-home-hero {
     background-image: var(--site-hero-fade);
-    /* Air around the words, after Ishema (about 96 from the nav to the headline) and the owner's Figma
+    /* Air around the words, after Ishema (about 96 from the bar to the headline) and the owner's Figma
        frame (110 from the words to the media), owner's request 7 Dec 2026: the headline starts 56 under
-       the nav on phones, 72 from 768, 80 from 1024 and 96 from 1280; the fade reaches white 176 under
-       the last row, so the proof strip starts on white. */
+       the bar on phones, 72 from 768, 80 from 1024 and 96 from 1280; the fade reaches white 176 under
+       the last row (152 under the phone row), so the proof strip starts on white. The photo credits
+       that used to sit under the rows are on /image-credits. */
     margin-top: calc(-1 * var(--site-header-height));
     padding-top: calc(var(--site-header-height) + var(--rssb-space-48) + var(--rssb-space-8));
-    padding-bottom: var(--rssb-space-48);
+    padding-bottom: calc(var(--rssb-space-64) * 2 + var(--rssb-space-24)); /* 152 */
   }
   @media (min-width: 768px) {
     .site-home-hero {
       padding-top: calc(var(--site-header-height) + var(--rssb-space-64) + var(--rssb-space-8));
-      /* 24 + the credits line (20) + 132 = 176 of fade under the last row. */
-      padding-bottom: calc(var(--rssb-space-64) * 2 + var(--rssb-space-4));
+      padding-bottom: calc(var(--rssb-space-64) * 2 + var(--rssb-space-48)); /* 176 */
     }
   }
   @media (min-width: 1024px) {
@@ -312,24 +448,8 @@ h3,
   }
   @media (min-width: 1280px) {
     .site-home-hero {
-      padding-top: calc(var(--site-header-height) + var(--rssb-space-48) * 2); /* 96: the first row starts at 460 at 1440 x 900 */
+      padding-top: calc(var(--site-header-height) + var(--rssb-space-48) * 2); /* 96: the first row starts at 432 at 1440 x 900 */
     }
-  }
-  /* On the homepage the top bar is clear with the nav, so bar, nav and fade join with no seam; it
-     turns solid with the nav (on scroll or with a menu open). */
-  body:has(.site-home-hero) .site-topbar {
-    transition: background-color var(--site-duration-menu) var(--site-ease);
-  }
-  body:has(.site-home-hero) .site-header:has(.site-nav[data-solid="false"]) .site-topbar {
-    background-color: transparent;
-  }
-
-  /* The photo credits sit on the white end of the fade, inside the dark-themed hero: the light
-     theme's muted text. RSSB-GAP: token · a light-theme text role inside a data-theme="dark" block ·
-     app/globals.css · --rssb-neutral-600 (the light text-secondary value; muted's 500 is too light on the fade's pale end) · a nested data-theme="light"
-     does not reset the tokens (tokens.css sets light on :root only). */
-  .site-hero-credits {
-    color: var(--rssb-neutral-600);
   }
 
   /* The headline's rotating last word (components/site/home/hero-word.tsx), in gold on the dark, with
@@ -346,6 +466,26 @@ h3,
   }
   .site-hero-letter {
     display: inline-block;
+  }
+  /* The headline's second line ("of" + the gold word): one grid cell holding an invisible copy of its
+     longest form and the live words, centred, so the line's width never changes as the word rotates. */
+  .site-hero-line {
+    display: grid;
+    justify-content: center;
+  }
+  .site-hero-line > * {
+    grid-area: 1 / 1;
+    justify-self: stretch; /* the live words fill the reserved width and centre inside it: the box never moves */
+    text-align: center;
+    white-space: nowrap;
+  }
+  .site-hero-line-sizer {
+    visibility: hidden;
+  }
+  /* The subheading, 24 under the headline (owner's request, 7 Dec 2026, after Ishema). */
+  .site-hero-sub {
+    margin-top: var(--rssb-space-24);
+    max-width: var(--site-measure-wide); /* one line from 768 */
   }
   @keyframes site-letter-in {
     from {
@@ -368,7 +508,7 @@ h3,
     margin-top: calc(var(--rssb-space-16) + var(--rssb-space-4));
   }
 
-  /* The carousel: its first tiles 72 under the words on phones, 96 from 768, 112 from 1280 (each margin
+  /* The carousel: its first tiles 72 under the words (the subheading's foot) on phones, 96 from 768, 112 from 1280 (each margin
      is 4 less: the row's 4 of focus-ring room sits above the tiles); rows 448 tall, 12 apart. */
   .site-carousel {
     --site-tile-h: calc(var(--rssb-space-40) * 7); /* 280 on phones */
