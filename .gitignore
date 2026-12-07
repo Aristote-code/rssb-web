@@ -14,3 +14,9 @@ next-env.d.ts
 
 # Lighthouse reports from QA (large, local only)
 .claude/orchestration/**/lh/
+
+# Unslop pass screenshots and bulky QA data (local review material only)
+.claude/orchestration/2026-12-07-unslop/before/
+.claude/orchestration/2026-12-07-unslop/after/
+.claude/orchestration/2026-12-07-unslop/compare/
+.claude/orchestration/2026-12-07-unslop/data/*.json

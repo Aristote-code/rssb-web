@@ -1,0 +1,57 @@
+
+=== 1440
+text sizes (family size/line weight → pages):
+      sans 14/20 400  73 pages
+      serif 56/60 400  73 pages
+      serif 40/44 400  73 pages
+      sans 18/28 400  72 pages
+      sans 16/24 400  71 pages
+      sans 16/24 500  66 pages
+  OFF sans 18/24 500  64 pages e.g. /schemes /schemes/ejoheza /schemes/medical
+  OFF sans 16/24 700  63 pages e.g. /schemes/ejoheza /schemes/medical /
+      serif 28/32 400  61 pages
+      mono 12/16 400  53 pages
+      sans 14/20 500  52 pages
+  OFF sans 14/20 700  48 pages e.g. /schemes /schemes/ejoheza /schemes/medical
+      serif 56/56 400  28 pages
+  OFF mono 28/32 400  25 pages e.g. /portals /portals/imisanzu /portals/kwivuza
+  OFF mono 40/44 400  3 pages e.g. /portals/phone-and-ussd /services/individuals/save-with-ejoheza /services/individuals/join-and-pay-mutuelle
+      serif 72/76 400  2 pages
+  OFF sans 24/32 700  1 pages e.g. /careers
+section padding top/bottom → count: {"164/96":26,"48/0":13,"96/96":402,"64/0":1,"0/0":1,"164/0":5,"0/96":13}
+h2 → content gap → count: {"0":17,"8":12,"12":8,"16":80,"24":3,"32":3,"40":156,"48":5,"64":1,"-451":1,"-44":67,"-24":33,"-88":14,"-108":1,"-208":2,"-160":1,"-116":10,"-255":2,"-349":1}
+off-grid spacing values: 5
+    79 paddingLeft:15 a.relative.inline-flex.shrink-0
+    79 paddingRight:15 a.relative.inline-flex.shrink-0
+    39 paddingLeft:15 button.relative.inline-flex.shrink-0
+    39 paddingRight:15 button.relative.inline-flex.shrink-0
+    7 marginTop:81 p.flex.flex-wrap.items-center
+lists with mixed sibling padding: 58  single-line lists with mixed row heights: 4
+
+=== 390
+text sizes (family size/line weight → pages):
+  OFF sans 14/20 700  73 pages e.g. /schemes /schemes/ejoheza /schemes/medical
+      serif 40/44 400  73 pages
+      serif 32/36 400  73 pages
+      sans 18/28 400  72 pages
+      sans 14/20 400  72 pages
+      sans 16/24 400  71 pages
+      sans 16/24 500  66 pages
+  OFF sans 18/24 500  64 pages e.g. /schemes /schemes/ejoheza /schemes/medical
+  OFF sans 16/24 700  63 pages e.g. /schemes/ejoheza /schemes/medical /
+      serif 28/32 400  61 pages
+      mono 12/16 400  53 pages
+      sans 14/20 500  52 pages
+  OFF mono 28/32 400  25 pages e.g. /portals /portals/imisanzu /portals/kwivuza
+      serif 56/56 400  7 pages
+  OFF mono 32/36 400  3 pages e.g. /portals/phone-and-ussd /services/individuals/save-with-ejoheza /services/individuals/join-and-pay-mutuelle
+      serif 48/52 400  2 pages
+  OFF sans 24/32 700  1 pages e.g. /careers
+section padding top/bottom → count: {"164/64":26,"40/0":13,"64/64":402,"48/0":1,"0/0":1,"164/0":5,"0/64":13}
+h2 → content gap → count: {"0":17,"8":12,"12":8,"16":80,"24":38,"32":3,"40":253,"48":6}
+off-grid spacing values: 4
+    79 paddingLeft:15 a.relative.inline-flex.shrink-0
+    79 paddingRight:15 a.relative.inline-flex.shrink-0
+    39 paddingLeft:15 button.relative.inline-flex.shrink-0
+    39 paddingRight:15 button.relative.inline-flex.shrink-0
+lists with mixed sibling padding: 45  single-line lists with mixed row heights: 5

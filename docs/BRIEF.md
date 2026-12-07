@@ -54,7 +54,7 @@ The idea that ties pages together: **"With you at every stage of life."** A life
 
 Built on the RSSB design system (`~/Documents/rb-design-system`, rules in `AGENTS.md` and `DESIGN.md`). Semantic token classes only. No colour literals, no arbitrary values.
 
-**Colour.** One neutral ramp (the design system's) and one accent (RSSB indigo, `primary`). Dark sections use the design system's dark theme (`data-theme="dark"` on the section) over the deep indigo gradient token `--rssb-gradient-guide` (#2a1d8f → #110b3c, one hue). On dark sections the one primary action is the design system's `on-brand` Button and quiet actions are `on-brand-ghost` (the dark Section is a brand-gradient surface). Semantic colours only carry meaning. No other gradients, no glows, no coloured shadows, no blobs.
+**Colour.** One neutral ramp (the design system's) and one accent (RSSB indigo, `primary`). Every dark surface (dark sections and heroes, the top bar and nav, mega-menus, sign-in menu, search, phone sheet, help band and footer) is **one solid deep indigo**, `bg-site-dark` (`--site-dark` in `app/globals.css`, from the design-system token `bg-guide-pill`, primary-800, #1c1364), with the design system's dark theme (`data-theme="dark"`) on the same element. **No gradient on any of the site's own surfaces.** Two dark blocks that meet are set apart by a hairline. On dark the one primary action is the `on-brand` Button and quiet actions are `on-brand-ghost`. Pictogram tiles on light sections are flat in the same indigo; on dark there is no tile. Semantic colours only carry meaning. No glows, no coloured shadows, no blobs. (The design system's own primary Button keeps its gradient: that is the design system's decision.)
 
 **Type.** A small marketing layer on top of the design system, defined once in `tailwind.config.ts` (`theme.extend`) and nowhere else:
 
@@ -67,7 +67,9 @@ Built on the RSSB design system (`~/Documents/rb-design-system`, rules in `AGENT
 | `font-serif text-site-figure` | 56 / 56, 400, tabular | Big numbers |
 | `text-site-lead` | 18 / 28, 400 | Lead paragraph under a headline |
 | DM Sans via design-system classes | 16 / 24 body, 14 / 20 small | All other text |
-| `font-mono text-site-stamp` | 12 / 16 | The source stamp, paths, meta |
+| `font-mono text-site-stamp` | 12 / 16 | The source stamp under a figure only |
+
+**Mono is for the source stamp and for dial and USSD codes only** (`4044`, `*506#`). Eyebrows, audience labels, dates in feeds, captions, photo credits, breadcrumbs and step numbers are DM Sans in the muted role at the design-system small size (`text-caption-regular text-muted`). Numbered markers ("01 … 06") appear only on real step-by-step instructions.
 
 Marketing text uses weights 400 and 500 only. DM Sans 700 is loaded solely because design-system components (Button labels) need it; never use it in site copy. Sentence case. No uppercase tracked labels, no italics for emphasis. Numbers use tabular figures in one format (`Rwf 3.9 trillion`, `12.8%`, `30 Jun 2026`).
 
@@ -75,7 +77,9 @@ Marketing text uses weights 400 and 500 only. DM Sans 700 is loaded solely becau
 
 **Shape.** Design-system radii: controls 8, cards 16, large media 24. Hairline borders from the token. Depth on dark from surface steps and hairlines, not shadows.
 
-**Motion.** One easing and three durations, defined once. A short fade-and-rise on entering sections (opacity and 12px translate), quick colour changes on hover, menus fade and rise 4px. Nothing loops. No parallax, no scale on hover, no layout properties animated. Everything is visible without scripts and respects reduced motion.
+**Motion.** One easing and three durations, defined once. **No scroll entrances:** sections do not fade or rise as they enter. The only entrance is one short fade-and-rise of the hero (opacity and 8px translate, CSS, at load). Quick colour changes on hover; menus fade and rise 4px. Nothing loops. No parallax, no scale on hover, no layout properties animated. Everything is visible without scripts and respects reduced motion.
+
+**Boxes and pills.** A boxed card is kept only for a separate object: a product screen, a video, a table, a chart, a search result, the featured story. Lists of schemes, tasks, steps, links and stories are ruled rows or plain columns under a hairline. A pill shape is kept only for a real control (a filter that toggles); tags (scheme, topic, status, audience, sector, integrations) are muted text. Product screens sit in a plain hairline frame with the card radius: no address bar, no grey tile behind them. Icons appear only where they do something (chevrons, search, external link, arrows, play, close, menu) and as the lifeline's nodes.
 
 **Layout habits.** Long headlines align left. One primary and at most one secondary action. Split layouts give the visual at least half the width. Vary section shapes down a page; never three identical card grids in a row. Every page ends with onward links (no dead ends), then the footer, which lists the whole site.
 
@@ -90,9 +94,9 @@ Marketing text uses weights 400 and 500 only. DM Sans 700 is loaded solely becau
 
 ## 7. Pictograms, images, video
 
-- **Pictograms.** Six schemes (pension, medical, Mutuelle, maternity, occupational hazards, EjoHeza) and three audiences. One component `<Pictogram name size />` reads from one map, so the art can be swapped without touching pages.
+- **Pictograms.** Six schemes (pension, medical, Mutuelle, maternity, occupational hazards, EjoHeza) and three audiences. One component `<Pictogram name size onDark />` reads from one map, so the art can be swapped without touching pages. They appear in **four places only**: the homepage hero (the pension object alone, large, no rings or beads), the homepage schemes section, the schemes overview, and each scheme's or audience hub's own hero. Never in secondary lists (schemes that cover you, portal rows, life rows, cross-links, compare rows, door cards). Flat indigo tile on light; no tile on dark.
 - **Photos.** Warm, natural light, real settings in Rwanda. People looking at their life, not at the camera, where possible. Crops: 4:3 for rows, 16:9 for bands, 1:1 for people. Always `next/image` with real dimensions and alt text that says what is shown.
-- **Product screens.** Shown in a plain browser or phone frame built from tokens, large enough to read, with one number beside them.
+- **Product screens.** Shown in a plain hairline frame with the card radius (no address bar, no grey tile behind), or a plain phone frame, large enough to read, with one number beside them.
 - **Video.** Poster + play button; the YouTube player loads only on click.
 
 ## 8. Quality bar

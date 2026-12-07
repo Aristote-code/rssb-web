@@ -98,7 +98,7 @@ Nothing is decided beyond the owner's review. The likely next steps, in order of
 
 ## Things that will trip you up
 
-- The design system's dark theme is blue-grey and clashes with the indigo brand gradient. Dark bands use the `bg-gradient-guide` class, `on-brand` buttons and no neutral fills.
+- The design system's dark theme is blue-grey and clashes with the indigo brand. Dark bands use the one solid indigo `bg-site-dark` (no gradient since the 7 Dec unslop pass), `on-brand` buttons and no neutral fills. The design-system lint still flags `on-brand` Buttons off a `bg-gradient-*` surface (an RSSB-GAP).
 - The design-system checker is not a dependency (hosted builds can't reach it). See "Design-system checker" in the README.
 - The Notion API integration called "Antigravity" cannot see the `rssb-digital` workspace; use a Notion connector signed in as the owner.
 - The link is public to anyone who has it, and the build still carries unverified facts, sample screens and stand-in photos. Be careful who it is sent to.

@@ -1,0 +1,18 @@
+| Page | gradient bg inside dark (non-Button) | gradient bg anywhere (non-Button) | pill-shaped non-controls | pictograms | mono text outside stamps/codes | scroll-reveal blocks | address bars | svg icons in main |
+|---|---|---|---|---|---|---|---|---|
+| /en | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 31 |
+| /en/schemes | 0 | 0 | 0 | 18 | 0 | 0 | 2 | 17 |
+| /en/schemes/pension | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 24 |
+| /en/portals | 0 | 0 | 0 | 0 | 4 (other: *506#; other: *909#; other: 4044) | 0 | 0 | 24 |
+| /en/portals/ishema | 0 | 0 | 0 | 0 | 1 (other: 4044) | 0 | 0 | 25 |
+| /en/portals/phone-and-ussd | 0 | 0 | 0 | 0 | 4 (other: *506#; other: *909#; other: 4044) | 0 | 0 | 14 |
+| /en/services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 |
+| /en/services/individuals/apply-old-age-pension | 0 | 0 | 0 | 0 | 1 (other: 4044) | 0 | 1 | 16 |
+| /en/employers | 0 | 0 | 0 | 1 | 1 (other: 4044) | 0 | 0 | 27 |
+| /en/life/retiring | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 |
+| /en/impact | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
+| /en/impact/investment | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11 |
+| /en/impact/key-figures | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
+| /en/about | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 |
+| /en/about/leadership | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 |
+| /en/news | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
