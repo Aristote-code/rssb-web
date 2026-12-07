@@ -25,7 +25,7 @@ export function SchemeCards({ lang, schemes, groups, labels }: SchemeCardsProps)
         if (items.length === 0) return null;
         return (
           <section key={group.id} aria-labelledby={`group-${group.id}`} className="flex flex-col gap-24 border-t border-strong pt-24 lg:flex-row">
-            <h2 id={`group-${group.id}`} className="font-serif text-site-h3 text-primary lg:w-3/12 lg:pr-24">
+            <h2 id={`group-${group.id}`} className="text-site-h3 text-primary lg:w-3/12 lg:pr-24">
               {group.name}
             </h2>
             <ul className="grid flex-1 gap-x-24 gap-y-40 md:grid-cols-2">
@@ -42,7 +42,7 @@ export function SchemeCards({ lang, schemes, groups, labels }: SchemeCardsProps)
                         <Icon name="arrow-right" size={24} />
                       </span>
                     </span>
-                    <span className="font-serif text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">
+                    <span className="text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">
                       {/* "About" has no Kinyarwanda yet: on /rw the name alone, so no sentence mixes languages. */}
                       {lang === "en" ? <span className="sr-only">{labels.linkLabel} </span> : null}
                       {scheme.name}

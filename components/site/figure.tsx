@@ -9,11 +9,11 @@ type FigureProps = {
   className?: string;
 };
 
-/** A big serif number, what it counts, and its source stamp. */
+/** A big number, what it counts, and its source stamp. */
 export function Figure({ lang, figure, className }: FigureProps) {
   return (
     <div className={cn("flex flex-col gap-8", className)}>
-      <p className="font-serif text-site-figure text-primary">{figure.value}</p>
+      <p className="text-site-figure text-primary">{figure.value}</p>
       <div className="flex flex-col gap-4">
         <p className="text-content-regular text-secondary">{figure.label}</p>
         <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />

@@ -42,7 +42,7 @@ export function LifeHero({ lang, breadcrumbs, eyebrow, title, lead, image, line 
         <div className="flex flex-col gap-40 lg:flex-row lg:items-center lg:gap-64">
           <div className="flex min-w-0 flex-col gap-16 lg:w-1/2">
             <p className="text-highlight-medium text-secondary">{eyebrow}</p>
-            <h1 id="page-title" className="font-serif text-site-h1 text-primary">
+            <h1 id="page-title" className="text-site-h1 text-primary">
               {title}
             </h1>
             <p className="site-measure text-site-lead text-secondary">{lead}</p>

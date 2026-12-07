@@ -65,7 +65,7 @@ export function SectorFilter({ lang, sectors, companies, labels }: SectorFilterP
       {shown.length === 0 ? <p className="text-content-regular text-secondary">{labels.empty}</p> : null}
       {shown.map((group) => (
         <section key={group.id} id={`sector-${group.id}`} aria-labelledby={`sector-${group.id}-heading`} className="flex flex-col gap-24">
-          <h3 id={`sector-${group.id}-heading`} className="flex items-baseline gap-12 border-t border-strong pt-24 font-serif text-site-h3 text-primary">
+          <h3 id={`sector-${group.id}-heading`} className="flex items-baseline gap-12 border-t border-strong pt-24 text-site-h3 text-primary">
             {group.name}
             <span className="font-sans text-caption-regular tabular-nums text-muted">{group.items.length}</span>
           </h3>

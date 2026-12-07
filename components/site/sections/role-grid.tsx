@@ -15,7 +15,7 @@ function columns(count: number) {
 }
 
 /**
- * Who uses it (PATTERNS T5 §5): a ruled grid, one column per role: its name in the serif, then what it does in the portal as a short ruled list. An odd last cell spans
+ * Who uses it (PATTERNS T5 §5): a ruled grid, one column per role: its name at the headline weight, then what it does in the portal as a short ruled list. An odd last cell spans
  * both columns on tablets.
  */
 export function RoleGrid({ lang, roles }: RoleGridProps) {
@@ -28,7 +28,7 @@ export function RoleGrid({ lang, roles }: RoleGridProps) {
           key={role.id}
           className={cn("flex flex-col gap-24 border-t border-strong pt-24", odd && i === roles.length - 1 && "md:col-span-2 lg:col-span-1")}
         >
-          <h3 className="font-serif text-site-h3 text-primary">
+          <h3 className="text-site-h3 text-primary">
             {role.title} <CheckMark lang={lang} check={role.check} refId={role.ref} />
           </h3>
           <ul className="flex flex-col">

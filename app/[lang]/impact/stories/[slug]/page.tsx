@@ -92,7 +92,7 @@ export default async function StoryPage({ params }: Params) {
                 </BreadcrumbItem>
               ))}
             </Breadcrumbs>
-            <h1 id="page-title" className="font-serif text-site-h1 text-primary">
+            <h1 id="page-title" className="text-site-h1 text-primary">
               {story.summary} <CheckMark lang={lang} check={story.check} refId={story.ref} />
             </h1>
             {story.body ? <p className="text-site-lead text-secondary">{story.body}</p> : null}

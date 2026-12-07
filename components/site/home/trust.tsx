@@ -15,7 +15,7 @@ export function Trust({ lang, home, ceo, audit }: TrustProps) {
   return (
     <Section tone="subtle" aria-labelledby="home-trust">
       <Container className="flex flex-col gap-40">
-        <h2 id="home-trust" className="site-measure font-serif text-site-h2 text-primary">
+        <h2 id="home-trust" className="site-measure text-site-h2 text-primary">
           {copy.heading}
         </h2>
         <div className="flex flex-col gap-48 lg:flex-row lg:gap-64">
@@ -25,10 +25,10 @@ export function Trust({ lang, home, ceo, audit }: TrustProps) {
             </div>
             <div className="flex flex-col gap-24">
               <blockquote className="flex flex-col gap-8">
-                <p lang={ceo.quote.lang} className="font-serif text-site-h1 text-primary">
+                <p lang={ceo.quote.lang} className="text-site-h1 text-primary">
                   “{ceo.quote.text}”
                 </p>
-                <p className="font-serif text-site-h3 text-secondary">{ceo.translation}</p>
+                <p className="text-site-h3 text-secondary">{ceo.translation}</p>
               </blockquote>
               <figcaption className="flex flex-col gap-4">
                 <p className="text-content-accent text-primary">{ceo.name}</p>
@@ -39,7 +39,7 @@ export function Trust({ lang, home, ceo, audit }: TrustProps) {
           {audit ? (
             <div className="flex flex-col justify-between gap-32 border-t border-strong pt-32 lg:w-5/12">
               <div className="flex flex-col gap-12">
-                <h3 className="font-serif text-site-h2 text-primary">{copy.auditHeading}</h3>
+                <h3 className="text-site-h2 text-primary">{copy.auditHeading}</h3>
                 <p className="text-site-lead text-secondary">{copy.auditLine}</p>
                 <SourceStamp lang={lang} asAt={audit.asAt} source={audit.source} sourceLong={audit.sourceLong} check={audit.check} />
               </div>

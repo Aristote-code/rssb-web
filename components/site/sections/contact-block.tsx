@@ -21,7 +21,7 @@ export type ContactLine = {
 type ContactBlockProps = {
   lang: Lang;
   lines: ContactLine[];
-  /** "numbers": a number or address you can dial or write to set large in the serif. "text": every value at body size. */
+  /** "numbers": a number or address you can dial or write to set large. "text": every value at body size. */
   size?: "numbers" | "text";
   className?: string;
 };
@@ -43,7 +43,7 @@ export function ContactBlock({ lang, lines, size = "numbers", className }: Conta
       {lines.map((line) => {
         // A line you can dial or write to is set large; a place or a guide stays at reading size.
         const large = size === "numbers" && Boolean(line.href && /^(tel|mailto):/.test(line.href));
-        const value = <span className={large ? "font-serif text-site-h2 tabular-nums" : "text-highlight-medium"}>{line.value}</span>;
+        const value = <span className={large ? "text-site-h2 tabular-nums" : "text-highlight-medium"}>{line.value}</span>;
         return (
           <li
             key={line.id}

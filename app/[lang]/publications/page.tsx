@@ -76,7 +76,7 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
                 </span>
                 <span className="text-caption-regular tabular-nums text-muted">{featured.date}</span>
               </p>
-              <h3 className="font-serif text-site-h2 text-primary">
+              <h3 className="text-site-h2 text-primary">
                 {featured.title} <CheckMark lang={lang} check={featured.check} refId={featured.ref} />
               </h3>
               <p className="text-site-lead text-secondary">{page.featured.body}</p>

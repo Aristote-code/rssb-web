@@ -60,7 +60,7 @@ function Split({ diagram }: { diagram: Extract<Resolved<DiagramData>, { kind: "s
         {diagram.parts.map((part, i) => (
           <div key={part.label} className={cn("flex min-w-0 flex-col gap-4", i > 0 && i === diagram.parts.length - 1 && "items-end text-end")}>
             <dt className="order-2 text-content-regular text-secondary">{part.label}</dt>
-            <dd className="order-1 font-serif text-site-h2 tabular-nums text-primary">{part.display}</dd>
+            <dd className="order-1 text-site-h2 tabular-nums text-primary">{part.display}</dd>
           </div>
         ))}
       </dl>

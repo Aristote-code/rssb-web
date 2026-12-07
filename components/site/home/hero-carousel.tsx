@@ -174,7 +174,7 @@ function CountUp({ value, animate }: { value: string; animate: boolean }) {
   }, [value, animate]);
 
   return (
-    <span ref={ref} aria-hidden="true" className="font-serif text-site-figure-xl text-primary">
+    <span ref={ref} aria-hidden="true" className="text-site-figure-xl text-primary">
       {text}
     </span>
   );

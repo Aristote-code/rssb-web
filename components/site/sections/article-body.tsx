@@ -32,7 +32,7 @@ export function ArticleBody({ lang, article, figures = [], ownFigures = [], numb
         <p className="site-reading text-site-lead text-primary">{article.lead}</p>
         {article.paragraphs.map((p) => (
           <div key={p.id} className="site-reading flex flex-col gap-16">
-            {p.heading ? <h2 className="mt-16 font-serif text-site-h3 text-primary">{p.heading}</h2> : null}
+            {p.heading ? <h2 className="mt-16 text-site-h3 text-primary">{p.heading}</h2> : null}
             <p className="text-site-lead text-secondary">
               {p.text} <CheckMark lang={lang} check={p.check} refId={p.ref} />
             </p>
@@ -62,7 +62,7 @@ export function ArticleBody({ lang, article, figures = [], ownFigures = [], numb
             <ul className="flex flex-col border-b border-default">
               {pulls.map((f) => (
                 <li key={f.id} className="flex flex-col gap-8 border-t border-strong py-24">
-                  <p className="font-serif text-site-h2 tabular-nums text-primary">{f.value}</p>
+                  <p className="text-site-h2 tabular-nums text-primary">{f.value}</p>
                   <p className="text-content-regular text-secondary">{f.label}</p>
                   <SourceStamp lang={lang} asAt={f.asAt} source={f.source} sourceLong={f.sourceLong} check={f.check} />
                 </li>

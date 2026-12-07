@@ -19,7 +19,7 @@ const SPAN = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"
 
 /**
  * Large doors into a section (the Impact overview): each door is one link (no card box) with one thing on
- * it, either a photo or one stamped figure in the serif under a hairline, then its title and a line. Two a row from 1024, wide and
+ * it, either a photo or one stamped figure under a hairline, then its title and a line. Two a row from 1024, wide and
  * narrow alternating so the two rows do not repeat; one a row below. A card without its figure or photo
  * still shows its title and line. `thirds` sets three equal doors in a row instead.
  */
@@ -43,7 +43,7 @@ export function DoorCards({ lang, items, figures, layout = "alternate" }: DoorCa
               ) : figure ? (
                 <span className={cn("flex flex-col justify-end", layout !== "thirds" && "site-media-door")}>
                   <span className="flex flex-col gap-12 border-t border-strong pt-24">
-                    <span className={cn("font-serif tabular-nums text-primary", layout === "thirds" && figure.value.length > 12 ? "text-site-h2" : "text-site-figure")}>{figure.value}</span>
+                    <span className={cn("tabular-nums text-primary", layout === "thirds" && figure.value.length > 12 ? "text-site-h2" : "text-site-figure")}>{figure.value}</span>
                     <span className="flex flex-col gap-4">
                       <span className="text-content-regular text-secondary">{figure.label}</span>
                       <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
@@ -53,7 +53,7 @@ export function DoorCards({ lang, items, figures, layout = "alternate" }: DoorCa
               ) : null}
               <span className="flex flex-1 items-end justify-between gap-16">
                 <span className="flex min-w-0 flex-col gap-8">
-                  <span className="font-serif text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{item.title}</span>
+                  <span className="text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{item.title}</span>
                   <span className="text-content-regular text-secondary">{item.line}</span>
                   {item.image?.credit ? <span className="text-caption-regular text-muted">{item.image.credit}</span> : null}
                 </span>

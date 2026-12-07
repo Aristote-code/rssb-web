@@ -28,7 +28,7 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
         <Container className="flex flex-col gap-64">
           <div className="flex flex-col gap-40 lg:flex-row lg:items-end lg:justify-between lg:gap-64">
             <div className="site-measure flex flex-col gap-16">
-              <h2 id="home-investment" className="font-serif text-site-h2 text-primary">
+              <h2 id="home-investment" className="text-site-h2 text-primary">
                 {copy.heading}
               </h2>
               <p className="text-site-lead text-secondary">{copy.lead}</p>
@@ -43,7 +43,7 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
             {main ? (
               <div className="flex flex-col gap-8 lg:items-end lg:text-right">
                 <p className="text-caption-medium text-secondary">{main.label}</p>
-                <p className="whitespace-nowrap font-serif text-site-figure text-primary">{main.value}</p>
+                <p className="whitespace-nowrap text-site-figure text-primary">{main.value}</p>
                 <SourceStamp lang={lang} asAt={main.asAt} source={main.source} sourceLong={main.sourceLong} check={main.check} />
               </div>
             ) : null}
@@ -59,7 +59,7 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
           <ul className="grid gap-24 border-t border-default pt-32 md:grid-cols-2">
             {more.map((f) => (
               <li key={f.id} className="flex flex-col gap-8">
-                <p className="font-serif text-site-figure text-primary">{f.value}</p>
+                <p className="text-site-figure text-primary">{f.value}</p>
                 <p className="text-content-regular text-secondary">{f.label}</p>
                 <SourceStamp lang={lang} asAt={f.asAt} source={f.source} sourceLong={f.sourceLong} check={f.check} />
               </li>

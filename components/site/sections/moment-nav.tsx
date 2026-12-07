@@ -77,7 +77,7 @@ export function MomentNav({ lang, moments, currentId, labels, variant = "line", 
                 <Node icon={m.icon} />
                 <span className="flex min-w-0 flex-1 flex-col gap-4">
                   <span className="text-caption-regular text-secondary">{label}</span>
-                  <span className="font-serif text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{m.title}</span>
+                  <span className="text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{m.title}</span>
                 </span>
                 {back ? null : <Icon name="arrow-right" size={24} className="shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" />}
               </SiteLink>

@@ -53,7 +53,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
           <div className="site-reading flex flex-col">
             {page.sections.map((s) => (
               <section key={s.id} aria-labelledby={`privacy-${s.id}`} className="flex flex-col gap-16 border-t border-default py-40">
-                <h2 id={`privacy-${s.id}`} className="font-serif text-site-h3 text-primary">
+                <h2 id={`privacy-${s.id}`} className="text-site-h3 text-primary">
                   {s.heading} <CheckMark lang={lang} check={s.check} refId={s.ref} />
                 </h2>
                 {s.body ? <p className="text-site-lead text-secondary">{s.body}</p> : null}

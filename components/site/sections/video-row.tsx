@@ -14,7 +14,7 @@ type VideoRowProps = {
 function Caption({ video, large }: { video: Resolved<VideoRef>; large?: boolean }) {
   return (
     <div className="flex flex-col gap-8">
-      <h3 lang={video.titleLang} className={large ? "font-serif text-site-h3 text-primary" : "text-highlight-medium text-primary"}>
+      <h3 lang={video.titleLang} className={large ? "text-site-h3 text-primary" : "text-highlight-medium text-primary"}>
         {video.title}
       </h3>
       <p className="text-content-regular text-secondary">{video.about}</p>

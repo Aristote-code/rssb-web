@@ -49,7 +49,7 @@ export function Schemes({ lang, home, schemes, groups }: SchemesProps) {
                       >
                         <Pictogram name={scheme.pictogram} size={96} />
                         <span className="flex min-w-0 flex-1 flex-col gap-8">
-                          <span className="font-serif text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{scheme.name}</span>
+                          <span className="text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{scheme.name}</span>
                           <span className="text-content-regular text-secondary">{scheme.outcome}</span>
                         </span>
                         <Icon name="arrow-right" size={20} className="mt-4 shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" />

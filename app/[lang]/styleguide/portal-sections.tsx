@@ -41,7 +41,7 @@ export async function PortalSectionsDemo({ lang }: { lang: Lang }) {
     <>
       <Section tone="light" className="pb-0 md:pb-0">
         <Container>
-          <h2 className="font-serif text-site-h2 text-primary">Portal sections (T4)</h2>
+          <h2 className="text-site-h2 text-primary">Portal sections (T4)</h2>
           <p className="pt-16 text-content-regular text-secondary">
             Product screens are cropped, never shrunk below three quarters of their size. Sample data: the portal pages.
           </p>

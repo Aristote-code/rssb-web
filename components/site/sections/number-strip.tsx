@@ -18,7 +18,7 @@ function cellClass(i: number, count: number) {
 
 /**
  * Framer's four-cell proof strip (PATTERNS §5.1, §5.7): plain columns under hairlines (no box),
- * each cell one number. "figures": the serif figure, what it counts and its stamp (CPP's three-figure
+ * each cell one number. "figures": the big figure, what it counts and its stamp (CPP's three-figure
  * row). "sentences": a sentence with its number in full strength and the rest quieter, its stamp, and
  * a link to the story or page behind it. Two to four cells; empty-safe.
  */
@@ -33,7 +33,7 @@ export function NumberStrip(props: NumberStripProps) {
       <ul aria-label={label} className={cn("grid gap-x-24 gap-y-40 md:grid-cols-2", COLUMNS[list.length], className)}>
         {list.map((f, i) => (
           <li key={f.id} className={cellClass(i, list.length)}>
-            <p className={cn("font-serif tabular-nums text-primary", list.length === 4 || long ? "text-site-h2" : "text-site-h1 md:text-site-figure")}>{f.value}</p>
+            <p className={cn("tabular-nums text-primary", list.length === 4 || long ? "text-site-h2" : "text-site-h1 md:text-site-figure")}>{f.value}</p>
             <div className="mt-auto flex flex-col gap-4">
               <p className="text-content-regular text-secondary">{f.label}</p>
               <SourceStamp lang={lang} asAt={f.asAt} source={f.source} sourceLong={f.sourceLong} check={f.check} />
@@ -50,7 +50,7 @@ export function NumberStrip(props: NumberStripProps) {
       {list.map((cell, i) => {
         const sentence = (
           <span className="flex flex-col gap-8">
-            <span className={cn("font-serif text-site-h3 tabular-nums text-primary", cell.path && "transition-colors duration-site-quick ease-site group-hover:text-link")}>{cell.value}</span>
+            <span className={cn("text-site-h3 tabular-nums text-primary", cell.path && "transition-colors duration-site-quick ease-site group-hover:text-link")}>{cell.value}</span>
             <span className="text-content-regular text-secondary">
               {cell.text} <CheckMark lang={lang} check={cell.check} refId={cell.ref} />
             </span>

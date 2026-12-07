@@ -130,7 +130,7 @@ export default async function SchemePage({ params }: Params) {
             {page.benefits.table ? (
               <div className="flex flex-col gap-24 border-t border-strong pt-32 lg:flex-row lg:gap-24">
                 <div className="flex flex-col gap-16 lg:w-1/2 lg:pr-48">
-                  <h3 className="font-serif text-site-h3 text-primary">{page.benefits.table.heading}</h3>
+                  <h3 className="text-site-h3 text-primary">{page.benefits.table.heading}</h3>
                   {page.benefits.table.lead ? <p className="text-site-lead text-secondary">{page.benefits.table.lead}</p> : null}
                 </div>
                 <RatesTable lang={lang} table={page.benefits.table} className="lg:w-1/2" />

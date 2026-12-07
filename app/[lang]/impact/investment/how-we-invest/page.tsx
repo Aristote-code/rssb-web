@@ -78,7 +78,7 @@ export default async function HowWeInvestPage({ params }: { params: Promise<{ la
 
       <SectionBand id="strategy" tone="dark" heading={page.strategy.heading} layout="split">
         <div className="flex flex-col gap-12">
-          <p className="font-serif text-site-h3 text-primary">{page.strategy.body}</p>
+          <p className="text-site-h3 text-primary">{page.strategy.body}</p>
           <SourceStamp lang={lang} asAt={page.strategy.stamp.asAt} source={page.strategy.stamp.source} check={page.strategy.stamp.check} />
         </div>
       </SectionBand>

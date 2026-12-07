@@ -15,8 +15,8 @@ export function SupportLines({ lang, lines, className }: SupportLinesProps) {
   return (
     <ul className={cn("flex flex-col", className)}>
       {lines.map((line) => {
-        /* Mono only for a number or code to dial (so * and # read clearly); an address is in the serif. */
-        const value = <span className={cn("text-site-h3 text-primary", /^[\d*#+ ]+$/.test(line.value) ? "font-mono tabular-nums" : "font-serif")}>{line.value}</span>;
+        /* Mono only for a number or code to dial (so * and # read clearly); an address is at the headline weight. */
+        const value = <span className={cn("text-site-h3 text-primary", /^[\d*#+ ]+$/.test(line.value) ? "font-mono tabular-nums" : undefined)}>{line.value}</span>;
         return (
           <li key={line.id} className="flex flex-col gap-4 border-t border-default py-16">
             {line.href ? (

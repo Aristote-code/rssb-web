@@ -16,7 +16,7 @@ export function Lifeline({ lang, home, moments }: { lang: Lang; home: Resolved<H
     <Section tone="dark" aria-labelledby="home-lifeline">
       <Container className="flex flex-col gap-48 md:gap-64">
         <div className="flex flex-col gap-16 md:flex-row md:items-end md:justify-between md:gap-64">
-          <h2 id="home-lifeline" className="site-measure font-serif text-site-h2 text-primary">
+          <h2 id="home-lifeline" className="site-measure text-site-h2 text-primary">
             {copy.heading}
           </h2>
           <p className="site-measure text-site-lead text-secondary">{copy.lead}</p>
@@ -36,7 +36,7 @@ export function Lifeline({ lang, home, moments }: { lang: Lang; home: Resolved<H
                   <Icon name={moment.icon as IconName} variant="bulk" size={20} className="text-icon-brand" />
                 </span>
                 <div className="flex flex-col gap-16">
-                  <h3 className="font-serif text-site-h3 text-primary">
+                  <h3 className="text-site-h3 text-primary">
                     <SiteLink
                       lang={lang}
                       path={`/life/${moment.slug}`}

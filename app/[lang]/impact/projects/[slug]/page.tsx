@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: Params) {
       <NoticeBar lang={lang} label={ui.noticeLabel} tone="subtle" notice={{ date: project.hero.date, kind: project.hero.status, text: project.name }} />
 
       <SectionBand id="why" tone="subtle" heading={project.why.heading} layout="split">
-        <p className="font-serif text-site-h3 text-primary">
+        <p className="text-site-h3 text-primary">
           {project.why.body} <CheckMark lang={lang} check={project.why.check} refId={project.why.ref} />
         </p>
       </SectionBand>
@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: Params) {
           ))}
           {trend ? (
             <div className="flex flex-col gap-24 border-t border-strong pt-32">
-              <h3 className="font-serif text-site-h3 text-primary">{trend.heading}</h3>
+              <h3 className="text-site-h3 text-primary">{trend.heading}</h3>
               <TrendBars lang={lang} bars={trend.bars} stamp={trend.stamp} note={trend.note} />
             </div>
           ) : null}

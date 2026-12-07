@@ -49,7 +49,7 @@ export function StoryFeature({ lang, story, playLabel, headingLevel = 3 }: Story
               {story.topic}
             </span>
           </div>
-          <Heading id={`story-${story.id}`} className="site-measure font-serif text-site-h2 text-primary">
+          <Heading id={`story-${story.id}`} className="site-measure text-site-h2 text-primary">
             {story.title}
           </Heading>
           {story.body ? <p className="site-measure text-site-lead text-secondary">{story.body}</p> : null}

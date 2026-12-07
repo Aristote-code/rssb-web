@@ -81,7 +81,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
             const stamp = figure ? { asAt: figure.asAt, source: figure.source, sourceLong: figure.sourceLong, check: figure.check } : fact.stamp;
             return (
               <li key={fact.id} className={i > 0 ? "flex flex-col gap-8 border-t border-default py-24 sm:border-l sm:border-t-0 sm:pl-24" : "flex flex-col gap-8 py-24 sm:pr-24"}>
-                <p className="font-serif text-site-h2 tabular-nums text-primary">{value}</p>
+                <p className="text-site-h2 tabular-nums text-primary">{value}</p>
                 <p className="text-content-regular text-secondary">{label}</p>
                 {stamp ? <SourceStamp lang={lang} asAt={stamp.asAt} source={stamp.source} sourceLong={stamp.sourceLong} check={stamp.check} /> : null}
               </li>
@@ -100,14 +100,14 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         <div className="flex flex-col gap-40">
           <div className="flex flex-col gap-12 border-t border-strong pt-24">
             <h3 className="text-caption-medium text-secondary">{page.mission.missionLabel}</h3>
-            <p className="font-serif text-site-h3 text-primary">
+            <p className="text-site-h3 text-primary">
               {page.mission.mission} <CheckMark lang={lang} check={page.mission.missionCheck} refId={page.mission.missionRef} />
             </p>
             <p className="text-caption-regular text-secondary">{page.mission.missionNote}</p>
           </div>
           <div className="flex flex-col gap-12 border-t border-strong pt-24">
             <h3 className="text-caption-medium text-secondary">{page.mission.visionLabel}</h3>
-            <p className="font-serif text-site-h3 text-primary">{page.mission.vision}</p>
+            <p className="text-site-h3 text-primary">{page.mission.vision}</p>
           </div>
           <div className="flex flex-col gap-16 border-t border-strong pt-24">
             <h3 className="text-caption-medium text-secondary">{page.mission.valuesLabel}</h3>
@@ -143,7 +143,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
       <Section tone="dark" aria-labelledby="history-heading" className="bg-site-dark">
         <Container className="flex flex-col gap-40">
           <div className="flex flex-col gap-24 md:flex-row md:items-end md:justify-between">
-            <h2 id="history-heading" className="site-measure font-serif text-site-h2 text-primary">
+            <h2 id="history-heading" className="site-measure text-site-h2 text-primary">
               {page.history.heading}
             </h2>
             <Link asChild variant="standalone" size="md" arrow="forward">

@@ -87,7 +87,7 @@ export function TaskFilter({ lang, groups, schemes, labels }: TaskFilterProps) {
       {shown.map((group) => (
         <section key={group.id} id={group.id} aria-labelledby={`tasks-${group.id}`} className="flex flex-col gap-16 lg:flex-row lg:gap-24">
           <div className="flex flex-col gap-8 lg:w-3/12 lg:pr-24">
-            <h3 id={`tasks-${group.id}`} className="font-serif text-site-h3 text-primary">
+            <h3 id={`tasks-${group.id}`} className="text-site-h3 text-primary">
               {group.heading}
             </h3>
             {group.hub ? (

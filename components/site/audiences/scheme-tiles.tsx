@@ -21,7 +21,7 @@ export function SchemeTiles({ lang, schemes }: SchemeTilesProps) {
             path={`/schemes/${scheme.slug}`}
             className="group grid gap-8 rounded-sm py-24 focus-visible:focus-ring lg:grid-cols-12 lg:gap-24"
           >
-            <span className="font-serif text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link lg:col-span-4">{scheme.name}</span>
+            <span className="text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link lg:col-span-4">{scheme.name}</span>
             <span className="text-content-regular text-secondary lg:col-span-4">{scheme.outcome}</span>
             <span className="flex items-start justify-between gap-16 lg:col-span-4">
               <span className="flex flex-col gap-4">

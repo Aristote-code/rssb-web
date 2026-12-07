@@ -154,3 +154,27 @@ The `primary-75` stop keeps the last stretch from reading as a lilac band and la
 
 ### Owner's change (7 Dec 2026)
 The owner removed the lead line, the search (label, field and button), the Popular links and the dated notice from the hero. The hero is now the headline alone over the fade, then the carousel 72 below it. The seed fields for those items stay in `content/seed/homepage.ts` for now; nothing renders them in the hero.
+
+### Ishema's look (owner's decision, 7 Dec 2026)
+Taken from RSSB's own Ishema portal (ishema.rssb.rw). Supersedes the fade table and the serif headline above.
+
+**Type.** Selawik (the open-source twin of Ishema's Segoe UI) everywhere; the headline is `text-site-display` in Semibold 600, tracking −0.01em (BRIEF §5).
+
+**The fade** (`--site-hero-fade` in `app/globals.css`, 180°, mixed in oklab). Ishema's navy and purple are literal values (RSSB-GAP: the RSSB ramps have no navy); the light half is built from neutrals so it never turns lilac.
+
+| Stop | 768 and up | Below 768 |
+|---|---|---|
+| Ishema navy #051322 | 0% | 0% |
+| Ishema purple #2c2551 | 30% to 44% (the words, the first row) | 36% to 50% |
+| purple 60% + `neutral-500` (≈ #3f4163) | 56% | 62% |
+| `neutral-300` #ced2da | 72% | 76% |
+| `neutral-100` #f2f4f7 | 84% | 88% |
+| `white` | 94% | 96% |
+
+The top bar and transparent nav still sit on the fade's top with no seam; the solid nav, footer and other dark bands keep `bg-site-dark` (#1c1364).
+
+**Rotating word.** The headline is "With you at every stage of" + one gold word on its own centred line: life → your career → your family → your savings → life, a new word every 3.1 s, with Ishema's own switch (owner's choice): the old word cuts out (a hard cut, as on Ishema: the first new letter is already showing within about 50 ms, so it reads as a switch, not a glitch), and the new word's letters, one `inline-block` span each, fade in, rise 10 and unblur 8 over 300 ms ease-out, 50 ms apart left to right (an 11-letter word settles at 800 ms). Opacity, transform and filter only. Gold is `--rssb-warning-400` #ffc768 (RSSB-GAP: no brand highlight token; Ishema uses #f8c06b). The h1's accessible name is always the full static sentence (a visually hidden copy; the visible words and letters are `aria-hidden`); server render and no-JS show "life" at rest; reduced motion shows "life" and nothing animates; the rotation pauses while the tab is hidden. Because the word has its own line, a change never moves the words before it or the headline's height (measured: zero layout shift over 15 s at 1440, 1024, 768 and 390). Two lines from 1024; three at 768 and on phones (the lead wraps once), equally stable. Words live in `content/seed/homepage.ts › headlineRotation` (English only; `/rw` shows its static headline, TRANSLATION.md).
+
+**Spacing** (owner's request, after Ishema and the Figma frame; supersedes "52 under the nav" and "72 to the first row" above). Headline top under the nav: 96 from 1280, 80 from 1024, 72 from 768, 56 on phones. First tiles under the headline's last line: 112 from 1280, 96 from 768, 72 on phones (the carousel's margin is 4 less, for the row's focus-ring room). Measured at 1440 × 900: nav bottom 100, headline 196 to 348, first row 460 (440 of it on the first screen), last row ends 1368, hero ends 1548 (180 of fade under the last row, then the proof strip as before). At 390 × 844: headline 156 to 312, first row 384, hero ends 820.
+
+**Contrast** (measured on the rendered hero, text hidden, lightest pixel behind each line): white headline 13.9:1 or more, gold word 9.1:1 or more (lowest at 390, on the purple), photo credits 7.0:1 or more.

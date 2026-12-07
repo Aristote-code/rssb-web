@@ -214,7 +214,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
             {hub.duties.table ? (
               <div className="flex flex-col gap-24 border-t border-strong pt-32 lg:flex-row lg:gap-24">
                 <div className="flex flex-col gap-16 lg:w-5/12 lg:pr-48">
-                  <h3 className="font-serif text-site-h3 text-primary">{hub.duties.table.heading}</h3>
+                  <h3 className="text-site-h3 text-primary">{hub.duties.table.heading}</h3>
                   {hub.duties.table.lead ? <p className="text-site-lead text-secondary">{hub.duties.table.lead}</p> : null}
                 </div>
                 <RatesTable lang={lang} table={hub.duties.table} className="min-w-0 lg:w-7/12" />
@@ -223,7 +223,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
             <div className="grid gap-x-24 gap-y-40 md:grid-cols-2">
               {hub.duties.columns.map((column) => (
                 <div key={column.id} className="flex flex-col gap-16">
-                  <h3 className="font-serif text-site-h3 text-primary">{column.heading}</h3>
+                  <h3 className="text-site-h3 text-primary">{column.heading}</h3>
                   <Checklist lang={lang} items={column.items} className="border-b border-default" />
                 </div>
               ))}

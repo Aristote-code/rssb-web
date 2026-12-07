@@ -68,7 +68,7 @@ export default async function KeyFiguresPage({ params }: { params: Promise<{ lan
         <Container className="flex flex-col gap-64">
           {page.groups.map((group) => (
             <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="flex flex-col gap-24 lg:flex-row lg:gap-24">
-              <h2 id={`${group.id}-heading`} className="site-sticky-head font-serif text-site-h2 text-primary lg:w-4/12 lg:pr-48">
+              <h2 id={`${group.id}-heading`} className="site-sticky-head text-site-h2 text-primary lg:w-4/12 lg:pr-48">
                 {group.heading}
               </h2>
               <div className="min-w-0 lg:w-8/12">

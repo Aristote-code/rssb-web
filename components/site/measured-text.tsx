@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/cn";
 
 type MeasuredTextProps = {
-  /** The classes under test, e.g. "font-serif text-site-h1". */
+  /** The classes under test, e.g. "text-site-h1". */
   classes: string;
   sample: string;
   as?: "p" | "span";

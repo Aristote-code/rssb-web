@@ -46,7 +46,7 @@ function HelpCellText({ cell }: { cell: HelpCell }) {
 
 /**
  * The footer (dark, the one solid indigo): the closing help band, the whole site map in six
- * columns (accordions on phones), the giant serif wordmark and the bottom bar.
+ * columns (accordions on phones), the giant wordmark and the bottom bar.
  */
 export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
   const byId = new Map(site.footer.map((c) => [c.id, c]));
@@ -58,7 +58,7 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
       {/* The closing help band flows into the footer. */}
       <section aria-labelledby="help-band" className="site-section">
         <Container className="flex flex-col items-center gap-40">
-          <h2 id="help-band" className="site-measure-wide text-center font-serif text-site-h1 text-primary">
+          <h2 id="help-band" className="site-measure-wide text-center text-site-h1 text-primary">
             {site.helpBand.heading}
           </h2>
           {/* Three plain columns under a hairline (no box). Written out (not mapped) so the on-brand
@@ -125,7 +125,7 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
           </Accordion>
         </nav>
 
-        <p aria-hidden="true" className="site-wordmark whitespace-nowrap font-serif text-site-wordmark">
+        <p aria-hidden="true" className="site-wordmark whitespace-nowrap text-site-wordmark">
           {site.shortName}
         </p>
 

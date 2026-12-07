@@ -42,7 +42,7 @@ type PageHeroProps = {
 };
 
 /**
- * The page hero (PATTERNS T2 and T16): breadcrumbs, the pictogram tile and name, the serif H1 on the
+ * The page hero (PATTERNS T2 and T16): breadcrumbs, the pictogram tile and name, the H1 on the
  * left; the lead and up to two actions on the right half (Harvey Vault); then the photo across the
  * container, or a product screen in a browser window rising from the band's foot (the portal pages).
  * Dark by default: the nav sits over it, transparent, until the page scrolls. An action to another site
@@ -106,7 +106,7 @@ export function PageHero({
             {eyebrow ? <span className="text-highlight-medium text-primary">{eyebrow}</span> : null}
           </p>
         ) : null}
-        <Title id={id} className="font-serif text-site-h1 text-primary">
+        <Title id={id} className="text-site-h1 text-primary">
           {title}
         </Title>
       </div>

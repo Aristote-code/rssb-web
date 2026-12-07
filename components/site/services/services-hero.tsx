@@ -31,7 +31,7 @@ export function ServicesHero({ lang, breadcrumbs, title, lead, search }: Service
               </BreadcrumbItem>
             ))}
           </Breadcrumbs>
-          <h1 id="page-title" className="font-serif text-site-h1 text-primary">
+          <h1 id="page-title" className="text-site-h1 text-primary">
             {title}
           </h1>
           <p className="site-measure text-site-lead text-secondary">{lead}</p>

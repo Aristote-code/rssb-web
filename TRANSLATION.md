@@ -61,6 +61,8 @@ Translated from RSSB's own Kinyarwanda (rssb.rw/rw, `content/raw/rssb-rw/rw.md`)
 - Scheme names: Pansiyo, EjoHeza, RAMA, Ubwisungane mu kwivuza (Mituweli), Ikiruhuko cyo kubyara, Ibyago bikomoka ku kazi.
 - CEO: the quote is the CEO's own Kinyarwanda line "Ni mwe tubereyeho" (shown in both languages, `lang="rw"`); his title "Umuyobozi Mukuru" (rssb.rw/rw homepage).
 
+Not shown in Kinyarwanda (need a Kinyarwanda writer): the hero headline's rotating form (`headlineRotation`: the lead "With you at every stage of" and the words life, your career, your family, your savings). Until a writer gives a lead and words that rebuild the rw headline, `/rw` shows its static headline "Buri cyiciro cy’ubuzima tukigendanamo" with no rotation.
+
 Falling back to English (need a Kinyarwanda writer): every other homepage heading, lead, task description, scheme outcome, portal summary, life-moment name and scheme list, story, news item, investment and trust line, the help band, the menu "Latest" cards, the sign-in audiences, the legal line, and the figure labels other than F-01 and F-13.
 
 ## Schemes overview and scheme pages (T3)

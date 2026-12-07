@@ -27,7 +27,7 @@ function Stamp({ lang, item }: { lang: Lang; item: Resolved<BeforeAfterItem> }) 
 /**
  * Before and after (PATTERNS T5 §3), built from tokens: what a task took before the portal and what it
  * takes now. Rows sit under one header row from 768 (the labels repeat in each cell on phones), with a
- * hairline between the two halves; a row with values leads with them in the serif. Every change with
+ * hairline between the two halves; a row with values leads with them at the headline weight. Every change with
  * a number carries its stamp.
  */
 export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "rows" }: BeforeAfterProps) {
@@ -47,14 +47,14 @@ export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "ro
               <div className="flex flex-col gap-4">
                 <dt className="text-caption-regular text-muted">{beforeLabel}</dt>
                 <dd className="flex flex-col gap-4">
-                  {item.beforeValue ? <span className="font-serif text-site-h3 tabular-nums text-secondary">{item.beforeValue}</span> : null}
+                  {item.beforeValue ? <span className="text-site-h3 tabular-nums text-secondary">{item.beforeValue}</span> : null}
                   <span className="text-caption-regular text-secondary">{item.before}</span>
                 </dd>
               </div>
               <div className="flex flex-col gap-4 border-t border-default pt-16">
                 <dt className="text-caption-regular text-muted">{afterLabel}</dt>
                 <dd className="flex flex-col gap-4">
-                  {item.afterValue ? <span className="font-serif text-site-figure tabular-nums text-primary">{item.afterValue}</span> : null}
+                  {item.afterValue ? <span className="text-site-figure tabular-nums text-primary">{item.afterValue}</span> : null}
                   <span className="text-caption-regular text-secondary">{item.after}</span>
                 </dd>
               </div>
@@ -83,12 +83,12 @@ export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "ro
             <div className="flex flex-col gap-16 md:flex-row md:gap-24">
               <div className="flex flex-col gap-8 md:w-1/2 md:pr-48">
                 <p className="text-caption-regular text-muted md:sr-only">{beforeLabel}</p>
-                {item.beforeValue ? <p className="font-serif text-site-h2 tabular-nums text-secondary">{item.beforeValue}</p> : null}
+                {item.beforeValue ? <p className="text-site-h2 tabular-nums text-secondary">{item.beforeValue}</p> : null}
                 <p className="text-site-lead text-secondary">{item.before}</p>
               </div>
               <div className="flex flex-col gap-8 border-t border-default pt-16 md:w-1/2 md:border-l md:border-t-0 md:pl-24 md:pt-0">
                 <p className="text-caption-regular text-muted md:sr-only">{afterLabel}</p>
-                {item.afterValue ? <p className="font-serif text-site-h2 tabular-nums text-primary">{item.afterValue}</p> : null}
+                {item.afterValue ? <p className="text-site-h2 tabular-nums text-primary">{item.afterValue}</p> : null}
                 <p className="text-site-lead text-primary">
                   {item.after} {item.label ? null : <CheckMark lang={lang} check={item.check} refId={item.ref} />}
                 </p>

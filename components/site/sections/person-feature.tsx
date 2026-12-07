@@ -16,7 +16,7 @@ type PersonFeatureProps = {
 
 /**
  * One person given room (Framer About's founders, PATTERNS §5.6): the portrait at the left, then the name
- * set large in the serif, the role, the biography in the reading measure, and their own line to members
+ * set large, the role, the biography in the reading measure, and their own line to members
  * as a quote with its rendering. For the Chief Executive Officer on the leadership page.
  */
 export function PersonFeature({ lang, person, quote, quoteLabel, sinceLabel, stamp }: PersonFeatureProps) {
@@ -27,7 +27,7 @@ export function PersonFeature({ lang, person, quote, quoteLabel, sinceLabel, sta
       </div>
       <div className="flex flex-col gap-32 md:col-span-7 lg:col-span-7 lg:col-start-6">
         <div className="flex flex-col gap-8">
-          <h3 className="font-serif text-site-h2 text-primary">
+          <h3 className="text-site-h2 text-primary">
             {person.name} <CheckMark lang={lang} check={person.check} refId={person.ref} />
           </h3>
           <p className="text-site-lead text-secondary">{person.role}</p>
@@ -42,10 +42,10 @@ export function PersonFeature({ lang, person, quote, quoteLabel, sinceLabel, sta
           <figure className="flex flex-col gap-12 border-l border-strong pl-24">
             {quoteLabel ? <figcaption className="text-caption-medium text-secondary">{quoteLabel}</figcaption> : null}
             <blockquote className="flex flex-col gap-4">
-              <p lang={quote.quote.lang} className="font-serif text-site-h2 text-primary">
+              <p lang={quote.quote.lang} className="text-site-h2 text-primary">
                 “{quote.quote.text}”
               </p>
-              <p className="font-serif text-site-h3 text-secondary">{quote.translation}</p>
+              <p className="text-site-h3 text-secondary">{quote.translation}</p>
             </blockquote>
             <p className="text-caption-regular text-muted">{quote.source}</p>
           </figure>

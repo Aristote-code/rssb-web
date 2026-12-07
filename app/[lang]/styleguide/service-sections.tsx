@@ -59,7 +59,7 @@ export async function ServiceSectionsDemo({ lang }: { lang: Lang }) {
     <>
       <Section tone="light" className="pb-0 md:pb-0">
         <Container>
-          <h2 className="font-serif text-site-h2 text-primary">Service sections (T5)</h2>
+          <h2 className="text-site-h2 text-primary">Service sections (T5)</h2>
           <p className="pt-16 text-content-regular text-secondary">
             Typed, and empty-safe: each renders nothing without data. Sample data: the service pages, the individuals hub and the life moments.
           </p>

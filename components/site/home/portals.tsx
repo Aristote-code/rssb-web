@@ -48,12 +48,12 @@ export function Portals({ lang, home, portals, figures }: PortalsProps) {
                       <p className="text-caption-regular text-muted">
                         {copy.forLabel} {portal.audience.toLowerCase()}
                       </p>
-                      <h3 className="font-serif text-site-h3 text-primary">{portal.name}</h3>
+                      <h3 className="text-site-h3 text-primary">{portal.name}</h3>
                       <p className="text-site-lead text-secondary">{portal.summary}</p>
                     </div>
                     {figure ? (
                       <div className="flex flex-col gap-4 border-l border-default pl-16">
-                        <p className="font-serif text-site-h2 tabular-nums text-primary">{figure.value}</p>
+                        <p className="text-site-h2 tabular-nums text-primary">{figure.value}</p>
                         <p className="text-caption-regular text-secondary">{figure.label}</p>
                         <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
                       </div>

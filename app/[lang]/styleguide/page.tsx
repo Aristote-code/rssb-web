@@ -23,11 +23,11 @@ import { ServiceSectionsDemo } from "./service-sections";
 export const metadata: Metadata = { title: "Styleguide", robots: { index: false, follow: false } };
 
 const siteType = [
-  { classes: "font-serif text-site-display", spec: "72 / 76, −0.02em; 48 / 52 below 768", sample: "With you at every stage of life" },
-  { classes: "font-serif text-site-h1", spec: "56 / 60, −0.02em; 40 / 44 below 768", sample: "Pension for every worker" },
-  { classes: "font-serif text-site-h2", spec: "40 / 44, −0.015em; 32 / 36 below 768", sample: "How members’ money grows Rwanda" },
-  { classes: "font-serif text-site-h3", spec: "28 / 32", sample: "Check my contributions" },
-  { classes: "font-serif text-site-figure", spec: "56 / 56, tabular", sample: "Rwf 3.9 trillion" },
+  { classes: "text-site-display", spec: "72 / 76, 600, −0.01em; 48 / 52 below 768", sample: "With you at every stage of life" },
+  { classes: "text-site-h1", spec: "56 / 60, 600, −0.01em; 40 / 44 below 768", sample: "Pension for every worker" },
+  { classes: "text-site-h2", spec: "40 / 44, 600, −0.005em; 32 / 36 below 768", sample: "How members’ money grows Rwanda" },
+  { classes: "text-site-h3", spec: "28 / 32, 600", sample: "Check my contributions" },
+  { classes: "text-site-figure", spec: "56 / 56, 600, −0.01em, even-width digits", sample: "Rwf 3.9 trillion" },
   { classes: "font-mono text-site-stamp", spec: "12 / 16", sample: "30 Jun 2026 · audited" },
 ];
 
@@ -74,7 +74,7 @@ const motion = [
 ];
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-serif text-site-h2 text-primary">{children}</h2>;
+  return <h2 className="text-site-h2 text-primary">{children}</h2>;
 }
 
 function Palette({ tone }: { tone: "light" | "dark" }) {
@@ -117,14 +117,14 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
       <Section tone="light">
         <Container className="flex flex-col gap-64">
           <div className="flex flex-col gap-16">
-            <h1 className="font-serif text-site-h1 text-primary">Styleguide</h1>
+            <h1 className="text-site-h1 text-primary">Styleguide</h1>
             <p className="text-content-regular text-secondary">
               The marketing layer on the RSSB design system (docs/BRIEF.md §5). Measured values update with the window width.
             </p>
           </div>
 
           <section className="flex flex-col gap-40" aria-labelledby="sg-type">
-            <h2 id="sg-type" className="font-serif text-site-h2 text-primary">
+            <h2 id="sg-type" className="text-site-h2 text-primary">
               Type: marketing layer
             </h2>
             <ul className="flex flex-col gap-40">
@@ -139,7 +139,7 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
 
           <section className="flex flex-col gap-40" aria-labelledby="sg-body">
             <Heading>
-              <span id="sg-body">Type: DM Sans (design system)</span>
+              <span id="sg-body">Type: Selawik (design system and marketing layer)</span>
             </Heading>
             <ul className="flex flex-col gap-32">
               {bodyType.map((t) => (

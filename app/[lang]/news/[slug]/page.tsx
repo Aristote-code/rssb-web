@@ -90,7 +90,7 @@ export default async function NewsArticlePage({ params }: Params) {
                 </span>
               ) : null}
             </p>
-            <h1 id="page-title" className="site-measure font-serif text-site-h1 text-primary">
+            <h1 id="page-title" className="site-measure text-site-h1 text-primary">
               {article.meta.title}
             </h1>
           </header>

@@ -15,8 +15,8 @@ type BigNumberProps = {
 };
 
 /**
- * NBIM's one number (PATTERNS T9 §1): what it counts in a small label, the figure at display size in the
- * serif, its date and source directly under it (CPP prints "Fund at September 30" under its number), then
+ * NBIM's one number (PATTERNS T9 §1): what it counts in a small label, the figure at display size, its
+ * date and source directly under it (CPP prints "Fund at September 30" under its number), then
  * one sentence and one link. Left-aligned under a hairline, so it reads as a statement of record, not a
  * ticker. On a dark band it takes the dark tokens. Renders nothing without a figure.
  */
@@ -26,7 +26,7 @@ export function BigNumber({ lang, figure, line, link, className }: BigNumberProp
     <div className={cn("flex flex-col gap-24 border-t border-default pt-32 lg:flex-row lg:items-end lg:justify-between lg:gap-64", className)}>
       <div className="flex min-w-0 flex-col gap-12">
         <p className="text-highlight-medium text-secondary">{figure.label}</p>
-        <p className="font-serif text-site-display tabular-nums text-primary">{figure.value}</p>
+        <p className="text-site-display tabular-nums text-primary">{figure.value}</p>
         <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
       </div>
       {line || link ? (

@@ -29,7 +29,7 @@ export function PortalRow({ lang, id, heading, body, screen, figure, signIn, abo
       <ScreenTile screen={screen} className="site-shot-tile rounded-xl lg:w-7/12" />
       <div className="flex flex-col gap-32 lg:w-5/12">
         <div className="flex flex-col gap-16">
-          <h2 id={`${id}-heading`} className="font-serif text-site-h2 text-primary">
+          <h2 id={`${id}-heading`} className="text-site-h2 text-primary">
             {heading}
           </h2>
           <p className="text-site-lead text-secondary">{body}</p>

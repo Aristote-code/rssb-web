@@ -31,7 +31,7 @@ export function SectionBand({ id, tone = "light", heading, lead, action, layout 
       <Section id={id} tone={tone} aria-labelledby={headingId} className={className}>
         <Container className="flex flex-col gap-40 lg:flex-row lg:gap-24">
           <div className="site-sticky-head flex flex-col gap-16 lg:w-1/2 lg:pr-48">
-            <h2 id={headingId} className="font-serif text-site-h2 text-primary">
+            <h2 id={headingId} className="text-site-h2 text-primary">
               {heading}
             </h2>
             {lead ? <p className="text-site-lead text-secondary">{lead}</p> : null}

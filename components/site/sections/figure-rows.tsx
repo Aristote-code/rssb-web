@@ -10,7 +10,7 @@ type FigureRowsProps = {
 };
 
 /**
- * Harvey's "by the numbers": ruled rows, each a big serif figure over what it counts and its stamp.
+ * Harvey's "by the numbers": ruled rows, each a big figure over what it counts and its stamp.
  * Put it in a split SectionBand so the rows start at the container's midpoint.
  */
 export function FigureRows({ lang, figures, layout = "stack" }: FigureRowsProps) {
@@ -24,7 +24,7 @@ export function FigureRows({ lang, figures, layout = "stack" }: FigureRowsProps)
               <p className="text-site-lead text-primary">{figure.label}</p>
               <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
             </div>
-            <p className="font-serif text-site-h2 tabular-nums text-primary md:w-1/2">{figure.value}</p>
+            <p className="text-site-h2 tabular-nums text-primary md:w-1/2">{figure.value}</p>
           </li>
         ))}
       </ul>
@@ -34,7 +34,7 @@ export function FigureRows({ lang, figures, layout = "stack" }: FigureRowsProps)
     <ul className="flex flex-col">
       {figures.map((figure) => (
         <li key={figure.id} className="flex flex-col gap-12 border-t border-strong pb-40 pt-24 last:pb-0">
-          <p className="font-serif text-site-h1 tabular-nums text-primary md:text-site-figure">{figure.value}</p>
+          <p className="text-site-h1 tabular-nums text-primary md:text-site-figure">{figure.value}</p>
           <div className="flex flex-col gap-4">
             <p className="text-site-lead text-secondary">{figure.label}</p>
             <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />

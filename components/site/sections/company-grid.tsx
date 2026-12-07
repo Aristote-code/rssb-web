@@ -19,7 +19,7 @@ type CompanyGridProps = {
   className?: string;
 };
 
-/** The logo on the page surface (no plate, no grey square), or, when RSSB has no logo yet, the name set in the serif. */
+/** The logo on the page surface (no plate, no grey square), or, when RSSB has no logo yet, the name set at the headline weight. */
 function Plate({ company, size }: { company: Resolved<PortfolioCompany>; size: "md" | "lg" }) {
   return (
     <div className={cn("flex items-center justify-start py-16", size === "lg" ? "site-logo-plate-lg" : "site-logo-plate")}>
@@ -33,7 +33,7 @@ function Plate({ company, size }: { company: Resolved<PortfolioCompany>; size: "
           className="h-full w-auto max-w-full object-contain"
         />
       ) : (
-        <span aria-hidden="true" className="text-center font-serif text-site-h3 text-primary">
+        <span aria-hidden="true" className="text-center text-site-h3 text-primary">
           {company.name}
         </span>
       )}

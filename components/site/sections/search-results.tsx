@@ -81,7 +81,7 @@ export function SearchResults({ lang, entries, groups, labels, popular, help, in
 
   return (
     <div className="site-results flex flex-col gap-40">
-      <h2 id="search-results-heading" tabIndex={-1} aria-live="polite" className="rounded-sm font-serif text-site-h2 text-primary focus-visible:focus-ring">
+      <h2 id="search-results-heading" tabIndex={-1} aria-live="polite" className="rounded-sm text-site-h2 text-primary focus-visible:focus-ring">
         {!ready ? "" : trimmed ? (hits.length > 0 ? countText : labels.emptyTitle.replace("{query}", trimmed)) : labels.startTitle}
       </h2>
 

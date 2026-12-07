@@ -56,22 +56,26 @@ Built on the RSSB design system (`~/Documents/rb-design-system`, rules in `AGENT
 
 **Colour.** One neutral ramp (the design system's) and one accent (RSSB indigo, `primary`). Every dark surface (dark sections and heroes, the top bar and nav, mega-menus, sign-in menu, search, phone sheet, help band and footer) is **one solid deep indigo**, `bg-site-dark` (`--site-dark` in `app/globals.css`, from the design-system token `bg-guide-pill`, primary-800, #1c1364), with the design system's dark theme (`data-theme="dark"`) on the same element. **No gradient on any of the site's own surfaces.** Two dark blocks that meet are set apart by a hairline. On dark the one primary action is the `on-brand` Button and quiet actions are `on-brand-ghost`. Pictogram tiles on light sections are flat in the same indigo; on dark there is no tile. Semantic colours only carry meaning. No glows, no coloured shadows, no blobs. (The design system's own primary Button keeps its gradient: that is the design system's decision.)
 
-**Type.** A small marketing layer on top of the design system, defined once in `tailwind.config.ts` (`theme.extend`) and nowhere else:
+**Type.** One family for the whole site: **Selawik**, Microsoft's open-source (SIL OFL 1.1) stand-in for Segoe UI, metric-compatible with it (owner's decision, 7 Dec 2026). RSSB's Ishema portal (ishema.rssb.rw) sets everything in Segoe UI, which is not licensed for websites; Selawik gives the site the same look legally. It is self-hosted from `public/fonts/selawik/` (credits and licence in `public/fonts/CREDITS.md`) and loaded by `lib/fonts.ts`; the design system's `font-sans` reads `--font-dm-sans`, which `app/globals.css` points at Selawik, so design-system components use it unchanged. Weights: **Regular 400** for body and UI, **Semibold 600** for headlines and medium emphasis (Selawik has no 500: the Semibold file is declared for 500 to 600, so every 500 renders as Semibold), **Bold 700** only where design-system components ask for it (Button labels, nav). JetBrains Mono stays for the source stamp and dial codes.
+
+A small marketing layer on top of the design system, defined once in `tailwind.config.ts` (`theme.extend`) and nowhere else. Every size is Selawik (no family class needed):
 
 | Class | Size / line | Use |
 |---|---|---|
-| `font-serif text-site-display` | 72 / 76, weight 400, tracking −0.02em | Homepage hero only (48 / 52 below 768) |
-| `font-serif text-site-h1` | 56 / 60, 400, −0.02em | Page titles (40 / 44 below 768) |
-| `font-serif text-site-h2` | 40 / 44, 400, −0.015em | Section headlines (32 / 36 below 768) |
-| `font-serif text-site-h3` | 28 / 32, 400 | Card and row headlines |
-| `font-serif text-site-figure` | 56 / 56, 400, tabular | Big numbers |
+| `text-site-display` | 72 / 76, 600, tracking −0.01em | Homepage hero only (48 / 52 below 768) |
+| `text-site-h1` | 56 / 60, 600, −0.01em | Page titles (40 / 44 below 768) |
+| `text-site-h2` | 40 / 44, 600, −0.005em | Section headlines (32 / 36 below 768) |
+| `text-site-h3` | 28 / 32, 600 | Card and row headlines |
+| `text-site-figure` | 56 / 56, 600, −0.01em, tabular | Big numbers (Selawik has no `tnum` feature, but its Regular, Semibold and Bold digits share one width, so figures line up) |
 | `text-site-lead` | 18 / 28, 400 | Lead paragraph under a headline |
-| DM Sans via design-system classes | 16 / 24 body, 14 / 20 small | All other text |
+| Selawik via design-system classes | 16 / 24 body, 14 / 20 small | All other text |
 | `font-mono text-site-stamp` | 12 / 16 | The source stamp under a figure only |
 
-**Mono is for the source stamp and for dial and USSD codes only** (`4044`, `*506#`). Eyebrows, audience labels, dates in feeds, captions, photo credits, breadcrumbs and step numbers are DM Sans in the muted role at the design-system small size (`text-caption-regular text-muted`). Numbered markers ("01 … 06") appear only on real step-by-step instructions.
+Headline tracking stays between normal and −0.01em: Segoe-style faces look cramped any tighter.
 
-Marketing text uses weights 400 and 500 only. DM Sans 700 is loaded solely because design-system components (Button labels) need it; never use it in site copy. Sentence case. No uppercase tracked labels, no italics for emphasis. Numbers use tabular figures in one format (`Rwf 3.9 trillion`, `12.8%`, `30 Jun 2026`).
+**Mono is for the source stamp and for dial and USSD codes only** (`4044`, `*506#`). Eyebrows, audience labels, dates in feeds, captions, photo credits, breadcrumbs and step numbers are Selawik in the muted role at the design-system small size (`text-caption-regular text-muted`). Numbered markers ("01 … 06") appear only on real step-by-step instructions.
+
+Marketing text uses Regular 400 and Semibold 600 only; Bold 700 is for design-system component labels, never site copy. Sentence case. No uppercase tracked labels, no italics for emphasis. Numbers use tabular figures in one format (`Rwf 3.9 trillion`, `12.8%`, `30 Jun 2026`).
 
 **Space.** 4px grid, design-system spacing classes. Container 1200 wide with 24 gutters (16 below 640). Section padding 96 top and bottom (64 below 768). 12-column grid, 24 gap. Space inside a group is smaller than between groups. Measured reference values are in `~/Documents/rssb-web-research/reference/PATTERNS.md`; follow them where this brief is silent.
 
@@ -81,7 +85,7 @@ Marketing text uses weights 400 and 500 only. DM Sans 700 is loaded solely becau
 
 **Boxes and pills.** A boxed card is kept only for a separate object: a product screen, a video, a table, a chart, a search result, the featured story. Lists of schemes, tasks, steps, links and stories are ruled rows or plain columns under a hairline. A pill shape is kept only for a real control (a filter that toggles); tags (scheme, topic, status, audience, sector, integrations) are muted text. Product screens sit in a plain hairline frame with the card radius: no address bar, no grey tile behind them. Icons appear only where they do something (chevrons, search, external link, arrows, play, close, menu) and as the lifeline's nodes.
 
-**The homepage hero is the owner-designed exception** (7 Dec 2026, `docs/HERO.md`). It is the one place with a gradient and with continuous motion: one fade from near-black indigo to white behind the whole hero (`--site-hero-fade`), centred words, and two full-bleed rows of media tiles that drift slowly in opposite directions (pausing on hover and focus, still with reduced motion; one swipeable row of stills on phones). The tile captions sit on a soft dark scrim, the only other gradient. Everything else in the hero keeps these rules: no pills, glows, badges or decorative icons, mono only for stamps, and the rest of the site stays solid indigo with nothing looping.
+**The homepage hero is the owner-designed exception** (7 Dec 2026, `docs/HERO.md`). It is the one place with a gradient and with continuous motion: one fade from Ishema's navy (#051322) through its muted purple (#2c2551) to white behind the whole hero (`--site-hero-fade`), centred words whose last word rotates in gold (life, your career, your family, your savings), and two full-bleed rows of media tiles that drift slowly in opposite directions (pausing on hover and focus, still with reduced motion; one swipeable row of stills on phones). The tile captions sit on a soft dark scrim, the only other gradient. Everything else in the hero keeps these rules: no pills, glows, badges or decorative icons, mono only for stamps, and the rest of the site stays solid indigo with nothing looping.
 
 **Layout habits.** Long headlines align left. One primary and at most one secondary action. Split layouts give the visual at least half the width. Vary section shapes down a page; never three identical card grids in a row. Every page ends with onward links (no dead ends), then the footer, which lists the whole site.
 

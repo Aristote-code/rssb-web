@@ -59,7 +59,7 @@ function Points({ lang, points }: { lang: Lang; points: Resolved<FeaturePoint>[]
 
 function Title({ lang, row, className }: { lang: Lang; row: Row; className?: string }) {
   return (
-    <h3 className={cn("font-serif text-site-h3 text-primary", className)}>
+    <h3 className={cn("text-site-h3 text-primary", className)}>
       {row.title} <CheckMark lang={lang} check={row.check} refId={row.ref} />
     </h3>
   );

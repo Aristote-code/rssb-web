@@ -17,7 +17,7 @@ export async function NotFoundView({ lang }: { lang: Lang }) {
       <section data-theme="dark" aria-labelledby="page-title" className="site-hero bg-site-dark text-primary">
         <Container className="flex flex-col gap-40">
           <div className="site-measure flex flex-col gap-24">
-            <h1 id="page-title" className="font-serif text-site-h1 text-primary">
+            <h1 id="page-title" className="text-site-h1 text-primary">
               {page.title}
             </h1>
             <p className="text-site-lead text-secondary">{page.lead}</p>

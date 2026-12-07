@@ -51,7 +51,7 @@ export async function SectionsDemo({ lang }: { lang: Lang }) {
     <>
       <Section tone="light" className="pb-0 md:pb-0">
         <Container>
-          <h2 className="font-serif text-site-h2 text-primary">Page sections (T3)</h2>
+          <h2 className="text-site-h2 text-primary">Page sections (T3)</h2>
           <p className="pt-16 text-content-regular text-secondary">
             Each section takes typed data, renders nothing when its data is empty, and reads its tone from the band it sits in. Sample data: the scheme pages.
           </p>

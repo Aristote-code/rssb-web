@@ -171,7 +171,13 @@ export type HeroTile = {
 };
 
 export type Homepage = {
+  /** The full headline sentence: the h1's accessible name, and what shows where no rotation does. */
   headline: Localized;
+  /**
+   * The hero's rotating last word (docs/HERO.md): `lead` + " " + `words[0]` must equal `headline`
+   * in a language for the rotation to show there; otherwise the static headline shows.
+   */
+  headlineRotation?: { lead: Localized; words: Localized[] };
   /** The hero carousel (docs/HERO.md): two rows from 768, one row of `phoneTileIds` below. */
   heroTiles: {
     /** Names of the two rows, for screen readers. */

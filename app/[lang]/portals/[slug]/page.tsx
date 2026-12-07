@@ -157,7 +157,7 @@ export default async function PortalPage({ params }: Params) {
               <SupportLines lang={lang} lines={page.help.lines} className="lg:w-5/12 lg:pr-48" />
               {page.help.faq.length > 0 ? (
                 <div className="flex flex-col gap-16 lg:w-7/12">
-                  <h3 className="font-serif text-site-h3 text-primary">{page.help.faqHeading}</h3>
+                  <h3 className="text-site-h3 text-primary">{page.help.faqHeading}</h3>
                   <Faq lang={lang} items={page.help.faq} headingLevel={4} />
                 </div>
               ) : null}

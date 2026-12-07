@@ -61,7 +61,7 @@ export default async function HelpPage({ params }: { params: Promise<{ lang: str
       <Section tone="light" aria-labelledby="asked-heading">
         <Container className="flex flex-col gap-40">
           <div className="site-measure flex flex-col gap-16">
-            <h2 id="asked-heading" className="font-serif text-site-h2 text-primary">
+            <h2 id="asked-heading" className="text-site-h2 text-primary">
               {page.asked.heading}
             </h2>
             {page.asked.lead ? <p className="text-site-lead text-secondary">{page.asked.lead}</p> : null}
@@ -70,7 +70,7 @@ export default async function HelpPage({ params }: { params: Promise<{ lang: str
             {groups.map((g) => (
               <section key={g.id} aria-labelledby={`asked-${g.id}`} className="grid gap-24 border-t border-default py-40 lg:grid-cols-12">
                 <div className="flex flex-col gap-16 lg:col-span-4">
-                  <h3 id={`asked-${g.id}`} className="font-serif text-site-h3 text-primary">
+                  <h3 id={`asked-${g.id}`} className="text-site-h3 text-primary">
                     {g.name}
                   </h3>
                   <Link asChild variant="standalone" size="sm" arrow="forward">

@@ -15,7 +15,7 @@ type TimelineProps = {
 
 /**
  * RSSB's history, era by era (PATTERNS T13 §5, Framer About's timeline turned vertical): the era's span
- * set large in the serif on the left, staying in view from 1024 while its entries pass; the entries on one
+ * set large on the left, staying in view from 1024 while its entries pass; the entries on one
  * hairline on the right, oldest first, each with its date in the mono, what happened, one line, its source,
  * and where the library has one a stamped figure, a photo or a link. One column on phones. Empty-safe.
  */
@@ -28,10 +28,10 @@ export function Timeline({ lang, eras, figures = [] }: TimelineProps) {
         <section key={era.id} aria-labelledby={`era-${era.id}`} className="grid gap-32 lg:grid-cols-12 lg:gap-24">
           <header className="flex flex-col gap-12 lg:col-span-5">
             <div className="site-sticky-head flex flex-col gap-12">
-              <p aria-hidden="true" className="site-era-years font-serif tabular-nums text-primary">
+              <p aria-hidden="true" className="site-era-years tabular-nums text-primary">
                 {era.years}
               </p>
-              <h2 id={`era-${era.id}`} className="font-serif text-site-h3 text-primary">
+              <h2 id={`era-${era.id}`} className="text-site-h3 text-primary">
                 <span className="sr-only">{era.years}: </span>
                 {era.title}
               </h2>
@@ -54,7 +54,7 @@ export function Timeline({ lang, eras, figures = [] }: TimelineProps) {
                     <p className="site-reading text-content-regular text-secondary">{entry.body}</p>
                     {figure ? (
                       <div className="mt-8 flex flex-col gap-4 border-l border-strong pl-16">
-                        <p className="font-serif text-site-h3 tabular-nums text-primary">{figure.value}</p>
+                        <p className="text-site-h3 tabular-nums text-primary">{figure.value}</p>
                         <p className="text-caption-regular text-secondary">{figure.label}</p>
                         <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
                       </div>

@@ -101,7 +101,7 @@ export async function ResourcesSectionsDemo({ lang }: { lang: Lang }) {
     <>
       <Section tone="light" className="pb-0 md:pb-0">
         <Container>
-          <h2 className="font-serif text-site-h2 text-primary">About, resources and help sections (T7)</h2>
+          <h2 className="text-site-h2 text-primary">About, resources and help sections (T7)</h2>
           <p className="pt-16 text-content-regular text-secondary">
             Typed, and empty-safe: each renders nothing (or its empty state) without data. Sample data: the history, leadership, news, laws and help seed.
           </p>

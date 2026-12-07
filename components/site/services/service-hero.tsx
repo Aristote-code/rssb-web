@@ -43,7 +43,7 @@ export function ServiceHero({ lang, breadcrumbs, audience, title, outcome, actio
                 {audience}
               </span>
             </p>
-            <h1 id="page-title" className="site-measure font-serif text-site-h1 text-primary">
+            <h1 id="page-title" className="site-measure text-site-h1 text-primary">
               {title}
             </h1>
             <p className="site-measure text-site-lead text-secondary">{outcome}</p>

@@ -89,7 +89,7 @@ export function Stories({ lang, home, stories, figures }: StoriesProps) {
                             {story.topic}
                           </span>
                         </div>
-                        <h3 id={`story-${story.id}`} className="font-serif text-site-h3 text-primary">
+                        <h3 id={`story-${story.id}`} className="text-site-h3 text-primary">
                           {story.summary}
                         </h3>
                         <div className="mt-auto">
@@ -118,12 +118,12 @@ export function Stories({ lang, home, stories, figures }: StoriesProps) {
                       </div>
                       {figure ? (
                         <div className="flex flex-col gap-8">
-                          <p className="font-serif text-site-figure tabular-nums text-primary">{figure.value}</p>
+                          <p className="text-site-figure tabular-nums text-primary">{figure.value}</p>
                           <p className="text-content-regular text-secondary">{figure.label}</p>
                           <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
                         </div>
                       ) : null}
-                      <h3 id={`story-${story.id}`} className="font-serif text-site-h3 text-primary">
+                      <h3 id={`story-${story.id}`} className="text-site-h3 text-primary">
                         {story.summary}
                       </h3>
                     </article>

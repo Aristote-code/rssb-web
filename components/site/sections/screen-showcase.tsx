@@ -31,7 +31,7 @@ export function ScreenShowcase({ lang, items, listLabel }: ScreenShowcaseProps) 
             <article aria-labelledby={`feature-${item.id}-title`} className={cn("flex flex-col gap-24 lg:items-center lg:gap-64", i % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row")}>
               <ScreenTile screen={item.screen} className="site-shot-tile rounded-xl lg:w-7/12" />
               <div className="flex flex-col gap-12 lg:w-5/12">
-                <h3 id={`feature-${item.id}-title`} className="font-serif text-site-h3 text-primary">
+                <h3 id={`feature-${item.id}-title`} className="text-site-h3 text-primary">
                   {item.title} <CheckMark lang={lang} check={item.check} refId={item.ref} />
                 </h3>
                 <p className="text-site-lead text-secondary">{item.body}</p>

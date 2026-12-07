@@ -15,7 +15,7 @@ export function SectionHeader({ id, heading, lead, action, className }: SectionH
   return (
     <div className={cn("flex flex-col gap-24 md:flex-row md:items-end md:justify-between", className)}>
       <div className="site-measure flex flex-col gap-16">
-        <h2 id={id} className="font-serif text-site-h2 text-primary">
+        <h2 id={id} className="text-site-h2 text-primary">
           {heading}
         </h2>
         {lead ? <p className="text-site-lead text-secondary">{lead}</p> : null}

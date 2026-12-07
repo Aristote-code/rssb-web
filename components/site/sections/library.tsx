@@ -123,7 +123,7 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
         const headingId = `${id}-${group.value}`;
         return (
           <section key={group.value} aria-labelledby={headingId} className="flex flex-col gap-16">
-            <h3 id={headingId} className="flex items-baseline gap-12 font-serif text-site-h3 text-primary">
+            <h3 id={headingId} className="flex items-baseline gap-12 text-site-h3 text-primary">
               {group.label}
               <span className="font-sans text-caption-regular tabular-nums text-muted">{items.length}</span>
             </h3>

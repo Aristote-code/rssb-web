@@ -21,7 +21,7 @@ const STEPS = ["bg-chart-sequential-5", "bg-chart-sequential-3", "bg-chart-seque
 /**
  * The parts of one whole as a single bar (PATTERNS T9 §4: where the money is): each part's width is its
  * share, two apart, the largest in the deepest indigo. Under it a ruled legend, one row per part with its
- * swatch, name, share in the serif, amount and what is in it, then the stamp and a note. The bar is
+ * swatch, name, share at the headline weight, amount and what is in it, then the stamp and a note. The bar is
  * decoration for sighted readers; the legend is the content (read as a list).
  */
 export function StackedBar({ lang, allocation, label, className }: StackedBarProps) {
@@ -45,7 +45,7 @@ export function StackedBar({ lang, allocation, label, className }: StackedBarPro
                 {part.label} <CheckMark lang={lang} check={part.check} refId={part.ref} />
               </span>
             </p>
-            <p className="font-serif text-site-h1 tabular-nums text-primary">{part.display}</p>
+            <p className="text-site-h1 tabular-nums text-primary">{part.display}</p>
             <p className="text-content-accent tabular-nums text-primary">{part.amount}</p>
             <p className="text-content-regular text-secondary">{part.body}</p>
           </li>

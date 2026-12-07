@@ -8,6 +8,13 @@ import type { Homepage } from "@/content/types";
 export const homepage: Homepage = {
   // The brief's organising idea; rw is rssb.rw/rw's own line without its "!" (BRIEF §4).
   headline: { en: "With you at every stage of life", rw: "Buri cyiciro cy’ubuzima tukigendanamo" },
+  // The hero's last word rotates through the stages the schemes cover (owner's decision, 7 Dec 2026,
+  // from Ishema's rotating word). English only: rw has no rotating form yet, so rw shows its static
+  // headline above (TRANSLATION.md).
+  headlineRotation: {
+    lead: { en: "With you at every stage of" },
+    words: [{ en: "life" }, { en: "your career" }, { en: "your family" }, { en: "your savings" }],
+  },
   // Assets (F-01), members (F-13), Mutuelle coverage (F-10), years of social protection (F-24).
   proofFigureIds: ["F-01", "F-13", "F-10", "F-24"],
   // docs/HERO.md › The tiles (owner's Figma frame, 7 Dec 2026). Files and alt text: public/hero/

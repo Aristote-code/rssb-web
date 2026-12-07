@@ -13,7 +13,7 @@ type BarsProps = {
 
 /**
  * A small bar chart drawn from tokens: one baseline, one accent on the bar that matters now, the
- * rest as quiet outlines, values in the serif above and labels in the stamp's mono below. Read as a
+ * rest as quiet outlines, values at the headline weight above and labels in the stamp's mono below. Read as a
  * list by screen readers ("2027: 14%").
  */
 export function Bars({ bars, max, label, className }: BarsProps) {

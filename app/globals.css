@@ -6,7 +6,8 @@
 
 /* Marketing layer (docs/BRIEF.md §5). Type sizes live in tailwind.config.ts; this file holds the
    motion values, the layout measures the RSSB spacing scale has no class for, and the few drawn
-   details of the shell and the homepage. Every length is built from RSSB tokens; no colour literal. */
+   details of the shell and the homepage. Every length is built from RSSB tokens; no colour literal
+   except the two Ishema hero colours, noted as an RSSB-GAP where they are set. */
 :root {
   /* Motion: one easing, three durations. */
   --site-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -23,19 +24,27 @@
      token names a page band in deep indigo; bg-page in the dark theme is neutral-900, a blue-grey. */
   --site-dark: var(--rssb-bg-guide-pill);
 
-  /* The homepage hero's fade (docs/HERO.md, the owner's Figma stops), the site's one gradient
-     surface: near-black indigo to white through the primary ramp, mixed in oklab so it lifts evenly.
-     RSSB-GAP: token · a primary-950 step for the fade's top · app/globals.css · primary-900 mixed
-     with neutral-950 · the ramp ends at primary-900 (#110b3c). */
+  /* The one family (BRIEF §5): Selawik, loaded by lib/fonts.ts as --font-selawik. The design system's
+     font-sans reads --font-dm-sans, so that name is pointed at Selawik here; no component is edited. */
+  --font-dm-sans: var(--font-selawik);
+
+  /* The homepage hero's fade (docs/HERO.md), the site's one gradient surface: Ishema's navy at the top,
+     its muted purple around the words and the first row, then a lift to white behind the second row
+     built from the neutral ramp, so it never turns lilac. Mixed in oklab.
+     RSSB-GAP: token · the Ishema portal's hero navy (#051322) and purple (#2c2551) as brand surface
+     tokens · app/globals.css · literal values, measured on ishema.rssb.rw (7 Dec 2026) · the RSSB
+     ramps have no navy, and primary-900 (#110b3c) is a deeper violet than Ishema's purple. */
+  --site-ishema-navy: #051322;
+  --site-ishema-purple: #2c2551;
   --site-hero-fade: linear-gradient(
     in oklab 180deg,
-    color-mix(in oklab, var(--rssb-primary-900) 55%, var(--rssb-neutral-950)) 0%,
-    var(--rssb-primary-900) 12.65%,
-    var(--rssb-primary-800) 29.96%,
-    var(--rssb-primary-700) 48.7%,
-    var(--rssb-primary-400) 68%,
-    var(--rssb-primary-75) 86%,
-    var(--rssb-white) 100%
+    var(--site-ishema-navy) 0%,
+    var(--site-ishema-purple) 30%,
+    var(--site-ishema-purple) 44%,
+    color-mix(in oklab, var(--site-ishema-purple) 60%, var(--rssb-neutral-500)) 56%,
+    var(--rssb-neutral-300) 72%,
+    var(--rssb-neutral-100) 84%,
+    var(--rssb-white) 94%
   );
 
   /* Layout: a 1200 container (25 x 48) plus a 24 gutter each side. */
@@ -67,19 +76,19 @@
   --site-columns: 6;
 }
 
-/* Phones: the hero is shorter and the words take more of it, so the dark part runs further down
-   (the words stay on indigo, AA) before the same lift to white behind the one row of tiles. */
+/* Phones: the hero is shorter and the words take more of it, so the purple runs further down (the
+   words stay on the dark, AA) before the same lift to white behind the one row of tiles. */
 @media (max-width: 767px) {
   :root {
     --site-hero-fade: linear-gradient(
       in oklab 180deg,
-      color-mix(in oklab, var(--rssb-primary-900) 55%, var(--rssb-neutral-950)) 0%,
-      var(--rssb-primary-900) 15%,
-      var(--rssb-primary-800) 36%,
-      var(--rssb-primary-700) 57%,
-      var(--rssb-primary-400) 75%,
-      var(--rssb-primary-75) 90%,
-      var(--rssb-white) 100%
+      var(--site-ishema-navy) 0%,
+      var(--site-ishema-purple) 36%,
+      var(--site-ishema-purple) 50%,
+      color-mix(in oklab, var(--site-ishema-purple) 60%, var(--rssb-neutral-500)) 62%,
+      var(--rssb-neutral-300) 76%,
+      var(--rssb-neutral-100) 88%,
+      var(--rssb-white) 96%
     );
   }
 }
@@ -255,7 +264,7 @@ h3,
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
-  /* The giant low-contrast serif wordmark (decorative). */
+  /* The giant low-contrast wordmark (decorative). */
   .site-wordmark {
     color: var(--rssb-text-primary);
     opacity: 0.06;
@@ -281,17 +290,29 @@ h3,
 
   .site-home-hero {
     background-image: var(--site-hero-fade);
-    /* Words start 52 under the nav (review round 1: more of the first row on the first screen); the
-       fade reaches white 176 under the last row, so the proof strip starts on white. */
+    /* Air around the words, after Ishema (about 96 from the nav to the headline) and the owner's Figma
+       frame (110 from the words to the media), owner's request 7 Dec 2026: the headline starts 56 under
+       the nav on phones, 72 from 768, 80 from 1024 and 96 from 1280; the fade reaches white 176 under
+       the last row, so the proof strip starts on white. */
     margin-top: calc(-1 * var(--site-header-height));
-    padding-top: calc(var(--site-header-height) + var(--rssb-space-64));
+    padding-top: calc(var(--site-header-height) + var(--rssb-space-48) + var(--rssb-space-8));
     padding-bottom: var(--rssb-space-48);
   }
   @media (min-width: 768px) {
     .site-home-hero {
-      padding-top: calc(var(--site-header-height) + var(--rssb-space-48) + var(--rssb-space-4)); /* 52: the first row starts near 620 at 1440 x 900 */
+      padding-top: calc(var(--site-header-height) + var(--rssb-space-64) + var(--rssb-space-8));
       /* 24 + the credits line (20) + 132 = 176 of fade under the last row. */
       padding-bottom: calc(var(--rssb-space-64) * 2 + var(--rssb-space-4));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-home-hero {
+      padding-top: calc(var(--site-header-height) + var(--rssb-space-40) * 2);
+    }
+  }
+  @media (min-width: 1280px) {
+    .site-home-hero {
+      padding-top: calc(var(--site-header-height) + var(--rssb-space-48) * 2); /* 96: the first row starts at 460 at 1440 x 900 */
     }
   }
   /* On the homepage the top bar is clear with the nav, so bar, nav and fade join with no seam; it
@@ -305,24 +326,57 @@ h3,
 
   /* The photo credits sit on the white end of the fade, inside the dark-themed hero: the light
      theme's muted text. RSSB-GAP: token · a light-theme text role inside a data-theme="dark" block ·
-     app/globals.css · --rssb-neutral-600 (the light text-secondary value; muted's 500 is 4.4:1 on the fade's last lilac) · a nested data-theme="light"
+     app/globals.css · --rssb-neutral-600 (the light text-secondary value; muted's 500 is too light on the fade's pale end) · a nested data-theme="light"
      does not reset the tokens (tokens.css sets light on :root only). */
   .site-hero-credits {
     color: var(--rssb-neutral-600);
+  }
+
+  /* The headline's rotating last word (components/site/home/hero-word.tsx), in gold on the dark, with
+     Ishema's own switch (owner's choice, 7 Dec 2026): the old word cuts out, the new one's letters each
+     fade in, rise 10 and unblur 8 over 300, 50 apart, left to right. Opacity, transform and filter only;
+     nothing animates with reduced motion or on the first word at load.
+     RSSB-GAP: token · a brand "highlight" colour for a word in a headline · app/globals.css ·
+     --rssb-warning-400 (#ffc768), a warning-scale primitive used as a highlight, close to Ishema's
+     #f8c06b · the design system has no highlight or accent-gold role. */
+  .site-hero-word {
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--rssb-warning-400);
+  }
+  .site-hero-letter {
+    display: inline-block;
+  }
+  @keyframes site-letter-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--rssb-space-8) + var(--rssb-space-2)));
+      filter: blur(var(--rssb-space-8));
+    }
+  }
+  .site-hero-word[data-moved] .site-hero-letter {
+    animation: site-letter-in 300ms ease-out both;
+    animation-delay: calc(var(--site-letter) * 50ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-hero-word .site-hero-letter {
+      animation: none !important;
+    }
   }
 
   .site-gap-20 {
     margin-top: calc(var(--rssb-space-16) + var(--rssb-space-4));
   }
 
-  /* The carousel: 72 under the words, rows 448 tall, 12 apart. */
+  /* The carousel: its first tiles 72 under the words on phones, 96 from 768, 112 from 1280 (each margin
+     is 4 less: the row's 4 of focus-ring room sits above the tiles); rows 448 tall, 12 apart. */
   .site-carousel {
     --site-tile-h: calc(var(--rssb-space-40) * 7); /* 280 on phones */
     --site-tile-wide: calc(var(--rssb-space-64) * 7); /* 448 */
     --site-tile-medium: calc(var(--rssb-space-48) * 7 + var(--rssb-space-40)); /* 376 */
     --site-tile-phone: calc(var(--rssb-space-48) * 3 + var(--rssb-space-12)); /* 156 */
     --site-tile-gap: var(--rssb-space-12);
-    margin-top: var(--rssb-space-64);
+    margin-top: calc(var(--rssb-space-64) + var(--rssb-space-4)); /* 68 */
   }
   @media (min-width: 768px) {
     .site-carousel {
@@ -330,7 +384,12 @@ h3,
       --site-tile-wide: calc(var(--rssb-space-48) * 15); /* 720 */
       --site-tile-medium: calc(var(--rssb-space-48) * 12 + var(--rssb-space-24)); /* 600 */
       --site-tile-phone: calc(var(--rssb-space-48) * 5 + var(--rssb-space-8)); /* 248 */
-      margin-top: calc(var(--rssb-space-64) + var(--rssb-space-8)); /* 72 */
+      margin-top: calc(var(--rssb-space-48) * 2 - var(--rssb-space-4)); /* 92 */
+    }
+  }
+  @media (min-width: 1280px) {
+    .site-carousel {
+      margin-top: calc(var(--rssb-space-48) * 2 + var(--rssb-space-12)); /* 108 */
     }
   }
   /* A row is clipped by the viewport, no edge mask. 4 of room above and below for the focus ring. */
@@ -828,6 +887,7 @@ h3,
   /* An era's span, set large beside its entries (Framer About's giant year, PATTERNS T13 §5), at the
      figure size on phones and the display size from 1024. */
   .site-era-years {
+    font-weight: 600; /* the headline weight (Selawik Semibold), as the text-site-* sizes set it */
     font-size: var(--rssb-space-48);
     line-height: 1;
   }

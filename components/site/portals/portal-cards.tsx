@@ -31,7 +31,7 @@ export function PortalCards({ lang, portals, labels }: PortalCardsProps) {
               <div className="flex flex-1 flex-col gap-24 p-24 md:p-32">
                 <div className="flex flex-col gap-8">
                   <p className="text-caption-regular text-muted">{portal.page?.hero.eyebrow ?? portal.audience}</p>
-                  <h3 id={`chooser-${portal.id}`} className="font-serif text-site-h3 text-primary">
+                  <h3 id={`chooser-${portal.id}`} className="text-site-h3 text-primary">
                     {portal.name} <CheckMark lang={lang} check={portal.check} />
                   </h3>
                 </div>
