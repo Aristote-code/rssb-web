@@ -2,7 +2,6 @@ import type * as React from "react";
 import { Container } from "@/components/site/container";
 import { SiteLink } from "@/components/site/site-link";
 import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { Badge } from "@/components/ui/badge";
 import type { LinkRef, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 
@@ -40,9 +39,9 @@ export function ServiceHero({ lang, breadcrumbs, audience, title, outcome, actio
           </Breadcrumbs>
           <div className="flex flex-col gap-16">
             <p className="flex">
-              <Badge variant="neutral" size="md">
+              <span className="text-caption-regular text-muted">
                 {audience}
-              </Badge>
+              </span>
             </p>
             <h1 id="page-title" className="site-measure font-serif text-site-h1 text-primary">
               {title}

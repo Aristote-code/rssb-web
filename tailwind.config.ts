@@ -48,7 +48,9 @@ const config: Config = {
         mono: ["var(--font-site-mono)", "ui-monospace", "monospace"],
       },
       siteType,
-      // Motion: one easing, three durations (values live in app/globals.css as --site-*).
+      // The one dark surface (a solid deep indigo, no gradient): app/globals.css --site-dark.
+      backgroundColor: { "site-dark": "var(--site-dark)" },
+      // Motion: one easing, three durations (the hero's load entrance is the only entrance) (values live in app/globals.css as --site-*).
       transitionTimingFunction: { site: "var(--site-ease)" },
       transitionDuration: {
         "site-quick": "var(--site-duration-quick)",

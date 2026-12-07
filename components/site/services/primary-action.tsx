@@ -31,7 +31,7 @@ export function PrimaryAction({ lang, action, quiet = false, dialLabel, newTabLa
           <Link href={action.url} variant="standalone" size="md" external newTabLabel={newTabLabel}>
             {action.label}
           </Link>
-          <span className="font-mono text-site-stamp text-muted">{action.host}</span>
+          <span className="text-caption-regular text-muted">{action.host}</span>
         </p>
       );
     }
@@ -43,7 +43,7 @@ export function PrimaryAction({ lang, action, quiet = false, dialLabel, newTabLa
             <span className="sr-only"> {newTabLabel}</span>
           </a>
         </Button>
-        <span className="font-mono text-site-stamp text-muted">{action.host}</span>
+        <span className="text-caption-regular text-muted">{action.host}</span>
       </div>
     );
   }

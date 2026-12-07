@@ -8,7 +8,6 @@ import { CrossLinks } from "@/components/site/sections/cross-links";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { SiteLink } from "@/components/site/site-link";
-import { Badge } from "@/components/ui/badge";
 import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Link } from "@/components/ui/link";
 import { news as seedNews } from "@/content/seed";
@@ -82,13 +81,13 @@ export default async function NewsArticlePage({ params }: Params) {
               ))}
             </Breadcrumbs>
             <p className="flex flex-wrap items-center gap-12">
-              <span className="font-mono text-site-stamp tabular-nums text-secondary">
+              <span className="text-caption-regular tabular-nums text-muted">
                 {ui.article.published} <time dateTime={item.sortDate}>{item.date}</time>
               </span>
               {topic ? (
-                <Badge variant="neutral" size="sm">
+                <span className="text-caption-regular text-muted">
                   {topic}
-                </Badge>
+                </span>
               ) : null}
             </p>
             <h1 id="page-title" className="site-measure font-serif text-site-h1 text-primary">
@@ -134,7 +133,7 @@ export default async function NewsArticlePage({ params }: Params) {
           <ul className="flex flex-col border-b border-default">
             {more.map((n) => (
               <li key={n.id} className="grid gap-8 border-t border-default py-24 md:grid-cols-12 md:items-baseline md:gap-24">
-                <p className="font-mono text-site-stamp tabular-nums text-muted md:col-span-2">
+                <p className="text-caption-regular tabular-nums text-muted md:col-span-2">
                   <time>{n.date}</time>
                 </p>
                 <h3 className="text-highlight-medium text-primary md:col-span-6">

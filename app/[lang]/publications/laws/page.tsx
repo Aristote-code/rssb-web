@@ -92,7 +92,6 @@ export default async function LawsPage({ params }: { params: Promise<{ lang: str
               title: s.name,
               line: count === 1 ? page.labels.countOne : page.labels.countOther.replace("{count}", String(count)),
               path: `/schemes/${s.slug}`,
-              pictogram: s.pictogram,
             };
           })}
         />

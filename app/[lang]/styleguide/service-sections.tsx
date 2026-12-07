@@ -19,7 +19,7 @@ function Label({ name, file, note }: { name: string; file: string; note?: string
   return (
     <Container className="flex flex-col gap-4 pt-64">
       <p className="text-highlight-medium text-primary">{name}</p>
-      <p className="font-mono text-site-stamp text-muted">
+      <p className="text-caption-regular text-muted">
         components/site/sections/{file}
         {note ? ` · ${note}` : ""}
       </p>

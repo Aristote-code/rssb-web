@@ -7,7 +7,6 @@ import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { SiteLink } from "@/components/site/site-link";
 import { SourceStamp } from "@/components/site/source-stamp";
-import { Badge } from "@/components/ui/badge";
 import { Link } from "@/components/ui/link";
 import { getDictionary } from "@/lib/dictionary";
 import { getPublications, getPublicationsPage, getResourcesPageUi, getSchemes } from "@/lib/content";
@@ -72,10 +71,10 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
           <article className="grid gap-32 rounded-xl border border-default bg-surface p-24 md:grid-cols-12 md:p-40">
             <div className="flex flex-col gap-16 md:col-span-7">
               <p className="flex flex-wrap items-center gap-12">
-                <Badge variant="neutral" size="sm">
+                <span className="text-caption-regular text-muted">
                   {kindName(featured.kind)}
-                </Badge>
-                <span className="font-mono text-site-stamp tabular-nums text-secondary">{featured.date}</span>
+                </span>
+                <span className="text-caption-regular tabular-nums text-muted">{featured.date}</span>
               </p>
               <h3 className="font-serif text-site-h2 text-primary">
                 {featured.title} <CheckMark lang={lang} check={featured.check} refId={featured.ref} />
@@ -89,7 +88,7 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
             </div>
             <div className="flex flex-col justify-end gap-8 border-t border-default pt-24 md:col-span-4 md:col-start-9 md:border-l md:border-t-0 md:pl-32 md:pt-0">
               <p className="text-content-regular text-secondary">{featured.issuer}</p>
-              <p className="font-mono text-site-stamp text-muted">{page.labels.noFile}</p>
+              <p className="text-caption-regular text-muted">{page.labels.noFile}</p>
               <p className="text-caption-regular text-secondary">
                 {page.hosting.text} <CheckMark lang={lang} check refId={page.hosting.ref} />
               </p>

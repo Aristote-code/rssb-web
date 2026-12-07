@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Avatar } from "@/components/ui/avatar";
 import type { Leader, Resolved } from "@/content/types";
@@ -39,7 +38,7 @@ export function Portrait({ person, sizes, priority }: { person: Resolved<Leader>
 export function PeopleGrid({ lang, people, bioLabel, sinceLabel }: PeopleGridProps) {
   if (people.length === 0) return null;
   return (
-    <Reveal as="ul" className="grid grid-cols-2 gap-x-16 gap-y-40 sm:gap-x-24 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-16 gap-y-40 sm:gap-x-24 lg:grid-cols-4">
       {people.map((person) => (
         <li key={person.id} className="flex flex-col gap-16">
           <Portrait person={person} sizes="(min-width: 1024px) 282px, 50vw" />
@@ -49,7 +48,7 @@ export function PeopleGrid({ lang, people, bioLabel, sinceLabel }: PeopleGridPro
             </h3>
             <p className="text-content-regular text-secondary">{person.role}</p>
             {person.since ? (
-              <p className="font-mono text-site-stamp text-muted">
+              <p className="text-caption-regular text-muted">
                 {sinceLabel} {person.since}
               </p>
             ) : null}
@@ -66,6 +65,6 @@ export function PeopleGrid({ lang, people, bioLabel, sinceLabel }: PeopleGridPro
           ) : null}
         </li>
       ))}
-    </Reveal>
+    </ul>
   );
 }

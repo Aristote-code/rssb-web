@@ -40,7 +40,7 @@ function Label({ name, file, note }: { name: string; file: string; note?: string
   return (
     <Container className="flex flex-col gap-4 pt-64">
       <p className="text-highlight-medium text-primary">{name}</p>
-      <p className="font-mono text-site-stamp text-muted">
+      <p className="text-caption-regular text-muted">
         components/site/sections/{file}
         {note ? ` · ${note}` : ""}
       </p>
@@ -114,7 +114,7 @@ export async function ResourcesSectionsDemo({ lang }: { lang: Lang }) {
           <Timeline lang={lang} eras={history.eras.slice(2, 3).map((e) => ({ ...e, id: `sg-${e.id}`, entries: e.entries.slice(-4) }))} figures={figures} />
         </Container>
       </Section>
-      <Section tone="dark" className="bg-gradient-guide">
+      <Section tone="dark">
         <Container>
           <Timeline lang={lang} eras={history.eras.slice(1, 2).map((e) => ({ ...e, id: `sg-dark-${e.id}`, entries: e.entries.slice(2, 5) }))} figures={figures} />
         </Container>

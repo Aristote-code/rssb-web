@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { SiteLink } from "@/components/site/site-link";
 import { SourceStamp } from "@/components/site/source-stamp";
 import { Link } from "@/components/ui/link";
@@ -39,14 +38,14 @@ export function Timeline({ lang, eras, figures = [] }: TimelineProps) {
               {era.lead ? <p className="site-measure-narrow text-content-regular text-secondary">{era.lead}</p> : null}
             </div>
           </header>
-          <Reveal as="ol" className="site-timeline flex flex-col gap-48 lg:col-span-7">
+          <ol className="site-timeline flex flex-col gap-48 lg:col-span-7">
             {era.entries.map((entry) => {
               const figure = entry.figureId ? figures.find((f) => f.id === entry.figureId) : undefined;
               return (
                 <li key={entry.id} className="relative flex gap-24">
                   <span aria-hidden="true" className="site-timeline-node relative mt-4 shrink-0" />
                   <div className="flex min-w-0 flex-1 flex-col gap-8">
-                    <p className="font-mono text-site-stamp tabular-nums text-secondary">
+                    <p className="text-caption-regular tabular-nums text-muted">
                       <time>{entry.date}</time>
                     </p>
                     <h3 className="text-highlight-medium text-primary">
@@ -65,11 +64,11 @@ export function Timeline({ lang, eras, figures = [] }: TimelineProps) {
                         <div className="site-media-entry relative overflow-hidden rounded-lg">
                           <Image src={entry.image.src} alt={entry.image.alt} fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
                         </div>
-                        {entry.image.credit ? <figcaption className="font-mono text-site-stamp text-muted">{entry.image.credit}</figcaption> : null}
+                        {entry.image.credit ? <figcaption className="text-caption-regular text-muted">{entry.image.credit}</figcaption> : null}
                       </figure>
                     ) : null}
                     <div className="flex flex-wrap items-center gap-x-24 gap-y-8">
-                      <p className="font-mono text-site-stamp text-muted">{entry.source}</p>
+                      <p className="text-caption-regular text-muted">{entry.source}</p>
                       {entry.link ? (
                         <Link asChild variant="standalone" size="sm" arrow="forward">
                           <SiteLink lang={lang} path={entry.link.path}>
@@ -82,7 +81,7 @@ export function Timeline({ lang, eras, figures = [] }: TimelineProps) {
                 </li>
               );
             })}
-          </Reveal>
+          </ol>
         </section>
       ))}
     </div>

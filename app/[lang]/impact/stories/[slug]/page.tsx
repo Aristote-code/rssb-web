@@ -11,7 +11,6 @@ import { SectionBand } from "@/components/site/sections/section-band";
 import { StoryList } from "@/components/site/sections/story-list";
 import { SiteLink } from "@/components/site/site-link";
 import { SourceStamp } from "@/components/site/source-stamp";
-import { Badge } from "@/components/ui/badge";
 import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { stories as seedStories } from "@/content/seed";
@@ -60,7 +59,7 @@ export default async function StoryPage({ params }: Params) {
   const path = `/impact/stories/${story.slug}`;
 
   const related = [
-    ...(scheme ? [{ id: scheme.id, title: scheme.name, line: scheme.outcome, path: `/schemes/${scheme.slug}`, pictogram: scheme.pictogram }] : []),
+    ...(scheme ? [{ id: scheme.id, title: scheme.name, line: scheme.outcome, path: `/schemes/${scheme.slug}` }] : []),
     ...(page.links ?? []).map((l) => ({ id: l.path, title: l.label, line: "", path: l.path })),
   ];
 
@@ -114,7 +113,7 @@ export default async function StoryPage({ params }: Params) {
                 <div className="relative aspect-video overflow-hidden rounded-xl">
                   <Image src={story.image.src} alt={story.image.alt} fill priority sizes="(min-width: 944px) 896px, 100vw" className="object-cover" />
                 </div>
-                {story.image.credit ? <figcaption className="font-mono text-site-stamp text-muted">{story.image.credit}</figcaption> : null}
+                {story.image.credit ? <figcaption className="text-caption-regular text-muted">{story.image.credit}</figcaption> : null}
               </figure>
             ) : figures.length > 0 ? (
               <NumberStrip lang={lang} kind="figures" figures={figures} label={ui.storyNumbers} />
@@ -122,7 +121,7 @@ export default async function StoryPage({ params }: Params) {
           </div>
 
           <div className="site-reading flex w-full flex-col gap-40">
-            <div className="flex flex-col gap-16 rounded-xl border border-default px-24 py-16 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-16 border-y border-default py-16 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-12">
                 {story.logo ? <Image src={story.logo.src} alt="" width={story.logo.width} height={story.logo.height} className="h-40 w-auto" /> : null}
                 <p className="flex flex-col">
@@ -131,9 +130,9 @@ export default async function StoryPage({ params }: Params) {
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-12">
-                <Badge variant="neutral" size="md">
+                <span className="text-caption-regular text-muted">
                   {story.topic}
-                </Badge>
+                </span>
                 <SourceStamp lang={lang} asAt={story.date} source={story.source} />
               </div>
             </div>

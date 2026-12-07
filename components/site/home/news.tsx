@@ -1,5 +1,4 @@
 import { Container } from "@/components/site/container";
-import { Reveal } from "@/components/site/reveal";
 import { Section } from "@/components/site/section";
 import { SectionHeader } from "@/components/site/section-header";
 import { SiteLink } from "@/components/site/site-link";
@@ -25,10 +24,10 @@ export function News({ lang, home, items, sourceLabel }: { lang: Lang; home: Res
             </Link>
           }
         />
-        <Reveal as="ul" className="grid gap-40 md:grid-cols-3 md:gap-24">
+        <ul className="grid gap-40 md:grid-cols-3 md:gap-24">
           {items.slice(0, copy.count).map((item) => (
             <li key={item.id} className="flex flex-col gap-12 border-t border-strong pt-24">
-              <p className="font-mono text-site-stamp text-muted">
+              <p className="text-caption-regular text-muted">
                 <time>{item.date}</time>
               </p>
               <h3 className="text-highlight-medium text-primary">
@@ -41,12 +40,12 @@ export function News({ lang, home, items, sourceLabel }: { lang: Lang; home: Res
                 </SiteLink>
               </h3>
               <p className="text-content-regular text-secondary">{item.summary}</p>
-              <p className="mt-auto font-mono text-site-stamp text-muted">
+              <p className="mt-auto text-caption-regular text-muted">
                 {sourceLabel}: {item.source}
               </p>
             </li>
           ))}
-        </Reveal>
+        </ul>
       </Container>
     </Section>
   );

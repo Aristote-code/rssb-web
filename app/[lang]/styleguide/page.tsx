@@ -80,7 +80,7 @@ function Heading({ children }: { children: React.ReactNode }) {
 function Palette({ tone }: { tone: "light" | "dark" }) {
   return (
     <div className="flex flex-col gap-24">
-      <p className="font-mono text-site-stamp text-muted">Section tone=&quot;{tone}&quot;</p>
+      <p className="text-caption-regular text-muted">Section tone=&quot;{tone}&quot;</p>
       <ul className="flex flex-col gap-8">
         {textColours.map((c) => (
           <li key={c.name} className={cn("text-content-regular", c.cls)}>
@@ -102,7 +102,7 @@ function Palette({ tone }: { tone: "light" | "dark" }) {
           </Button>
         ))}
       </div>
-      <p className="font-mono text-site-stamp text-muted">Buttons: {buttonVariants.join(" · ")}</p>
+      <p className="text-caption-regular text-muted">Buttons: {buttonVariants.join(" · ")}</p>
     </div>
   );
 }
@@ -130,7 +130,7 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
             <ul className="flex flex-col gap-40">
               {siteType.map((t) => (
                 <li key={t.classes} className="flex flex-col gap-8 border-t border-default pt-16">
-                  <p className="font-mono text-site-stamp text-secondary">Brief: {t.spec}</p>
+                  <p className="text-caption-regular text-muted">Brief: {t.spec}</p>
                   <MeasuredText classes={t.classes} sample={t.sample} />
                 </li>
               ))}
@@ -144,7 +144,7 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
             <ul className="flex flex-col gap-32">
               {bodyType.map((t) => (
                 <li key={t.classes} className="flex flex-col gap-8 border-t border-default pt-16">
-                  <p className="font-mono text-site-stamp text-secondary">{t.spec}</p>
+                  <p className="text-caption-regular text-muted">{t.spec}</p>
                   <MeasuredText classes={t.classes} sample={t.sample} />
                 </li>
               ))}
@@ -190,18 +190,18 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
             <ul className="flex flex-col gap-12">
               {spacing.map((s) => (
                 <li key={s.n} className="flex items-center gap-16">
-                  <span className="w-64 font-mono text-site-stamp text-secondary">space-{s.n}</span>
+                  <span className="w-64 text-caption-regular text-muted">space-{s.n}</span>
                   <span className={cn("h-16 rounded-sm bg-muted", s.cls)} aria-hidden="true" />
-                  <span className="font-mono text-site-stamp text-muted">{s.n}</span>
+                  <span className="text-caption-regular text-muted">{s.n}</span>
                 </li>
               ))}
               <li className="flex items-center gap-16">
-                <span className="w-64 font-mono text-site-stamp text-secondary">section</span>
-                <span className="font-mono text-site-stamp text-muted">96 top and bottom, 64 below 768 (Section)</span>
+                <span className="w-64 text-caption-regular text-muted">section</span>
+                <span className="text-caption-regular text-muted">96 top and bottom, 64 below 768 (Section)</span>
               </li>
               <li className="flex items-center gap-16">
-                <span className="w-64 font-mono text-site-stamp text-secondary">container</span>
-                <span className="font-mono text-site-stamp text-muted">1200 content, 24 gutters, 16 below 640 (Container)</span>
+                <span className="w-64 text-caption-regular text-muted">container</span>
+                <span className="text-caption-regular text-muted">1200 content, 24 gutters, 16 below 640 (Container)</span>
               </li>
             </ul>
           </section>
@@ -213,7 +213,7 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
             <ul className="flex flex-col gap-16">
               {motion.map((m) => (
                 <li key={m.name} className="flex flex-col gap-4 border-t border-default pt-16">
-                  <p className="font-mono text-site-stamp text-primary">
+                  <p className="text-caption-regular text-primary">
                     {m.name}: {m.value}
                   </p>
                   <p className="text-caption-regular text-secondary">
@@ -241,7 +241,7 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
         </Container>
       </Section>
 
-      <Section tone="dark" className="bg-gradient-guide" aria-labelledby="sg-colour-dark">
+      <Section tone="dark" aria-labelledby="sg-colour-dark">
         <Container className="flex flex-col gap-40">
           <Heading>
             <span id="sg-colour-dark">Colour and buttons: dark</span>
@@ -249,13 +249,13 @@ export default async function StyleguidePage({ params }: { params: Promise<{ lan
           <Palette tone="dark" />
           <div className="flex flex-col gap-16 border-t border-default pt-24">
             <p className="text-content-regular text-secondary">
-              On a dark Section (the indigo gradient) the one primary action is on-brand; quiet actions are on-brand-ghost.
+              On a dark Section (the one solid indigo) the one primary action is on-brand; quiet actions are on-brand-ghost.
             </p>
             <div className="flex flex-wrap items-center gap-12">
               <Button variant="on-brand">Check my contributions</Button>
               <Button variant="on-brand-ghost">Call 4044</Button>
             </div>
-            <p className="font-mono text-site-stamp text-muted">Buttons on dark: on-brand · on-brand-ghost</p>
+            <p className="text-caption-regular text-muted">Buttons on dark: on-brand · on-brand-ghost</p>
           </div>
           <Grid as="ul" columns={2} gap={24}>
             {figures.map((f) => (

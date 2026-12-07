@@ -78,7 +78,7 @@ export function TaskFilter({ lang, groups, schemes, labels }: TaskFilterProps) {
             <FilterMenu label={labels.audience} options={audienceOptions} value={audiences} onValueChange={setAudiences} />
             <FilterMenu label={labels.scheme} options={schemes} value={schemeIds} onValueChange={setSchemeIds} />
           </FilterBar>
-          <p aria-live="polite" className="font-mono text-site-stamp text-muted">
+          <p aria-live="polite" className="text-caption-regular text-muted">
             {countText}
           </p>
         </div>

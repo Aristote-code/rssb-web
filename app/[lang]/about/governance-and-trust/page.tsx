@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { DocumentList } from "@/components/site/sections/document-list";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
@@ -9,7 +8,6 @@ import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { SiteLink } from "@/components/site/site-link";
 import { SourceStamp } from "@/components/site/source-stamp";
-import { Icon, type IconName } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import { getGovernancePage, getLaws, getLawsPage, getPublications, getPublicationsPage, getResourcesPageUi } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
@@ -63,10 +61,9 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
       <PageHero lang={lang} tone="light" breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead}>
         <h2 className="sr-only">{page.proof.heading}</h2>
-        <Reveal as="ul" aria-label={page.proof.heading} className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+        <ul aria-label={page.proof.heading} className="grid gap-x-24 sm:grid-cols-2 lg:grid-cols-4">
           {page.proof.tiles.map((tile) => (
-            <li key={tile.id} className="flex flex-col gap-16 rounded-xl border border-default bg-surface p-24">
-              <Icon name={tile.icon as IconName} variant="bulk" size={24} className="text-icon-brand" />
+            <li key={tile.id} className="flex flex-col gap-16 border-t border-strong py-24">
               <div className="flex flex-1 flex-col gap-8">
                 <h3 className="text-highlight-medium text-primary">
                   {tile.title} <CheckMark lang={lang} check={tile.check} refId={tile.ref} />
@@ -83,11 +80,11 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
               ) : null}
             </li>
           ))}
-        </Reveal>
+        </ul>
       </PageHero>
 
       <SectionBand id="oversight" tone="subtle" layout="split" heading={page.oversight.heading}>
-        <Reveal as="ul" className="flex flex-col border-b border-default">
+        <ul className="flex flex-col border-b border-default">
           {page.oversight.items.map((item) => (
             <li key={item.id} className="flex flex-col gap-8 border-t border-default py-24">
               <h3 className="text-highlight-medium text-primary">
@@ -103,7 +100,7 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
               ) : null}
             </li>
           ))}
-        </Reveal>
+        </ul>
       </SectionBand>
 
       <SectionBand id="topics" tone="light" heading={page.topics.heading}>

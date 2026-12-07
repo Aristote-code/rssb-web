@@ -36,7 +36,7 @@ export function MeasuredText({ classes, sample, as: Tag = "p" }: MeasuredTextPro
       <Tag ref={ref as React.Ref<HTMLParagraphElement>} className={cn(classes, "text-primary")} data-measure={classes}>
         {sample}
       </Tag>
-      <p className="font-mono text-site-stamp text-muted" data-measured={classes}>
+      <p className="text-caption-regular text-muted" data-measured={classes}>
         {classes} · {measure || "measuring"}
       </p>
     </div>

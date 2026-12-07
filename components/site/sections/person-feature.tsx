@@ -32,7 +32,7 @@ export function PersonFeature({ lang, person, quote, quoteLabel, sinceLabel, sta
           </h3>
           <p className="text-site-lead text-secondary">{person.role}</p>
           {person.since ? (
-            <p className="font-mono text-site-stamp text-muted">
+            <p className="text-caption-regular text-muted">
               {sinceLabel} {person.since}
             </p>
           ) : null}
@@ -47,7 +47,7 @@ export function PersonFeature({ lang, person, quote, quoteLabel, sinceLabel, sta
               </p>
               <p className="font-serif text-site-h3 text-secondary">{quote.translation}</p>
             </blockquote>
-            <p className="font-mono text-site-stamp text-muted">{quote.source}</p>
+            <p className="text-caption-regular text-muted">{quote.source}</p>
           </figure>
         ) : null}
         {stamp ? <SourceStamp lang={lang} asAt={stamp.asAt} source={stamp.source} check={stamp.check} /> : null}

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { SourceStamp } from "@/components/site/source-stamp";
 import type { PortfolioCompany, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -20,10 +19,10 @@ type CompanyGridProps = {
   className?: string;
 };
 
-/** The logo on a white plate, or, when RSSB has no logo yet, the name set in the serif. */
+/** The logo on the page surface (no plate, no grey square), or, when RSSB has no logo yet, the name set in the serif. */
 function Plate({ company, size }: { company: Resolved<PortfolioCompany>; size: "md" | "lg" }) {
   return (
-    <div className={cn("flex items-center justify-center bg-surface p-24", size === "lg" ? "site-logo-plate-lg border-b border-default" : "site-logo-plate rounded-xl border border-default p-16")}>
+    <div className={cn("flex items-center justify-start py-16", size === "lg" ? "site-logo-plate-lg" : "site-logo-plate")}>
       {company.logo ? (
         <Image
           src={company.logo.src}
@@ -43,7 +42,7 @@ function Plate({ company, size }: { company: Resolved<PortfolioCompany>; size: "
 }
 
 /**
- * Portfolio companies as cards (Harvey's customer tiles, PATTERNS T9 §5; BRIEF §3: cards on the
+ * Portfolio companies as plain columns under a hairline (Harvey's customer tiles without the box, PATTERNS T9 §5; BRIEF §3: cards on the
  * portfolio page, no page per company). A logo, or the name on a plate when there is none; the name,
  * sector and what it is in one line; RSSB's stake and since when, only where public and sourced; the
  * card's stamp. Three a row from 1024, two from 768. The compact variant is the preview row of logo plates.
@@ -53,7 +52,7 @@ export function CompanyGrid({ lang, companies, variant = "full", labels, heading
   const Name = headingLevel === 4 ? "h4" : "h3";
   if (variant === "compact") {
     return (
-      <Reveal as="ul" aria-label={label} className={cn("site-logo-grid", className)}>
+      <ul aria-label={label} className={cn("site-logo-grid", className)}>
         {companies.map((c) => (
           <li key={c.id} className="flex flex-col gap-12">
             <Plate company={c} size="md" />
@@ -63,16 +62,16 @@ export function CompanyGrid({ lang, companies, variant = "full", labels, heading
             </div>
           </li>
         ))}
-      </Reveal>
+      </ul>
     );
   }
   return (
-    <Reveal as="ul" aria-label={label} className={cn("grid gap-16 md:grid-cols-2 md:gap-24 lg:grid-cols-3", className)}>
+    <ul aria-label={label} className={cn("grid gap-x-24 gap-y-48 md:grid-cols-2 lg:grid-cols-3", className)}>
       {companies.map((c) => (
         <li key={c.id} className="flex">
-          <article aria-labelledby={`company-${c.id}`} className="flex w-full flex-col overflow-hidden rounded-xl border border-default bg-surface">
+          <article aria-labelledby={`company-${c.id}`} className="flex w-full flex-col border-t border-strong">
             <Plate company={c} size="lg" />
-            <div className="flex flex-1 flex-col gap-16 p-24">
+            <div className="flex flex-1 flex-col gap-16">
               <div className="flex flex-col gap-4">
                 <Name id={`company-${c.id}`} className="text-highlight-medium text-primary">
                   {c.name} <CheckMark lang={lang} check={c.check && !c.stamp} refId={c.ref} />
@@ -110,6 +109,6 @@ export function CompanyGrid({ lang, companies, variant = "full", labels, heading
           </article>
         </li>
       ))}
-    </Reveal>
+    </ul>
   );
 }

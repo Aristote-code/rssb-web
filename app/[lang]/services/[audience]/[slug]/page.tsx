@@ -17,15 +17,11 @@ import { NextList } from "@/components/site/services/next-list";
 import { PrimaryAction } from "@/components/site/services/primary-action";
 import { ServiceHero } from "@/components/site/services/service-hero";
 import { services as seedServices } from "@/content/seed";
-import type { PictogramName } from "@/content/types";
 import { getAudiences, getLifeMoments, getPortals, getSchemes, getService, getServicePageUi, getServices, getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
 
 export const dynamicParams = false;
-
-/** A portal shown beside schemes takes the pictogram of the people it serves, so the row stays one family. */
-const PORTAL_PICTOGRAM: Record<string, PictogramName> = { imisanzu: "individuals", ishema: "employers", kwivuza: "health-facilities", ejoheza: "ejoheza" };
 
 /** The P1 service pages in every language (the [lang] layout supplies the languages). */
 export function generateStaticParams() {
@@ -83,11 +79,11 @@ export default async function ServicePage({ params }: Params) {
     ...page.related.schemeIds
       .map((id) => schemes.find((s) => s.id === id))
       .filter((s): s is NonNullable<typeof s> => Boolean(s))
-      .map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}`, pictogram: s.pictogram })),
+      .map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}` })),
     ...(page.related.portalId
       ? portals
           .filter((p) => p.id === page.related.portalId)
-          .map((p) => ({ id: `portal-${p.id}`, title: p.name, line: p.page?.hero.eyebrow ?? p.audience, path: `/portals/${p.slug}`, pictogram: PORTAL_PICTOGRAM[p.id] }))
+          .map((p) => ({ id: `portal-${p.id}`, title: p.name, line: p.page?.hero.eyebrow ?? p.audience, path: `/portals/${p.slug}` }))
       : []),
   ].slice(0, 4);
   const relatedTasks = [

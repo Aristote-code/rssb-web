@@ -1,6 +1,5 @@
 import { ScreenShot } from "@/components/site/media/screen-crop";
 import { VideoPoster } from "@/components/site/media/video-poster";
-import { Reveal } from "@/components/site/reveal";
 import type { Resolved, VideoRef } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -19,7 +18,7 @@ function Caption({ video, large }: { video: Resolved<VideoRef>; large?: boolean 
         {video.title}
       </h3>
       <p className="text-content-regular text-secondary">{video.about}</p>
-      <p className="font-mono text-site-stamp text-muted">
+      <p className="text-caption-regular text-muted">
         {video.date} · YouTube · {video.language}
       </p>
     </div>
@@ -37,7 +36,7 @@ export function VideoRow({ videos, playLabel }: VideoRowProps) {
   if (videos.length === 1) {
     const video = videos[0];
     return (
-      <Reveal className="flex flex-col gap-24 lg:flex-row lg:items-center lg:gap-64">
+      <div className="flex flex-col gap-24 lg:flex-row lg:items-center lg:gap-64">
         <VideoPoster
           videoId={video.id}
           title={video.title}
@@ -49,11 +48,11 @@ export function VideoRow({ videos, playLabel }: VideoRowProps) {
         <div className="lg:w-5/12">
           <Caption video={video} large />
         </div>
-      </Reveal>
+      </div>
     );
   }
   return (
-    <Reveal as="ul" className={cn("grid gap-x-24 gap-y-48 md:grid-cols-2", videos.length === 3 && "lg:grid-cols-3")}>
+    <ul className={cn("grid gap-x-24 gap-y-48 md:grid-cols-2", videos.length === 3 && "lg:grid-cols-3")}>
       {videos.map((video) => (
         <li key={video.id} className="flex flex-col gap-16">
           <VideoPoster
@@ -68,6 +67,6 @@ export function VideoRow({ videos, playLabel }: VideoRowProps) {
           <Caption video={video} />
         </li>
       ))}
-    </Reveal>
+    </ul>
   );
 }

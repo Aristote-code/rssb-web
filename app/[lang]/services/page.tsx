@@ -83,7 +83,6 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
         title={overview.hero.title}
         lead={overview.hero.lead}
         search={{ label: overview.hero.searchLabel, placeholder: overview.hero.searchPlaceholder, submit: overview.hero.searchSubmit }}
-        pictograms={["individuals", "employers", "health-facilities"]}
       />
       <SectionBand id="tasks" tone="light" heading={list.heading} lead={list.lead}>
         <TaskFilter

@@ -39,8 +39,8 @@ export function AudienceSwitch({ lang, home, audiences, portals }: AudienceSwitc
             const portal = portals.find((p) => p.id === a.portalId);
             return (
               <TabsContent key={a.id} value={a.id}>
-                <div className="flex flex-col overflow-hidden rounded-xl border border-default lg:flex-row">
-                  <div className="flex flex-col justify-between gap-40 p-24 md:p-40 lg:w-1/2">
+                <div className="flex flex-col gap-40 pt-8 lg:flex-row lg:gap-64">
+                  <div className="flex flex-col justify-between gap-40 lg:w-1/2">
                     <Grid as="ul" columns={2} gap={32} aria-label={a.name}>
                       {(a.tasks ?? []).map((task) => (
                         <li key={task.path} className="grid">
@@ -67,7 +67,7 @@ export function AudienceSwitch({ lang, home, audiences, portals }: AudienceSwitc
                     </div>
                   </div>
                   {a.image ? (
-                    <div className="relative aspect-video lg:aspect-auto lg:w-1/2">
+                    <div className="relative aspect-video overflow-hidden rounded-xl lg:aspect-auto lg:w-1/2">
                       <Image src={a.image.src} alt={a.image.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
                     </div>
                   ) : null}

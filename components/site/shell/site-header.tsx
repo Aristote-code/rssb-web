@@ -197,7 +197,7 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
         className="site-header fixed inset-x-0 top-0 z-sticky"
       >
         {topBar}
-        <div data-theme="dark" data-solid={solid} className="site-nav site-shell-surface relative h-64 border-b border-default bg-page bg-gradient-guide">
+        <div data-theme="dark" data-solid={solid} className="site-nav relative h-64 border-b border-default bg-site-dark">
           <Container className="flex h-full items-center gap-24">
             <Logo lang={lang} label={ui.home} priority />
             <nav aria-label={ui.mainNav} className="hidden lg:block">
@@ -284,7 +284,7 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
             ref={setPanel("search")}
             data-open={open === "search"}
             onKeyDown={onPanelKeyDown}
-            className="site-pop site-shell-surface absolute inset-x-0 top-full hidden border-b border-default bg-page bg-gradient-guide lg:block"
+            className="site-pop absolute inset-x-0 top-full hidden border-b border-default bg-site-dark lg:block"
           >
             <Container className="site-menu-panel">
               <SiteSearch ref={searchRef} lang={lang} id="panel-search" label={ui.searchSite} placeholder={ui.searchPlaceholder} submit={ui.search} className="site-hero-search" />
@@ -297,7 +297,7 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, topB
               ref={setPanel("signin")}
               data-open={open === "signin"}
               onKeyDown={onPanelKeyDown}
-              className="site-pop site-signin site-shell-surface absolute end-16 top-full hidden rounded-xl border border-default bg-page bg-gradient-guide p-8 shadow-float sm:end-24 lg:block"
+              className="site-pop site-signin absolute end-16 top-full hidden rounded-xl border border-default bg-site-dark p-8 shadow-float sm:end-24 lg:block"
             >
               <p className="px-12 pb-8 pt-12 text-caption-regular text-muted">{ui.signInMenu}</p>
               <ul data-menu-col="">
@@ -355,7 +355,7 @@ function MegaMenu({ lang, menu, open, latestLabel, panelRef, onKeyDown }: MegaMe
       ref={panelRef}
       data-open={open}
       onKeyDown={onKeyDown}
-      className="site-pop site-shell-surface absolute inset-x-0 top-full hidden border-b border-default bg-page bg-gradient-guide lg:block"
+      className="site-pop absolute inset-x-0 top-full hidden border-b border-default bg-site-dark lg:block"
     >
       <Container className="site-menu-panel flex items-start justify-between gap-24">
         <div className="site-menu-grid min-w-0 flex-1">
@@ -406,7 +406,7 @@ function MegaMenu({ lang, menu, open, latestLabel, panelRef, onKeyDown }: MegaMe
               className="site-menu-featured flex flex-col justify-between gap-16 rounded-xl border border-default p-24 transition-colors duration-site-quick ease-site hover:bg-on-brand-hover focus-visible:focus-ring focus-visible:focus-ring-inverse"
             >
               <span className="flex flex-col gap-8">
-                <span className="font-mono text-site-stamp text-secondary">
+                <span className="text-caption-regular text-muted">
                   {menu.featured.kind} · {menu.featured.date}
                 </span>
                 <span className="text-content-accent text-primary">{menu.featured.title}</span>

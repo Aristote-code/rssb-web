@@ -33,7 +33,7 @@ export function Bars({ bars, max, label, className }: BarsProps) {
                 style={{ height: `${Math.max(4, Math.round((bar.value / top) * 100))}%` }}
               />
             </div>
-            <span className="border-t border-strong pt-8 font-mono text-site-stamp text-secondary">
+            <span className="border-t border-strong pt-8 text-caption-regular text-muted">
               <span className="sr-only">{bar.display}, </span>
               {bar.label}
             </span>

@@ -82,7 +82,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
   const story = hub.proof.kind === "story" ? stories.find((s) => s.id === (hub.proof as { storyId: string }).storyId) : undefined;
   const others = audiences
     .filter((a) => a.hub && a.id !== audience.id)
-    .map((a) => ({ id: a.id, title: a.hub!.hero.eyebrow, line: portals.find((p) => p.id === a.portalId)?.name ?? "", path: `/${a.slug}`, pictogram: a.pictogram }));
+    .map((a) => ({ id: a.id, title: a.hub!.hero.eyebrow, line: portals.find((p) => p.id === a.portalId)?.name ?? "", path: `/${a.slug}` }));
 
   /* The bands after the hero, in order. One is on indigo: the changes for individuals, the proof for
      employers and facilities. */

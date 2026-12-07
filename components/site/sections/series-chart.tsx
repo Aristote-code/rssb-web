@@ -54,7 +54,7 @@ export function SeriesTable({ lang, series, labels, showTitle = false, order = "
           {ordered(series, order).map((point) => (
             <TableRow key={point.id}>
               <TableCell primary>
-                <span className="font-mono text-site-stamp tabular-nums">{point.label}</span>
+                <span className="text-caption-regular tabular-nums">{point.label}</span>
               </TableCell>
               <TableCell align="end">
                 <span className="tabular-nums">{point.display}</span>

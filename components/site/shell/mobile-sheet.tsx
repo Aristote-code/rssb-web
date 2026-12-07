@@ -89,9 +89,9 @@ export function MobileSheet({ lang, open, onClose, nav, portals, helpNumber, hel
       data-theme="dark"
       data-open={open}
       onKeyDown={onKeyDown}
-      className="site-pop site-sheet site-shell-surface fixed inset-0 z-overlay overflow-y-auto bg-page bg-gradient-guide text-primary lg:hidden"
+      className="site-pop site-sheet fixed inset-0 z-overlay overflow-y-auto bg-site-dark text-primary lg:hidden"
     >
-      <div className="site-shell-surface sticky top-0 z-sticky border-b border-default bg-page bg-gradient-guide">
+      <div className=" sticky top-0 z-sticky border-b border-default bg-site-dark">
         <div className="flex h-64 items-center justify-between px-16 sm:px-24">
           <Logo lang={lang} label={ui.home} />
           <Button ref={closeRef} variant="on-brand-ghost" size="md" leadingIcon="close" onClick={onClose}>
@@ -132,7 +132,7 @@ export function MobileSheet({ lang, open, onClose, nav, portals, helpNumber, hel
                       path={menu.featured.path ?? "/news"}
                       className="flex flex-col gap-8 rounded-xl border border-default p-16 transition-colors duration-site-quick ease-site hover:bg-on-brand-hover focus-visible:focus-ring focus-visible:focus-ring-inverse"
                     >
-                      <span className="font-mono text-site-stamp text-secondary">
+                      <span className="text-caption-regular text-muted">
                         {menu.featured.kind} · {menu.featured.date}
                       </span>
                       <span className="text-content-accent text-primary">{menu.featured.title}</span>
@@ -168,7 +168,6 @@ export function MobileSheet({ lang, open, onClose, nav, portals, helpNumber, hel
         </section>
 
         <a href={`tel:${helpNumber}`} className="flex items-center gap-8 rounded-md text-content-regular text-secondary focus-visible:focus-ring focus-visible:focus-ring-inverse">
-          <Icon name="call" size={20} className="text-icon-default" />
           <span>
             {helpLabel} <span className="tabular-nums text-primary">{helpNumber}</span>
           </span>

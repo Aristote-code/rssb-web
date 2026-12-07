@@ -1,13 +1,11 @@
 import Image from "next/image";
 import { Container } from "@/components/site/container";
 import { VideoPoster } from "@/components/site/media/video-poster";
-import { Reveal } from "@/components/site/reveal";
 import { Section } from "@/components/site/section";
 import { SectionHeader } from "@/components/site/section-header";
 import { SiteLink } from "@/components/site/site-link";
 import { StoryFeature } from "@/components/site/sections/story-feature";
 import { SourceStamp } from "@/components/site/source-stamp";
-import { Badge } from "@/components/ui/badge";
 import { Grid } from "@/components/ui/grid";
 import { Link } from "@/components/ui/link";
 import type { Figure, Homepage, Resolved, Story } from "@/content/types";
@@ -69,7 +67,7 @@ export function Stories({ lang, home, stories, figures }: StoriesProps) {
             }}
           />
         ) : null}
-        <Reveal>
+        <div>
           <Grid as="ul" columns={2} gap={24} aria-label={copy.heading}>
             {others.map((story) => {
               const figure = figures.find((f) => story.figureIds.includes(f.id));
@@ -87,9 +85,9 @@ export function Stories({ lang, home, stories, figures }: StoriesProps) {
                       />
                       <div className="flex flex-1 flex-col gap-24 p-24 md:p-32">
                         <div className="flex">
-                          <Badge variant="neutral" size="md">
+                          <span className="text-caption-regular text-muted">
                             {story.topic}
-                          </Badge>
+                          </span>
                         </div>
                         <h3 id={`story-${story.id}`} className="font-serif text-site-h3 text-primary">
                           {story.summary}
@@ -104,9 +102,9 @@ export function Stories({ lang, home, stories, figures }: StoriesProps) {
                     <article aria-labelledby={`story-${story.id}`} className="flex flex-col justify-between gap-40 rounded-xl border border-default bg-surface p-24 md:p-32">
                       <div className="flex flex-col gap-24">
                         <div className="flex">
-                          <Badge variant="neutral" size="md">
+                          <span className="text-caption-regular text-muted">
                             {story.topic}
-                          </Badge>
+                          </span>
                         </div>
                         <div className="flex items-center gap-12">
                           {story.logo ? (
@@ -134,7 +132,7 @@ export function Stories({ lang, home, stories, figures }: StoriesProps) {
               );
             })}
           </Grid>
-        </Reveal>
+        </div>
       </Container>
     </Section>
   );

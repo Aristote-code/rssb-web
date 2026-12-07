@@ -1,6 +1,5 @@
 import type * as React from "react";
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { Icon, type IconName } from "@/components/ui/icon";
 import type { Milestone, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -33,7 +32,7 @@ export function MilestoneLine({ lang, items, regionLabel, inverse }: MilestoneLi
         inverse && "focus-visible:focus-ring-inverse",
       )}
     >
-      <Reveal as="ol" className="site-milestones relative flex w-max lg:grid lg:w-full" style={{ "--site-columns": items.length } as React.CSSProperties}>
+      <ol className="site-milestones relative flex w-max lg:grid lg:w-full" style={{ "--site-columns": items.length } as React.CSSProperties}>
         {items.map((item) => (
           <li key={item.id} className="site-lifeline-item relative flex flex-col gap-24 pr-24">
             <span aria-hidden="true" className="site-lifeline-line absolute block" />
@@ -41,16 +40,16 @@ export function MilestoneLine({ lang, items, regionLabel, inverse }: MilestoneLi
               <Icon name={item.icon as IconName} variant="bulk" size={20} className="text-icon-brand" />
             </span>
             <div className="flex flex-col gap-12">
-              <p className="font-mono text-site-stamp text-muted">{item.date}</p>
+              <p className="text-caption-regular text-muted">{item.date}</p>
               <h3 className="text-highlight-medium text-primary">
                 {item.title} <CheckMark lang={lang} check={item.check} refId={item.ref} />
               </h3>
               <p className="text-caption-regular text-secondary">{item.body}</p>
-              <p className="font-mono text-site-stamp text-muted">{item.source}</p>
+              <p className="text-caption-regular text-muted">{item.source}</p>
             </div>
           </li>
         ))}
-      </Reveal>
+      </ol>
     </div>
   );
 }

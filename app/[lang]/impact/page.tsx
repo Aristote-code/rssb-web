@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Reveal } from "@/components/site/reveal";
 import { BigNumber } from "@/components/site/sections/big-number";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { DoorCards } from "@/components/site/sections/door-cards";
@@ -70,7 +69,7 @@ export default async function ImpactPage({ params }: { params: Promise<{ lang: s
       </SectionBand>
 
       <SectionBand id="reforms" tone="light" heading={page.projects.heading} lead={page.projects.lead}>
-        <CrossLinks lang={lang} links={projects.map((p) => ({ id: p.id, title: p.name, line: p.hero.title, path: `/impact/projects/${p.slug}`, pictogram: p.hero.pictogram }))} />
+        <CrossLinks lang={lang} links={projects.map((p) => ({ id: p.id, title: p.name, line: p.hero.title, path: `/impact/projects/${p.slug}` }))} />
       </SectionBand>
 
       <SectionBand
@@ -86,10 +85,10 @@ export default async function ImpactPage({ params }: { params: Promise<{ lang: s
           </Link>
         }
       >
-        <Reveal as="ul" className="flex flex-col border-b border-default">
+        <ul className="flex flex-col border-b border-default">
           {latest.map((item) => (
             <li key={item.id} className="grid gap-8 border-t border-default py-24 md:grid-cols-12 md:items-baseline md:gap-24">
-              <p className="font-mono text-site-stamp tabular-nums text-muted md:col-span-2">
+              <p className="text-caption-regular tabular-nums text-muted md:col-span-2">
                 <time>{item.date}</time>
               </p>
               <h3 className="text-highlight-medium text-primary md:col-span-6">
@@ -102,15 +101,15 @@ export default async function ImpactPage({ params }: { params: Promise<{ lang: s
                 </SiteLink>
               </h3>
               <p className="text-content-regular text-secondary md:col-span-4">
-                {item.summary} <span className="font-mono text-site-stamp text-muted">{ui.latestSource}: {item.source}</span>
+                {item.summary} <span className="text-caption-regular text-muted">{ui.latestSource}: {item.source}</span>
               </p>
             </li>
           ))}
-        </Reveal>
+        </ul>
       </SectionBand>
 
       <SectionBand id="explore" tone="subtle" heading={page.explore.heading}>
-        <CrossLinks lang={lang} links={page.explore.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path, pictogram: l.pictogram }))} />
+        <CrossLinks lang={lang} links={page.explore.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path }))} />
       </SectionBand>
     </main>
   );

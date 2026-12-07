@@ -3,7 +3,6 @@
 import * as React from "react";
 import { TopicFilter } from "@/components/site/sections/topic-filter";
 import { SiteLink } from "@/components/site/site-link";
-import { Badge } from "@/components/ui/badge";
 import { Icon } from "@/components/ui/icon";
 import { PaginationLoadMore } from "@/components/ui/pagination";
 import type { Lang } from "@/lib/i18n";
@@ -100,18 +99,18 @@ export function NewsFeed({ lang, items, topics, labels, pageSize = 12, headingLe
           {shown.map((item) => (
             <li key={item.id} className="grid gap-12 border-t border-default py-32 md:grid-cols-12 md:gap-24">
               <div className="flex flex-wrap items-center gap-12 md:col-span-4 md:flex-col md:items-start md:gap-8 lg:col-span-3">
-                <p className="font-mono text-site-stamp tabular-nums text-secondary">
+                <p className="text-caption-regular tabular-nums text-muted">
                   <time>{item.date}</time>
                 </p>
                 <span className="flex flex-wrap gap-8">
                   {item.upcoming ? (
-                    <Badge variant="primary" size="sm">
+                    <span className="text-caption-regular text-muted">
                       {labels.upcoming}
-                    </Badge>
+                    </span>
                   ) : null}
-                  <Badge variant="neutral" size="sm">
+                  <span className="text-caption-regular text-muted">
                     {item.topic}
-                  </Badge>
+                  </span>
                 </span>
               </div>
               <div className="flex min-w-0 flex-col gap-8 md:col-span-8 lg:col-span-9 lg:pr-64">
@@ -130,7 +129,7 @@ export function NewsFeed({ lang, items, topics, labels, pageSize = 12, headingLe
                   )}
                 </Heading>
                 <p className="site-reading text-content-regular text-secondary">{item.summary}</p>
-                <p className="font-mono text-site-stamp text-muted">
+                <p className="text-caption-regular text-muted">
                   {labels.source}: {item.source}
                 </p>
               </div>

@@ -49,18 +49,13 @@ export function ScreenShowcase({ lang, items, listLabel }: ScreenShowcaseProps) 
         <ShowcaseList items={items.map((item) => ({ id: item.id, title: item.title }))} />
       </nav>
       <ol className="flex min-w-0 flex-1 flex-col gap-24 lg:gap-32">
-        {items.map((item, i) => (
+        {items.map((item) => (
           <li key={item.id} id={`feature-${item.id}`}>
-            <article aria-labelledby={`feature-${item.id}-title`} className="site-card flex flex-col overflow-hidden rounded-xl bg-muted">
+            <article aria-labelledby={`feature-${item.id}-title`} className="flex flex-col">
               <ScreenTile screen={item.screen} className="site-shot-tile" sizes="(min-width: 1024px) 1080px, 1080px" />
-              <div className="flex flex-col gap-8 p-24 md:flex-row md:gap-24 md:p-32">
-                <h3 id={`feature-${item.id}-title`} className="flex gap-12 text-highlight-medium text-primary md:w-5/12">
-                  <span aria-hidden="true" className="font-mono text-site-stamp text-muted pt-4 lg:hidden">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    {item.title} <CheckMark lang={lang} check={item.check} refId={item.ref} />
-                  </span>
+              <div className="flex flex-col gap-8 pt-24 md:flex-row md:gap-24">
+                <h3 id={`feature-${item.id}-title`} className="text-highlight-medium text-primary md:w-5/12">
+                  {item.title} <CheckMark lang={lang} check={item.check} refId={item.ref} />
                 </h3>
                 <p className="text-content-regular text-secondary md:w-7/12">{item.body}</p>
               </div>

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type * as React from "react";
-import { Icon } from "@/components/ui/icon";
 import type { ProductScreen, Resolved } from "@/content/types";
 import { cn } from "@/lib/cn";
 
@@ -44,33 +43,24 @@ type WindowProps = ScreenShotProps & {
   viewClassName?: string;
   /**
    * The window runs off the edge of what holds it: "bottom" (a hero, the screen rising from the band's
-   * foot) or "corner" (a tile, the window sitting in its bottom-right corner).
+   * foot).
    */
-  cut?: "bottom" | "corner";
+  cut?: "bottom";
 };
 
 /**
- * A plain browser window built from tokens: one bar with the address in mono, then the cropped screen.
- * On indigo the bar keeps the band's colour and is drawn by its hairlines only (globals.css), so no
- * neutral grey sits on the gradient.
+ * A browser screen in a plain hairline frame with the card radius: no address bar (the portal's name is
+ * in the caption), no grey tile behind it.
  */
 export function BrowserWindow({ screen, sizes, className, viewClassName, cut, priority }: WindowProps) {
   return (
     <div
       className={cn(
         "site-card flex flex-col overflow-hidden border border-default bg-surface",
-        cut === "bottom" ? "rounded-t-xl border-b-0" : cut === "corner" ? "rounded-tl-lg border-b-0 border-r-0" : "rounded-lg",
+        cut === "bottom" ? "rounded-t-xl border-b-0" : "rounded-xl",
         className,
       )}
     >
-      <div className="site-window-bar flex h-32 shrink-0 items-center justify-center border-b border-default bg-subtle px-12">
-        {screen.address ? (
-          <span className="flex min-w-0 items-center gap-4 truncate font-mono text-site-stamp text-muted">
-            <Icon name="lock" size={16} className="shrink-0" />
-            {screen.address}
-          </span>
-        ) : null}
-      </div>
       <ScreenShot screen={screen} sizes={sizes} priority={priority} className={viewClassName} />
     </div>
   );
@@ -94,21 +84,20 @@ type ScreenTileProps = {
 };
 
 /**
- * A product screen on a calm tile: a browser window set into the tile's bottom-right corner, or a
- * phone rising from its foot. The tile is the page's one quiet surface step (bg-muted on light; on
- * indigo it keeps the band's colour).
+ * A product screen in its slot: a browser screen fills the slot in its hairline frame; a phone stands
+ * centred in the slot, rising from its foot. No grey tile behind either: the screen sits on the page.
  */
 export function ScreenTile({ screen, className, sizes = "1080px" }: ScreenTileProps) {
   if (screen.frame === "phone") {
     return (
-      <div className={cn("site-card flex justify-center overflow-hidden bg-muted px-24 pt-32 md:pt-40", className)}>
+      <div className={cn("flex justify-center overflow-hidden border-b border-default pt-32 md:pt-40", className)}>
         <PhoneWindow screen={screen} sizes="320px" />
       </div>
     );
   }
   return (
-    <div className={cn("site-card flex overflow-hidden bg-muted pl-24 pt-24 md:pl-40 md:pt-40", className)}>
-      <BrowserWindow screen={screen} sizes={sizes} cut="corner" className="min-w-0 flex-1" viewClassName="min-h-0 flex-1" />
+    <div className={cn("flex", className)}>
+      <BrowserWindow screen={screen} sizes={sizes} className="min-w-0 flex-1" viewClassName="min-h-0 flex-1" />
     </div>
   );
 }

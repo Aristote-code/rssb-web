@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/site/container";
 import { PopularLinks } from "@/components/site/popular-links";
-import { Pictogram } from "@/components/site/pictogram";
 import { Section } from "@/components/site/section";
 import { ContactBlock } from "@/components/site/sections/contact-block";
 import { CrossLinks } from "@/components/site/sections/cross-links";
@@ -71,7 +70,6 @@ export default async function HelpPage({ params }: { params: Promise<{ lang: str
             {groups.map((g) => (
               <section key={g.id} aria-labelledby={`asked-${g.id}`} className="grid gap-24 border-t border-default py-40 lg:grid-cols-12">
                 <div className="flex flex-col gap-16 lg:col-span-4">
-                  {g.pictogram ? <Pictogram name={g.pictogram} size={48} /> : null}
                   <h3 id={`asked-${g.id}`} className="font-serif text-site-h3 text-primary">
                     {g.name}
                   </h3>
@@ -98,7 +96,7 @@ export default async function HelpPage({ params }: { params: Promise<{ lang: str
       </SectionBand>
 
       <SectionBand id="by-audience" tone="light" heading={page.topics.heading}>
-        <CrossLinks lang={lang} links={page.topics.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path, pictogram: l.pictogram }))} />
+        <CrossLinks lang={lang} links={page.topics.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path }))} />
       </SectionBand>
     </main>
   );

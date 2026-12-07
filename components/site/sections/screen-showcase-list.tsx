@@ -38,7 +38,6 @@ export function ShowcaseList({ items }: ShowcaseListProps) {
               current === item.id ? "text-primary" : "text-secondary",
             )}
           >
-            <span className="font-mono text-site-stamp text-muted pt-4">{String(i + 1).padStart(2, "0")}</span>
             <span>{item.title}</span>
           </a>
         </li>

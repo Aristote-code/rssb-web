@@ -62,14 +62,14 @@ export function MomentNav({ lang, moments, currentId, labels, variant = "line", 
     if (cards.length === 0) return null;
     return (
       <nav aria-label={labels.moments} className={className}>
-        <ul className={cn("grid gap-24", cards.length === 2 && "md:grid-cols-2")}>
+        <ul className={cn("grid gap-x-24", cards.length === 2 && "md:grid-cols-2")}>
           {cards.map(({ m, label, back }) => (
-            <li key={m.id} className="grid">
+            <li key={m.id} className="grid border-t border-strong">
               <SiteLink
                 lang={lang}
                 path={path(m)}
                 className={cn(
-                  "site-card group flex items-center gap-24 rounded-xl border border-default bg-surface p-24 transition-colors duration-site-quick ease-site hover:border-strong md:p-32",
+                  "group flex items-center gap-24 rounded-sm py-24",
                   ring,
                 )}
               >
@@ -77,7 +77,7 @@ export function MomentNav({ lang, moments, currentId, labels, variant = "line", 
                 <Node icon={m.icon} />
                 <span className="flex min-w-0 flex-1 flex-col gap-4">
                   <span className="text-caption-regular text-secondary">{label}</span>
-                  <span className="font-serif text-site-h3 text-primary">{m.title}</span>
+                  <span className="font-serif text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{m.title}</span>
                 </span>
                 {back ? null : <Icon name="arrow-right" size={24} className="shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" />}
               </SiteLink>

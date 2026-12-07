@@ -1,5 +1,4 @@
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { SourceStamp } from "@/components/site/source-stamp";
 import type { BeforeAfterItem, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -36,7 +35,7 @@ export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "ro
 
   if (layout === "figures") {
     return (
-      <Reveal as="ul" className={cn("grid gap-x-24 gap-y-48 md:grid-cols-2", items.length % 3 === 0 && "lg:grid-cols-3")}>
+      <ul className={cn("grid gap-x-24 gap-y-48 md:grid-cols-2", items.length % 3 === 0 && "lg:grid-cols-3")}>
         {items.map((item) => (
           <li key={item.id} className="flex flex-col gap-24 border-t border-strong pt-24">
             {item.label ? (
@@ -46,14 +45,14 @@ export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "ro
             ) : null}
             <dl className="flex flex-col gap-16">
               <div className="flex flex-col gap-4">
-                <dt className="font-mono text-site-stamp text-muted">{beforeLabel}</dt>
+                <dt className="text-caption-regular text-muted">{beforeLabel}</dt>
                 <dd className="flex flex-col gap-4">
                   {item.beforeValue ? <span className="font-serif text-site-h3 tabular-nums text-secondary">{item.beforeValue}</span> : null}
                   <span className="text-caption-regular text-secondary">{item.before}</span>
                 </dd>
               </div>
               <div className="flex flex-col gap-4 border-t border-default pt-16">
-                <dt className="font-mono text-site-stamp text-muted">{afterLabel}</dt>
+                <dt className="text-caption-regular text-muted">{afterLabel}</dt>
                 <dd className="flex flex-col gap-4">
                   {item.afterValue ? <span className="font-serif text-site-figure tabular-nums text-primary">{item.afterValue}</span> : null}
                   <span className="text-caption-regular text-secondary">{item.after}</span>
@@ -63,17 +62,17 @@ export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "ro
             <Stamp lang={lang} item={item} />
           </li>
         ))}
-      </Reveal>
+      </ul>
     );
   }
 
   return (
     <div className="flex flex-col">
       <div aria-hidden="true" className="hidden border-b border-strong pb-16 md:flex md:gap-24">
-        <p className="font-mono text-site-stamp text-muted md:w-1/2">{beforeLabel}</p>
-        <p className="font-mono text-site-stamp text-muted md:w-1/2 md:pl-24">{afterLabel}</p>
+        <p className="text-caption-regular text-muted md:w-1/2">{beforeLabel}</p>
+        <p className="text-caption-regular text-muted md:w-1/2 md:pl-24">{afterLabel}</p>
       </div>
-      <Reveal as="ul" className="flex flex-col">
+      <ul className="flex flex-col">
         {items.map((item) => (
           <li key={item.id} className="flex flex-col gap-16 border-b border-default py-32">
             {item.label ? (
@@ -83,12 +82,12 @@ export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "ro
             ) : null}
             <div className="flex flex-col gap-16 md:flex-row md:gap-24">
               <div className="flex flex-col gap-8 md:w-1/2 md:pr-48">
-                <p className="font-mono text-site-stamp text-muted md:sr-only">{beforeLabel}</p>
+                <p className="text-caption-regular text-muted md:sr-only">{beforeLabel}</p>
                 {item.beforeValue ? <p className="font-serif text-site-h2 tabular-nums text-secondary">{item.beforeValue}</p> : null}
                 <p className="text-site-lead text-secondary">{item.before}</p>
               </div>
               <div className="flex flex-col gap-8 border-t border-default pt-16 md:w-1/2 md:border-l md:border-t-0 md:pl-24 md:pt-0">
-                <p className="font-mono text-site-stamp text-muted md:sr-only">{afterLabel}</p>
+                <p className="text-caption-regular text-muted md:sr-only">{afterLabel}</p>
                 {item.afterValue ? <p className="font-serif text-site-h2 tabular-nums text-primary">{item.afterValue}</p> : null}
                 <p className="text-site-lead text-primary">
                   {item.after} {item.label ? null : <CheckMark lang={lang} check={item.check} refId={item.ref} />}
@@ -98,7 +97,7 @@ export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "ro
             </div>
           </li>
         ))}
-      </Reveal>
+      </ul>
     </div>
   );
 }

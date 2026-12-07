@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { PeopleGrid } from "@/components/site/sections/people-grid";
@@ -71,7 +70,7 @@ export default async function LeadershipPage({ params }: { params: Promise<{ lan
 
       <SectionBand id="board" tone="light" layout="split" heading={page.board.heading} lead={page.board.lead}>
         <div className="flex flex-col gap-24">
-          <Reveal as="ul" aria-label={page.board.heading} className="flex flex-col border-b border-default">
+          <ul aria-label={page.board.heading} className="flex flex-col border-b border-default">
             {board.map((member) => (
               <li key={member.id} className="flex flex-col gap-4 border-t border-default py-24 sm:flex-row sm:items-baseline sm:justify-between sm:gap-24">
                 <span className="text-highlight-medium text-primary">
@@ -80,7 +79,7 @@ export default async function LeadershipPage({ params }: { params: Promise<{ lan
                 <span className="text-content-regular text-secondary">{member.role}</span>
               </li>
             ))}
-          </Reveal>
+          </ul>
           <p className="text-caption-regular text-secondary">
             {page.board.note} <CheckMark lang={lang} check={page.board.noteCheck} refId={page.board.noteRef} />
           </p>

@@ -25,8 +25,8 @@ type LifeHeroProps = {
  */
 export function LifeHero({ lang, breadcrumbs, eyebrow, title, lead, image, line }: LifeHeroProps) {
   return (
-    <section data-theme="dark" aria-labelledby="page-title" className="site-hero bg-page bg-gradient-guide text-primary">
-      <Container className="flex flex-col gap-48">
+    <section data-theme="dark" aria-labelledby="page-title" className="site-hero bg-site-dark text-primary">
+      <Container className="site-enter flex flex-col gap-48">
         <div className="flex flex-col gap-24">
           <Breadcrumbs parentsOnly>
             {breadcrumbs.map((crumb) => (
@@ -51,7 +51,7 @@ export function LifeHero({ lang, breadcrumbs, eyebrow, title, lead, image, line 
             <div className="site-media-row relative overflow-hidden rounded-xl">
               <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
             </div>
-            {image.credit ? <figcaption className="font-mono text-site-stamp text-muted">{image.credit}</figcaption> : null}
+            {image.credit ? <figcaption className="text-caption-regular text-muted">{image.credit}</figcaption> : null}
           </figure>
         </div>
       </Container>

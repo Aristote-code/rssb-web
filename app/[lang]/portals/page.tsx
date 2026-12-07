@@ -96,7 +96,7 @@ export default async function PortalsPage({ params }: { params: Promise<{ lang: 
         <Faq lang={lang} items={overview.faq.items} />
       </SectionBand>
       <SectionBand id="explore" tone="light" heading={overview.explore.heading}>
-        <CrossLinks lang={lang} links={overview.explore.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path, pictogram: l.pictogram }))} />
+        <CrossLinks lang={lang} links={overview.explore.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path }))} />
       </SectionBand>
     </main>
   );

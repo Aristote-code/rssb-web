@@ -1,7 +1,6 @@
 import { CheckMark } from "@/components/site/check-mark";
 import { SourceStamp } from "@/components/site/source-stamp";
 import { Bars } from "@/components/site/sections/bars";
-import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { RateTable, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -50,9 +49,9 @@ export function RatesTable({ lang, table, className }: RatesTableProps) {
                       <span className="inline-flex flex-wrap items-center gap-8">
                         {row.cells[column.id]}
                         {row.status ? (
-                          <Badge variant={row.status.tone === "primary" ? "primary" : "neutral"} size="sm">
+                          <span className="text-caption-regular text-muted">
                             {row.status.label}
-                          </Badge>
+                          </span>
                         ) : null}
                         <CheckMark lang={lang} check={row.check} refId={row.ref} />
                       </span>

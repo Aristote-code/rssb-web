@@ -3,7 +3,6 @@ import { VideoPoster } from "@/components/site/media/video-poster";
 import { SiteLink } from "@/components/site/site-link";
 import { SourceStamp } from "@/components/site/source-stamp";
 import { Link } from "@/components/ui/link";
-import { Badge } from "@/components/ui/badge";
 import type { ImageRef, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 
@@ -46,9 +45,9 @@ export function StoryFeature({ lang, story, playLabel, headingLevel = 3 }: Story
       <div className="flex flex-col gap-40 p-24 md:p-40 lg:w-1/2 lg:justify-center">
         <div className="flex flex-col gap-24">
           <div className="flex">
-            <Badge variant="neutral" size="md">
+            <span className="text-caption-regular text-muted">
               {story.topic}
-            </Badge>
+            </span>
           </div>
           <Heading id={`story-${story.id}`} className="site-measure font-serif text-site-h2 text-primary">
             {story.title}

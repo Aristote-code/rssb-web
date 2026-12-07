@@ -77,7 +77,7 @@ export default async function PortalPage({ params }: Params) {
   const servedSchemes = page.explore.schemeIds
     .map((id) => schemes.find((s) => s.id === id))
     .filter((s): s is NonNullable<typeof s> => Boolean(s))
-    .map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}`, pictogram: s.pictogram }));
+    .map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}` }));
   const portalsNav = site.nav.find((m) => m.id === "portals");
 
   /* The bands after the hero, in order; each renders nothing when its content is missing. */

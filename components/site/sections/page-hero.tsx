@@ -102,7 +102,7 @@ export function PageHero({
         {trail}
         {pictogram || eyebrow ? (
           <p className="flex items-center gap-16">
-            {pictogram ? <Pictogram name={pictogram} size={64} /> : null}
+            {pictogram ? <Pictogram name={pictogram} size={64} onDark={dark} /> : null}
             {eyebrow ? <span className="text-highlight-medium text-primary">{eyebrow}</span> : null}
           </p>
         ) : null}
@@ -116,8 +116,8 @@ export function PageHero({
             <ul className="flex flex-wrap gap-8 md:gap-12" aria-hidden="true">
               {pictograms.map((name) => (
                 <li key={name}>
-                  <Pictogram name={name} size={48} className="md:hidden" />
-                  <Pictogram name={name} size={64} className="hidden md:inline-flex" />
+                  <Pictogram name={name} size={48} onDark={dark} className="md:hidden" />
+                  <Pictogram name={name} size={64} onDark={dark} className="hidden md:inline-flex" />
                 </li>
               ))}
             </ul>
@@ -138,7 +138,7 @@ export function PageHero({
       <div className="site-media-hero relative overflow-hidden rounded-xl">
         <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1248px) 1200px, 100vw" className="object-cover" />
       </div>
-      {image.credit ? <figcaption className="font-mono text-site-stamp text-muted">{image.credit}</figcaption> : null}
+      {image.credit ? <figcaption className="text-caption-regular text-muted">{image.credit}</figcaption> : null}
     </figure>
   ) : null;
 
@@ -147,9 +147,9 @@ export function PageHero({
       <section
         data-theme="dark"
         aria-labelledby={id}
-        className={cn(underNav ? "site-hero" : "site-section", shot && "pb-0 md:pb-0", "bg-page bg-gradient-guide text-primary")}
+        className={cn(underNav ? "site-hero" : "site-section", shot && "pb-0 md:pb-0", "bg-site-dark text-primary")}
       >
-        <Container className="site-hero-gap flex flex-col">
+        <Container className="site-enter site-hero-gap flex flex-col">
           {copy(
             main ? (
               <div className="flex flex-wrap gap-12">
@@ -172,7 +172,7 @@ export function PageHero({
   }
   return (
     <section data-theme="light" aria-labelledby={id} className="site-section bg-page text-primary">
-      <Container className="site-hero-gap flex flex-col">
+      <Container className="site-enter site-hero-gap flex flex-col">
         {copy(
           main ? (
             <div className="flex flex-wrap gap-12">

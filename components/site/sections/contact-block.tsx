@@ -1,5 +1,4 @@
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { SiteLink } from "@/components/site/site-link";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -30,7 +29,7 @@ type ContactBlockProps = {
 const COLUMNS: Record<number, string> = { 1: "", 2: "md:grid-cols-2", 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" };
 
 /**
- * Ways to reach RSSB (PATTERNS T12, Contact): one rounded box of ruled cells, each a label, the number,
+ * Ways to reach RSSB (PATTERNS T12, Contact): plain columns under hairlines (no box), each a label, the number,
  * address or email as text that can be selected (a tel: or mailto: link where it has one), a line on what
  * it is for and its source. Stacked on phones; up to four across. Empty-safe.
  */
@@ -38,25 +37,17 @@ export function ContactBlock({ lang, lines, size = "numbers", className }: Conta
   if (lines.length === 0) return null;
   const count = Math.min(lines.length, 4);
   return (
-    <Reveal
-      as="ul"
-      className={cn("site-card grid overflow-hidden rounded-xl border border-default bg-surface", COLUMNS[count], className)}
+    <ul
+      className={cn("grid gap-x-24 gap-y-32", COLUMNS[count], className)}
     >
-      {lines.map((line, i) => {
+      {lines.map((line) => {
         // A line you can dial or write to is set large; a place or a guide stays at reading size.
         const large = size === "numbers" && Boolean(line.href && /^(tel|mailto):/.test(line.href));
         const value = <span className={large ? "font-serif text-site-h2 tabular-nums" : "text-highlight-medium"}>{line.value}</span>;
         return (
           <li
             key={line.id}
-            className={cn(
-              "flex flex-col gap-12 border-default p-24 md:p-32",
-              i > 0 && "border-t",
-              count >= 2 && i % 2 === 1 && "md:border-l",
-              count >= 2 && i === 1 && "md:border-t-0",
-              count >= 3 && "lg:border-t-0",
-              count >= 3 && i > 0 && "lg:border-l",
-            )}
+            className="flex flex-col gap-12 border-t border-strong pt-24"
           >
             <p className="text-caption-medium text-secondary">
               {line.label} <CheckMark lang={lang} check={line.check} refId={line.refId} />
@@ -73,10 +64,10 @@ export function ContactBlock({ lang, lines, size = "numbers", className }: Conta
               <p className="break-words text-primary">{value}</p>
             )}
             {line.note ? <p className="text-content-regular text-secondary">{line.note}</p> : null}
-            {line.source ? <p className="mt-auto font-mono text-site-stamp text-muted">{line.source}</p> : null}
+            {line.source ? <p className="mt-auto text-caption-regular text-muted">{line.source}</p> : null}
           </li>
         );
       })}
-    </Reveal>
+    </ul>
   );
 }

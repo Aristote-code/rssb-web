@@ -1,9 +1,8 @@
 import { Container } from "@/components/site/container";
 import { HeroSearch } from "@/components/site/home/hero-search";
-import { Pictogram } from "@/components/site/pictogram";
 import { SiteLink } from "@/components/site/site-link";
 import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
-import type { LinkRef, PictogramName, Resolved } from "@/content/types";
+import type { LinkRef, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 
 type ServicesHeroProps = {
@@ -12,17 +11,16 @@ type ServicesHeroProps = {
   title: string;
   lead: string;
   search: { label: string; placeholder: string; submit: string };
-  pictograms: PictogramName[];
 };
 
 /**
  * The services overview hero (dark, SITEMAP T16): the question as the H1, one line, and the homepage's
- * task search as the page's one action; the three audiences' pictograms on the right.
+ * task search as the page's one action.
  */
-export function ServicesHero({ lang, breadcrumbs, title, lead, search, pictograms }: ServicesHeroProps) {
+export function ServicesHero({ lang, breadcrumbs, title, lead, search }: ServicesHeroProps) {
   return (
-    <section data-theme="dark" aria-labelledby="page-title" className="site-hero bg-page bg-gradient-guide text-primary">
-      <Container className="flex flex-col gap-40 lg:flex-row lg:items-end lg:justify-between lg:gap-64">
+    <section data-theme="dark" aria-labelledby="page-title" className="site-hero bg-site-dark text-primary">
+      <Container className="site-enter flex flex-col gap-40">
         <div className="flex min-w-0 flex-col gap-24 lg:w-7/12">
           <Breadcrumbs parentsOnly>
             {breadcrumbs.map((crumb) => (
@@ -41,13 +39,6 @@ export function ServicesHero({ lang, breadcrumbs, title, lead, search, pictogram
             <HeroSearch lang={lang} label={search.label} placeholder={search.placeholder} submit={search.submit} />
           </div>
         </div>
-        <ul className="hidden gap-12 md:flex lg:pb-8" aria-hidden="true">
-          {pictograms.map((name) => (
-            <li key={name}>
-              <Pictogram name={name} size={96} />
-            </li>
-          ))}
-        </ul>
       </Container>
     </section>
   );

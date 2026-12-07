@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Reveal } from "@/components/site/reveal";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { EmptyNote } from "@/components/site/sections/empty-note";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
@@ -12,7 +11,6 @@ import { VideoRow } from "@/components/site/sections/video-row";
 import { SiteLink } from "@/components/site/site-link";
 import { SourceStamp } from "@/components/site/source-stamp";
 import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
 import { getDictionary } from "@/lib/dictionary";
 import { getCareersPage, getImpactPageUi, getResourcesPageUi } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
@@ -64,14 +62,13 @@ export default async function CareersPage({ params }: { params: Promise<{ lang: 
 
       <SectionBand id="benefits" tone="subtle" layout="split" heading={page.benefits.heading}>
         <div className="flex flex-col gap-24">
-          <Reveal as="ul" className="grid border-b border-default sm:grid-cols-2 sm:gap-x-24">
+          <ul className="grid border-b border-default sm:grid-cols-2 sm:gap-x-24">
             {page.benefits.items.map((b) => (
-              <li key={b.id} className="flex items-center gap-12 border-t border-default py-16">
-                <Icon name="tick-circle" variant="bulk" size={20} className="shrink-0 text-icon-brand" />
+              <li key={b.id} className="border-t border-default py-16">
                 <span className="text-content-regular text-primary">{b.title}</span>
               </li>
             ))}
-          </Reveal>
+          </ul>
           <SourceStamp lang={lang} asAt={page.benefits.stamp.asAt} source={page.benefits.stamp.source} />
         </div>
       </SectionBand>

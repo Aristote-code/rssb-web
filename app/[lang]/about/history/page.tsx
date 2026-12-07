@@ -40,7 +40,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ lang: 
       <Section tone="light" aria-label={page.meta.title} className="pt-0 md:pt-0">
         <Container className="flex flex-col gap-40">
           <Timeline lang={lang} eras={page.eras} figures={figures} />
-          <p className="border-t border-default pt-24 font-mono text-site-stamp text-muted">{page.note}</p>
+          <p className="border-t border-default pt-24 text-caption-regular text-muted">{page.note}</p>
         </Container>
       </Section>
       <SectionBand id="explore" tone="subtle" heading={page.explore.heading}>

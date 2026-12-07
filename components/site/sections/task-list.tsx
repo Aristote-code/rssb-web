@@ -72,7 +72,7 @@ export function TaskList({ lang, items, comingLabel, pendingLabel, label, column
               {built ? (
                 <Icon name="arrow-right" size={20} className="mt-2 shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" />
               ) : comingLabel ? (
-                <span className="shrink-0 pt-4 font-mono text-site-stamp text-muted">{comingLabel}</span>
+                <span className="shrink-0 pt-4 text-caption-regular text-muted">{comingLabel}</span>
               ) : null}
             </SiteLink>
           </li>

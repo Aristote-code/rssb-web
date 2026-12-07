@@ -33,9 +33,9 @@ export const SiteSearch = React.forwardRef<HTMLInputElement, SiteSearchProps>(fu
       <div className="flex gap-8">
         <div className="relative min-w-0 flex-1">
           <span className="pointer-events-none absolute inset-y-0 left-16 flex items-center text-icon-default">
-            <Icon name="search-normal" variant="twotone" size={20} />
+            <Icon name="search-normal" size={20} />
           </span>
-          {/* RSSB-GAP: variant · SearchField / Input on a brand gradient (no fill, hairline edge, white focus ring) · components/site/site-search.tsx · a native input styled with tokens beside the on-brand Button · SearchField and Input only draw the bg-surface field and the primary submit, which read as a second, grey dark on the indigo */}
+          {/* RSSB-GAP: variant · SearchField / Input on the solid indigo (no fill, hairline edge, white focus ring) · components/site/site-search.tsx · a native input styled with tokens beside the on-brand Button · SearchField and Input only draw the bg-surface field and the primary submit, which read as a second, grey dark on the indigo */}
           <input
             ref={ref}
             id={id}

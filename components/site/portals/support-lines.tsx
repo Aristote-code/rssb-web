@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 type SupportLinesProps = { lang: Lang; lines: Resolved<SupportLine>[]; className?: string };
 
 /**
- * Numbers, codes and addresses to reach RSSB: the value large in mono (so * and # read clearly), what
+ * Numbers, codes and addresses to reach RSSB: the value large (numbers and codes in mono, so * and # read clearly), what
  * it is for under it, and a note. A number with a tel: or mailto: address is a link.
  */
 export function SupportLines({ lang, lines, className }: SupportLinesProps) {
@@ -15,7 +15,8 @@ export function SupportLines({ lang, lines, className }: SupportLinesProps) {
   return (
     <ul className={cn("flex flex-col", className)}>
       {lines.map((line) => {
-        const value = <span className="font-mono text-site-h3 text-primary">{line.value}</span>;
+        /* Mono only for a number or code to dial (so * and # read clearly); an address is in the serif. */
+        const value = <span className={cn("text-site-h3 text-primary", /^[\d*#+ ]+$/.test(line.value) ? "font-mono tabular-nums" : "font-serif")}>{line.value}</span>;
         return (
           <li key={line.id} className="flex flex-col gap-4 border-t border-default py-16">
             {line.href ? (

@@ -1,44 +1,38 @@
-import { Pictogram } from "@/components/site/pictogram";
-import { Reveal } from "@/components/site/reveal";
 import { SiteLink } from "@/components/site/site-link";
 import { SourceStamp } from "@/components/site/source-stamp";
 import { Icon } from "@/components/ui/icon";
 import type { Resolved, Scheme } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
-import { cn } from "@/lib/cn";
 
 type SchemeTilesProps = { lang: Lang; schemes: Resolved<Scheme>[] };
 
 /**
- * The schemes that cover one audience: a card each with its pictogram tile, its name, what you get,
- * and what it costs with the stamp. Two across, or four from 1024 when there are four.
+ * The schemes that cover one audience: a ruled row each, its name, what you get, and what it costs
+ * with the stamp (no tile, no card: the scheme's own page carries its pictogram).
  */
 export function SchemeTiles({ lang, schemes }: SchemeTilesProps) {
   if (schemes.length === 0) return null;
   return (
-    <Reveal as="ul" className={cn("grid gap-24 md:grid-cols-2", schemes.length === 4 && "lg:grid-cols-4", schemes.length === 3 && "lg:grid-cols-3")}>
+    <ul className="flex flex-col border-b border-default">
       {schemes.map((scheme) => (
-        <li key={scheme.id} className="grid">
+        <li key={scheme.id} className="border-t border-default">
           <SiteLink
             lang={lang}
             path={`/schemes/${scheme.slug}`}
-            className="site-card group flex flex-col gap-24 rounded-xl border border-default bg-surface p-24 transition-colors duration-site-quick ease-site hover:border-strong focus-visible:focus-ring"
+            className="group grid gap-8 rounded-sm py-24 focus-visible:focus-ring lg:grid-cols-12 lg:gap-24"
           >
-            <span className="flex items-start justify-between gap-16">
-              <Pictogram name={scheme.pictogram} size={64} />
-              <Icon name="arrow-right" size={24} className="text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" />
-            </span>
-            <span className="flex flex-col gap-8">
-              <span className="font-serif text-site-h3 text-primary">{scheme.name}</span>
-              <span className="text-content-regular text-secondary">{scheme.outcome}</span>
-            </span>
-            <span className="mt-auto flex flex-col gap-4 border-t border-default pt-16">
-              <span className="text-caption-medium text-primary">{scheme.contribution.text}</span>
-              <SourceStamp lang={lang} asAt={scheme.contribution.asAt} source={scheme.contribution.source} sourceLong={scheme.contribution.sourceLong} check={scheme.contribution.check} />
+            <span className="font-serif text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link lg:col-span-4">{scheme.name}</span>
+            <span className="text-content-regular text-secondary lg:col-span-4">{scheme.outcome}</span>
+            <span className="flex items-start justify-between gap-16 lg:col-span-4">
+              <span className="flex flex-col gap-4">
+                <span className="text-content-regular text-primary">{scheme.contribution.text}</span>
+                <SourceStamp lang={lang} asAt={scheme.contribution.asAt} source={scheme.contribution.source} sourceLong={scheme.contribution.sourceLong} check={scheme.contribution.check} />
+              </span>
+              <Icon name="arrow-right" size={20} className="shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" />
             </span>
           </SiteLink>
         </li>
       ))}
-    </Reveal>
+    </ul>
   );
 }

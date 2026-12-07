@@ -106,7 +106,7 @@ export function SearchResults({ lang, entries, groups, labels, popular, help, in
             <section key={group} aria-labelledby={`search-${group}`} className="flex flex-col gap-16">
               <h3 id={`search-${group}`} className="flex items-baseline gap-12 text-highlight-medium text-primary">
                 {groups.find((g) => g.id === group)?.name}
-                <span className="font-mono text-site-stamp tabular-nums text-muted">{list.length}</span>
+                <span className="font-sans text-caption-regular tabular-nums text-muted">{list.length}</span>
               </h3>
               <ul className="site-card flex flex-col divide-y divide-default overflow-hidden rounded-xl border border-default bg-surface">
                 {list.map((hit) => (
@@ -119,7 +119,7 @@ export function SearchResults({ lang, entries, groups, labels, popular, help, in
                       <span className="flex min-w-0 flex-col gap-4">
                         <span className="text-content-accent text-primary">{hit.title}</span>
                         <span className="text-caption-regular text-secondary">{hit.description}</span>
-                        <span className="font-mono text-site-stamp text-muted">{hit.section}</span>
+                        <span className="text-caption-regular text-muted">{hit.section}</span>
                       </span>
                       <Icon name="arrow-right" size={20} className="mt-4 shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-brand" />
                     </SiteLink>

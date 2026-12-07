@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { CompanyGrid } from "@/components/site/sections/company-grid";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
 import { FeatureRows } from "@/components/site/sections/feature-rows";
@@ -69,14 +68,13 @@ export default async function InvestmentPage({ params }: { params: Promise<{ lan
 
       <SectionBand id="growth" tone="subtle" heading={page.growth.heading} lead={page.growth.lead}>
         <div className="flex flex-col gap-24">
-          <Reveal as="ol" className="grid gap-x-24 gap-y-16 md:grid-cols-2 lg:grid-cols-4">
-            {page.growth.points.map((point, i) => (
+          <ol className="grid gap-x-24 gap-y-16 md:grid-cols-2 lg:grid-cols-4">
+            {page.growth.points.map((point) => (
               <li key={point} className="flex flex-col gap-8 border-t border-strong pt-16">
-                <span className="font-mono text-site-stamp text-muted">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-content-accent text-primary">{point}</span>
               </li>
             ))}
-          </Reveal>
+          </ol>
           <SourceStamp lang={lang} asAt={page.growth.pointsStamp.asAt} source={page.growth.pointsStamp.source} check={page.growth.pointsStamp.check} />
         </div>
         <SeriesChart lang={lang} series={growth} labels={{ source: ui.sourceColumn }} />

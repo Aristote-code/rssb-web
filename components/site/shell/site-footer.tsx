@@ -4,7 +4,6 @@ import { LanguageLinks } from "@/components/site/shell/language-links";
 import { SiteLink } from "@/components/site/site-link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { Icon, type IconName } from "@/components/ui/icon";
 import type { FooterColumn, Resolved, SiteSettings } from "@/content/types";
 import type { UiDictionary } from "@/content/ui/en";
 import type { Lang } from "@/lib/i18n";
@@ -37,7 +36,6 @@ type HelpCell = Resolved<SiteSettings>["helpBand"]["cells"][number];
 function HelpCellText({ cell }: { cell: HelpCell }) {
   return (
     <>
-      <Icon name={cell.icon as IconName} variant="bulk" size={24} className="text-icon-brand" />
       <div className="flex flex-1 flex-col gap-4">
         <h3 className="text-highlight-medium text-primary">{cell.title}</h3>
         <p className="text-content-regular text-secondary">{cell.body}</p>
@@ -47,7 +45,7 @@ function HelpCellText({ cell }: { cell: HelpCell }) {
 }
 
 /**
- * The footer (dark, the indigo gradient): the closing help band, the whole site map in six
+ * The footer (dark, the one solid indigo): the closing help band, the whole site map in six
  * columns (accordions on phones), the giant serif wordmark and the bottom bar.
  */
 export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
@@ -56,25 +54,25 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
   const [call, visit, questions] = site.helpBand.cells;
 
   return (
-    <footer data-theme="dark" className="bg-page bg-gradient-guide text-primary">
+    <footer data-theme="dark" className="bg-site-dark text-primary">
       {/* The closing help band flows into the footer. */}
       <section aria-labelledby="help-band" className="site-section">
         <Container className="flex flex-col items-center gap-40">
           <h2 id="help-band" className="site-measure-wide text-center font-serif text-site-h1 text-primary">
             {site.helpBand.heading}
           </h2>
-          {/* The three cells are written out (not mapped) so the on-brand Buttons sit directly in this
-              JSX under the gradient footer, where the design-system lint can see their surface. */}
-          <ul className="grid w-full overflow-hidden rounded-xl border border-default md:grid-cols-3">
-            <li className="flex flex-col gap-16 p-32">
+          {/* Three plain columns under a hairline (no box). Written out (not mapped) so the on-brand
+              Buttons sit directly in this JSX on the dark footer. */}
+          <ul className="grid w-full gap-x-24 md:grid-cols-3">
+            <li className="flex flex-col gap-16 border-t border-default py-32">
               <HelpCellText cell={call} />
               <div className="flex">
-                <Button asChild variant="on-brand" size="md" leadingIcon="call">
+                <Button asChild variant="on-brand" size="md">
                   <a href={call.link.path}>{call.link.label}</a>
                 </Button>
               </div>
             </li>
-            <li className="flex flex-col gap-16 border-t border-default p-32 md:border-l md:border-t-0">
+            <li className="flex flex-col gap-16 border-t border-default py-32">
               <HelpCellText cell={visit} />
               <div className="flex">
                 <Button asChild variant="on-brand-ghost" size="md" trailingIcon="arrow-right">
@@ -84,7 +82,7 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
                 </Button>
               </div>
             </li>
-            <li className="flex flex-col gap-16 border-t border-default p-32 md:border-l md:border-t-0">
+            <li className="flex flex-col gap-16 border-t border-default py-32">
               <HelpCellText cell={questions} />
               <div className="flex">
                 <Button asChild variant="on-brand-ghost" size="md" trailingIcon="arrow-right">
@@ -176,7 +174,6 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
               href={`tel:${site.topBar.helpNumber}`}
               className="flex items-center gap-8 rounded-sm text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
             >
-              <Icon name="call" size={16} />
               <span>
                 {site.topBar.helpLabel} <span className="tabular-nums text-primary">{site.topBar.helpNumber}</span>
               </span>

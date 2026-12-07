@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { Diagram } from "@/components/site/sections/diagram";
 import { SourceStamp } from "@/components/site/source-stamp";
 import type { FeaturePoint, FeatureRow, Resolved } from "@/content/types";
@@ -81,7 +80,7 @@ export function FeatureRows({ lang, rows }: FeatureRowsProps) {
         if (block.kind === "cells") {
           return (
             <li key={block.rows.map((r) => r.id).join("-")}>
-              <Reveal as="ul" className="grid gap-x-24 gap-y-40 border-t border-strong pt-32 md:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid gap-x-24 gap-y-40 border-t border-strong pt-32 md:grid-cols-2 lg:grid-cols-3">
                 {block.rows.map((row) => (
                   <li key={row.id} className="flex flex-col gap-16">
                     <Title lang={lang} row={row} />
@@ -89,7 +88,7 @@ export function FeatureRows({ lang, rows }: FeatureRowsProps) {
                     <Points lang={lang} points={row.points} />
                   </li>
                 ))}
-              </Reveal>
+              </ul>
             </li>
           );
         }
@@ -97,7 +96,7 @@ export function FeatureRows({ lang, rows }: FeatureRowsProps) {
         if (!hasVisual(row)) {
           return (
             <li key={row.id}>
-              <Reveal className="flex flex-col gap-24 border-t border-strong pt-32 lg:flex-row lg:gap-24">
+              <div className="flex flex-col gap-24 border-t border-strong pt-32 lg:flex-row lg:gap-24">
                 <div className="flex flex-col gap-16 lg:w-1/2 lg:pr-48">
                   <Title lang={lang} row={row} />
                   <p className="site-measure-narrow text-site-lead text-secondary">{row.body}</p>
@@ -105,13 +104,13 @@ export function FeatureRows({ lang, rows }: FeatureRowsProps) {
                 <div className="lg:w-1/2">
                   <Points lang={lang} points={row.points} />
                 </div>
-              </Reveal>
+              </div>
             </li>
           );
         }
         return (
           <li key={row.id}>
-            <Reveal className="flex flex-col gap-32 border-t border-strong pt-32 lg:gap-40">
+            <div className="flex flex-col gap-32 border-t border-strong pt-32 lg:gap-40">
               <div className="flex flex-col gap-16 lg:flex-row lg:gap-24">
                 <Title lang={lang} row={row} className="lg:w-1/2 lg:pr-48" />
                 <p className="text-site-lead text-secondary lg:w-1/2">{row.body}</p>
@@ -125,13 +124,13 @@ export function FeatureRows({ lang, rows }: FeatureRowsProps) {
                   ) : row.diagram ? (
                     <Diagram lang={lang} diagram={row.diagram} />
                   ) : null}
-                  {row.image?.credit ? <p className="pt-8 font-mono text-site-stamp text-muted">{row.image.credit}</p> : null}
+                  {row.image?.credit ? <p className="pt-8 text-caption-regular text-muted">{row.image.credit}</p> : null}
                 </div>
                 <div className="lg:w-1/2">
                   <Points lang={lang} points={row.points} />
                 </div>
               </div>
-            </Reveal>
+            </div>
           </li>
         );
       })}

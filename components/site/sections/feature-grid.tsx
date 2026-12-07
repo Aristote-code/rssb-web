@@ -1,5 +1,4 @@
 import { CheckMark } from "@/components/site/check-mark";
-import { Reveal } from "@/components/site/reveal";
 import { SiteLink } from "@/components/site/site-link";
 import { Link } from "@/components/ui/link";
 import type { FeatureItem, Resolved } from "@/content/types";
@@ -19,7 +18,7 @@ export function FeatureGrid({ lang, items, className }: FeatureGridProps) {
   if (items.length === 0) return null;
   const columns = items.length === 2 ? COLUMNS[2] : items.length % 4 === 0 ? COLUMNS[4] : COLUMNS[3];
   return (
-    <Reveal as="ul" className={cn("grid gap-x-24 gap-y-40", columns, className)}>
+    <ul className={cn("grid gap-x-24 gap-y-40", columns, className)}>
       {items.map((item) => (
         <li key={item.id} className="flex flex-col gap-8 border-t border-strong pt-24">
           <h3 className="text-highlight-medium text-primary">
@@ -35,6 +34,6 @@ export function FeatureGrid({ lang, items, className }: FeatureGridProps) {
           ) : null}
         </li>
       ))}
-    </Reveal>
+    </ul>
   );
 }

@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/site/reveal";
 import { SourceStamp } from "@/components/site/source-stamp";
 import type { Resolved, Series } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -21,20 +20,20 @@ export function RankedList({ lang, series, className }: RankedListProps) {
   const top = Math.max(...series.points.map((p) => p.value)) || 1;
   return (
     <div className={cn("flex flex-col gap-16", className)}>
-      <Reveal as="ol" aria-label={series.title} className="flex flex-col border-b border-default">
+      <ol aria-label={series.title} className="flex flex-col border-b border-default">
         {series.points.map((point, i) => (
           <li key={point.id} className="grid grid-cols-2 items-end gap-x-24 gap-y-12 border-t border-default py-24 md:grid-cols-12">
-            <p className="font-mono text-site-stamp tabular-nums text-secondary md:col-span-3">{point.label}</p>
+            <p className="text-caption-regular tabular-nums text-muted md:col-span-3">{point.label}</p>
             <p className="justify-self-end font-serif text-site-h3 tabular-nums text-primary md:order-last md:col-span-2">{point.display}</p>
             <div className="col-span-2 flex flex-col gap-8 md:col-span-7">
               <span aria-hidden="true" className="block h-4 w-full">
-                <span className={cn("block h-full rounded-full", i === 0 ? "bg-primary" : "site-quiet-fill")} style={{ width: `${Math.max(2, (point.value / top) * 100)}%` }} />
+                <span className={cn("block h-full rounded-sm", i === 0 ? "bg-primary" : "site-quiet-fill")} style={{ width: `${Math.max(2, (point.value / top) * 100)}%` }} />
               </span>
               <SourceStamp lang={lang} asAt={point.asAt} source={point.source} sourceLong={point.sourceLong} check={point.check} />
             </div>
           </li>
         ))}
-      </Reveal>
+      </ol>
       {series.note ? <p className="text-caption-regular text-secondary">{series.note}</p> : null}
     </div>
   );

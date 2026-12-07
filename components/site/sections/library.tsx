@@ -4,7 +4,6 @@ import * as React from "react";
 import { CheckMark } from "@/components/site/check-mark";
 import { TopicFilter, type TopicFilterMenu } from "@/components/site/sections/topic-filter";
 import { SiteLink } from "@/components/site/site-link";
-import { Badge } from "@/components/ui/badge";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import type { Lang } from "@/lib/i18n";
@@ -117,7 +116,7 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
     <div className="flex flex-col gap-48">
       {ready ? <TopicFilter label={labels.filter} clearAll={labels.clearAll} count={countText} menus={menus} /> : null}
       {shown.length === 0 ? <p className="text-content-regular text-secondary">{labels.empty}</p> : null}
-      {labels.noFiles && shown.some((r) => !r.url && !r.status) ? <p className="-mt-24 font-mono text-site-stamp text-muted">{labels.noFiles}</p> : null}
+      {labels.noFiles && shown.some((r) => !r.url && !r.status) ? <p className="-mt-24 text-caption-regular text-muted">{labels.noFiles}</p> : null}
       {typeOptions.map((group) => {
         const items = shown.filter((r) => r.typeId === group.value);
         if (items.length === 0) return null;
@@ -126,22 +125,22 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
           <section key={group.value} aria-labelledby={headingId} className="flex flex-col gap-16">
             <h3 id={headingId} className="flex items-baseline gap-12 font-serif text-site-h3 text-primary">
               {group.label}
-              <span className="font-mono text-site-stamp tabular-nums text-muted">{items.length}</span>
+              <span className="font-sans text-caption-regular tabular-nums text-muted">{items.length}</span>
             </h3>
-            <ul className="site-card flex flex-col divide-y divide-default overflow-hidden rounded-xl border border-default bg-surface">
+            <ul className="flex flex-col divide-y divide-default border-y border-default">
               {items.map((row) => (
-                <li key={row.id} className="grid gap-12 p-24 md:grid-cols-12 md:gap-24 md:px-32">
+                <li key={row.id} className="grid gap-12 py-24 md:grid-cols-12 md:gap-24">
                   <div className="flex min-w-0 flex-col gap-4 md:col-span-7">
                     <p className="text-content-accent text-primary">
                       {row.title} <CheckMark lang={lang} check={row.check} refId={row.refId} />
                     </p>
                     {row.summary ? <p className="text-caption-regular text-secondary">{row.summary}</p> : null}
-                    {row.status?.note ? <p className="font-mono text-site-stamp text-muted">{row.status.note}</p> : null}
+                    {row.status?.note ? <p className="text-caption-regular text-muted">{row.status.note}</p> : null}
                   </div>
                   <div className="flex min-w-0 flex-col gap-4 md:col-span-2">
                     {row.links && row.links.length > 0 ? (
                       <p className="flex flex-wrap items-baseline gap-x-12 gap-y-4 text-caption-regular text-secondary">
-                        {labels.usedOn ? <span className="font-mono text-site-stamp text-muted">{labels.usedOn}</span> : null}
+                        {labels.usedOn ? <span className="text-caption-regular text-muted">{labels.usedOn}</span> : null}
                         {row.links.map((l) => (
                           <SiteLink
                             key={l.path}
@@ -159,11 +158,11 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
                     {row.meta ? <p className="text-caption-regular text-secondary">{row.meta}</p> : null}
                   </div>
                   <div className="flex flex-wrap items-center gap-x-12 gap-y-8 md:col-span-3 md:flex-col md:items-end md:text-end">
-                    <p className="font-mono text-site-stamp tabular-nums text-secondary">{row.date}</p>
+                    <p className="text-caption-regular tabular-nums text-muted">{row.date}</p>
                     {row.status ? (
-                      <Badge variant={row.status.id === "in-force" ? "success" : "neutral"} size="sm">
+                      <span className="text-caption-regular text-muted">
                         {row.status.label}
-                      </Badge>
+                      </span>
                     ) : null}
                     {row.url ? (
                       <Link asChild variant="standalone" size="sm">
@@ -174,9 +173,9 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
                         </a>
                       </Link>
                     ) : !row.status && !labels.noFiles ? (
-                      <p className="font-mono text-site-stamp text-muted">{row.archived ? `${labels.noFile} · ${labels.archived}` : labels.noFile}</p>
+                      <p className="text-caption-regular text-muted">{row.archived ? `${labels.noFile} · ${labels.archived}` : labels.noFile}</p>
                     ) : !row.status && row.archived ? (
-                      <p className="font-mono text-site-stamp text-muted">{labels.archived}</p>
+                      <p className="text-caption-regular text-muted">{labels.archived}</p>
                     ) : null}
                   </div>
                 </li>

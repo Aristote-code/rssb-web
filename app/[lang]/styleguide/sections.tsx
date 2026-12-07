@@ -26,7 +26,7 @@ function Label({ name, file, note }: { name: string; file: string; note?: string
   return (
     <Container className="flex flex-col gap-4 pt-64">
       <p className="text-highlight-medium text-primary">{name}</p>
-      <p className="font-mono text-site-stamp text-muted">
+      <p className="text-caption-regular text-muted">
         components/site/sections/{file}
         {note ? ` · ${note}` : ""}
       </p>
@@ -45,7 +45,7 @@ export async function SectionsDemo({ lang }: { lang: Lang }) {
   const figures = await getFigures(lang, pension.page.numbers.figureIds);
   const story = stories.find((s) => s.id === "S-11");
   const play = getDictionary(lang).play;
-  const links = schemes.filter((s) => s.id !== "pension").map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}`, pictogram: s.pictogram }));
+  const links = schemes.filter((s) => s.id !== "pension").map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}` }));
 
   return (
     <>

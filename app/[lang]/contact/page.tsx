@@ -71,7 +71,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
               <div key={c.id} className="flex flex-col gap-8 border-t border-default py-24">
                 <p className="text-caption-medium text-secondary">{c.label}</p>
                 <p className="text-highlight-medium text-primary">{c.value}</p>
-                <p className="font-mono text-site-stamp text-muted">{c.source}</p>
+                <p className="text-caption-regular text-muted">{c.source}</p>
               </div>
             ))}
           </div>

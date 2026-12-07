@@ -1,6 +1,5 @@
 import { Container } from "@/components/site/container";
 import { BrowserFrame, PhoneFrame } from "@/components/site/media/screen-frame";
-import { Reveal } from "@/components/site/reveal";
 import { Section } from "@/components/site/section";
 import { SectionHeader } from "@/components/site/section-header";
 import { SiteLink } from "@/components/site/site-link";
@@ -13,11 +12,11 @@ import { cn } from "@/lib/cn";
 
 type PortalsProps = { lang: Lang; home: Resolved<Homepage>; portals: Resolved<Portal>[]; figures: Resolved<Figure>[] };
 
-/** One product screen per row, on a calm 16:10 tile: every frame has the same outer size and padding. */
+/** One product screen per row in a 16:10 slot, on the page surface (no grey tile): every slot one size. */
 function ScreenCard({ portal }: { portal: Resolved<Portal> }) {
   const screen = portal.screens?.[0];
   return (
-    <div className="site-screen-card overflow-hidden rounded-xl bg-muted p-24 md:p-40">
+    <div className="site-screen-card">
       {screen?.frame === "browser" ? <BrowserFrame screen={screen} sizes="(min-width: 1024px) 620px, 100vw" className="h-full w-full" /> : null}
       {screen?.frame === "phone" ? (
         <div className="flex h-full justify-center">
@@ -40,13 +39,13 @@ export function Portals({ lang, home, portals, figures }: PortalsProps) {
             const figure = figures.find((f) => portal.figureIds.includes(f.id));
             return (
               <li key={portal.id}>
-                <Reveal className={cn("flex flex-col gap-32 lg:items-center lg:gap-64", i % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row")}>
+                <div className={cn("flex flex-col gap-32 lg:items-center lg:gap-64", i % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row")}>
                   <div className="lg:w-7/12">
                     <ScreenCard portal={portal} />
                   </div>
                   <div className="flex flex-col gap-24 lg:w-5/12">
                     <div className="flex flex-col gap-12">
-                      <p className="font-mono text-site-stamp text-muted">
+                      <p className="text-caption-regular text-muted">
                         {copy.forLabel} {portal.audience.toLowerCase()}
                       </p>
                       <h3 className="font-serif text-site-h3 text-primary">{portal.name}</h3>
@@ -60,7 +59,7 @@ export function Portals({ lang, home, portals, figures }: PortalsProps) {
                       </div>
                     ) : null}
                     <div className="flex flex-wrap items-center gap-x-24 gap-y-12">
-                      <Button asChild variant="outline" size="md" leadingIcon="login">
+                      <Button asChild variant="outline" size="md">
                         <a href={portal.url}>
                           {copy.signInLabel} {portal.name}
                         </a>
@@ -72,7 +71,7 @@ export function Portals({ lang, home, portals, figures }: PortalsProps) {
                       </Link>
                     </div>
                   </div>
-                </Reveal>
+                </div>
               </li>
             );
           })}

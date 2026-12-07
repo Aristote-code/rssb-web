@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Container } from "@/components/site/container";
-import { Reveal } from "@/components/site/reveal";
 import { SiteLink } from "@/components/site/site-link";
 import { SourceStamp } from "@/components/site/source-stamp";
 import { Button } from "@/components/ui/button";
@@ -25,7 +24,7 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
   const more = copy.figureIds.map((id) => figures.find((f) => f.id === id)).filter((f): f is Resolved<Figure> => Boolean(f));
   return (
     <section aria-labelledby="home-investment">
-      <div data-theme="dark" className="site-section bg-page bg-gradient-guide text-primary">
+      <div data-theme="dark" className="site-section bg-site-dark text-primary">
         <Container className="flex flex-col gap-64">
           <div className="flex flex-col gap-40 lg:flex-row lg:items-end lg:justify-between lg:gap-64">
             <div className="site-measure flex flex-col gap-16">
@@ -57,7 +56,7 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
             {copy.image.credit ? <figcaption className="text-caption-regular text-muted">{copy.image.credit}</figcaption> : null}
           </figure>
 
-          <Reveal as="ul" className="grid gap-24 border-t border-default pt-32 md:grid-cols-2">
+          <ul className="grid gap-24 border-t border-default pt-32 md:grid-cols-2">
             {more.map((f) => (
               <li key={f.id} className="flex flex-col gap-8">
                 <p className="font-serif text-site-figure text-primary">{f.value}</p>
@@ -65,7 +64,7 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
                 <SourceStamp lang={lang} asAt={f.asAt} source={f.source} sourceLong={f.sourceLong} check={f.check} />
               </li>
             ))}
-          </Reveal>
+          </ul>
         </Container>
       </div>
       <div className="site-section bg-page">
@@ -73,10 +72,10 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
           <h3 id="home-portfolio" className="text-caption-medium text-secondary">
             {copy.portfolioHeading}
           </h3>
-          <Reveal as="ul" aria-labelledby="home-portfolio" className="site-logo-grid">
+          <ul aria-labelledby="home-portfolio" className="site-logo-grid">
             {companies.map((c) => (
               <li key={c.id} className="flex flex-col gap-12">
-                <div className="site-logo-plate flex items-center justify-center rounded-xl border border-default bg-surface p-16">
+                <div className="site-logo-plate flex items-center justify-start py-16">
                   {c.logo ? (
                     <Image
                       src={c.logo.src}
@@ -94,7 +93,7 @@ export function Investment({ lang, home, figures, companies }: InvestmentProps) 
                 </div>
               </li>
             ))}
-          </Reveal>
+          </ul>
         </Container>
       </div>
     </section>

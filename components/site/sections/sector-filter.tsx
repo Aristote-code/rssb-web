@@ -57,7 +57,7 @@ export function SectorFilter({ lang, sectors, companies, labels }: SectorFilterP
           >
             <FilterMenu label={labels.sector} options={options} value={selected} onValueChange={setSelected} />
           </FilterBar>
-          <p aria-live="polite" className="font-mono text-site-stamp text-muted">
+          <p aria-live="polite" className="text-caption-regular text-muted">
             {countText}
           </p>
         </div>
@@ -67,7 +67,7 @@ export function SectorFilter({ lang, sectors, companies, labels }: SectorFilterP
         <section key={group.id} id={`sector-${group.id}`} aria-labelledby={`sector-${group.id}-heading`} className="flex flex-col gap-24">
           <h3 id={`sector-${group.id}-heading`} className="flex items-baseline gap-12 border-t border-strong pt-24 font-serif text-site-h3 text-primary">
             {group.name}
-            <span className="font-mono text-site-stamp tabular-nums text-muted">{group.items.length}</span>
+            <span className="font-sans text-caption-regular tabular-nums text-muted">{group.items.length}</span>
           </h3>
           <CompanyGrid lang={lang} companies={group.items} labels={labels} headingLevel={4} />
         </section>

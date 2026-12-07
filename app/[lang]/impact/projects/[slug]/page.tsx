@@ -80,7 +80,6 @@ export default async function ProjectPage({ params }: Params) {
         lang={lang}
         tone="light"
         breadcrumbs={trail}
-        pictogram={project.hero.pictogram}
         eyebrow={project.hero.eyebrow}
         title={project.hero.title}
         lead={project.hero.lead}
@@ -136,7 +135,7 @@ export default async function ProjectPage({ params }: Params) {
       ) : null}
 
       <SectionBand id="explore" tone="light" heading={ui.otherProjects}>
-        <CrossLinks lang={lang} links={others.map((p) => ({ id: p.id, title: p.name, line: p.hero.title, path: `/impact/projects/${p.slug}`, pictogram: p.hero.pictogram }))} />
+        <CrossLinks lang={lang} links={others.map((p) => ({ id: p.id, title: p.name, line: p.hero.title, path: `/impact/projects/${p.slug}` }))} />
       </SectionBand>
     </main>
   );

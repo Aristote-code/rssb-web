@@ -3,7 +3,6 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CheckMark } from "@/components/site/check-mark";
 import { Container } from "@/components/site/container";
-import { Reveal } from "@/components/site/reveal";
 import { Section } from "@/components/site/section";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { DoorCards } from "@/components/site/sections/door-cards";
@@ -93,7 +92,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
           <div className="site-media-hero relative overflow-hidden rounded-xl">
             <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1248px) 1200px, 100vw" className="object-cover" />
           </div>
-          {image.credit ? <figcaption className="font-mono text-site-stamp text-muted">{image.credit}</figcaption> : null}
+          {image.credit ? <figcaption className="text-caption-regular text-muted">{image.credit}</figcaption> : null}
         </figure>
       </PageHero>
 
@@ -141,7 +140,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         <SourceStamp lang={lang} asAt={page.inLaw.stamp.asAt} source={page.inLaw.stamp.source} />
       </SectionBand>
 
-      <Section tone="dark" aria-labelledby="history-heading" className="bg-gradient-guide">
+      <Section tone="dark" aria-labelledby="history-heading" className="bg-site-dark">
         <Container className="flex flex-col gap-40">
           <div className="flex flex-col gap-24 md:flex-row md:items-end md:justify-between">
             <h2 id="history-heading" className="site-measure font-serif text-site-h2 text-primary">
@@ -174,7 +173,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
           </Link>
         }
       >
-        <Reveal as="ul" className="grid grid-cols-2 gap-x-16 gap-y-24 sm:grid-cols-4 lg:grid-cols-8">
+        <ul className="grid grid-cols-2 gap-x-16 gap-y-24 sm:grid-cols-4 lg:grid-cols-8">
           {management.map((person) => (
             <li key={person.id} className="flex flex-col gap-8">
               <Portrait person={person} sizes="(min-width: 1024px) 130px, (min-width: 640px) 25vw, 50vw" />
@@ -184,7 +183,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               </p>
             </li>
           ))}
-        </Reveal>
+        </ul>
         <p className="text-content-regular text-secondary">{page.leadership.boardLine}</p>
       </SectionBand>
 

@@ -1,9 +1,7 @@
 import { CheckMark } from "@/components/site/check-mark";
 import { ScreenTile } from "@/components/site/media/screen-crop";
-import { Reveal } from "@/components/site/reveal";
 import { SiteLink } from "@/components/site/site-link";
 import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import type { Portal, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -22,7 +20,7 @@ type PortalCardsProps = {
 export function PortalCards({ lang, portals, labels }: PortalCardsProps) {
   if (portals.length === 0) return null;
   return (
-    <Reveal as="ul" className="grid gap-24 md:grid-cols-2">
+    <ul className="grid gap-24 md:grid-cols-2">
       {portals.map((portal) => {
         const screen = portal.page?.hero.screen ?? portal.screens?.[0];
         const tasksId = `chooser-${portal.id}-tasks`;
@@ -32,7 +30,7 @@ export function PortalCards({ lang, portals, labels }: PortalCardsProps) {
               {screen ? <ScreenTile screen={screen} className="site-shot-card" sizes="1080px" /> : null}
               <div className="flex flex-1 flex-col gap-24 p-24 md:p-32">
                 <div className="flex flex-col gap-8">
-                  <p className="font-mono text-site-stamp text-muted">{portal.page?.hero.eyebrow ?? portal.audience}</p>
+                  <p className="text-caption-regular text-muted">{portal.page?.hero.eyebrow ?? portal.audience}</p>
                   <h3 id={`chooser-${portal.id}`} className="font-serif text-site-h3 text-primary">
                     {portal.name} <CheckMark lang={lang} check={portal.check} />
                   </h3>
@@ -44,8 +42,7 @@ export function PortalCards({ lang, portals, labels }: PortalCardsProps) {
                     </p>
                     <ul aria-labelledby={tasksId} className="flex flex-col">
                       {portal.tasks.map((task) => (
-                        <li key={task} className="flex items-center gap-12 border-t border-default py-12 text-content-regular text-primary">
-                          <Icon name="tick-circle" size={20} className="shrink-0 text-icon-brand" />
+                        <li key={task} className="border-t border-default py-12 text-content-regular text-primary">
                           {task}
                         </li>
                       ))}
@@ -72,6 +69,6 @@ export function PortalCards({ lang, portals, labels }: PortalCardsProps) {
           </li>
         );
       })}
-    </Reveal>
+    </ul>
   );
 }

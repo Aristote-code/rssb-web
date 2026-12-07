@@ -1,5 +1,4 @@
 import { Container } from "@/components/site/container";
-import { Reveal } from "@/components/site/reveal";
 import { Section } from "@/components/site/section";
 import { SiteLink } from "@/components/site/site-link";
 import { Icon, type IconName } from "@/components/ui/icon";
@@ -28,7 +27,7 @@ export function Lifeline({ lang, home, moments }: { lang: Lang; home: Resolved<H
           tabIndex={0}
           className="site-lifeline -mx-16 overflow-x-auto px-16 pb-8 focus-visible:focus-ring focus-visible:focus-ring-inverse sm:-mx-24 sm:px-24 lg:mx-0 lg:overflow-visible lg:px-0"
         >
-          <Reveal as="ol" className="relative flex w-max lg:grid lg:w-full lg:grid-cols-6">
+          <ol className="relative flex w-max lg:grid lg:w-full lg:grid-cols-6">
             {moments.map((moment, i) => (
               <li key={moment.id} className="site-lifeline-item relative flex flex-col gap-24 pr-24">
                 {/* The line: drawn under every node, so it runs unbroken from the first stage to the container's edge. */}
@@ -37,7 +36,6 @@ export function Lifeline({ lang, home, moments }: { lang: Lang; home: Resolved<H
                   <Icon name={moment.icon as IconName} variant="bulk" size={20} className="text-icon-brand" />
                 </span>
                 <div className="flex flex-col gap-16">
-                  <p className="font-mono text-site-stamp text-muted">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="font-serif text-site-h3 text-primary">
                     <SiteLink
                       lang={lang}
@@ -67,7 +65,7 @@ export function Lifeline({ lang, home, moments }: { lang: Lang; home: Resolved<H
                 </div>
               </li>
             ))}
-          </Reveal>
+          </ol>
         </div>
       </Container>
     </Section>

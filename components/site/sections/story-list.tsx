@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { SiteLink } from "@/components/site/site-link";
-import { Badge } from "@/components/ui/badge";
 import { FilterBar, FilterMenu, type FilterOption } from "@/components/ui/filter-bar";
 import { Icon } from "@/components/ui/icon";
 import type { Lang } from "@/lib/i18n";
@@ -67,7 +66,7 @@ export function StoryList({ lang, items, topics, labels, filter = true }: StoryL
           >
             <FilterMenu label={labels.topic} options={options} value={selected} onValueChange={setSelected} />
           </FilterBar>
-          <p aria-live="polite" className="font-mono text-site-stamp text-muted">
+          <p aria-live="polite" className="text-caption-regular text-muted">
             {countText}
           </p>
         </div>
@@ -75,24 +74,24 @@ export function StoryList({ lang, items, topics, labels, filter = true }: StoryL
       {shown.length === 0 ? (
         <p className="text-content-regular text-secondary">{labels.empty}</p>
       ) : (
-        <ul className="site-card flex flex-col divide-y divide-default overflow-hidden rounded-xl border border-default bg-surface">
+        <ul className="flex flex-col divide-y divide-default border-y border-default">
           {shown.map((item) => (
             <li key={item.id}>
               <SiteLink
                 lang={lang}
                 path={item.path}
-                className="site-row group grid gap-16 p-24 transition-colors duration-site-quick ease-site hover:bg-subtle focus-visible:focus-ring md:grid-cols-12 md:items-center md:gap-24 md:px-32"
+                className="group grid gap-16 py-24 focus-visible:focus-ring md:grid-cols-12 md:items-center md:gap-24"
               >
-                <span className="text-content-accent text-primary md:col-span-5">{item.outcome}</span>
+                <span className="text-content-accent text-primary transition-colors duration-site-quick ease-site group-hover:text-link md:col-span-5">{item.outcome}</span>
                 <span className="flex flex-col md:col-span-3">
                   <span className="text-caption-medium text-primary">{item.who}</span>
                   {item.role ? <span className="text-caption-regular text-secondary">{item.role}</span> : null}
                 </span>
                 <span className="flex flex-wrap items-center gap-12 md:col-span-4 md:justify-end">
-                  <Badge variant="neutral" size="sm">
+                  <span className="text-caption-regular text-muted">
                     {item.topic}
-                  </Badge>
-                  <span className="font-mono text-site-stamp tabular-nums text-muted">{item.date}</span>
+                  </span>
+                  <span className="text-caption-regular tabular-nums text-muted">{item.date}</span>
                   <span className="inline-flex items-center gap-4 text-caption-medium text-link">
                     {labels.read}
                     <Icon name="arrow-right" size={16} className="transition-colors duration-site-quick ease-site" />

@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/site/reveal";
 import { SourceStamp } from "@/components/site/source-stamp";
 import type { Figure, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -18,7 +17,7 @@ export function FigureRows({ lang, figures, layout = "stack" }: FigureRowsProps)
   if (figures.length === 0) return null;
   if (layout === "ledger") {
     return (
-      <Reveal as="ul" className="flex flex-col border-b border-default">
+      <ul className="flex flex-col border-b border-default">
         {figures.map((figure) => (
           <li key={figure.id} className="flex flex-col gap-12 border-t border-default py-24 md:flex-row md:items-start md:gap-24">
             <div className="flex flex-col gap-8 md:w-1/2 md:pr-48">
@@ -28,11 +27,11 @@ export function FigureRows({ lang, figures, layout = "stack" }: FigureRowsProps)
             <p className="font-serif text-site-h2 tabular-nums text-primary md:w-1/2">{figure.value}</p>
           </li>
         ))}
-      </Reveal>
+      </ul>
     );
   }
   return (
-    <Reveal as="ul" className="flex flex-col">
+    <ul className="flex flex-col">
       {figures.map((figure) => (
         <li key={figure.id} className="flex flex-col gap-12 border-t border-strong pb-40 pt-24 last:pb-0">
           <p className="font-serif text-site-h1 tabular-nums text-primary md:text-site-figure">{figure.value}</p>
@@ -42,6 +41,6 @@ export function FigureRows({ lang, figures, layout = "stack" }: FigureRowsProps)
           </div>
         </li>
       ))}
-    </Reveal>
+    </ul>
   );
 }

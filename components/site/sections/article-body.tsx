@@ -44,11 +44,11 @@ export function ArticleBody({ lang, article, figures = [], ownFigures = [], numb
             <ol className="flex flex-col gap-8">
               {article.sources.map((s, i) => (
                 <li key={s.id} className="flex gap-12 text-caption-regular text-secondary">
-                  <span aria-hidden="true" className="font-mono text-site-stamp tabular-nums text-muted">
+                  <span aria-hidden="true" className="text-caption-regular tabular-nums text-muted">
                     {i + 1}
                   </span>
                   <span>
-                    {s.label} <span className="font-mono text-site-stamp text-muted">· {s.date}</span>
+                    {s.label} <span className="text-caption-regular text-muted">· {s.date}</span>
                   </span>
                 </li>
               ))}

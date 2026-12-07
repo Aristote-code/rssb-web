@@ -1,23 +1,14 @@
 import Image from "next/image";
-import { Icon } from "@/components/ui/icon";
 import type { ProductScreen, Resolved } from "@/content/types";
 import { cn } from "@/lib/cn";
 
 /**
- * A plain browser window built from tokens: one bar with the address in mono, then the screen,
- * filling the window from the top (the window's size is set by its parent).
+ * A product screen in a plain hairline frame with the card radius (no address bar, no grey tile), filling
+ * the frame from the top (the frame's size is set by its parent).
  */
 export function BrowserFrame({ screen, sizes, className }: { screen: Resolved<ProductScreen>; sizes: string; className?: string }) {
   return (
-    <div className={cn("flex flex-col overflow-hidden rounded-lg border border-default bg-surface", className)}>
-      <div className="flex h-32 shrink-0 items-center justify-center border-b border-default bg-subtle px-12">
-        {screen.address ? (
-          <span className="flex items-center gap-4 font-mono text-site-stamp text-muted">
-            <Icon name="lock" size={16} />
-            {screen.address}
-          </span>
-        ) : null}
-      </div>
+    <div className={cn("flex flex-col overflow-hidden rounded-xl border border-default bg-surface", className)}>
       <div className="relative min-h-0 flex-1">
         <Image src={screen.image.src} alt={screen.image.alt} fill sizes={sizes} className="object-cover object-top" />
       </div>

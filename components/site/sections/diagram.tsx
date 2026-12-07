@@ -31,7 +31,7 @@ function Weeks({ diagram }: { diagram: Extract<Resolved<DiagramData>, { kind: "w
           return (
             <li key={week} className="flex min-w-0 flex-1 flex-col items-center gap-8">
               <span className={cn("block h-48 w-full rounded-sm", accent ? "bg-primary" : "site-quiet-fill")} />
-              <span className="font-mono text-site-stamp tabular-nums text-muted">{week}</span>
+              <span className="text-caption-regular tabular-nums text-muted">{week}</span>
             </li>
           );
         })}

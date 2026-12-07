@@ -1,6 +1,4 @@
 import { CheckMark } from "@/components/site/check-mark";
-import { Pictogram } from "@/components/site/pictogram";
-import { Reveal } from "@/components/site/reveal";
 import { SiteLink } from "@/components/site/site-link";
 import { SourceStamp } from "@/components/site/source-stamp";
 import { Link } from "@/components/ui/link";
@@ -11,17 +9,16 @@ type CoverRowsProps = { lang: Lang; items: (Resolved<MomentCover> & { pictogram?
 
 /**
  * What RSSB does for you at a stage of life: a ruled row per scheme (Harvey's figure rows, turned
- * human): its pictogram, what you get and where to read more on the left; the one figure or rule
+ * human): what you get and where to read more on the left; the one figure or rule
  * that matters large in the serif, from the midpoint, with its stamp.
  */
 export function CoverRows({ lang, items }: CoverRowsProps) {
   if (items.length === 0) return null;
   return (
-    <Reveal as="ul" className="flex flex-col">
+    <ul className="flex flex-col">
       {items.map((item) => (
         <li key={item.id} className="flex flex-col gap-24 border-t border-strong py-32 last:pb-0 lg:flex-row lg:gap-24">
           <div className="flex gap-16 lg:w-1/2 lg:pr-48">
-            {item.pictogram ? <Pictogram name={item.pictogram} size={48} /> : null}
             <div className="flex min-w-0 flex-col gap-8">
               <h3 className="font-serif text-site-h3 text-primary">
                 {item.title} <CheckMark lang={lang} check={item.check} refId={item.ref} />
@@ -41,6 +38,6 @@ export function CoverRows({ lang, items }: CoverRowsProps) {
           </div>
         </li>
       ))}
-    </Reveal>
+    </ul>
   );
 }

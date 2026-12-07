@@ -18,8 +18,8 @@ export function Trust({ lang, home, ceo, audit }: TrustProps) {
         <h2 id="home-trust" className="site-measure font-serif text-site-h2 text-primary">
           {copy.heading}
         </h2>
-        <div className="flex flex-col gap-24 lg:flex-row">
-          <figure className="flex flex-col gap-32 rounded-xl border border-default bg-surface p-24 md:flex-row md:items-end md:p-40 lg:w-7/12">
+        <div className="flex flex-col gap-48 lg:flex-row lg:gap-64">
+          <figure className="flex flex-col gap-32 border-t border-strong pt-32 md:flex-row md:items-end lg:w-7/12">
             <div className="site-portrait relative w-full max-w-measure-narrow shrink-0 overflow-hidden rounded-xl bg-muted md:w-4/12">
               <Image src={ceo.portrait.src} alt={ceo.portrait.alt} fill sizes="(min-width: 768px) 280px, 100vw" className="object-cover object-top" />
             </div>
@@ -37,7 +37,7 @@ export function Trust({ lang, home, ceo, audit }: TrustProps) {
             </div>
           </figure>
           {audit ? (
-            <div className="flex flex-col justify-between gap-32 rounded-xl border border-default bg-surface p-24 md:p-40 lg:w-5/12">
+            <div className="flex flex-col justify-between gap-32 border-t border-strong pt-32 lg:w-5/12">
               <div className="flex flex-col gap-12">
                 <h3 className="font-serif text-site-h2 text-primary">{copy.auditHeading}</h3>
                 <p className="text-site-lead text-secondary">{copy.auditLine}</p>

@@ -94,7 +94,7 @@ export default async function SchemePage({ params }: Params) {
   const schemesNav = site.nav.find((m) => m.id === "schemes");
   const others = schemes
     .filter((s) => s.id !== scheme.id)
-    .map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}`, pictogram: s.pictogram }));
+    .map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}` }));
 
   /* One short table and nothing else sits beside its heading rather than across the page. */
   const contributionTables = page.contributions.tables;
