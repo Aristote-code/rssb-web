@@ -3,3 +3,5 @@ docs
 *.md
 !README.md
 research
+!public/images/CREDITS.md
+!public/fonts/CREDITS.md
