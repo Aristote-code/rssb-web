@@ -311,16 +311,6 @@ h3,
     color: var(--rssb-neutral-600);
   }
 
-  /* The words: headline two lines at most, a 540 lead, a 560 search. */
-  .site-home-lead {
-    max-width: calc(var(--rssb-space-48) * 11 + var(--rssb-space-12)); /* 540 */
-  }
-  .site-home-search {
-    max-width: calc(var(--rssb-space-48) * 11 + var(--rssb-space-32)); /* 560 */
-  }
-  .site-home-search > label {
-    text-align: center;
-  }
   .site-gap-20 {
     margin-top: calc(var(--rssb-space-16) + var(--rssb-space-4));
   }

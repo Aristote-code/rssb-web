@@ -151,3 +151,6 @@ The `primary-75` stop keeps the last stretch from reading as a lilac band and la
 **Phone row** (seven tiles): 11 Kankindi (person), 2 Imisanzu (product), 4 88.3% (number), 7 Convention Centre (place), 5 pension (pictogram), 6 Ishema (product), 1 Pierre Celestin (person). Two phone-width tiles lead, so the third shows at 390 as a cue to swipe.
 
 **Photo credits** (CC BY-SA, required): one small line under the carousel on the white end of the fade.
+
+### Owner's change (7 Dec 2026)
+The owner removed the lead line, the search (label, field and button), the Popular links and the dated notice from the hero. The hero is now the headline alone over the fade, then the carousel 72 below it. The seed fields for those items stay in `content/seed/homepage.ts` for now; nothing renders them in the hero.
