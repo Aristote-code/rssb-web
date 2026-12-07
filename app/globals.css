@@ -281,15 +281,15 @@ h3,
 
   .site-home-hero {
     background-image: var(--site-hero-fade);
-    /* Words start 104 under the nav (96 to 110 in the Figma frame); the fade reaches white 176 under
-       the last row, so the proof strip starts on white. */
+    /* Words start 52 under the nav (review round 1: more of the first row on the first screen); the
+       fade reaches white 176 under the last row, so the proof strip starts on white. */
     margin-top: calc(-1 * var(--site-header-height));
     padding-top: calc(var(--site-header-height) + var(--rssb-space-64));
     padding-bottom: var(--rssb-space-48);
   }
   @media (min-width: 768px) {
     .site-home-hero {
-      padding-top: calc(var(--site-header-height) + var(--rssb-space-64) + var(--rssb-space-40)); /* 104 */
+      padding-top: calc(var(--site-header-height) + var(--rssb-space-48) + var(--rssb-space-4)); /* 52: the first row starts near 620 at 1440 x 900 */
       /* 24 + the credits line (20) + 132 = 176 of fade under the last row. */
       padding-bottom: calc(var(--rssb-space-64) * 2 + var(--rssb-space-4));
     }
@@ -325,7 +325,7 @@ h3,
     margin-top: calc(var(--rssb-space-16) + var(--rssb-space-4));
   }
 
-  /* The carousel: 112 under the words (Figma 110), rows 448 tall, 12 apart. */
+  /* The carousel: 72 under the words, rows 448 tall, 12 apart. */
   .site-carousel {
     --site-tile-h: calc(var(--rssb-space-40) * 7); /* 280 on phones */
     --site-tile-wide: calc(var(--rssb-space-64) * 7); /* 448 */
@@ -340,7 +340,7 @@ h3,
       --site-tile-wide: calc(var(--rssb-space-48) * 15); /* 720 */
       --site-tile-medium: calc(var(--rssb-space-48) * 12 + var(--rssb-space-24)); /* 600 */
       --site-tile-phone: calc(var(--rssb-space-48) * 5 + var(--rssb-space-8)); /* 248 */
-      margin-top: calc(var(--rssb-space-64) + var(--rssb-space-48)); /* 112 */
+      margin-top: calc(var(--rssb-space-64) + var(--rssb-space-8)); /* 72 */
     }
   }
   /* A row is clipped by the viewport, no edge mask. 4 of room above and below for the focus ring. */
@@ -480,6 +480,18 @@ h3,
       transparent 100%
     );
     pointer-events: none;
+  }
+  /* Light product screens: no scrim over white UI. The caption sits on a solid footer bar in the site
+     dark with a top hairline; the recording is pinned to the top so the app's own tab bar is cut off
+     under the bar, not squeezed. Same 16 bottom padding as the scrim, so captions share a baseline. */
+  .site-tile[data-kind="product"] .site-tile-media {
+    object-position: top;
+  }
+  .site-tile[data-kind="product"] .site-tile-caption {
+    padding-top: var(--rssb-space-16);
+    background-image: none;
+    background-color: var(--site-dark);
+    box-shadow: inset 0 1px 0 var(--rssb-border-action-edge);
   }
   .site-tile-arrow {
     opacity: 0;
