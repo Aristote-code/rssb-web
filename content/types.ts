@@ -207,10 +207,25 @@ export type Homepage = {
     tasks: HomeTask[];
   };
   proof: { heading: Localized };
-  audiences: { heading: Localized; tabsLabel: Localized; hubLabel: Localized; signInLabel: Localized };
+  audiences: {
+    heading: Localized;
+    tabsLabel: Localized;
+    hubLabel: Localized;
+    signInLabel: Localized;
+    /** The index grid's three tasks per audience (FRAMER-STUDY §6 row 2), by path, from the audience's own tasks. */
+    taskPaths?: { audienceId: string; paths: string[] }[];
+  };
   schemes: { heading: Localized; lead: Localized; link: LinkRef };
   lifeline: { heading: Localized; lead: Localized; regionLabel: Localized; schemesLabel: Localized };
-  portals: { heading: Localized; lead: Localized; aboutLabel: Localized; signInLabel: Localized; forLabel: Localized };
+  portals: {
+    heading: Localized;
+    lead: Localized;
+    aboutLabel: Localized;
+    signInLabel: Localized;
+    forLabel: Localized;
+    /** The one dated figure in each portal's side panel (FRAMER-STUDY §6 row 5). A portal with none shows none. */
+    panelFigureIds?: { portalId: string; figureId: string }[];
+  };
   stories: { heading: Localized; link: LinkRef; featuredId: string; otherIds: string[]; playLabel: Localized };
   investment: {
     heading: Localized;
@@ -224,6 +239,8 @@ export type Homepage = {
   };
   trust: { heading: Localized; auditFigureId: string; auditHeading: Localized; auditLine: Localized; auditBody: Localized; link: LinkRef };
   news: { heading: Localized; link: LinkRef; count: number };
+  /** The cross-link grid near the foot of the page: the site's ten doors (FRAMER-STUDY §6 row 10). */
+  doors?: { heading: Localized; items: { id: string; title: Localized; line: Localized; path: string }[] };
 };
 
 /* ---------- Figures (filled in T1) ---------- */

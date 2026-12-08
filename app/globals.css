@@ -102,9 +102,11 @@
   }
 }
 
+/* One section spacing for the whole site (FRAMER-STUDY §7 conflict 6, 8 Dec 2026): 120 above and below
+   a section from 768, 64 below 768. */
 @screen md {
   :root {
-    --site-section-space: calc(var(--rssb-space-48) * 2); /* 96 */
+    --site-section-space: calc(var(--rssb-space-48) * 2 + var(--rssb-space-24)); /* 120 */
   }
 }
 
@@ -151,13 +153,6 @@ h3,
     max-width: var(--site-measure);
   }
 
-  /* Homepage proof strip: four in a row only once the container is at its full 1200, so the widest
-     figure (Rwf 3.9 trillion) keeps one line; two by two below. */
-  @media (min-width: 1200px) {
-    ul.site-proof {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
   .site-measure-wide {
     max-width: var(--site-measure-wide);
   }
@@ -716,10 +711,6 @@ h3,
     box-shadow: inset 0 0 0 2px var(--rssb-border-strong);
   }
 
-  /* Portal rows: product screens on a 16:10 card. */
-  .site-screen-card {
-    aspect-ratio: 16 / 10;
-  }
   .site-phone {
     aspect-ratio: 780 / 1688;
   }
@@ -743,10 +734,6 @@ h3,
   }
   .site-logo-plate {
     height: calc(var(--rssb-space-48) * 2); /* 96 */
-  }
-
-  .site-portrait {
-    aspect-ratio: 284 / 320;
   }
 
   /* ---------- Page sections (components/site/sections, T3) ---------- */
@@ -1039,6 +1026,155 @@ h3,
   /* An entry's photo in the timeline: 16:10. */
   .site-media-entry {
     aspect-ratio: 16 / 10;
+  }
+
+  /* ---------- Blocks (components/site/blocks, docs/FRAMER-STUDY.md §4) ----------
+     One hairline frame around a whole grid of cells when the grid is one object; inside it, hairlines
+     only, never a card per item. Each cell draws the hairline on its top and left edge as a 1px shadow
+     outside itself; the frame clips the ones that fall on its own edge, so every inner line is drawn
+     once whatever the spans. */
+  .site-frame-grid > * {
+    box-shadow: -1px -1px 0 0 var(--rssb-border-default);
+  }
+
+  /* K8 proof row: two by two, four across once the container is at its full 1200 so the widest
+     figure (Rwf 3.9 trillion) keeps one line. */
+  .site-proof-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 1200px) {
+    .site-proof-row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* K2 index grid and K6 cross-link grid: their columns per width. */
+  .site-index-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 1024px) {
+    .site-index-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .site-index-5 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 768px) {
+    .site-index-5 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-index-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  /* A K6 cell: about 136 tall from 1024, so the two rows read as one table. */
+  @media (min-width: 1024px) {
+    .site-cell-link {
+      min-height: calc(var(--rssb-space-64) * 2 + var(--rssb-space-8)); /* 136 */
+    }
+  }
+
+  /* K5 ruled bento: one column on phones, columns of 400 from 1024; a cell 240 or 480 tall. */
+  .site-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 1024px) {
+    .site-bento {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .site-bento-wide {
+      grid-column: span 2 / span 2;
+    }
+    .site-bento-tall {
+      grid-row: span 2 / span 2;
+    }
+    .site-bento-full {
+      grid-column: 1 / -1;
+    }
+    .site-bento-cell {
+      min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+    }
+  }
+
+  /* K4 feature row: the media card and a 264 panel beside it, 640 tall from 1024. */
+  .site-feature-row {
+    display: grid;
+    gap: var(--rssb-space-8);
+  }
+  .site-feature-media {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 1024px) {
+    .site-feature-row {
+      grid-template-columns: minmax(0, 1fr) calc(var(--rssb-space-48) * 5 + var(--rssb-space-24)); /* 264 */
+      height: calc(var(--rssb-space-64) * 10); /* 640 */
+    }
+    .site-feature-media {
+      aspect-ratio: auto;
+    }
+  }
+
+  /* Card row (the homepage lifeline): cards 360 wide in one sideways row that snaps. */
+  .site-card-row {
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--rssb-space-16);
+  }
+  .site-card-row-item {
+    scroll-snap-align: start;
+    width: calc(var(--rssb-space-40) * 7); /* 280 on phones */
+  }
+  @media (min-width: 768px) {
+    .site-card-row-item {
+      width: calc(var(--rssb-space-40) * 9); /* 360 */
+    }
+  }
+  /* 320 tall at least on phones, 384 from 768: the lifeline's cards hold a few lines each, so
+     Framer's 460 would leave them half empty. */
+  .site-card-row-card {
+    min-height: calc(var(--rssb-space-64) * 5);
+  }
+  @media (min-width: 768px) {
+    .site-card-row-card {
+      min-height: calc(var(--rssb-space-64) * 6);
+    }
+  }
+
+  /* K9 featured split card: media left half, 448 tall from 1024; 16:9 media on top below. */
+  .site-split-media {
+    aspect-ratio: 16 / 9;
+  }
+  @media (min-width: 1024px) {
+    .site-split {
+      min-height: calc(var(--rssb-space-64) * 7); /* 448 */
+    }
+    .site-split-media {
+      aspect-ratio: auto;
+    }
+  }
+
+  /* K10 rows: the date and topic in a 240 column beside the title from 768. */
+  @media (min-width: 768px) {
+    .site-row-meta {
+      width: calc(var(--rssb-space-48) * 5);
+    }
+  }
+
+  /* K12 closing band: 120 above, 144 below from 768; 64 on phones. */
+  .site-closing {
+    padding-block: var(--site-section-space);
+  }
+  @media (min-width: 768px) {
+    .site-closing {
+      padding-bottom: calc(var(--rssb-space-48) * 3); /* 144 */
+    }
+  }
+  /* The homepage ends on the closing band, which replaces the footer's help band there (FRAMER-STUDY
+     §6 row 11). The footer itself is unchanged; its help band stays on every other page. */
+  main[data-page="home"] ~ footer > section[aria-labelledby="help-band"] {
+    display: none;
   }
 
   /* ---------- Entrance motion ---------- */

@@ -197,6 +197,22 @@ export const homepage: Homepage = {
     tabsLabel: { en: "Who is it for" },
     hubLabel: { en: "Everything for" },
     signInLabel: { en: "Sign in to" },
+    // FRAMER-STUDY §6 row 2: three tasks per audience, by path, from each audience's own tasks
+    // (content/seed/audiences.ts), so their titles stay the ones RSSB uses.
+    taskPaths: [
+      {
+        audienceId: "individuals",
+        paths: ["/services/individuals/check-contributions", "/services/individuals/get-rssb-number", "/services/individuals/join-and-pay-mutuelle"],
+      },
+      {
+        audienceId: "employers",
+        paths: ["/services/employers/declare-contributions", "/services/employers/create-rssb-numbers", "/services/employers/clearance-certificate"],
+      },
+      {
+        audienceId: "health-facilities",
+        paths: ["/services/health-facilities/check-eligibility", "/services/health-facilities/invoice-rssb", "/services/health-facilities/become-a-partner"],
+      },
+    ],
   },
   schemes: {
     heading: { en: "The six schemes RSSB runs" },
@@ -218,6 +234,13 @@ export const homepage: Homepage = {
     aboutLabel: { en: "About" },
     signInLabel: { en: "Sign in to" },
     forLabel: { en: "For" },
+    // FRAMER-STUDY §6 row 5: Ishema's 23 manual steps to 2 (IMP-ISH), Kwivuza's 23 days (F-19),
+    // EjoHeza's 4.7 million registered savers (F-16). Imisanzu has no dated figure in the library.
+    panelFigureIds: [
+      { portalId: "ishema", figureId: "IMP-ISH" },
+      { portalId: "kwivuza", figureId: "F-19" },
+      { portalId: "ejoheza", figureId: "F-16" },
+    ],
   },
   stories: {
     heading: { en: "Members, pensioners and the companies RSSB invests in" },
@@ -261,5 +284,25 @@ export const homepage: Homepage = {
     heading: { en: "Latest from RSSB" },
     link: { label: { en: "All news" }, path: "/news" },
     count: 3,
+  },
+  // FRAMER-STUDY §6 row 10: the site's ten doors. The heading is new (English only, TRANSLATION.md).
+  // Every title and line is an existing string: menu and footer names and one-liners in
+  // site-settings.ts, and the lines of schemes.ts (compare section), services.ts (list heading and
+  // moments lead), portals.ts (overview title) and news.ts (explore links). Kinyarwanda where those
+  // strings have it.
+  doors: {
+    heading: { en: "Everything RSSB does" },
+    items: [
+      { id: "schemes", title: { en: "Schemes" }, line: { en: "Who each scheme covers, who pays, and where to start" }, path: "/schemes" },
+      { id: "services", title: { en: "Services" }, line: { en: "Every task, by who it’s for" }, path: "/services" },
+      { id: "portals", title: { en: "Portals" }, line: { en: "Do it online, with no paper and no trip" }, path: "/portals" },
+      { id: "life-moments", title: { en: "Life moments" }, line: { en: "What RSSB does for you, and what to do, in order" }, path: "/services#moments" },
+      { id: "impact", title: { en: "Impact" }, line: { en: "What members’ money builds" }, path: "/impact" },
+      { id: "investment", title: { en: "Investment", rw: "Ishoramari" }, line: { en: "How members' money grows Rwanda" }, path: "/impact/investment" },
+      { id: "stories", title: { en: "Stories" }, line: { en: "Members, employers, companies" }, path: "/impact/stories" },
+      { id: "news", title: { en: "News and updates" }, line: { en: "Dated news and milestones" }, path: "/news" },
+      { id: "publications", title: { en: "Publications", rw: "Inyandiko zatangajwe" }, line: { en: "Reports and financial statements" }, path: "/publications" },
+      { id: "help", title: { en: "Help centre" }, line: { en: "Answers by scheme" }, path: "/help" },
+    ],
   },
 };
