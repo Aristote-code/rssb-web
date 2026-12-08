@@ -11,6 +11,11 @@ type DataTableProps = {
   rows: DataRow[];
   /** A table of sentences: keeps a readable width below 1024 and scrolls inside itself, the first column held. */
   wide?: boolean;
+  /**
+   * comparison: Framer's comparison table (S38): rows about 100 tall with the values at 18, and from
+   * 1024 the header row stays under the bar while the table scrolls past.
+   */
+  comparison?: boolean;
   className?: string;
 };
 
@@ -22,10 +27,10 @@ type DataTableProps = {
  * RSSB-GAP: component · a borderless striped table · this file · site-data (app/globals.css) · the
  * design system's Table draws a hairline frame and ruled rows.
  */
-export function DataTable({ caption, columns, rows, wide = false, className }: DataTableProps) {
+export function DataTable({ caption, columns, rows, wide = false, comparison = false, className }: DataTableProps) {
   if (rows.length === 0 || columns.length === 0) return null;
   return (
-    <div role="region" aria-label={caption} tabIndex={0} className={cn("site-data", wide && "site-data-wide", className)}>
+    <div role="region" aria-label={caption} tabIndex={0} className={cn("site-data", wide && "site-data-wide", comparison && "site-data-comparison", className)}>
       <table>
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -42,11 +47,11 @@ export function DataTable({ caption, columns, rows, wide = false, className }: D
             <tr key={row.id}>
               {columns.map((column, i) =>
                 i === 0 ? (
-                  <th key={column.id} scope="row" data-align={column.align ?? "start"} className="text-content-accent text-primary">
+                  <th key={column.id} scope="row" data-align={column.align ?? "start"} className={comparison ? "site-title-sm text-primary" : "text-content-accent text-primary"}>
                     {row.cells[column.id]}
                   </th>
                 ) : (
-                  <td key={column.id} data-align={column.align ?? "start"} className="text-content-regular text-primary">
+                  <td key={column.id} data-align={column.align ?? "start"} className={comparison ? "text-site-lead text-primary" : "text-content-regular text-primary"}>
                     {row.cells[column.id]}
                   </td>
                 ),

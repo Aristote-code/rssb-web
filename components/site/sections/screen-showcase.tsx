@@ -16,7 +16,7 @@ type ScreenShowcaseProps = {
  * feature card's size they read blurred, so a feature card leaves them out and stands on its words
  * (rollout B, 8 Dec 2026). The hero, drawn smaller, may still use them.
  */
-const isSoftScreen = (src: string) => src.includes("-rssb-mockup");
+export const isSoftScreen = (src: string) => src.includes("-rssb-mockup");
 
 /** One feature as an ink card: its product screen as a vignette in a lit well, the caption on the ink. */
 function FeatureCard({ lang, item, wide }: { lang: Lang; item: Resolved<PortalFeature>; wide?: boolean }) {

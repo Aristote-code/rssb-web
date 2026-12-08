@@ -1286,6 +1286,25 @@ h3,
   .site-scheme-cell:hover .site-scheme-art {
     transform: translateY(-2px);
   }
+  /* S21 on the schemes overview: the cell's visual well (16/10) with the pictogram large in it, 144 on
+     phones and 176 from 768; it lifts a little on hover. */
+  .site-scheme-well {
+    aspect-ratio: 16 / 10;
+  }
+  .site-scheme-visual {
+    width: calc(var(--rssb-space-48) * 3); /* 144 */
+    height: calc(var(--rssb-space-48) * 3);
+    transition: transform var(--site-duration-hover) var(--site-ease);
+  }
+  @media (min-width: 768px) {
+    .site-scheme-visual {
+      width: calc(var(--rssb-space-48) * 3 + var(--rssb-space-32)); /* 176 */
+      height: calc(var(--rssb-space-48) * 3 + var(--rssb-space-32));
+    }
+  }
+  .site-scheme-card:hover .site-scheme-visual {
+    transform: translateY(-4px);
+  }
 
   /* Holds two lines, so names in a row of cells sit on one line whether the sentence wraps or not. */
   .site-two-lines {
@@ -2823,6 +2842,220 @@ h3,
   }
   main[data-page="not-found"] ~ footer > section[aria-labelledby="help-band"] {
     display: none;
+  }
+
+  /* ---------- Schemes, services, portals, life moments and hubs, second pass (rollout E, 8 Dec 2026) ----------
+     Each block is built from the Framer section the section map names; the ids are noted beside each. */
+
+  /* S19 feature stack: cards with a wide well (Framer 910 × 478), the caption under it; a 260 sticky
+     list at the right from 1024; on a stack of tint cards, cards out of focus dim to 50% once the list can
+     follow the scroll. Ink cards do not dim: a dimmed navy card on the white page reads as grey. */
+  .site-stack-well {
+    aspect-ratio: 16 / 10;
+  }
+  @media (min-width: 1024px) {
+    .site-stack-well {
+      aspect-ratio: 910 / 478;
+    }
+  }
+  .site-stack-body {
+    max-width: calc(var(--rssb-space-48) * 13); /* 624: Framer's 20–29 words on about three lines */
+  }
+  .site-stack-aside {
+    position: sticky;
+    top: calc(var(--site-nav-height) + var(--rssb-space-32));
+    width: calc(var(--rssb-space-48) * 5 + var(--rssb-space-16) + var(--rssb-space-4)); /* 260 */
+    flex-shrink: 0;
+  }
+  .site-stack-nav {
+    padding: var(--rssb-space-8);
+  }
+  .site-stack-nav-link {
+    transition:
+      background-color var(--site-duration-quick) var(--site-ease),
+      color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-stack-nav-link:hover {
+    color: var(--rssb-text-primary);
+  }
+  .site-stack-nav-link[aria-current="true"] {
+    background-color: var(--rssb-bg-surface);
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .site-stack[data-ready][data-surface="tint"] .site-stack-card {
+      opacity: 0.5;
+      transition: opacity 400ms var(--site-ease);
+    }
+    .site-stack[data-ready] .site-stack-card[data-current],
+    .site-stack[data-ready] .site-stack-card:focus-within,
+    .site-stack[data-ready] .site-stack-card:hover {
+      opacity: 1;
+    }
+  }
+  /* A diagram in the stack's well (a share split, the weeks of leave) sits on white, drawn 1.4 times its
+     own size from 1024 so it fills the wide well as a picture would. */
+  @media (min-width: 1024px) {
+    .site-stack-visual > * {
+      transform: scale(1.4);
+    }
+  }
+  /* A screen in the stack's well: offset 40 (45 in Framer), drawn wider than the well so it bleeds off the
+     right and the bottom, clipped by the well. Framer's fade (black 65.8% to transparent, and a shade at
+     the right) is left out: on RSSB's white screens it turns into a grey band on the navy (rollout B,
+     checked again in rollout E), so the well's edge is the screen's only end. */
+  .site-stack-screen {
+    background-color: var(--site-ishema-navy);
+    background-image: radial-gradient(
+      110% 120% at 85% 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 70%, var(--rssb-primary-500)) 0%,
+      var(--site-ishema-purple) 42%,
+      var(--site-ishema-navy) 100%
+    );
+  }
+  .site-stack-shot {
+    position: absolute;
+    top: var(--rssb-space-40);
+    left: var(--rssb-space-40);
+    width: 112%;
+    overflow: hidden;
+    border-top-left-radius: var(--rssb-radius-lg);
+    box-shadow: 0 40px 64px rgb(0 0 0 / 0.35); /* RSSB-GAP: token · a deep floating shadow on dark · literal, as .site-vignette */
+  }
+  @media (max-width: 767px) {
+    .site-stack-shot {
+      top: var(--rssb-space-24);
+      left: var(--rssb-space-24);
+      width: 150%;
+    }
+  }
+
+  /* S18 steps under one canvas: the visual 4:3 on phones, 16:9 on tablets, 1200 × 560 from 1024; the
+     step cells 181 tall (Framer's benefit row). A screen sits further into the canvas from 1024. */
+  .site-canvas {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 768px) {
+    .site-canvas {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-canvas {
+      aspect-ratio: 1200 / 560;
+    }
+    .site-canvas .site-vignette {
+      top: var(--rssb-space-64);
+      left: var(--rssb-space-64);
+      width: 112%;
+    }
+    .site-step-cell {
+      min-height: calc(var(--rssb-space-48) * 4 - var(--rssb-space-8) - 3px); /* 181 */
+    }
+  }
+
+  /* S39 questions with the answers open (six at most): the question at 18 in the primary colour, the
+     answer at 18 in the secondary colour, 40 between them; no toggles, no dividers. */
+  .site-faq-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-40);
+  }
+
+  /* S27 paragraph cells: 200 tall from 1024 (Framer 600 × 202), the words at the foot. */
+  @media (min-width: 1024px) {
+    .site-paragraph-cell {
+      min-height: calc(var(--rssb-space-40) * 5); /* 200 */
+    }
+  }
+
+  /* S38 comparison table: rows about 100 tall; from 1024 the header row stays under the bar while the
+     table passes (the object stops clipping, so its four corners are rounded on the cells instead). */
+  .site-data-comparison tbody th,
+  .site-data-comparison tbody td {
+    padding-block: calc(var(--rssb-space-32) + var(--rssb-space-4)); /* 36: rows about 100 */
+    vertical-align: middle;
+  }
+  .site-data-comparison thead th {
+    padding-block: var(--rssb-space-24) var(--rssb-space-16);
+  }
+  @media (min-width: 1024px) {
+    .site-data-comparison {
+      overflow: visible;
+      background-color: transparent;
+    }
+    .site-data-comparison thead th {
+      position: sticky;
+      top: var(--site-nav-height);
+      z-index: 2;
+    }
+    .site-data-comparison thead th:first-child {
+      border-top-left-radius: var(--rssb-space-24);
+    }
+    .site-data-comparison thead th:last-child {
+      border-top-right-radius: var(--rssb-space-24);
+    }
+    .site-data-comparison tbody tr:last-child > :first-child {
+      border-bottom-left-radius: var(--rssb-space-24);
+    }
+    .site-data-comparison tbody tr:last-child > :last-child {
+      border-bottom-right-radius: var(--rssb-space-24);
+    }
+  }
+  /* S58 chart card: tall bars in white tracks on the tint, radius 16; the value large inside the track
+     above its fill; the current bar in the brand indigo, the rest one tint darker. Sticky beside a long
+     table from 1024. */
+  .site-chart-track {
+    position: relative;
+    height: calc(var(--rssb-space-48) * 6); /* 288 */
+    gap: var(--rssb-space-8);
+    padding: var(--rssb-space-4);
+    border-radius: var(--rssb-radius-xl);
+    background-color: var(--rssb-bg-surface);
+  }
+  .site-chart-value {
+    text-align: center;
+    font-weight: 600;
+    font-size: var(--rssb-space-24);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .site-chart-fill {
+    min-height: var(--rssb-space-8);
+    border-radius: var(--rssb-radius-lg);
+  }
+  .site-chart-fill-current {
+    background-color: var(--rssb-bg-primary, var(--rssb-primary-600));
+  }
+  .site-chart-fill-quiet {
+    background-color: var(--rssb-bg-muted-hover);
+  }
+  @media (min-width: 1024px) {
+    .site-chart-card {
+      position: sticky;
+      top: calc(var(--site-nav-height) + var(--rssb-space-32));
+    }
+    .site-chart-track {
+      height: calc(var(--rssb-space-48) * 8); /* 384 */
+    }
+    .site-chart-value {
+      font-size: var(--rssb-space-32);
+    }
+  }
+
+  /* S26 compact list: a 64-tall cell, the 20px line icon and the name at 16. */
+  .site-compact-cell {
+    min-height: var(--rssb-space-64);
+    padding: calc(var(--rssb-space-16) + var(--rssb-space-4)) var(--rssb-space-24);
+  }
+
+  /* S21 on a life-moment page: the cover card's ink well, the figure at its foot. */
+  .site-cover-well {
+    min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+  }
+  @media (min-width: 1024px) {
+    .site-cover-well {
+      min-height: calc(var(--rssb-space-64) * 5); /* 320 */
+    }
   }
 
   /* ---------- Entrance motion ---------- */

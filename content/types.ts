@@ -364,7 +364,11 @@ export type FeatureRow = Checked & {
   body: Localized;
   points: FeaturePoint[];
   image?: ImageRef;
+  /** CSS object-position for the photo. */
+  imagePosition?: string;
   diagram?: Diagram;
+  /** The page where you act on it (a feature stack card's one "… →" link). */
+  link?: LinkRef;
 };
 
 export type TableColumn = { id: string; label: Localized; align?: "start" | "end" };
@@ -435,11 +439,16 @@ export type SchemePage = {
   meta: { title: Localized; description: Localized };
   hero: { title: Localized; lead: Localized; image: ImageRef; actions: LinkRef[] };
   notice?: Notice;
-  numbers: SectionCopy & { figureIds: string[] };
+  /** `photos`: the photograph behind a figure's big-number card (S57); a figure without one is on ink. */
+  numbers: SectionCopy & { figureIds: string[]; photos?: FigurePhoto[] };
   audience: SectionCopy & { items: FeatureItem[] };
   benefits: SectionCopy & { rows: FeatureRow[]; table?: RateTable & SectionCopy };
   contributions: SectionCopy & { tables: RateTable[]; points?: FeatureItem[]; diagram?: Diagram };
-  howTo: SectionCopy & { steps: Step[] };
+  /**
+   * `visual`: the one large visual over the steps (S18): the product screen where they happen (a
+   * portal's screen, by its file) or a photograph.
+   */
+  howTo: SectionCopy & { steps: Step[]; visual?: { portalId: string; screenSrc: string } | { image: ImageRef; position?: string } };
   /** A Story id from the stories collection, or a card of its own. Left out when the library has none. */
   proof?: SectionCopy & { storyId?: string; card?: ProofCard };
   /** A trend drawn as bars (Mutuelle's coverage since 2003). */

@@ -87,7 +87,7 @@ export function TaskFilter({ lang, groups, schemes, labels }: TaskFilterProps) {
               </div>
             ) : null}
           </div>
-          <TaskList lang={lang} items={group.items} comingLabel={labels.coming} pendingLabel={labels.pending} />
+          <TaskList lang={lang} items={group.items} comingLabel={labels.coming} pendingLabel={labels.pending} variant="compact" />
         </section>
       ))}
     </div>

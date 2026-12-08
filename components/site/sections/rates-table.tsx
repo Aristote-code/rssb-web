@@ -6,7 +6,17 @@ import type { RateTable, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
-type RatesTableProps = { lang: Lang; table: Resolved<RateTable>; className?: string };
+type RatesTableProps = {
+  lang: Lang;
+  table: Resolved<RateTable>;
+  className?: string;
+  /**
+   * comparison: Framer's comparison table with a sticky header (S38) beside its chart card (S58): rows
+   * about 100 tall with the values at 18, the header row held under the bar from 1024, and the rate over
+   * time as tall bars in tracks with their values large.
+   */
+  variant?: "default" | "comparison";
+};
 
 /**
  * Rates as one clipped radius-24 table (8 Dec 2026): the header row 14 secondary on the tint, rows
@@ -15,21 +25,30 @@ type RatesTableProps = { lang: Lang; table: Resolved<RateTable>; className?: str
  * scrolls sideways inside itself on phones with its first column held; the page never does. With a
  * timeline, the rate over time is a bar chart in a tint card beside it. Under it, who pays and the stamp.
  */
-export function RatesTable({ lang, table, className }: RatesTableProps) {
+export function RatesTable({ lang, table, className, variant = "default" }: RatesTableProps) {
+  const comparison = variant === "comparison";
   if (table.rows.length === 0 || table.columns.length === 0) return null;
   const anyCheck = table.stamp.check || table.rows.some((r) => r.check);
   return (
     <div className={cn("flex flex-col gap-24", className)}>
-      <div className={cn("flex flex-col gap-8", table.timeline && "lg:flex-row lg:items-stretch")}>
+      <div className={cn("flex flex-col gap-8", table.timeline && (comparison ? "lg:flex-row lg:items-start" : "lg:flex-row lg:items-stretch"))}>
         {table.timeline ? (
-          <div className="site-tint site-r-card flex flex-col justify-end gap-24 p-24 md:p-32 lg:w-5/12">
-            <p className="text-content-accent text-primary">{table.timeline.label}</p>
-            <Bars bars={table.timeline.bars} label={table.timeline.label} />
-          </div>
+          comparison ? (
+            <div className="site-chart-card site-tint site-r-card flex flex-col gap-24 p-16 md:p-24 lg:w-5/12">
+              <p className="site-title-sm px-8 pt-8 text-primary">{table.timeline.label}</p>
+              <Bars bars={table.timeline.bars} label={table.timeline.label} variant="tracks" className="flex-1" />
+            </div>
+          ) : (
+            <div className="site-tint site-r-card flex flex-col justify-end gap-24 p-24 md:p-32 lg:w-5/12">
+              <p className="text-content-accent text-primary">{table.timeline.label}</p>
+              <Bars bars={table.timeline.bars} label={table.timeline.label} />
+            </div>
+          )
         ) : null}
         <DataTable
           caption={table.caption}
           wide={table.layout === "text"}
+          comparison={comparison}
           className={cn(table.timeline && "lg:flex-1")}
           columns={table.columns.map((column) => ({ id: column.id, label: column.label, align: column.align ?? "start" }))}
           rows={table.rows.map((row) => ({
