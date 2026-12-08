@@ -37,6 +37,9 @@ const rssbSite = (asAt = "Dec 2026"): Stamp => ({ asAt, source: { en: "rssb.rw" 
 /* The pension rules as the member portal states them (pension.md › What you get: Imisanzu text catalogue). */
 const pensionRules: Stamp = { asAt: "Dec 2026", source: { en: "Imisanzu" }, check: false };
 
+/* Why the rate rises (pension.md › Contribution rates: Pension reform FAQs, 2024). */
+const reformFaqs: Stamp = { asAt: "2024", source: { en: "Pension reform FAQs" }, check: false };
+
 /* ---------- Photos (public/images/CREDITS.md) ---------- */
 
 const photo = (src: string, width: number, height: number, alt: string, credit?: string): ImageRef => ({
@@ -125,9 +128,8 @@ export const schemes: Scheme[] = [
         text: { en: "The contribution rises from 12% to 14%: 7% from you and 7% from your employer" },
         link: { label: { en: "See the rates to 2030" }, path: "/schemes/pension#contributions" },
       },
-      numbers: { heading: { en: "Pension by the numbers" }, figureIds: ["F-14", "F-21", "PEN-01", "PEN-02"],
-        photos: [{ figureId: "F-14", image: photo("/images/places/kigali-street-scene.webp", 1920, 1280, "A busy street in Kigali with a moto taxi", "Photo: ITU Regional Development Forum for Africa, CC BY 2.0") }, { figureId: "F-21", image: photo("/images/people/elderly-woman-kigali.webp", 1920, 2560, "An elderly woman walking with a stick in Kigali", "Photo: Adam Jones, CC BY-SA 2.0"), position: "50% 30%" }],
-      },
+      // 8 Dec 2026: the story shows these figures as ink report cards; the two photos behind them went (they did not tell the pension story).
+      numbers: { heading: { en: "Pension by the numbers" }, figureIds: ["F-14", "F-21", "PEN-01", "PEN-02"] },
       audience: {
         heading: { en: "Who the pension covers" },
         lead: { en: "Membership comes with your job. If you work on your own, you can join by choice." },
@@ -149,6 +151,8 @@ export const schemes: Scheme[] = [
           },
         ],
       },
+      // The benefit rows' stand-in photos went on 8 Dec 2026: the story tells these benefits as chapters
+      // (story.chapters) and keeps the moto-taxi photo for the voluntary pension.
       benefits: {
         heading: { en: "What the pension pays" },
         lead: { en: "Four kinds of pension, for retirement, for illness or disability, for the family you leave, and for saving on your own" },
@@ -159,7 +163,6 @@ export const schemes: Scheme[] = [
             body: {
               en: "From 60, after 15 years of contributions, you get a monthly pension for life, paid on the first day of every month. With fewer years, you get your contributions back as one payment.",
             },
-            image: photo("/images/people/elders-playing-igisoro.webp", 1920, 1282, "Older men playing igisoro on a bench while younger men watch", "Photo: Davyimage, CC BY-SA 4.0"),
             link: { label: { en: "Apply for an old-age pension" }, path: "/services/individuals/apply-old-age-pension" },
             points: [
               { title: { en: "15 years: 30% of your salary" }, body: { en: "Your average gross salary over your last 5 years, not counting transport allowance" } },
@@ -173,7 +176,6 @@ export const schemes: Scheme[] = [
             body: {
               en: "If illness or disability that is not caused by your work stops you working before 60, you get a pension based on the years you contributed.",
             },
-            image: photo("/images/people/vaccination-kigali.webp", 1920, 1282, "A health worker vaccinating a young man in Kigali", "Photo: Davyimage, CC BY-SA 4.0"),
             points: [
               { title: { en: "How it is worked out" }, body: { en: "Your average salary over your last 5 years, times the years you contributed up to your disability. Extra years may be added." } },
               { title: { en: "What you need" }, body: { en: "A certificate from a legal medical commission" } },
@@ -189,7 +191,6 @@ export const schemes: Scheme[] = [
             id: "survivors",
             title: { en: "Survivors’ pension", rw: "Pansiyo y’abasizwe n’uwiteganyirije" },
             body: { en: "If a member dies, their pension passes to the family they leave behind. A claim can be started on Imisanzu without signing in." },
-            image: photo("/images/people/family-harvesting-tea.webp", 1920, 1280, "A family harvesting tea on a hillside", "Photo: Germain92, CC0"),
             link: { label: { en: "Apply for a survivors’ pension" }, path: "/services/individuals/apply-survivors-pension" },
             points: [
               { title: { en: "Husband or wife" }, body: { en: "For life, or until they remarry" } },
@@ -303,6 +304,12 @@ export const schemes: Scheme[] = [
             answer: { en: "At 60. You get a monthly pension for life if you have contributed for 15 years or more; with fewer years, your contributions are paid back as one sum." },
           },
           {
+            // Moved here from the "Who the pension covers" cells, which the pension story replaced (8 Dec 2026).
+            id: "seconded",
+            question: { en: "Seconded to Rwanda by a foreign company?" },
+            answer: { en: "If a foreign company sends you to work in Rwanda for 12 months or less, you stay on your home country’s scheme." },
+          },
+          {
             id: "change-jobs",
             question: { en: "What happens when I change jobs?" },
             answer: { en: "Nothing is lost. Your contributions stay under one RSSB number for life. If you have more than one RSSB number, ask to merge them with the claim button in Imisanzu." },
@@ -342,6 +349,131 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * The pension told as a story (8 Dec 2026, the schemes showcase spec). Copy checked against
+       * pension.md; each chapter's stamp is the source in brackets in the spec. The rates, figures,
+       * steps, proof, answers and documents above are reused as they are.
+       */
+      story: {
+        chapters: {
+          heading: { en: "How your pension builds up" },
+          lead: { en: "From your first payslip to the family you leave behind" },
+          items: [
+            {
+              id: "payslip",
+              pictogram: "salary",
+              numeral: { value: { en: "12%" }, label: { en: "of your gross salary" } },
+              title: { en: "It starts with your first payslip" },
+              body: {
+                en: "Every salaried worker in Rwanda is a member, public or private, whatever their nationality. Each month 12% of your gross salary goes to your pension: 6% from you, 6% from your employer. From 1 January 2027 it is 14%.",
+              },
+              stamp: pensionOrder,
+            },
+            {
+              id: "one-number",
+              pictogram: "individuals",
+              numeral: { value: { en: "1" }, label: { en: "RSSB number for life" } },
+              title: { en: "It follows you from job to job" },
+              body: { en: "Your contributions stay under one RSSB number when you change jobs. If you have more than one number, merge them with the claim button in Imisanzu." },
+              stamp: rssbSite(),
+            },
+            {
+              id: "fifteen-years",
+              pictogram: "calendar",
+              numeral: { value: { en: "15 years" }, label: { en: "of contributions" } },
+              title: { en: "Fifteen years make it a pension for life" },
+              body: { en: "Once you have contributed for 15 years, your savings become a monthly pension for life. With fewer years, you get your contributions back as one payment." },
+              stamp: pensionRules,
+            },
+            {
+              id: "sixty",
+              pictogram: "pension",
+              numeral: { value: { en: "60" }, label: { en: "the age it starts" } },
+              title: { en: "From 60, it pays every month" },
+              body: {
+                en: "Your pension is paid on the first day of every month. Apply within 6 months of becoming eligible and it is paid from that month; apply later and it starts the month after you apply.",
+              },
+              stamp: pensionRules,
+            },
+            {
+              id: "invalidity",
+              pictogram: "shield",
+              numeral: { value: { en: "Before 60" }, label: { en: "if illness stops you working" } },
+              title: { en: "If illness or disability stops you working" },
+              body: {
+                en: "If an illness or disability that is not caused by your work stops you working, you get an invalidity pension based on the years you contributed. You need a certificate from a legal medical commission.",
+              },
+              stamp: pensionRules,
+            },
+            {
+              id: "family",
+              pictogram: "family",
+              numeral: { value: { en: "3" }, label: { en: "kinds of family member protected" } },
+              title: { en: "And it protects the family you leave" },
+              body: {
+                en: "If a member dies, the pension passes to their husband or wife, for life or until they remarry; to their children until adulthood, up to 25 if still in school and longer if disabled; and to dependent parents when there is no spouse or child. The claim can start in Imisanzu without signing in.",
+              },
+              stamp: pensionRules,
+            },
+          ],
+        },
+        tiers: {
+          heading: { en: "How much you get" },
+          lead: {
+            en: "30% of your average gross salary over your last 5 years, not counting transport allowance, for 15 years of contributions. Each extra year adds 2%.",
+          },
+          pictogram: "pension",
+          items: [
+            { id: "15", label: { en: "15 years" }, value: { en: "30%" } },
+            { id: "20", label: { en: "20 years" }, value: { en: "40%" } },
+            { id: "25", label: { en: "25 years" }, value: { en: "50%" } },
+            { id: "30", label: { en: "30 years" }, value: { en: "60%" } },
+          ],
+          note: { text: { en: "Worked out from the rule: 30% at 15 years, plus 2% for each extra year. Imisanzu." }, check: false },
+          figureId: "F-21",
+          after: {
+            heading: { en: "Once you retire" },
+            items: [
+              { id: "medical", title: { en: "Keep RAMA" }, body: { en: "Monthly pensioners can keep their RAMA medical cover, and their dependants’, for 7.5% of the pension." } },
+              {
+                id: "life-certificate",
+                title: { en: "Send a life certificate every year" },
+                body: { en: "Pensioners, and children over 18 still in school, send a certificate of being alive each year. It comes from Irembo." },
+              },
+              {
+                id: "back-to-work",
+                title: { en: "Going back to work" },
+                body: { en: "Your monthly pension stops and is worked out again when you retire again. A lump sum already received is repaid first." },
+              },
+            ],
+          },
+        },
+        climb: {
+          heading: { en: "Why the rate is rising" },
+          statements: [
+            { id: "reviewed", label: { en: "Not reviewed since" }, value: { en: "1962" } },
+            { id: "life", label: { en: "Life expectancy" }, value: { en: "43 → almost 70" }, change: { from: "43", to: "70", toLead: { en: "almost" } } },
+          ],
+          body: {
+            en: "The rate had not been reviewed since 1962, while life expectancy rose from 43 years then to almost 70 years now. It now rises step by step to 2030.",
+          },
+          stamp: reformFaqs,
+        },
+        voluntary: {
+          heading: { en: "Working on your own?" },
+          lead: { en: "Keep saving for a pension when you work on your own. You choose a monthly “voluntary salary” and pay 12% of it." },
+          items: [
+            { id: "who", title: { en: "Who can join" }, body: { en: "Former members aged 55 or under, and self-employed people aged 50 or under who were never members" } },
+            { id: "skip", title: { en: "Skipping a month" }, body: { en: "Allowed, but it lowers your pension" } },
+            { id: "salary", title: { en: "Changing your salary" }, body: { en: "It can’t rise more than 30% in 3 years. Former members can choose up to 130% of their last salary." } },
+            { id: "where", title: { en: "Where to join" }, body: { en: "Join online in Imisanzu or at a branch." } },
+          ],
+          // The service page (/services/individuals/join-voluntary-pension) is not built yet (docs/UNBUILT.md), so
+          // the action goes to Imisanzu, where members join online.
+          action: { label: { en: "Join in Imisanzu" }, path: "/portals/imisanzu" },
+          image: photo("/images/people/moto-taxi.webp", 1920, 1280, "A moto taxi rider passing pedestrians in Kigali", "Photo: Fanny Schertzer, CC BY-SA 3.0"),
+        },
+      },
     },
   },
 

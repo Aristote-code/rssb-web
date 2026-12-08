@@ -17,8 +17,9 @@ import { StepsCanvas } from "@/components/site/sections/steps-canvas";
 import { StoryFeature, type StoryFeatureData } from "@/components/site/sections/story-feature";
 import { TrendBars } from "@/components/site/sections/trend-bars";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { PensionStory } from "@/components/site/schemes/pension-story";
 import { schemes as seedSchemes } from "@/content/seed";
-import { findPortalScreen, getFigures, getImpactPageUi, getScheme, getSchemePageUi, getSchemes, getSiteSettings, getStories } from "@/lib/content";
+import { findPortalScreen, getFigure, getFigures, getImpactPageUi, getScheme, getSchemePageUi, getSchemes, getSiteSettings, getStories } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
 
@@ -284,6 +285,13 @@ export default async function SchemePage({ params }: Params) {
         ) : null,
     },
   ];
+  /* A scheme told as a story (8 Dec 2026; the pension) has its own sections, then closes with the
+     template's last five, unchanged. */
+  const minimum = page.story ? await getFigure(lang, page.story.tiers.figureId) : undefined;
+  const closing = ["how-to", "proof", "documents", "faq", "related"].map((key) => {
+    const band = bands.find((b) => b.key === key);
+    return band ? <React.Fragment key={key}>{band.render("light")}</React.Fragment> : null;
+  });
   const rendered = bands.map((band) => ({ key: band.key, node: band.render("light") })).filter((b) => b.node !== null);
   /* 8 Dec 2026: every section on white; the objects in them carry the surfaces (tint, ink, picture). */
   const tones: Tone[] = rendered.map(() => "light");
@@ -316,11 +324,13 @@ export default async function SchemePage({ params }: Params) {
       />
       <NoticeBar lang={lang} notice={page.notice} label={ui.noticeLabel} />
       <RiseIn />
-      {bands
-        .filter((band) => rendered.some((r) => r.key === band.key))
-        .map((band, i) => (
-          <React.Fragment key={band.key}>{band.render(tones[i])}</React.Fragment>
-        ))}
+      {page.story ? (
+        <PensionStory lang={lang} page={page} figures={figures} minimum={minimum} closing={closing} />
+      ) : (
+        bands
+          .filter((band) => rendered.some((r) => r.key === band.key))
+          .map((band, i) => <React.Fragment key={band.key}>{band.render(tones[i])}</React.Fragment>)
+      )}
     </main>
   );
 }
