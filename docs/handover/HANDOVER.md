@@ -44,6 +44,7 @@ The full list with reasons is in [`../BRIEF.md`](../BRIEF.md) §3 and the review
 - **Signature:** every number shows its date and source in small type under it.
 - **Look:** dark indigo hero, menus and footer; light sections between; one accent colour; one family, Selawik (the licensed twin of Segoe UI, as on RSSB's Ishema portal), Semibold headlines (since 7 Dec 2026; before that Newsreader and DM Sans).
 - **Menu:** Schemes · Services · Portals · Impact · Resources · About. "Portals" means Imisanzu, Ishema, Kwivuza and EjoHeza.
+- **Mega-menu panels** follow framer.com (owner, 8 Dec 2026); the bar stays Harvey's.
 - **Stack:** Next.js (App Router), Tailwind CSS 3.4 on the RSSB design system, typed content files shaped for Sanity (the CMS is only partly wired: see [`../CMS.md`](../CMS.md)).
 - **Scope at launch:** 17 single-task service pages; portfolio companies as cards, not pages; trust and governance under About; diaspora, French, tenders and terms later.
 - **Pictograms:** nine frosted-glass and indigo objects rendered in Blender, always on an indigo tile.

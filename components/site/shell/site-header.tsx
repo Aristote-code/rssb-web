@@ -14,7 +14,6 @@ import { SiteSearch } from "@/components/site/site-search";
 import type { ImageRef, NavGroup, NavMenu, PortalSignIn, Resolved } from "@/content/types";
 import type { UiDictionary } from "@/content/ui/en";
 import { languages, type Lang } from "@/lib/i18n";
-import { cn } from "@/lib/cn";
 import { hasDarkHero } from "@/lib/routes";
 
 /** The picture of the page a menu's "Latest" item links to, where that page has one. */
@@ -42,6 +41,7 @@ const INTENT_CLOSE = 150;
  * after the logo between 1024 and 1280), and on the right the search, the language (an outlined
  * button) and Sign in (the one white button). Over a dark hero the bar is clear until the page has
  * scrolled 80; elsewhere, and while a menu is open, it is the navy shell surface with a hairline.
+ * The mega-menu panels under the six menus follow framer.com instead (owner, 8 Dec 2026): see MegaMenu.
  *
  * Menus are disclosures (a button with aria-expanded controlling a panel of links): they open on
  * click and on hover after 100ms, close on Escape (focus goes back to the button), on a click
@@ -220,7 +220,7 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, feat
 
   return (
     <>
-      <div aria-hidden="true" data-open={open !== null && open !== "search"} onClick={() => close()} className="site-dim fixed inset-0 z-sticky" />
+      <div aria-hidden="true" data-theme="dark" data-open={open !== null && open !== "search"} onClick={() => close()} className="site-dim fixed inset-0 z-sticky" />
       <header
         ref={headerRef}
         data-swap={swap}
@@ -390,29 +390,6 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, feat
   );
 }
 
-type Column = { group: Resolved<NavGroup>; span: 1 | 2 };
-
-/**
- * The panel's columns on a grid of four: the groups from the left and the "Latest" card in the last
- * column. Columns left free go to the groups with the most rows (a group then spans two columns and
- * its rows flow into both, as Harvey's "Platform"). A fourth group and any after it sit in a strip
- * under the columns.
- */
-function layout(menu: Resolved<NavMenu>): { columns: Column[]; strips: Resolved<NavGroup>[] } {
-  const slots = menu.featured ? 3 : 4;
-  const groups = menu.groups.slice(0, slots);
-  const columns: Column[] = groups.map((group) => ({ group, span: 1 }));
-  let free = slots - groups.length;
-  const bySize = [...columns].sort((a, b) => b.group.items.length - a.group.items.length);
-  for (const col of bySize) {
-    if (free <= 0) break;
-    if (col.group.items.length < 3) continue;
-    col.span = 2;
-    free -= 1;
-  }
-  return { columns, strips: menu.groups.slice(slots) };
-}
-
 type MegaMenuProps = {
   lang: Lang;
   menu: Resolved<NavMenu>;
@@ -424,13 +401,14 @@ type MegaMenuProps = {
 };
 
 /**
- * Harvey's mega-menu: a full-bleed navy panel under the bar, four equal columns split by full-height
- * hairlines; each group a muted label, then rows of a title and a one-line description; the last
- * column the dated "Latest" item as a card (the linked page's picture at 16:9 where it has one).
+ * The mega-menu, after framer.com (owner, 8 Dec 2026): a navy strip the colour of the bar under it,
+ * a hairline at its foot, no dividers. The groups sit side by side from the left in 220 wide
+ * columns, the first lined up with the logo: a muted label, then the items as short names only (18,
+ * white, muted on hover). A group's hub link ("All services for …", the item with no description)
+ * is its last row, muted, with an arrow. On the right, lined up with Sign in, the dated "Latest" card
+ * (the linked page's picture where it has one, the title and date at its foot).
  */
 function MegaMenu({ lang, menu, image, open, latestLabel, panelRef, onKeyDown }: MegaMenuProps) {
-  const { columns, strips } = layout(menu);
-  const used = columns.reduce((n, c) => n + c.span, 0) + (menu.featured ? 1 : 0);
   return (
     <div
       id={`menu-${menu.id}`}
@@ -440,64 +418,28 @@ function MegaMenu({ lang, menu, image, open, latestLabel, panelRef, onKeyDown }:
       onKeyDown={onKeyDown}
       className="site-pop site-shell site-under-bar absolute inset-x-0 hidden border-b border-default lg:block"
     >
-      <div className="site-mega-grid">
-        {columns.map(({ group, span }) => (
-          <div key={group.name} data-menu-col="" className={cn("site-mega-col flex flex-col", span === 2 && "site-mega-span-2")}>
-            <p className="pb-8 text-caption-regular text-muted">{group.name}</p>
-            <ul>
-              {group.items
-                .filter((item) => item.description)
-                .map((item) => (
-                  <li key={item.path}>
-                    <SiteLink
-                      lang={lang}
-                      path={item.path}
-                      data-menu-item=""
-                      className="site-menu-item group flex flex-col justify-center rounded-sm focus-visible:focus-ring focus-visible:focus-ring-inverse"
-                    >
-                      <span className="text-caption-medium text-primary">{item.title}</span>
-                      <span className="text-caption-regular text-muted transition-colors duration-site-quick ease-site group-hover:text-primary">{item.description}</span>
-                    </SiteLink>
-                  </li>
-                ))}
-            </ul>
-            {group.items
-              .filter((item) => !item.description)
-              .map((item) => (
-                <SiteLink
-                  key={item.path}
-                  lang={lang}
-                  path={item.path}
-                  data-menu-item=""
-                  className="mt-8 inline-flex w-fit items-center gap-4 rounded-sm text-caption-medium text-primary underline underline-offset-4 transition-colors duration-site-quick ease-site hover:text-secondary focus-visible:focus-ring focus-visible:focus-ring-inverse"
-                >
-                  {item.title}
-                  <Icon name="arrow-right" size={16} />
-                </SiteLink>
-              ))}
-          </div>
-        ))}
-        {/* Columns no group needs stay empty, so the card always sits in the last quarter. */}
-        {Array.from({ length: Math.max(0, 4 - used) }, (_, i) => (
-          <div key={`empty-${i}`} aria-hidden="true" className="site-mega-col" />
+      <div className="site-mega flex items-start">
+        {menu.groups.map((group) => (
+          <MegaGroup key={group.name} lang={lang} group={group} />
         ))}
         {menu.featured ? (
-          <div data-menu-col="" className="site-mega-col flex flex-col">
-            <p className="pb-8 text-caption-regular text-muted">{latestLabel}</p>
+          <div data-menu-col="" className="site-mega-latest ms-auto flex flex-col">
+            <p className="site-mega-label text-caption-regular text-muted">{latestLabel}</p>
             <SiteLink
               lang={lang}
               path={menu.featured.path ?? "/news"}
               data-menu-item=""
-              className="group flex flex-col gap-12 rounded-sm pt-8 focus-visible:focus-ring focus-visible:focus-ring-inverse"
+              className="site-mega-card group relative flex flex-col justify-end overflow-hidden rounded-lg border border-default bg-surface p-12 focus-visible:focus-ring focus-visible:focus-ring-inverse"
             >
               {image ? (
-                <span className="site-mega-media relative block overflow-hidden rounded-sm">
-                  <Image src={image.src} alt="" fill sizes="(min-width: 1024px) 25vw, 0px" className="object-cover" />
-                </span>
+                <>
+                  <Image src={image.src} alt="" fill sizes="(min-width: 1024px) 240px, 0px" className="object-cover" />
+                  <span aria-hidden="true" className="site-mega-scrim absolute inset-0" />
+                </>
               ) : null}
-              <span className="flex flex-col">
-                <span className="text-caption-medium text-primary group-hover:underline group-hover:underline-offset-4">{menu.featured.title}</span>
-                <span className="text-caption-regular text-muted">
+              <span className="relative flex flex-col">
+                <span className="text-caption-regular text-primary group-hover:underline group-hover:underline-offset-4">{menu.featured.title}</span>
+                <span className="text-caption-regular text-secondary">
                   {menu.featured.kind} · {menu.featured.date}
                 </span>
               </span>
@@ -505,25 +447,53 @@ function MegaMenu({ lang, menu, image, open, latestLabel, panelRef, onKeyDown }:
           </div>
         ) : null}
       </div>
-      {strips.map((group) => (
-        <div key={group.name} data-menu-col="" className="site-mega-strip flex flex-wrap items-center gap-x-24 gap-y-8">
-          <p className="text-caption-regular text-muted">{group.name}</p>
-          <ul className="flex flex-wrap items-center gap-x-24 gap-y-8">
-            {group.items.map((item) => (
-              <li key={item.path}>
-                <SiteLink
-                  lang={lang}
-                  path={item.path}
-                  data-menu-item=""
-                  className="rounded-sm text-caption-medium text-secondary transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
-                >
-                  {item.title}
-                </SiteLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+    </div>
+  );
+}
+
+/** A hub link's title up to its last word (with the space), and the last word on its own. */
+const hubLead = (title: string) => title.slice(0, title.lastIndexOf(" ") + 1);
+const hubLast = (title: string) => title.slice(title.lastIndexOf(" ") + 1);
+
+/** One group of a mega-menu: the muted label, the items, then the hub link (if any) as the last row. */
+function MegaGroup({ lang, group }: { lang: Lang; group: Resolved<NavGroup> }) {
+  const items = group.items.filter((item) => item.description);
+  const hubs = group.items.filter((item) => !item.description);
+  return (
+    <div data-menu-col="" className="site-mega-col flex flex-col">
+      <p className="site-mega-label text-caption-regular text-muted">{group.name}</p>
+      <ul className="site-mega-list flex flex-col">
+        {items.map((item) => (
+          <li key={item.path}>
+            {/* RSSB-GAP: token · an 18/24 regular menu item, tracking about -0.2px (Framer) · components/site/shell/site-header.tsx · text-highlight-medium (18/24) with its weight set to regular and the tracking in .site-mega-item · the 18/24 style is 500 (Semibold in Selawik) and site-lead is 18/28 */}
+            <SiteLink
+              lang={lang}
+              path={item.path}
+              data-menu-item=""
+              className="site-mega-item flex w-fit rounded-sm text-highlight-medium text-primary transition-colors duration-site-quick ease-site hover:text-muted focus-visible:focus-ring focus-visible:focus-ring-inverse"
+            >
+              {item.title}
+            </SiteLink>
+          </li>
+        ))}
+        {hubs.map((item) => (
+          <li key={item.path}>
+            <SiteLink
+              lang={lang}
+              path={item.path}
+              data-menu-item=""
+              className="site-mega-item block w-fit rounded-sm text-highlight-medium text-muted transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
+            >
+              {/* The arrow stays with the last word, so a hub link that wraps never leaves it alone on a line. */}
+              {hubLead(item.title)}
+              <span className="whitespace-nowrap">
+                {hubLast(item.title)}
+                <Icon name="arrow-right" size={16} className="ms-4 inline-block align-middle" />
+              </span>
+            </SiteLink>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

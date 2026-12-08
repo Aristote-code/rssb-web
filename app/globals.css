@@ -62,7 +62,7 @@
      colour, Ishema navy, so the bar and the hero join (owner's brief, 7 Dec 2026). Literal value:
      see the RSSB-GAP on --site-ishema-navy below. */
   --site-shell: var(--site-ishema-navy);
-  /* Mega-menu rows: a title and a one-line description (two 20 lines) and 8 above and below = 56. */
+  /* Phone sheet rows: 56 tall. */
   --site-menu-row: calc(var(--rssb-space-48) + var(--rssb-space-8)); /* 56 */
   /* Reading widths: a headline or lead (600), a wide centred line (768). */
   --site-measure: calc(var(--rssb-space-48) * 12 + var(--rssb-space-24));
@@ -249,7 +249,12 @@ h3,
   .site-menu-trigger[aria-expanded="true"]::after {
     background-color: var(--rssb-text-primary);
   }
+  /* The bar's chevrons (the six menus, the language, Sign in) are 12, small and light like
+     framer.com's (owner, 8 Dec 2026), still 4 after the word. RSSB-GAP: token · a 12 icon size ·
+     app/globals.css · the 16 Icon drawn at --rssb-space-12 here · the Icon's smallest size is 16. */
   .site-flip svg:last-of-type {
+    width: var(--rssb-space-12);
+    height: var(--rssb-space-12);
     transition: transform var(--site-duration-menu) var(--site-ease);
   }
   .site-flip[aria-expanded="true"] svg:last-of-type {
@@ -301,14 +306,12 @@ h3,
     transition: none;
   }
 
-  /* The page behind an open menu is blurred and dimmed (Harvey). With reduced transparency or reduced
-     motion it is only dimmed. */
+  /* The page behind an open menu is dimmed, black at 60%, with no blur (framer.com, owner 8 Dec 2026).
+     The layer carries the dark theme, whose scrim is black at 70%; 86% of it is black at 60%. */
   .site-dim {
     visibility: hidden;
     opacity: 0;
-    background-color: color-mix(in oklab, var(--rssb-bg-scrim) 60%, transparent);
-    -webkit-backdrop-filter: blur(var(--rssb-space-16));
-    backdrop-filter: blur(var(--rssb-space-16));
+    background-color: color-mix(in oklab, var(--rssb-bg-scrim) 86%, transparent);
     transition:
       opacity var(--site-duration-menu-close) var(--site-ease),
       visibility 0s linear var(--site-duration-menu-close);
@@ -318,47 +321,47 @@ h3,
     opacity: 1;
     transition: opacity var(--site-duration-menu) var(--site-ease), visibility 0s;
   }
-  @media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) {
-    .site-dim {
-      background-color: var(--rssb-bg-scrim);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-  }
 
-  /* The mega-menu (Harvey): full-bleed, four equal columns split by full-height hairlines; a group
-     with more rows than fit spans two columns and flows into both. 40 above, 32 below; the first
-     column's text lines up with the logo. */
-  .site-mega-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* The mega-menu (framer.com, owner 8 Dec 2026; the bar above stays Harvey's): a strip under the bar,
+     24 above and 32 below, no dividers. Groups are 220 wide columns packed from the left, the first
+     lined up with the logo; the "Latest" column (224) ends lined up with Sign in. A label, 10, then
+     the items (18/24) 10 apart, so the rows are 34 apart. */
+  .site-mega {
+    padding: var(--rssb-space-24) var(--site-bar-edge) var(--rssb-space-32);
   }
+  /* Columns give up width below 1280, where four groups and the card do not fit at 220. */
   .site-mega-col {
-    padding: var(--rssb-space-40) var(--site-bar-edge) var(--rssb-space-32);
+    flex: 0 1 calc(var(--rssb-space-48) * 4 + var(--rssb-space-24) + var(--rssb-space-4)); /* 220 */
+    min-width: 0;
+    /* At least 16 between columns: a longer item (a hub link) wraps inside its column. */
+    padding-inline-end: var(--rssb-space-16);
   }
-  .site-mega-col + .site-mega-col {
-    border-inline-start: var(--rssb-border-width) solid var(--rssb-border-action-edge);
+  .site-mega-label {
+    padding-bottom: calc(var(--rssb-space-8) + var(--rssb-space-2)); /* 10 */
   }
-  .site-mega-span-2 {
-    grid-column: span 2;
+  .site-mega-list {
+    gap: calc(var(--rssb-space-8) + var(--rssb-space-2)); /* 10 */
   }
-  .site-mega-span-2 > ul {
-    columns: 2;
-    column-gap: calc(var(--site-bar-edge) * 2);
+  /* RSSB-GAP: token · an 18/24 regular style with about -0.2px tracking (Framer's menu items) ·
+     app/globals.css · text-highlight-medium (18/24) set to the regular weight here · its weight is
+     500, which Selawik draws as Semibold. */
+  .site-mega .site-mega-item {
+    font-weight: var(--rssb-type-content-regular-weight);
+    letter-spacing: -0.011em;
   }
-  .site-mega-span-2 > ul > li {
-    break-inside: avoid;
+  .site-mega-latest {
+    width: calc(var(--rssb-space-48) * 4 + var(--rssb-space-32)); /* 224 */
+    flex-shrink: 0;
   }
-  .site-mega-strip {
-    padding: var(--rssb-space-16) var(--site-bar-edge);
-    border-top: var(--rssb-border-width) solid var(--rssb-border-action-edge);
+  /* The "Latest" card: 100 tall (Framer), radius 12, the page's picture filling it. */
+  .site-mega-card {
+    height: calc(var(--rssb-space-48) * 2 + var(--rssb-space-4)); /* 100 */
   }
-  .site-menu-item {
-    min-height: var(--site-menu-row);
-  }
-  /* The last column's featured card: a 16:9 picture, radius 4. */
-  .site-mega-media {
-    aspect-ratio: 16 / 9;
+  /* A soft dark scrim under the card's title, so it reads on any picture (as the hero tiles' captions).
+     RSSB-GAP: token · a bottom-up image scrim · app/globals.css · the dark theme's bg-scrim fading to
+     clear · the system has the flat scrim only. */
+  .site-mega-scrim {
+    background: linear-gradient(to top, var(--rssb-bg-scrim) 40%, color-mix(in oklab, var(--rssb-bg-scrim) 40%, transparent));
   }
   .site-signin {
     width: calc(var(--rssb-space-48) * 8); /* 384 */
