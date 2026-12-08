@@ -3267,8 +3267,20 @@ h3,
     color: transparent;
     font-variant-numeric: lining-nums;
   }
+  /* On ink, light (Framer N02): pure white over the top half of the glyphs, fading to 45% white at the
+     baseline. With line-height 1 the digits run from about 18% to 89% of the line box. */
   .site-numeral-on-ink .site-numeral-figure {
-    background-image: linear-gradient(180deg, var(--rssb-white) 24%, color-mix(in oklab, var(--rssb-white) 38%, transparent) 90%);
+    background-image: linear-gradient(
+      180deg,
+      var(--rssb-white) 0%,
+      var(--rssb-white) 53%,
+      color-mix(in oklab, var(--rssb-white) 45%, transparent) 89%
+    );
+  }
+  /* A small figure that labels something else (the rate bars' values): solid white. */
+  .site-numeral-on-ink.site-numeral-solid .site-numeral-figure {
+    background-image: none;
+    color: var(--rssb-white);
   }
   .site-numeral-on-white .site-numeral-figure {
     background-image: linear-gradient(180deg, var(--site-ishema-navy) 22%, var(--site-story-indigo) 66%, var(--site-story-violet) 104%);
@@ -3571,6 +3583,14 @@ h3,
     .site-bento-full {
       min-height: calc(var(--rssb-space-48) * 10); /* 480 */
     }
+    /* The wide cell's object, large at the right-centre (220), so the cell is not empty at its right. */
+    .site-bento-art-large {
+      top: 50%;
+      right: 12%;
+      width: calc(var(--rssb-space-40) * 5 + var(--rssb-space-24) - var(--rssb-space-4)); /* 220 */
+      height: calc(var(--rssb-space-40) * 5 + var(--rssb-space-24) - var(--rssb-space-4));
+      translate: 0 -50%;
+    }
   }
   /* UI04 · The phone dialling *506#, offset into the EjoHeza cell and cut by its foot. */
   .site-dial {
@@ -3642,8 +3662,9 @@ h3,
   }
 
   /* S20 · Chapters: from 1024 a sticky ink stage (5/12) shows the chapter in view, its object large
-     with a strong glow and its number; the chapters (7/12) each take at least 60% of the viewport, the
-     one at the centre at full strength and the rest at 35%. The stage swaps the old scene out and the
+     with a strong glow and its number; the chapters (7/12) each take about half the viewport, words at
+     the top and a small evidence picture under them, so the next (dimmed) chapter always shows below;
+     the active one at full strength and the rest at 35%. The stage swaps the old scene out and the
      new one in (rise 8, scale .96 to 1, 400ms). Phones: no stage; each chapter has its own ink panel. */
   .site-chapters {
     display: grid;
@@ -3682,9 +3703,9 @@ h3,
       height: calc(var(--rssb-space-40) * 14); /* 560 */
     }
     .site-chapter {
-      min-height: 60vh;
-      justify-content: center;
-      padding-block: var(--rssb-space-48);
+      min-height: 48vh;
+      justify-content: flex-start;
+      padding-bottom: var(--rssb-space-64);
     }
     .site-chapter-panel {
       display: none;
@@ -3733,6 +3754,239 @@ h3,
     font-size: 13px; /* RSSB-GAP: token · a 13px counter · app/globals.css · literal · the type scale has 12 and 14. */
     line-height: var(--rssb-space-16);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* S20 · A chapter's evidence: a small flat picture of its point under its words, on a tint card
+     (520 at most, 160 to 200 tall). Flat site fills only (indigo, pale violet, navy, white): the stage
+     beside it already carries the gradients. */
+  .site-evidence {
+    display: flex;
+    max-width: calc(var(--rssb-space-40) * 13); /* 520 */
+    min-height: calc(var(--rssb-space-40) * 4); /* 160 */
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--rssb-space-8);
+    margin-top: var(--rssb-space-8);
+    padding: var(--rssb-space-24);
+    color: var(--rssb-text-secondary);
+  }
+  .site-evidence-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--rssb-space-12);
+  }
+  /* A plain bar: white, radius 8. */
+  .site-evidence-bar {
+    position: relative;
+    height: var(--rssb-space-24);
+    border-radius: var(--rssb-space-8);
+    background-color: var(--rssb-white);
+  }
+  /* Share: the salary bar, its 12% at the right in indigo, the 14% to come as a dashed edge, then the
+     share opened out below into its two halves. */
+  .site-evidence-share {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    display: flex;
+    width: calc(var(--share) * 1%);
+    align-items: center;
+    justify-content: center;
+    border-radius: 0 var(--rssb-space-8) var(--rssb-space-8) 0;
+    background-color: var(--site-story-indigo);
+    color: var(--rssb-white);
+  }
+  .site-evidence-next {
+    position: absolute;
+    top: calc(-1 * var(--rssb-space-8));
+    bottom: 0;
+    right: calc(var(--next) * 1%);
+    border-left: 2px dashed var(--site-ishema-navy);
+  }
+  .site-evidence-next-label {
+    margin-right: calc(var(--next) * 1% - var(--rssb-space-4));
+    color: var(--rssb-text-primary);
+  }
+  .site-evidence-fan {
+    height: var(--rssb-space-24);
+    background-color: color-mix(in srgb, var(--site-story-indigo) 14%, transparent);
+    clip-path: polygon(calc(100% - var(--share) * 1%) 0, 100% 0, 100% 100%, var(--split-from) 100%);
+    --split-from: 0%;
+  }
+  .site-evidence-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-left: var(--split-from);
+    overflow: hidden;
+    border-radius: var(--rssb-space-8);
+    color: var(--rssb-white);
+    --split-from: 0%;
+  }
+  .site-evidence-split > span {
+    padding: var(--rssb-space-8) var(--rssb-space-12);
+    background-color: var(--site-story-indigo);
+    white-space: nowrap;
+  }
+  .site-evidence-split > span + span {
+    background-color: var(--site-ishema-navy);
+  }
+  @media (min-width: 640px) {
+    .site-evidence-fan,
+    .site-evidence-split {
+      --split-from: 40%;
+    }
+  }
+  /* Merge: job bars along a time axis, each dropping into the one number's bar. */
+  .site-evidence-merge {
+    display: grid;
+    grid-template-columns: calc(var(--rssb-space-48) + var(--rssb-space-8)) minmax(0, 1fr); /* 56 */
+    align-items: center;
+    gap: var(--rssb-space-8) var(--rssb-space-12);
+  }
+  .site-evidence-track {
+    position: relative;
+    height: var(--rssb-space-16);
+  }
+  .site-evidence-job {
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--from) * 1%);
+    width: calc(var(--span) * 1%);
+    border-radius: var(--rssb-space-4);
+    background-color: var(--site-story-indigo);
+  }
+  /* The drop from a job's bar down into the number's bar (it runs on under the bar, which covers it). */
+  .site-evidence-job::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 2px;
+    height: calc(var(--drop) * var(--rssb-space-32) + var(--rssb-space-32));
+    translate: -1px 0;
+    background-color: color-mix(in srgb, var(--site-story-indigo) 40%, transparent);
+  }
+  .site-evidence-into {
+    position: relative;
+    z-index: 1;
+    grid-column: 1 / -1;
+    margin-top: var(--rssb-space-8);
+    padding: var(--rssb-space-8) var(--rssb-space-12);
+    border-radius: var(--rssb-space-8);
+    background-color: var(--site-ishema-navy);
+    color: var(--rssb-white);
+  }
+  /* Count: one cell a year up to the threshold; the last one lit. */
+  .site-evidence-cells {
+    display: grid;
+    grid-template-columns: repeat(var(--cells), minmax(0, 1fr));
+    gap: var(--rssb-space-4);
+  }
+  .site-evidence-cell {
+    display: flex;
+    height: calc(var(--rssb-space-24) + var(--rssb-space-4)); /* 28 */
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--rssb-space-4);
+    background-color: var(--site-story-violet);
+    color: var(--site-ishema-navy);
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color 300ms var(--site-ease) calc(var(--i) * 50ms),
+      color 300ms var(--site-ease) calc(var(--i) * 50ms);
+  }
+  .site-evidence-cell[data-lit] {
+    background-color: var(--site-story-indigo);
+    color: var(--rssb-white);
+  }
+  /* On phones the cells are too narrow for two digits: only the first and the last keep their number. */
+  @media (max-width: 639px) {
+    .site-evidence-cell:not(:first-child):not([data-lit]) {
+      color: transparent;
+    }
+  }
+  [data-armed]:not([data-play]) .site-evidence-cell {
+    background-color: var(--rssb-white);
+    color: transparent;
+  }
+  /* The bracket under the cells before the threshold, and the tick over the threshold's cell. */
+  .site-evidence-bracket {
+    height: var(--rssb-space-8);
+    margin-right: calc(100% / var(--cells));
+    border: 2px solid color-mix(in srgb, var(--site-ishema-navy) 30%, transparent);
+    border-top: 0;
+    border-radius: 0 0 var(--rssb-space-4) var(--rssb-space-4);
+  }
+  .site-evidence-bracket-over {
+    border-top: 2px solid color-mix(in srgb, var(--site-ishema-navy) 30%, transparent);
+    border-bottom: 0;
+    border-radius: var(--rssb-space-4) var(--rssb-space-4) 0 0;
+  }
+  .site-evidence-pin {
+    text-align: right;
+    color: var(--rssb-text-primary);
+  }
+  /* Calendar: a month of days with the paying day lit; then months, the first six under a bracket. */
+  .site-evidence-days,
+  .site-evidence-months {
+    display: grid;
+    grid-template-columns: repeat(var(--cells), minmax(0, 1fr));
+    gap: 2px;
+  }
+  .site-evidence-months {
+    gap: var(--rssb-space-4);
+  }
+  .site-evidence-days > span,
+  .site-evidence-months > span {
+    height: var(--rssb-space-16);
+    border-radius: 2px;
+    background-color: var(--rssb-white);
+  }
+  .site-evidence-months > span {
+    height: var(--rssb-space-16);
+    border-radius: var(--rssb-space-4);
+  }
+  .site-evidence-days > span[data-lit],
+  .site-evidence-months > span[data-lit] {
+    background-color: var(--site-story-indigo);
+  }
+  .site-evidence-months > span[data-in] {
+    background-color: var(--site-story-violet);
+  }
+  .site-evidence-window {
+    margin-right: calc(100% / var(--cells) * (var(--cells) - var(--window)));
+  }
+  .site-evidence-day-label {
+    color: var(--rssb-text-primary);
+  }
+  .site-evidence-day-label::before {
+    content: "";
+    display: inline-block;
+    width: var(--rssb-space-8);
+    height: var(--rssb-space-8);
+    margin-right: var(--rssb-space-8);
+    border-radius: 2px;
+    background-color: var(--site-story-indigo);
+  }
+  /* Rows: a document or the people it covers, each with its line icon, on white. */
+  .site-evidence-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--rssb-space-12);
+    padding: var(--rssb-space-8) var(--rssb-space-16);
+    border-radius: var(--rssb-space-12);
+    background-color: var(--rssb-white);
+    color: var(--rssb-text-secondary);
+  }
+  .site-evidence-item > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--site-story-indigo);
+  }
+  .site-evidence-item strong {
+    font-weight: 600;
+    color: var(--rssb-text-primary);
   }
 
   /* Stack-score tiers: four ink cells, the pension's object growing from one to the next with a
@@ -3911,6 +4165,7 @@ h3,
     .site-reveal-item,
     .site-climb-fill,
     .site-climb-value,
+    .site-evidence-cell,
     .site-journey-path,
     .site-glow::before,
     .site-glow::after {
@@ -3921,7 +4176,7 @@ h3,
     }
   }
 
-  /* S57 + N05 · Report cards: four equal ink cards, each with its colour field from a different corner;
+  /* S57 + N05 · Report cards: three equal ink cards, each with its colour field from a different corner;
      the figure at 72 on near-solid ink, what it counts under it, the stamp at the foot. */
   .site-report-cards {
     display: grid;
@@ -3935,14 +4190,13 @@ h3,
     gap: var(--rssb-space-12);
     padding: var(--rssb-space-24);
   }
-  @media (min-width: 768px) {
-    .site-report-cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  /* Two lines kept for every label, so the figures sit on one line across the row. */
+  .site-report-label {
+    min-height: 2lh;
   }
   @media (min-width: 1024px) {
     .site-report-cards {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .site-report-card {
       min-height: calc(var(--rssb-space-48) * 9 - var(--rssb-space-12)); /* 420 */

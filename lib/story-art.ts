@@ -42,9 +42,12 @@ export function fieldClasses(field: Field) {
   return ["site-field", FIELD_HUE[field.hue], FIELD_FROM[field.from], field.second ? FIELD_SECOND[field.second] : ""].filter(Boolean).join(" ");
 }
 
-/** Each scheme's cell in the schemes bento, keyed by scheme id: its width and its colour field. */
-export const SCHEME_BENTO: Record<string, { span: "wide" | "third" | "full"; field: Field; dial?: boolean }> = {
-  pension: { span: "wide", field: { hue: "indigo", from: "top-right" } },
+/**
+ * Each scheme's cell in the schemes bento, keyed by scheme id: its width, its colour field, and for the
+ * wide cell its object large at the right-centre with the number at 160.
+ */
+export const SCHEME_BENTO: Record<string, { span: "wide" | "third" | "full"; field: Field; large?: boolean; dial?: boolean }> = {
+  pension: { span: "wide", field: { hue: "indigo", from: "top-right" }, large: true },
   medical: { span: "third", field: { hue: "cyan", from: "top-right" } },
   mutuelle: { span: "third", field: { hue: "violet", from: "top-right" } },
   "maternity-leave": { span: "third", field: { hue: "gold", from: "top-right" } },
@@ -53,12 +56,11 @@ export const SCHEME_BENTO: Record<string, { span: "wide" | "third" | "full"; fie
   ejoheza: { span: "full", field: { hue: "violet", from: "right", second: "cyan" }, dial: true },
 };
 
-/** The report cards' fields in order: a different corner and hue for each card. */
+/** The report cards' fields in order: a different corner and hue for each of the three cards. */
 export const REPORT_FIELDS: Field[] = [
-  { hue: "indigo", from: "top-right" },
-  { hue: "gold", from: "top-left" },
+  { hue: "indigo", from: "top-left" },
   { hue: "cyan", from: "top" },
-  { hue: "violet", from: "right" },
+  { hue: "violet", from: "top-right" },
 ];
 
 /**
@@ -79,6 +81,11 @@ export const STORY_ICONS: Record<string, IconName> = {
   "voluntary:skip": "calendar-edit",
   "voluntary:salary": "trend-up",
   "voluntary:where": "location",
+  // Pension › the chapters' evidence rows (invalidity, family)
+  "evidence:certificate": "document-text",
+  "evidence:spouse": "heart",
+  "evidence:children": "people",
+  "evidence:parents": "profile-2user",
 };
 
 export function storyIcon(group: string, id: string): IconName | undefined {

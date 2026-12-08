@@ -1,5 +1,6 @@
 import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
 import { CheckMark } from "@/components/site/check-mark";
+import { ChapterEvidence } from "@/components/site/story/chapter-evidence";
 import { GlowPictogram } from "@/components/site/story/glow-pictogram";
 import { Numeral } from "@/components/site/story/numeral";
 import type { Resolved, StoryChapter } from "@/content/types";
@@ -12,9 +13,11 @@ const STAGE = "site-field site-field-indigo site-field-from-top-left site-field-
  * Chapters beside a sticky stage (Framer S20, 8 Dec 2026). From 1024 the stage (5/12, ink, 560 tall)
  * stays in view under the bar and shows the chapter at the centre of the viewport: its 3D object at
  * 240 with a strong glow, its number at 128 and what it counts, and "1 / 6". The chapters (7/12) each
- * take at least 60% of the viewport; the active one is at full strength, the others at 35%
- * (components/site/story/story-motion.tsx). The stage is decorative: each chapter says its number in
- * words for screen readers. Phones: no stage; each chapter carries its own ink panel.
+ * take about half the viewport, words at the top and a small evidence picture under them, so the next
+ * one shows below; the active one is at full strength, the others at 35%
+ * (components/site/story/story-motion.tsx). The stage and the pictures are decorative: each chapter
+ * says its number in words for screen readers. Phones: no stage; each chapter carries its own ink
+ * panel, and its picture under its words.
  */
 export function Chapters({ lang, chapters, label }: { lang: Lang; chapters: Resolved<StoryChapter>[]; label: string }) {
   if (chapters.length === 0) return null;
@@ -50,6 +53,7 @@ export function Chapters({ lang, chapters, label }: { lang: Lang; chapters: Reso
             </p>
             <p className="site-measure text-site-lead text-secondary">{chapter.body}</p>
             <QuietStamp lang={lang} asAt={chapter.stamp.asAt} source={chapter.stamp.source} sourceLong={chapter.stamp.sourceLong} check={chapter.stamp.check} tone="light" />
+            {chapter.evidence ? <ChapterEvidence evidence={chapter.evidence} /> : null}
           </li>
         ))}
       </ol>

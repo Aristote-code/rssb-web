@@ -83,6 +83,7 @@ export default async function SchemesPage({ params }: { params: Promise<{ lang: 
         stamp: s.headline.stamp,
         span: art.span,
         field: art.field,
+        large: "large" in art ? art.large : undefined,
         vignette: art.dial ? <PhoneDial code={s.headline.value} /> : undefined,
       };
     });

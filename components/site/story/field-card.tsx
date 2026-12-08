@@ -14,13 +14,13 @@ export function FieldCard({ lang, figure, field, className }: { lang: Lang; figu
   return (
     <div className={cn("site-report-card site-r-card h-full", fieldClasses(field), className)}>
       <Numeral value={figure.value} tone="ink" size={72} />
-      <p className="site-measure-narrow text-content-regular site-on-dark-soft">{figure.label}</p>
+      <p className="site-report-label site-measure-narrow text-content-regular site-on-dark-soft">{figure.label}</p>
       <QuietStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
     </div>
   );
 }
 
-/** Report cards in a row of four (two on tablets, one on phones), rising 60ms apart as they enter. */
+/** Report cards in one row of equal cards from 1024 (one column below), rising 60ms apart as they enter. */
 export function ReportCards({ lang, figures, fields, label }: { lang: Lang; figures: Resolved<Figure>[]; fields: Field[]; label: string }) {
   if (figures.length === 0) return null;
   return (

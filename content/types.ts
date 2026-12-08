@@ -483,7 +483,31 @@ export type StoryChapter = Checked & {
   title: Localized;
   body: Localized;
   stamp: Stamp;
+  /** A small flat picture of the chapter's point under its words. Its words restate the body; no new facts. */
+  evidence?: ChapterEvidence;
 };
+
+/**
+ * The kinds of chapter evidence (components/site/story/chapter-evidence.tsx). Percent and count fields
+ * place the drawing; every word is in the Localized fields.
+ */
+export type ChapterEvidence =
+  /** A whole with a share at its end, the share opened out into its parts, and the share it rises to next. */
+  | {
+      kind: "share";
+      whole: Localized;
+      share: { label: Localized; percent: number };
+      parts: Localized[];
+      next: { label: Localized; percent: number };
+    }
+  /** Rows of bars along one time axis, each dropping into one row. */
+  | { kind: "merge"; rows: Localized[]; into: Localized }
+  /** One cell per unit up to a threshold: what holds before it, and what it brings. */
+  | { kind: "count"; cells: number; before: Localized; at: Localized }
+  /** A month of days with one day lit, then months with a window over the first ones. */
+  | { kind: "calendar"; days: number; day: { number: number; label: Localized }; months: number; window: { months: number; label: Localized } }
+  /** Rows on white, each with its line icon (lib/story-art.ts, group "evidence"). */
+  | { kind: "rows"; items: { id: string; title: Localized; body?: Localized }[] };
 
 /** One step of a scale that grows (Framer stack-score tiers): "15 years" → "30%". */
 export type StoryTier = { id: string; label: Localized; value: Localized };

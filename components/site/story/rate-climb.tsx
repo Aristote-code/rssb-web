@@ -24,7 +24,7 @@ function ChangeArrow() {
  * Why the rate is rising (Framer S59 + S58/N07, 8 Dec 2026), on the dark stage: the statement as giant
  * figures at the left, each under its words, with what it means and its stamp under them; at the right
  * the rate climbing year by year as bars filled with the glowing line, the rate in force capped in
- * gold, each value on top. The bars grow from nothing once as they enter (600ms, 60ms apart).
+ * gold, each value on top in solid white. The bars grow from nothing once as they enter (600ms, 60ms apart).
  */
 export function RateClimb({
   lang,
@@ -78,7 +78,7 @@ export function RateClimb({
           {bars.map((bar, i) => (
             <li key={bar.id} className="site-climb-bar" style={{ "--i": i } as React.CSSProperties}>
               <span className="site-climb-track" aria-hidden="true">
-                <Numeral as="span" value={bar.display} tone="ink" size={40} className="site-climb-value justify-center" />
+                <Numeral as="span" value={bar.display} tone="ink" size={40} className="site-climb-value site-numeral-solid justify-center" />
                 <span className="site-climb-fill" style={{ "--v": bar.value / top } as React.CSSProperties}>
                   {bar.current ? <span className="site-climb-now" /> : null}
                 </span>

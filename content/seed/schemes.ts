@@ -129,7 +129,8 @@ export const schemes: Scheme[] = [
         link: { label: { en: "See the rates to 2030" }, path: "/schemes/pension#contributions" },
       },
       // 8 Dec 2026: the story shows these figures as ink report cards; the two photos behind them went (they did not tell the pension story).
-      numbers: { heading: { en: "Pension by the numbers" }, figureIds: ["F-14", "F-21", "PEN-01", "PEN-02"] },
+      // The minimum pension (F-21) is told in the story's "How much you get" (review, 8 Dec 2026).
+      numbers: { heading: { en: "Pension by the numbers" }, figureIds: ["F-14", "PEN-01", "PEN-02"] },
       audience: {
         heading: { en: "Who the pension covers" },
         lead: { en: "Membership comes with your job. If you work on your own, you can join by choice." },
@@ -152,7 +153,7 @@ export const schemes: Scheme[] = [
         ],
       },
       // The benefit rows' stand-in photos went on 8 Dec 2026: the story tells these benefits as chapters
-      // (story.chapters) and keeps the moto-taxi photo for the voluntary pension.
+      // (story.chapters) and the voluntary pension beside its own photo (story.voluntary).
       benefits: {
         heading: { en: "What the pension pays" },
         lead: { en: "Four kinds of pension, for retirement, for illness or disability, for the family you leave, and for saving on your own" },
@@ -202,7 +203,6 @@ export const schemes: Scheme[] = [
             id: "voluntary",
             title: { en: "Voluntary pension" },
             body: { en: "Keep saving for a pension when you work on your own. You choose a monthly “voluntary salary” and pay 12% of it. Join online in Imisanzu or at a branch." },
-            image: photo("/images/people/moto-taxi.webp", 1920, 1280, "A moto taxi rider passing pedestrians in Kigali", "Photo: Fanny Schertzer, CC BY-SA 3.0"),
             points: [
               { title: { en: "Who can join" }, body: { en: "Former members aged 55 or under, and self-employed people aged 50 or under who were never members" } },
               { title: { en: "Skipping a month" }, body: { en: "Allowed, but it lowers your pension" } },
@@ -368,6 +368,13 @@ export const schemes: Scheme[] = [
                 en: "Every salaried worker in Rwanda is a member, public or private, whatever their nationality. Each month 12% of your gross salary goes to your pension: 6% from you, 6% from your employer. From 1 January 2027 it is 14%.",
               },
               stamp: pensionOrder,
+              evidence: {
+                kind: "share",
+                whole: { en: "Gross salary" },
+                share: { label: { en: "12%" }, percent: 12 },
+                parts: [{ en: "6% you" }, { en: "6% your employer" }],
+                next: { label: { en: "14% from 1 Jan 2027" }, percent: 14 },
+              },
             },
             {
               id: "one-number",
@@ -376,6 +383,7 @@ export const schemes: Scheme[] = [
               title: { en: "It follows you from job to job" },
               body: { en: "Your contributions stay under one RSSB number when you change jobs. If you have more than one number, merge them with the claim button in Imisanzu." },
               stamp: rssbSite(),
+              evidence: { kind: "merge", rows: [{ en: "Job 1" }, { en: "Job 2" }, { en: "Job 3" }], into: { en: "One RSSB number" } },
             },
             {
               id: "fifteen-years",
@@ -384,6 +392,12 @@ export const schemes: Scheme[] = [
               title: { en: "Fifteen years make it a pension for life" },
               body: { en: "Once you have contributed for 15 years, your savings become a monthly pension for life. With fewer years, you get your contributions back as one payment." },
               stamp: pensionRules,
+              evidence: {
+                kind: "count",
+                cells: 15,
+                before: { en: "Under 15 years: contributions back as one payment" },
+                at: { en: "A pension for life" },
+              },
             },
             {
               id: "sixty",
@@ -394,6 +408,13 @@ export const schemes: Scheme[] = [
                 en: "Your pension is paid on the first day of every month. Apply within 6 months of becoming eligible and it is paid from that month; apply later and it starts the month after you apply.",
               },
               stamp: pensionRules,
+              evidence: {
+                kind: "calendar",
+                days: 30,
+                day: { number: 1, label: { en: "Paid on the 1st" } },
+                months: 8,
+                window: { months: 6, label: { en: "Apply within 6 months: paid from that month" } },
+              },
             },
             {
               id: "invalidity",
@@ -404,6 +425,7 @@ export const schemes: Scheme[] = [
                 en: "If an illness or disability that is not caused by your work stops you working, you get an invalidity pension based on the years you contributed. You need a certificate from a legal medical commission.",
               },
               stamp: pensionRules,
+              evidence: { kind: "rows", items: [{ id: "certificate", title: { en: "Certificate from a legal medical commission" } }] },
             },
             {
               id: "family",
@@ -414,6 +436,14 @@ export const schemes: Scheme[] = [
                 en: "If a member dies, the pension passes to their husband or wife, for life or until they remarry; to their children until adulthood, up to 25 if still in school and longer if disabled; and to dependent parents when there is no spouse or child. The claim can start in Imisanzu without signing in.",
               },
               stamp: pensionRules,
+              evidence: {
+                kind: "rows",
+                items: [
+                  { id: "spouse", title: { en: "Husband or wife" }, body: { en: "for life, or until they remarry" } },
+                  { id: "children", title: { en: "Children" }, body: { en: "until adulthood, up to 25 in school, longer if disabled" } },
+                  { id: "parents", title: { en: "Parents" }, body: { en: "if there is no spouse or child" } },
+                ],
+              },
             },
           ],
         },
@@ -471,7 +501,9 @@ export const schemes: Scheme[] = [
           // The service page (/services/individuals/join-voluntary-pension) is not built yet (docs/UNBUILT.md), so
           // the action goes to Imisanzu, where members join online.
           action: { label: { en: "Join in Imisanzu" }, path: "/portals/imisanzu" },
-          image: photo("/images/people/moto-taxi.webp", 1920, 1280, "A moto taxi rider passing pedestrians in Kigali", "Photo: Fanny Schertzer, CC BY-SA 3.0"),
+          // Hands weaving a basket: working on your own (review, 8 Dec 2026). Cropped 4:5 on the basket.
+          image: photo("/images/people/basket-weaving-colour.webp", 1920, 1280, "Hands holding a coloured woven basket in progress", "Photo: Rogerirakoze, CC BY-SA 4.0"),
+          imagePosition: "45% 50%",
         },
       },
     },
