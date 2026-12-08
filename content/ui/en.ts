@@ -46,6 +46,9 @@ export const en = {
     rssbNote: "Every other picture on this site is RSSB’s own or was made for RSSB.",
   },
   scrollHint: "Scroll sideways to see every stage",
+  /** The previous and next controls of a sideways row of cards (the homepage's life stages). */
+  rowPrevious: "Previous",
+  rowNext: "Next",
   review: {
     marker: "Check",
     markerLabel: "This figure needs checking before it is published",

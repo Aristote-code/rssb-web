@@ -99,6 +99,8 @@ function pages(home: Localized): [unknown, (item: never) => Page][] {
     [seed.homepage, one("/", home)],
     // The homepage's audience switch shows each audience hub's photo.
     ...seed.audiences.map((a) => [a.image, one("/", home)] as [unknown, () => Page]),
+    // The homepage's life-stage row shows each life moment's hero photo (8 Dec 2026).
+    ...seed.lifeMoments.map((l) => [l.page?.hero.image, one("/", home)] as [unknown, () => Page]),
     [seed.schemesOverview, one("/schemes", named(seed.schemesOverview as never))],
     ...seed.schemes.map((s) => [s, one(`/schemes/${s.slug}`, s.name)] as [unknown, () => Page]),
     ...seed.audiences.map((a) => [a, one(`/${a.slug}`, named(a as never))] as [unknown, () => Page]),

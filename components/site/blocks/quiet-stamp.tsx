@@ -1,0 +1,36 @@
+import { ReviewMarker } from "@/components/site/review-mode";
+import { getDictionary } from "@/lib/dictionary";
+import { REVIEW_ATTR } from "@/lib/review";
+import type { Lang } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
+
+type QuietStampProps = {
+  lang: Lang;
+  asAt: string;
+  source: string;
+  sourceLong?: string;
+  check?: boolean;
+  /** onDark: 62% white (on a photo, ink or the dark stage). light: the muted text role. */
+  tone?: "onDark" | "light";
+  className?: string;
+};
+
+/**
+ * The source stamp gone quiet (8 Dec 2026): one 12px line, "FY2024/25 · Source", at about 60% of the
+ * text colour; no icon, no border. Still under every figure, still marked in review mode.
+ */
+export function QuietStamp({ lang, asAt, source, sourceLong, check = false, tone = "onDark", className }: QuietStampProps) {
+  const ui = getDictionary(lang);
+  return (
+    <p
+      title={sourceLong && sourceLong !== source ? `${asAt} · ${sourceLong}` : undefined}
+      className={cn("flex flex-wrap items-center gap-8 font-mono text-site-stamp", tone === "onDark" ? "site-on-dark-faint" : "text-muted", className)}
+      {...(check ? { [REVIEW_ATTR]: "" } : {})}
+    >
+      <span>
+        {asAt} · {source}
+      </span>
+      {check ? <ReviewMarker text={ui.review.marker} label={ui.review.markerLabel} /> : null}
+    </p>
+  );
+}

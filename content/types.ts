@@ -194,7 +194,7 @@ export type Homepage = {
     phoneTileIds: number[];
     tiles: HeroTile[];
   };
-  /** Figure ids for the proof strip, in order. */
+  /** Figure ids for "RSSB in numbers", in order. */
   proofFigureIds: string[];
   hero: {
     /** The dated notice: a quiet text link under the Popular line. */
@@ -206,14 +206,18 @@ export type Homepage = {
     tasksLabel: Localized;
     tasks: HomeTask[];
   };
-  proof: { heading: Localized };
+  proof: {
+    heading: Localized;
+    /** The section's one quiet action. */
+    link?: LinkRef;
+    /** The photograph behind each figure; `position` is its CSS object-position (keeps faces clear of the caption). */
+    photos: { figureId: string; image: ImageRef; position?: string }[];
+  };
   audiences: {
     heading: Localized;
     tabsLabel: Localized;
     hubLabel: Localized;
     signInLabel: Localized;
-    /** The index grid's three tasks per audience (FRAMER-STUDY §6 row 2), by path, from the audience's own tasks. */
-    taskPaths?: { audienceId: string; paths: string[] }[];
   };
   schemes: { heading: Localized; lead: Localized; link: LinkRef };
   lifeline: { heading: Localized; lead: Localized; regionLabel: Localized; schemesLabel: Localized };
@@ -233,6 +237,8 @@ export type Homepage = {
     mainFigureId: string;
     figureIds: string[];
     image: ImageRef;
+    /** The photograph behind the second figure card (F-09). */
+    sideImage: ImageRef;
     portfolioHeading: Localized;
     companyIds: string[];
     link: LinkRef;

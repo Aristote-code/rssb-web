@@ -18,8 +18,10 @@ export const homepage: Homepage = {
   // Owner's wording (7 Dec 2026), under the headline as Ishema has a line under its title. English only
   // (TRANSLATION.md): /rw shows the English line until a Kinyarwanda one is written.
   heroSubheading: { en: "Pensions, health cover, maternity leave and savings, for everyone in Rwanda" },
-  // Assets (F-01), members (F-13), Mutuelle coverage (F-10), years of social protection (F-24).
-  proofFigureIds: ["F-01", "F-13", "F-10", "F-24"],
+  // "RSSB in numbers" (8 Dec 2026): Mutuelle coverage (F-10), benefits paid (F-05), years of social
+  // protection (F-24). F-13 (members) is undated, so it is no longer on the homepage; F-01 (assets)
+  // is the investment section's main figure.
+  proofFigureIds: ["F-10", "F-05", "F-24"],
   // docs/HERO.md › The tiles (owner's Figma frame, 7 Dec 2026). Files and alt text: public/hero/
   // manifest.json. Each caption figure names its figures.ts row (captionFigureId); tile 3's
   // "Rwf 200 a visit" is the Mutuelle outcome in content/seed/schemes.ts (schemes/mutuelle.md).
@@ -191,28 +193,43 @@ export const homepage: Homepage = {
       { title: { en: "Declare and pay" }, path: "/services/employers/declare-contributions", icon: "receipt-text" },
     ],
   },
-  proof: { heading: { en: "RSSB in four figures" } },
+  proof: {
+    heading: { en: "RSSB in numbers" },
+    // The existing label for the key figures page (impact.ts, about.ts, news.ts).
+    link: { label: { en: "Key figures" }, path: "/impact/key-figures" },
+    // One photograph behind each figure, chosen by meaning (stand-ins: RSSB's own photographs from
+    // rssb.rw and credited free-licence photos, public/images/CREDITS.md).
+    photos: [
+      {
+        figureId: "F-10",
+        // rssb.rw's Mutuelle de Santé page photo.
+        image: { src: "/images/people/rssb-father-and-child.webp", width: 1920, height: 1280, alt: { en: "A father carrying his small child along a path" } },
+        position: "62% 30%",
+      },
+      {
+        figureId: "F-05",
+        // rssb.rw's maternity leave page photo.
+        image: { src: "/images/people/rssb-maternity-couple.webp", width: 1298, height: 1329, alt: { en: "A man and a woman standing together in an office" } },
+        position: "50% 20%",
+      },
+      {
+        figureId: "F-24",
+        image: {
+          src: "/images/people/elderly-woman-kigali.webp",
+          width: 1920,
+          height: 2560,
+          alt: { en: "An elderly woman walking with a stick in Kigali" },
+          credit: { en: "Photo: Adam Jones, CC BY-SA 2.0" },
+        },
+        position: "50% 12%",
+      },
+    ],
+  },
   audiences: {
     heading: { en: "Start with who you are" },
     tabsLabel: { en: "Who is it for" },
     hubLabel: { en: "Everything for" },
     signInLabel: { en: "Sign in to" },
-    // FRAMER-STUDY §6 row 2: three tasks per audience, by path, from each audience's own tasks
-    // (content/seed/audiences.ts), so their titles stay the ones RSSB uses.
-    taskPaths: [
-      {
-        audienceId: "individuals",
-        paths: ["/services/individuals/check-contributions", "/services/individuals/get-rssb-number", "/services/individuals/join-and-pay-mutuelle"],
-      },
-      {
-        audienceId: "employers",
-        paths: ["/services/employers/declare-contributions", "/services/employers/create-rssb-numbers", "/services/employers/clearance-certificate"],
-      },
-      {
-        audienceId: "health-facilities",
-        paths: ["/services/health-facilities/check-eligibility", "/services/health-facilities/invoice-rssb", "/services/health-facilities/become-a-partner"],
-      },
-    ],
   },
   schemes: {
     heading: { en: "The six schemes RSSB runs" },
@@ -243,7 +260,7 @@ export const homepage: Homepage = {
     ],
   },
   stories: {
-    heading: { en: "Members, pensioners and the companies RSSB invests in" },
+    heading: { en: "Stories from members and companies" },
     link: { label: { en: "All stories" }, path: "/impact/stories" },
     // stories.md: S-10 and S-11 are RSSB-published; S-13 is a company fact.
     featuredId: "S-11",
@@ -265,6 +282,14 @@ export const homepage: Homepage = {
       alt: { en: "The domed Kigali Convention Centre and its gardens seen from the air, with the city behind" },
       // CREDITS.md: Emmanuelkwizera, CC BY-SA 4.0. news-timeline.md: KCC is RSSB-owned (Jul 2016).
       credit: { en: "Kigali Convention Centre, owned by RSSB. Photo: Emmanuelkwizera, CC BY-SA 4.0" },
+    },
+    // F-09 (share invested in Rwanda) sits on a photograph of Kigali.
+    sideImage: {
+      src: "/images/places/kigali-city-aerial.webp",
+      width: 1920,
+      height: 1322,
+      alt: { en: "A high view over a Kigali avenue and the city centre" },
+      credit: { en: "Photo: Emmanuelkwizera, CC BY-SA 4.0" },
     },
     portfolioHeading: { en: "Some of the companies in RSSB’s portfolio" },
     companyIds: ["inyange", "bank-of-kigali", "mtn-rwanda", "zipline", "katapult", "tdb"],

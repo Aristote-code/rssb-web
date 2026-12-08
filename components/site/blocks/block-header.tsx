@@ -4,37 +4,30 @@ import { cn } from "@/lib/cn";
 type BlockHeaderProps = {
   id: string;
   heading: string;
-  /** One line at most (20 to 30 words). Leave it out when it would repeat the heading. */
+  /** One line at most. Leave it out when it would repeat the heading. */
   lead?: string;
-  /** The section's one action: at the right end of the heading's line from 768, under the heading on phones. */
+  /** The section's one quiet action: at the right end of the heading row, level with the H2's last line (under the heading on phones). */
   action?: React.ReactNode;
-  /** Hide the heading visually (it still names the section for screen readers). */
-  hidden?: boolean;
+  /** On the dark stage: the heading white, the lead at 65% white. */
+  onDark?: boolean;
   className?: string;
 };
 
 /**
- * A section title (FRAMER-STUDY §3.5, §3.8): the H2 on two lines, 480 wide at most, nothing above it;
- * one quiet action on the same line at the right; one line of lead under it at most.
+ * A section head (BRIEF "Design language, 8 Dec 2026" rule 5): the H2 on two lines at most at the left,
+ * one lead line in the secondary colour, and the one quiet action at the right end of the row.
+ * Nothing above it.
  */
-export function BlockHeader({ id, heading, lead, action, hidden = false, className }: BlockHeaderProps) {
-  if (hidden) {
-    return (
-      <h2 id={id} className="sr-only">
-        {heading}
-      </h2>
-    );
-  }
+export function BlockHeader({ id, heading, lead, action, onDark = false, className }: BlockHeaderProps) {
   return (
-    <div className={cn("flex flex-col gap-16", className)}>
-      <div className="flex flex-col gap-16 md:flex-row md:items-end md:justify-between md:gap-40">
-        <h2 id={id} className="site-measure-narrow text-site-h2 text-primary">
+    <div className={cn("flex flex-col gap-16 md:flex-row md:items-end md:justify-between md:gap-40", className)}>
+      <div className="flex flex-col gap-16">
+        <h2 id={id} className={cn("site-measure-narrow text-site-h2", onDark ? "site-on-dark" : "text-primary")}>
           {heading}
         </h2>
-        {action ? <div className="hidden shrink-0 md:flex">{action}</div> : null}
+        {lead ? <p className={cn("site-measure text-site-lead", onDark ? "site-on-dark-faint" : "text-secondary")}>{lead}</p> : null}
       </div>
-      {lead ? <p className="site-measure text-site-lead text-secondary">{lead}</p> : null}
-      {action ? <div className="flex md:hidden">{action}</div> : null}
+      {action ? <div className="flex shrink-0 md:pb-4">{action}</div> : null}
     </div>
   );
 }

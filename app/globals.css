@@ -15,6 +15,8 @@
   --site-duration-menu: 200ms; /* menus fade and rise 4 */
   --site-duration-menu-close: 150ms; /* menus close */
   --site-duration-enter: 400ms; /* the hero's one fade and rise on load */
+  --site-duration-hover: 200ms; /* arrows and pictograms on a hovered card */
+  --site-duration-picture: 400ms; /* a picture card's photo scaling to 1.03 on hover */
   --site-rise-menu: var(--rssb-space-4);
   --site-rise-enter: var(--rssb-space-8);
 
@@ -123,6 +125,8 @@
     --site-duration-menu: 0ms;
     --site-duration-menu-close: 0ms;
     --site-duration-enter: 0ms;
+    --site-duration-hover: 0ms;
+    --site-duration-picture: 0ms;
     --site-rise-menu: 0;
     --site-rise-enter: 0;
   }
@@ -1028,145 +1032,729 @@ h3,
     aspect-ratio: 16 / 10;
   }
 
-  /* ---------- Blocks (components/site/blocks, docs/FRAMER-STUDY.md §4) ----------
-     One hairline frame around a whole grid of cells when the grid is one object; inside it, hairlines
-     only, never a card per item. Each cell draws the hairline on its top and left edge as a 1px shadow
-     outside itself; the frame clips the ones that fall on its own edge, so every inner line is drawn
-     once whatever the spans. */
-  .site-frame-grid > * {
-    box-shadow: -1px -1px 0 0 var(--rssb-border-default);
+  /* ---------- Homepage blocks (components/site/blocks): the design language of 8 Dec 2026 ----------
+     docs/BRIEF.md "Design language, 8 Dec 2026". No drawn outlines below the hero: cards are pictures
+     (a photo or film under a navy mask), ink (the Ishema navy with a purple glow) or tint (the quiet
+     grey, cells set apart by 2px page-white gaps). The whole card is the link. */
+
+  /* Card radius 24, inner media 16. RSSB-GAP: token · a 24 card radius · app/globals.css ·
+     --rssb-space-24 · the design system's radius scale stops at 16 (radius-xl). */
+  .site-r-card {
+    border-radius: var(--rssb-space-24);
+  }
+  .site-r-media {
+    border-radius: var(--rssb-radius-xl);
   }
 
-  /* K8 proof row: two by two, four across once the container is at its full 1200 so the widest
-     figure (Rwf 3.9 trillion) keeps one line. */
-  .site-proof-row {
+  /* Text on a picture or ink card: white, 76% and 60% white. RSSB-GAP: token · white text at reduced
+     contrast on a photographic surface · app/globals.css · --rssb-white mixed with transparent · the
+     dark theme's text roles are blue-grey neutrals, which read as grey on navy. */
+  .site-on-dark {
+    color: var(--rssb-white);
+  }
+  .site-on-dark-soft {
+    color: color-mix(in srgb, var(--rssb-white) 76%, transparent);
+  }
+  .site-on-dark-faint {
+    color: color-mix(in srgb, var(--rssb-white) 62%, transparent);
+  }
+
+  /* The "Name →" arrow: an inline svg after the label, 60% at rest and full on hover. */
+  .site-arrow {
+    display: inline-block;
+    flex-shrink: 0;
+    opacity: 0.6;
+    transition:
+      opacity var(--site-duration-hover) var(--site-ease),
+      transform var(--site-duration-hover) var(--site-ease);
+  }
+  .site-arrow {
+    width: calc(var(--rssb-space-16) + 2px); /* 18 */
+    height: calc(var(--rssb-space-16) + 2px);
+    margin-left: var(--rssb-space-4);
+    vertical-align: -0.15em;
+  }
+  .group:hover .site-arrow,
+  .group:focus-visible .site-arrow {
+    opacity: 1;
+  }
+
+  /* The section's one quiet action: a borderless filled button, 36 tall, radius 8, ink at 6% on white
+     and white at 10% on the dark stage. RSSB-GAP: component · a borderless tinted Button variant ·
+     components/site/blocks/quiet-button.tsx · site-quiet-button · the design system's Button has no
+     variant filled with a faint tint of the text colour, and components/ui is not edited. */
+  .site-quiet-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rssb-space-8);
+    height: calc(var(--rssb-space-32) + var(--rssb-space-4)); /* 36 */
+    min-width: calc(var(--rssb-space-32) + var(--rssb-space-4));
+    padding-inline: var(--rssb-space-16);
+    border-radius: var(--rssb-radius-md);
+    background-color: color-mix(in srgb, var(--rssb-neutral-900) 6%, transparent);
+    color: var(--rssb-text-primary);
+    white-space: nowrap;
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-quiet-button:hover {
+    background-color: color-mix(in srgb, var(--rssb-neutral-900) 10%, transparent);
+  }
+  .site-quiet-button[aria-disabled="true"],
+  .site-quiet-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .site-quiet-button-icon {
+    padding-inline: 0;
+  }
+  .site-stage .site-quiet-button {
+    background-color: color-mix(in srgb, var(--rssb-white) 10%, transparent);
+    color: var(--rssb-white);
+  }
+  .site-stage .site-quiet-button:hover {
+    background-color: color-mix(in srgb, var(--rssb-white) 16%, transparent);
+  }
+
+  /* A card name at 24 (doors and stages), and the Selawik Semibold of the headlines. */
+  .site-title-lg {
+    font-size: var(--rssb-space-24);
+    line-height: calc(var(--rssb-space-24) + var(--rssb-space-4) + 2px); /* 30 */
+    font-weight: 600;
+  }
+  /* A focus ring drawn inside a cell of a clipped grid (an outer ring would be clipped). */
+  .site-focus-inset:focus-visible {
+    outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+    outline-offset: calc(-1 * var(--rssb-focus-ring-width) - var(--rssb-focus-ring-offset));
+  }
+  /* Logos printed on white sit on the tint without their white plate. */
+  .site-logo-blend {
+    mix-blend-mode: multiply;
+  }
+
+  /* Picture card: the photo fills the card; a navy mask over the lower part carries the caption. The
+     mask stays at 72% or more for the caption's height (--site-caption, set per card), so white text
+     keeps 4.5:1 on the brightest pixel; then it fades out by --site-mask-end. */
+  .site-picture {
+    --site-caption: calc(var(--rssb-space-48) * 4); /* 192 */
+    --site-mask-top: 72%;
+    --site-mask-end: 64%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--site-ishema-navy);
+  }
+  .site-picture-media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .site-picture-media img {
+    transition: transform var(--site-duration-picture) var(--site-ease);
+  }
+  .site-picture::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--site-ishema-navy) 88%, transparent) 0,
+      color-mix(in srgb, var(--site-ishema-navy) var(--site-mask-top), transparent) var(--site-caption),
+      color-mix(in srgb, var(--site-ishema-navy) 0%, transparent) var(--site-mask-end)
+    );
+  }
+  /* The numbers: a heavier mask, so a 100px figure reads on any photograph. */
+  .site-picture-strong {
+    --site-mask-top: 80%;
+    --site-mask-end: 78%;
+  }
+  .site-picture-strong::before {
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--site-ishema-navy) 92%, transparent) 0,
+      color-mix(in srgb, var(--site-ishema-navy) var(--site-mask-top), transparent) var(--site-caption),
+      color-mix(in srgb, var(--site-ishema-navy) 0%, transparent) var(--site-mask-end)
+    );
+  }
+  @media (hover: hover) {
+    .site-picture:hover .site-picture-media img {
+      transform: scale(1.03);
+    }
+  }
+
+  /* Ink card: Ishema navy with one soft purple glow from the top right. */
+  .site-ink {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--site-ishema-navy);
+    background-image: radial-gradient(
+      120% 90% at 100% 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 88%, var(--rssb-primary-500)) 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 60%, transparent) 38%,
+      transparent 72%
+    );
+  }
+
+  /* Tint: the quiet grey for text-only cells. A grid of them is one clipped object with 2px gaps of
+     page white between cells (gaps, not borders); a cell steps one grey darker on hover. */
+  .site-tint-grid {
+    display: grid;
+    gap: 2px; /* RSSB-GAP: token · a 2px gap · app/globals.css · literal · the spacing scale starts at 4. */
+    overflow: hidden;
+  }
+  .site-tint {
+    background-color: var(--rssb-bg-muted);
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  a.site-tint:hover,
+  .site-tint:has(.site-stretch:hover) {
+    background-color: var(--rssb-bg-muted-hover);
+  }
+
+  /* One link covers the whole card (a card with a second link, or a separate control, uses this
+     instead of wrapping the card in the link). The focus ring is drawn on the card's shape. */
+  .site-stretch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+  }
+  .site-stretch:focus-visible {
+    outline: none;
+  }
+  .site-stretch:focus-visible::after {
+    outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+    outline-offset: calc(-1 * var(--rssb-focus-ring-width) - var(--rssb-focus-ring-offset));
+  }
+  .site-stage .site-stretch:focus-visible::after,
+  .site-picture .site-stretch:focus-visible::after,
+  .site-ink .site-stretch:focus-visible::after {
+    outline-color: var(--rssb-white);
+  }
+  .site-lift {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 2 · The schemes: three columns of tint cells from 768, two below; the pictogram bare at 56 (48 on
+     phones), rising 2 on hover. */
+  .site-scheme-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  @media (min-width: 1200px) {
-    .site-proof-row {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  /* K2 index grid and K6 cross-link grid: their columns per width. */
-  .site-index-3 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  @media (min-width: 1024px) {
-    .site-index-3 {
+  @media (min-width: 768px) {
+    .site-scheme-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  .site-index-5 {
-    grid-template-columns: minmax(0, 1fr);
+  .site-scheme-cell {
+    min-height: calc(var(--rssb-space-40) * 4); /* 160 on phones */
+  }
+  @media (min-width: 1024px) {
+    .site-scheme-cell {
+      min-height: calc(var(--rssb-space-64) * 4 + var(--rssb-space-4)); /* 260 */
+    }
+  }
+  /* The render fills about three quarters of its square, so a 64 box (72 from 768) shows a 48 (56) object. */
+  .site-scheme-art {
+    width: var(--rssb-space-64);
+    height: var(--rssb-space-64);
+    margin: calc(-1 * var(--rssb-space-8));
+    transition: transform var(--site-duration-hover) var(--site-ease);
   }
   @media (min-width: 768px) {
-    .site-index-5 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .site-scheme-art {
+      width: calc(var(--rssb-space-64) + var(--rssb-space-8)); /* 72 */
+      height: calc(var(--rssb-space-64) + var(--rssb-space-8));
     }
   }
-  @media (min-width: 1024px) {
-    .site-index-5 {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
+  .site-scheme-cell:hover .site-scheme-art {
+    transform: translateY(-2px);
   }
-  /* A K6 cell: about 136 tall from 1024, so the two rows read as one table. */
-  @media (min-width: 1024px) {
-    .site-cell-link {
-      min-height: calc(var(--rssb-space-64) * 2 + var(--rssb-space-8)); /* 136 */
+
+  /* 1 · The doors: 3:2 on phones, 4:5 from 768. */
+  .site-door {
+    aspect-ratio: 3 / 2;
+    --site-caption: calc(var(--rssb-space-48) * 3); /* 144 */
+    --site-mask-end: 78%;
+  }
+  @media (min-width: 768px) {
+    .site-door {
+      aspect-ratio: 4 / 5;
+      --site-caption: calc(var(--rssb-space-48) * 4); /* 192 */
+      --site-mask-end: 62%;
     }
   }
 
-  /* K5 ruled bento: one column on phones, columns of 400 from 1024; a cell 240 or 480 tall. */
-  .site-bento {
-    grid-template-columns: minmax(0, 1fr);
+  /* 3 · A sideways row of picture cards that starts on the container's left edge and runs off the
+     viewport's right edge. Cards 360 × 460 (280 × 360 on phones), 8 apart; the row snaps. */
+  .site-strip {
+    --site-row-start: max(var(--rssb-space-16), calc((100% - var(--site-container-content)) / 2));
+    overflow-x: auto;
+    scroll-padding-inline: var(--site-row-start);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
   }
-  @media (min-width: 1024px) {
-    .site-bento {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  .site-strip::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .site-strip {
+      --site-row-start: max(var(--rssb-space-24), calc((100% - var(--site-container-content)) / 2));
     }
-    .site-bento-wide {
-      grid-column: span 2 / span 2;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-strip {
+      scroll-behavior: smooth;
     }
-    .site-bento-tall {
-      grid-row: span 2 / span 2;
+  }
+  .site-strip:focus-visible {
+    outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+    outline-offset: calc(-1 * var(--rssb-focus-ring-width));
+  }
+  .site-strip-list {
+    display: flex;
+    width: max-content;
+    gap: var(--rssb-space-8);
+    padding-inline: var(--site-row-start);
+  }
+  .site-strip-item {
+    flex: none;
+    scroll-snap-align: start;
+    width: calc(var(--rssb-space-40) * 7); /* 280 */
+    height: calc(var(--rssb-space-40) * 9); /* 360 */
+  }
+  @media (min-width: 768px) {
+    .site-strip-item {
+      width: calc(var(--rssb-space-40) * 9); /* 360 */
+      height: calc(var(--rssb-space-48) * 9 + var(--rssb-space-24) + var(--rssb-space-4)); /* 460 */
     }
-    .site-bento-full {
-      grid-column: 1 / -1;
-    }
-    .site-bento-cell {
-      min-height: calc(var(--rssb-space-48) * 5); /* 240 */
-    }
+  }
+  .site-stage-card {
+    --site-caption: calc(var(--rssb-space-48) * 3); /* 144 */
+    --site-mask-end: 62%;
   }
 
-  /* K4 feature row: the media card and a 264 panel beside it, 640 tall from 1024. */
-  .site-feature-row {
+  /* 4 · The numbers: three tall picture cards from 1024; stacked squares below. */
+  .site-number-grid {
     display: grid;
     gap: var(--rssb-space-8);
   }
-  .site-feature-media {
-    aspect-ratio: 16 / 10;
+  .site-number-card {
+    aspect-ratio: 1;
+    --site-caption: calc(var(--rssb-space-48) * 5); /* 240 */
   }
   @media (min-width: 768px) {
-    .site-feature-row {
+    .site-number-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .site-number-card {
+      aspect-ratio: auto;
+      height: calc(var(--rssb-space-48) * 9); /* 432 at 768 */
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-number-card {
+      height: calc(var(--rssb-space-64) * 8 + var(--rssb-space-8)); /* 520 */
+      --site-caption: calc(var(--rssb-space-48) * 6); /* 288 */
+    }
+  }
+  /* The numbers section's figure: 64 on phones, up to 104 where the card is wide enough; a long
+     value ("Rwf 223 billion") steps down so it breaks into two even lines, never mid-word. */
+  .site-number-value {
+    font-weight: 600;
+    font-size: var(--rssb-space-64);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .site-number-value-long {
+    font-size: var(--rssb-space-48);
+  }
+  @media (min-width: 1024px) {
+    .site-number-value {
+      font-size: calc(var(--rssb-space-48) * 2 + var(--rssb-space-8)); /* 104 */
+    }
+    .site-number-value-long {
+      font-size: calc(var(--rssb-space-64) + var(--rssb-space-8)); /* 72 */
+    }
+  }
+  /* A figure inside a card: 54 (56 on the 4px grid), 44 on phones. */
+  .site-card-value {
+    font-weight: 600;
+    font-size: calc(var(--rssb-space-40) + var(--rssb-space-4)); /* 44 */
+    line-height: 1;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 1024px) {
+    .site-card-value {
+      font-size: calc(var(--rssb-space-48) + var(--rssb-space-8)); /* 56 */
+    }
+  }
+  /* A figure set in a well beside a product screen: 44. */
+  .site-well-value {
+    font-weight: 600;
+    font-size: var(--rssb-space-32); /* 32 on phones, 44 from 768 */
+    line-height: 1;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) {
+    .site-well-value {
+      font-size: calc(var(--rssb-space-40) + var(--rssb-space-4)); /* 44 */
+    }
+  }
+  /* The audit opinion: a word, not a number, so 64 at most. */
+  .site-card-value-xl {
+    font-size: var(--rssb-space-48);
+  }
+  @media (min-width: 1024px) {
+    .site-card-value-xl {
+      font-size: var(--rssb-space-64);
+    }
+  }
+  .site-card-value-lg {
+    font-size: calc(var(--rssb-space-48) + var(--rssb-space-8));
+  }
+  @media (min-width: 1024px) {
+    /* A figure set in a well beside a product screen: 44. */
+  .site-well-value {
+    font-weight: 600;
+    font-size: var(--rssb-space-32); /* 32 on phones, 44 from 768 */
+    line-height: 1;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) {
+    .site-well-value {
+      font-size: calc(var(--rssb-space-40) + var(--rssb-space-4)); /* 44 */
+    }
+  }
+  /* The audit opinion: a word, not a number, so 64 at most. */
+  .site-card-value-xl {
+    font-size: var(--rssb-space-48);
+  }
+  @media (min-width: 1024px) {
+    .site-card-value-xl {
+      font-size: var(--rssb-space-64);
+    }
+  }
+  .site-card-value-lg {
+      font-size: calc(var(--rssb-space-48) * 2); /* 96 */
+    }
+  }
+
+  /* 5 · The dark stage: full-bleed Ishema navy with one large soft purple glow. */
+  .site-stage {
+    background-color: var(--site-ishema-navy);
+    background-image: radial-gradient(
+      70% 60% at 50% 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 90%, var(--rssb-primary-500)) 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 55%, transparent) 45%,
+      transparent 80%
+    );
+  }
+  .site-portal-grid {
+    display: grid;
+    gap: var(--rssb-space-8);
+  }
+  @media (min-width: 768px) {
+    .site-portal-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-
-  /* Card row (the homepage lifeline): cards 360 wide in one sideways row that snaps. */
-  .site-card-row {
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--rssb-space-16);
+  /* A card on the stage: white at 4% with the one ring allowed, white at 8%. RSSB-GAP: token ·
+     translucent white surfaces on the dark stage · app/globals.css · --rssb-white mixed with
+     transparent · the dark theme's surfaces are opaque blue-greys. */
+  .site-portal {
+    position: relative;
+    background-color: color-mix(in srgb, var(--rssb-white) 4%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rssb-white) 8%, transparent);
+    transition: background-color var(--site-duration-quick) var(--site-ease);
   }
-  .site-card-row-item {
-    scroll-snap-align: start;
-    width: calc(var(--rssb-space-40) * 7); /* 280 on phones */
+  .site-portal:has(.site-stretch:hover) {
+    background-color: color-mix(in srgb, var(--rssb-white) 6%, transparent);
   }
-  @media (min-width: 768px) {
-    .site-card-row-item {
-      width: calc(var(--rssb-space-40) * 9); /* 360 */
+  /* The visual well: 16:10, inset 8 in the card, radius 16; a deeper navy so a light screen glows. */
+  .site-well {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--site-ishema-navy) 70%, transparent);
+  }
+  .site-well-figure {
+    z-index: 1;
+  }
+  /* The screen's layer: the whole well, faded towards the bottom and the right edge. */
+  .site-vignette-fade {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 50%, transparent 95%),
+      linear-gradient(to right, #000 55%, transparent 98%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 50%, transparent 95%),
+      linear-gradient(to right, #000 55%, transparent 98%);
+    mask-composite: intersect;
+  }
+  /* A desktop screen: offset 40 into the well, drawn wider than it, bleeding off the right and the
+     bottom; radius 12 on the one visible corner; a soft deep shadow. With a figure beside it, it
+     starts further right. */
+  .site-vignette {
+    position: absolute;
+    top: var(--rssb-space-40);
+    left: var(--rssb-space-40);
+    width: 150%;
+    overflow: hidden;
+    border-top-left-radius: var(--rssb-radius-lg);
+    box-shadow: 0 40px 64px rgb(0 0 0 / 0.35); /* RSSB-GAP: token · a deep floating shadow on dark · literal (Framer's mock shadow) */
+  }
+  .site-vignette-beside {
+    left: 48%;
+    width: 110%;
+  }
+  .site-vignette-phone {
+    position: absolute;
+    top: var(--rssb-space-32);
+    left: 68%;
+    height: 135%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 40px 64px rgb(0 0 0 / 0.35));
+  }
+  .site-vignette-phone-alone {
+    left: 50%;
+  }
+  @media (max-width: 767px) {
+    .site-vignette {
+      top: var(--rssb-space-24);
+      left: var(--rssb-space-24);
+    }
+    .site-vignette-beside {
+      left: 56%;
+      width: 120%;
+    }
+    .site-vignette-phone {
+      top: var(--rssb-space-24);
+      left: 78%;
+    }
+    .site-vignette-phone-alone {
+      left: 50%;
     }
   }
-  /* 320 tall at least on phones, 384 from 768: the lifeline's cards hold a few lines each, so
-     Framer's 460 would leave them half empty. */
-  .site-card-row-card {
-    min-height: calc(var(--rssb-space-64) * 5);
-  }
-  @media (min-width: 768px) {
-    .site-card-row-card {
-      min-height: calc(var(--rssb-space-64) * 6);
-    }
-  }
 
-  /* K9 featured split card: media left half, 448 tall from 1024; 16:9 media on top below. */
-  .site-split-media {
-    aspect-ratio: 16 / 9;
+  /* 6 · The featured story: one object 520 tall from 1024, the ink panel and the film side by side;
+     the two cards under it 16:10. */
+  .site-feature-story {
+    display: grid;
+  }
+  .site-feature-story-film {
+    aspect-ratio: 16 / 10;
   }
   @media (min-width: 1024px) {
-    .site-split {
-      min-height: calc(var(--rssb-space-64) * 7); /* 448 */
+    .site-feature-story {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-height: calc(var(--rssb-space-64) * 8 + var(--rssb-space-8)); /* 520 */
     }
-    .site-split-media {
+    .site-feature-story-film {
+      aspect-ratio: auto;
+    }
+  }
+  .site-story-card {
+    min-height: calc(var(--rssb-space-48) * 7); /* 336 on phones: room for the caption */
+    --site-caption: calc(var(--rssb-space-48) * 3);
+    --site-mask-end: 75%;
+  }
+  @media (min-width: 768px) {
+    .site-story-card {
+      aspect-ratio: 16 / 10;
+      min-height: 0;
+    }
+  }
+  .site-quote {
+    font-size: var(--rssb-space-24);
+    line-height: var(--rssb-space-32);
+  }
+  @media (min-width: 1024px) {
+    @media (min-width: 768px) {
+    .site-story-card {
+      aspect-ratio: 16 / 10;
+      min-height: 0;
+    }
+  }
+  .site-quote {
+      font-size: calc(var(--rssb-space-24) + var(--rssb-space-4)); /* 28 */
+      line-height: calc(var(--rssb-space-32) + var(--rssb-space-4)); /* 36 */
+    }
+  }
+
+  /* 7 · The investment bento: a wide picture card and two stacked cards, 560 tall from 1024. */
+  .site-invest {
+    display: grid;
+    gap: var(--rssb-space-8);
+  }
+  .site-invest-main {
+    aspect-ratio: 4 / 5;
+    --site-caption: calc(var(--rssb-space-48) * 5);
+    --site-mask-end: 80%;
+  }
+  .site-invest-side {
+    min-height: calc(var(--rssb-space-64) * 4 + var(--rssb-space-8)); /* 264 */
+    --site-caption: calc(var(--rssb-space-48) * 4);
+    --site-mask-end: 92%;
+  }
+  @media (min-width: 768px) {
+    .site-invest-main {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-invest {
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      height: calc(var(--rssb-space-48) * 11 + var(--rssb-space-32)); /* 560 */
+    }
+    .site-invest-main {
+      grid-row: span 2 / span 2;
+      aspect-ratio: auto;
+    }
+    .site-invest-side {
+      min-height: 0;
+    }
+  }
+  /* The photo credit on the main card (a licence condition), and the portfolio band's caption. */
+  .site-credit {
+    max-width: calc(var(--rssb-space-48) * 6); /* 288 */
+  }
+  @media (min-width: 1024px) {
+    .site-credit {
+      position: absolute;
+      right: var(--rssb-space-32);
+      bottom: var(--rssb-space-32);
+      text-align: right;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-portfolio-head {
+      max-width: calc(var(--rssb-space-48) * 4); /* 192 */
+    }
+  }
+  /* The portfolio band: six logos in one row from 1024, about 32 tall. */
+  .site-logo-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--rssb-space-24) var(--rssb-space-32);
+  }
+  .site-logo-row img {
+    height: var(--rssb-space-32);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  @media (min-width: 1024px) {
+    .site-logo-row {
+      grid-template-columns: repeat(6, auto);
+      justify-content: space-between;
+    }
+  }
+
+  /* 8 · Who leads and who checks: two cards 480 tall from 1024 (5 and 7 of 12 columns). */
+  .site-trust {
+    display: grid;
+    gap: var(--rssb-space-8);
+  }
+  .site-trust-portrait {
+    aspect-ratio: 4 / 5;
+    --site-caption: calc(var(--rssb-space-48) * 2 + var(--rssb-space-24));
+    --site-mask-end: 45%;
+  }
+  @media (min-width: 768px) {
+    .site-trust {
+      grid-template-columns: 5fr 7fr;
+      height: calc(var(--rssb-space-48) * 10); /* 480 */
+    }
+    .site-trust-portrait {
       aspect-ratio: auto;
     }
   }
 
-  /* K10 rows: the date and topic in a 240 column beside the title from 768. */
+  /* 9 · News: three tint cells, 260 tall at least from 1024. */
+  .site-news-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   @media (min-width: 768px) {
-    .site-row-meta {
-      width: calc(var(--rssb-space-48) * 5);
+    .site-news-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .site-news-cell {
+      min-height: calc(var(--rssb-space-64) * 4 + var(--rssb-space-4)); /* 260 */
     }
   }
 
-  /* K12 closing band: 120 above, 144 below from 768; 64 on phones. */
+  /* 10 · Everything RSSB does: ten tint cells, five a row from 1024, two below. */
+  .site-doors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 1024px) {
+    .site-doors-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .site-doors-cell {
+      min-height: calc(var(--rssb-space-64) * 2); /* 128 */
+    }
+  }
+
+  /* Two lines at most for a caption's sentence. */
+  .site-clamp-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  /* K12 closing band: the hero's colours mirrored (Ishema navy with the purple glow rising from the
+     foot); 120 above, 144 below from 768; 64 on phones. */
   .site-closing {
     padding-block: var(--site-section-space);
+    background-color: var(--site-ishema-navy);
+    /* The foot meets the footer's indigo (--site-dark) without a seam. */
+    background-image:
+      linear-gradient(to bottom, transparent 72%, var(--site-dark) 100%),
+      radial-gradient(
+        80% 70% at 50% 100%,
+        color-mix(in oklab, var(--site-ishema-purple) 90%, var(--rssb-primary-500)) 0%,
+        color-mix(in oklab, var(--site-ishema-purple) 55%, transparent) 45%,
+        transparent 80%
+      );
   }
   @media (min-width: 768px) {
     .site-closing {
       padding-bottom: calc(var(--rssb-space-48) * 3); /* 144 */
     }
   }
+  /* "Popular" chips: white at 10%, radius 8, no underline. */
+  .site-chip {
+    display: inline-flex;
+    align-items: center;
+    height: calc(var(--rssb-space-32));
+    padding-inline: var(--rssb-space-12);
+    border-radius: var(--rssb-radius-md);
+    background-color: color-mix(in srgb, var(--rssb-white) 10%, transparent);
+    color: var(--rssb-white);
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-chip:hover {
+    background-color: color-mix(in srgb, var(--rssb-white) 16%, transparent);
+  }
+
   /* The homepage ends on the closing band, which replaces the footer's help band there (FRAMER-STUDY
      §6 row 11). The footer itself is unchanged; its help band stays on every other page. */
   main[data-page="home"] ~ footer > section[aria-labelledby="help-band"] {

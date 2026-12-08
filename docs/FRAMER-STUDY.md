@@ -1,5 +1,7 @@
 # Framer study: structure, grouping and presentation for the whole site
 
+> **Superseded in part, 8 Dec 2026.** The surfaces described below (hairline frames on white, ruled rows inside cards, framed screenshots, pictograms on tiles, group labels, outline buttons and text-link section actions, visible source-stamp blocks) were rejected by the owner. Framer's lines are 1.2:1 on black and are never seen; drawn on white they read as boxes. Follow [BRIEF.md › Design language, 8 Dec 2026](BRIEF.md#design-language-8-dec-2026) for how things look: picture, ink and tint cards, the whole card as the link, one quiet action per section, numbers on photographs, product screens as cropped vignettes on the dark stage. This study still holds for page structure, grouping, rhythm and copy length. Measured reference: `~/Documents/rssb-web-research/reference/framer/2026-12-08/LANGUAGE.md`.
+
 8 Dec 2026. The owner asked: "study how Framer approaches things and groups things and presents things, and learn and push towards that", for the whole site. framer.com/agents is the page they like most.
 
 We take Framer's structure, grouping, rhythm and presentation. We do not take its identity. Already taken: the mega-menu grouping and the hero's two-row media carousel. These stay as decided: Selawik, the Ishema navy-to-purple hero fade, the Harvey-style header bar, RSSB design-system components, no invented facts, no machine-translated Kinyarwanda, and the source stamp under every figure.
