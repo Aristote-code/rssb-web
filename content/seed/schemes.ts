@@ -34,6 +34,9 @@ const maternityLaw: Stamp = {
 
 const rssbSite = (asAt = "Dec 2026"): Stamp => ({ asAt, source: { en: "rssb.rw" }, check: false });
 
+/* The pension rules as the member portal states them (pension.md › What you get: Imisanzu text catalogue). */
+const pensionRules: Stamp = { asAt: "Dec 2026", source: { en: "Imisanzu" }, check: false };
+
 /* ---------- Photos (public/images/CREDITS.md) ---------- */
 
 const photo = (src: string, width: number, height: number, alt: string, credit?: string): ImageRef => ({
@@ -94,6 +97,7 @@ export const schemes: Scheme[] = [
     covers: { en: "Every salaried worker in Rwanda, public or private" },
     contribution: { text: { en: "12% of gross salary, shared equally; 14% from 1 Jan 2027" }, ...pensionOrder },
     pictogram: "pension",
+    headline: { value: { en: "60" }, label: { en: "the age your monthly pension starts" }, stamp: pensionRules },
     figureIds: ["F-14", "F-21"],
     check: false,
     page: {
@@ -352,6 +356,7 @@ export const schemes: Scheme[] = [
     covers: { en: "Anyone in Rwanda or abroad, roughly 18 to 55, by choice" },
     contribution: { text: { en: "Any amount, any time, by phone with *506#" }, asAt: "Dec 2026", source: { en: "ejoheza.rssb.rw" }, check: false },
     pictogram: "ejoheza",
+    headline: { value: { en: "*506#" }, label: { en: "save any amount, any time, by phone" }, stamp: { asAt: "Dec 2026", source: { en: "ejoheza.rssb.rw" }, check: false } },
     figureIds: ["F-16", "F-17"],
     check: false,
     page: {
@@ -529,6 +534,7 @@ export const schemes: Scheme[] = [
     covers: { en: "Public servants and staff of enrolled employers, with their families" },
     contribution: { text: { en: "15% of basic salary: 7.5% from you, 7.5% from your employer" }, ...ramaLaw },
     pictogram: "medical",
+    headline: { value: { en: "85%" }, label: { en: "of your care and medicines, paid by RSSB" }, stamp: ramaLaw },
     figureIds: ["F-20"],
     check: false,
     page: {
@@ -761,6 +767,7 @@ export const schemes: Scheme[] = [
       ref: "Q-45",
     },
     pictogram: "mutuelle",
+    headline: { value: { en: "Rwf 200" }, label: { en: "a visit at a public health centre" }, stamp: rssbSite() },
     figureIds: ["F-10", "F-12"],
     check: false,
     page: {
@@ -965,6 +972,7 @@ export const schemes: Scheme[] = [
       ref: "Q-52",
     },
     pictogram: "maternity-leave",
+    headline: { value: { en: "14 weeks" }, label: { en: "of leave on full salary" }, stamp: maternityLaw },
     figureIds: ["F-15"],
     check: false,
     page: {
@@ -1130,6 +1138,12 @@ export const schemes: Scheme[] = [
       ref: "Q-36",
     },
     pictogram: "occupational-hazards",
+    // The rate's own stamp (rssb.rw), which keeps the open question on the salary base (Q-36).
+    headline: {
+      value: { en: "2%" },
+      label: { en: "of salary, paid by your employer only" },
+      stamp: { asAt: "Dec 2026", source: { en: "rssb.rw" }, sourceLong: { en: "rssb.rw publications, Nov 2026 notice; the salary base is being confirmed" }, check: true, ref: "Q-36" },
+    },
     figureIds: ["F-14"],
     check: false,
     page: {

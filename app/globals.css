@@ -3058,6 +3058,928 @@ h3,
     }
   }
 
+  /* ---------- Storytelling (8 Dec 2026) ----------
+     The schemes overview and the pension page told as stories (.claude/orchestration/2026-12-08-
+     storytelling/spec-schemes-showcase.md, after Framer's S65, S33, S20, S22, S57 and S59). Gradients
+     live only inside visuals: the glow behind a 3D object, the grainy colour field inside an ink card,
+     a gradient numeral, the glowing line. Never a section band, a page background or a button; at most
+     two gradient devices in one viewport. Everything is still and visible under reduced motion and
+     without scripts (the entrances arm only below the fold, from components/site/story/story-motion.tsx).
+     RSSB-GAP: token · the storytelling colours (indigo #4023ff and #3520ee, pale violet #a59cee, glow
+     cyan #7fc4ff) · app/globals.css · literal values matched to the rendered 3D pictograms (spec, 8 Dec
+     2026) · the primary ramp (#4c3bcd, #3725c7) is duller than the objects and the system has no cyan.
+     Gold is the documented exception, --rssb-warning-400, for the one "now" marker only. */
+  :root {
+    --site-story-indigo: #4023ff;
+    --site-story-indigo-deep: #3520ee;
+    --site-story-violet: #a59cee;
+    --site-story-cyan: #7fc4ff;
+    --site-story-gold: var(--rssb-warning-400);
+    /* Film grain: fractal noise as an alpha mask (a third of the pixels nearly clear, a third nearly
+       solid), so a colour field seen through it is speckled and its edge sprays out (Framer's S57). */
+    --site-story-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.4 0 0 0 -1.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+    /* The glowing line, left to right (a bar's fill runs it bottom to top). */
+    --site-story-line: linear-gradient(
+      90deg,
+      var(--site-story-indigo) 0%,
+      var(--site-story-violet) 55%,
+      var(--site-story-cyan) 100%
+    );
+  }
+
+  /* 1 · Glow: light behind a bare 3D object, centred a little below it, an indigo core fading out
+     through a faint cyan rim, and a pool of light on the floor under its plinth. --site-glow sets the
+     strength (0.5 soft to 1.5 strong). On white it is a soft indigo pool instead. */
+  .site-glow {
+    --site-glow: 1;
+    position: relative;
+    isolation: isolate;
+  }
+  .site-glow::before,
+  .site-glow::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    border-radius: 50%;
+    pointer-events: none;
+    translate: -50% 0;
+    transition: opacity 600ms var(--site-ease);
+  }
+  .site-glow::before {
+    top: -18%;
+    width: 140%;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--site-story-indigo) calc(var(--site-glow) * 50%), transparent) 0%,
+      color-mix(in oklab, var(--site-story-indigo-deep) calc(var(--site-glow) * 24%), transparent) 34%,
+      color-mix(in oklab, var(--site-story-cyan) calc(var(--site-glow) * 8%), transparent) 62%,
+      transparent 100%
+    );
+  }
+  .site-glow::after {
+    bottom: 0;
+    width: 96%;
+    height: 26%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--site-story-cyan) calc(var(--site-glow) * 34%), transparent) 0%,
+      color-mix(in oklab, var(--site-story-indigo) calc(var(--site-glow) * 26%), transparent) 50%,
+      transparent 100%
+    );
+  }
+  .site-glow-strong {
+    --site-glow: 1.45;
+  }
+  .site-glow-soft {
+    --site-glow: 0.6;
+  }
+  .site-glow-on-white::before {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--site-story-violet) calc(var(--site-glow) * 42%), transparent) 0%,
+      color-mix(in oklab, var(--site-story-violet) calc(var(--site-glow) * 16%), transparent) 50%,
+      transparent 100%
+    );
+  }
+  .site-glow-on-white::after {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--site-story-indigo) calc(var(--site-glow) * 26%), transparent) 0%,
+      color-mix(in oklab, var(--site-story-indigo) calc(var(--site-glow) * 8%), transparent) 55%,
+      transparent 100%
+    );
+  }
+
+  /* 2 · Colour field: an ink card (Ishema navy) with a radial bloom bleeding in from one edge or
+     corner, seen twice: once soft, once a little larger through the film grain, so the colour is
+     grainy and its edge sprays. The words sit on the near-solid ink opposite (7:1 kept). */
+  .site-field {
+    --site-field-core: color-mix(in oklab, var(--site-story-violet) 45%, var(--site-story-indigo));
+    --site-field-halo: var(--site-story-indigo);
+    --site-field-edge: var(--site-story-indigo-deep);
+    --site-field-at: 100% 0%;
+    --site-field-size: 78% 68%;
+    --site-field-second: none;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--site-ishema-navy);
+  }
+  .site-field::before,
+  .site-field::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        var(--site-field-size) at var(--site-field-at),
+        var(--site-field-core) 0%,
+        color-mix(in oklab, var(--site-field-halo) 80%, transparent) 30%,
+        color-mix(in oklab, var(--site-field-edge) 24%, transparent) 58%,
+        transparent 80%
+      ),
+      var(--site-field-second);
+  }
+  .site-field::before {
+    opacity: 0.82;
+  }
+  .site-field::after {
+    opacity: 0.8;
+    transform: scale(1.24);
+    transform-origin: var(--site-field-at);
+    -webkit-mask-image: var(--site-story-grain);
+    mask-image: var(--site-story-grain);
+    -webkit-mask-size: calc(var(--rssb-space-48) * 5);
+    mask-size: calc(var(--rssb-space-48) * 5); /* 240 */
+  }
+  .site-field-indigo {
+    --site-field-core: color-mix(in oklab, var(--site-story-violet) 45%, var(--site-story-indigo));
+    --site-field-halo: var(--site-story-indigo);
+    --site-field-edge: var(--site-story-indigo-deep);
+  }
+  .site-field-violet {
+    --site-field-core: var(--site-story-violet);
+    --site-field-halo: color-mix(in oklab, var(--site-story-violet) 50%, var(--site-story-indigo));
+    --site-field-edge: var(--site-story-indigo-deep);
+  }
+  .site-field-cyan {
+    --site-field-core: var(--site-story-cyan);
+    --site-field-halo: color-mix(in oklab, var(--site-story-cyan) 40%, var(--site-story-indigo-deep));
+    --site-field-edge: var(--site-story-indigo);
+  }
+  /* Gold warms through the same ramp's amber (--rssb-warning-600) into a faint violet. */
+  .site-field-gold {
+    --site-field-core: var(--site-story-gold);
+    --site-field-halo: var(--rssb-warning-600);
+    --site-field-edge: var(--site-story-violet);
+  }
+  /* A second, smaller bloom from the bottom right (EjoHeza: violet with cyan). */
+  .site-field-second-cyan {
+    --site-field-second: radial-gradient(
+      46% 70% at 100% 100%,
+      var(--site-story-cyan) 0%,
+      color-mix(in oklab, var(--site-story-cyan) 36%, transparent) 38%,
+      transparent 72%
+    );
+  }
+  .site-field-from-top-right {
+    --site-field-at: 100% 0%;
+  }
+  .site-field-from-top-left {
+    --site-field-at: 0% 0%;
+  }
+  .site-field-from-top {
+    --site-field-at: 50% 0%;
+    --site-field-size: 96% 58%;
+  }
+  .site-field-from-right {
+    --site-field-at: 100% 8%;
+    --site-field-size: 64% 52%;
+  }
+  /* The subtle one: the chapter stage, a quieter bloom from the top left. */
+  .site-field-subtle::before {
+    opacity: 0.4;
+  }
+  .site-field-subtle::after {
+    opacity: 0.55;
+  }
+
+  /* 3 · Numeral: the figure itself with a gradient through its glyphs, 600, tracked -0.04em. On ink
+     white fading to about 40% at the foot (N02); on white navy through indigo to pale violet. The
+     words of a value ("Rwf", "weeks") stay solid and smaller: a leading word on its own line above,
+     a trailing word after the figure. The text is the accessible figure; forced colours drop the paint. */
+  .site-numeral {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.14em;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .site-numeral-figure {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-variant-numeric: lining-nums;
+  }
+  .site-numeral-on-ink .site-numeral-figure {
+    background-image: linear-gradient(180deg, var(--rssb-white) 24%, color-mix(in oklab, var(--rssb-white) 38%, transparent) 90%);
+  }
+  .site-numeral-on-white .site-numeral-figure {
+    background-image: linear-gradient(180deg, var(--site-ishema-navy) 22%, var(--site-story-indigo) 66%, var(--site-story-violet) 104%);
+  }
+  /* A unit or lead word beside the figure, from the site's title sizes: 18, then 24 and 32 from 1024 (below). */
+  .site-numeral-word {
+    font-size: calc(var(--rssb-space-16) + 2px);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .site-numeral-lead {
+    flex-basis: 100%;
+    padding-bottom: 0.1em;
+  }
+  .site-numeral-on-ink .site-numeral-word {
+    color: color-mix(in oklab, var(--rssb-white) 76%, transparent);
+  }
+  .site-numeral-on-white .site-numeral-word {
+    color: var(--rssb-text-secondary);
+  }
+  @media (forced-colors: active) {
+    .site-numeral-figure {
+      background-image: none !important;
+      color: CanvasText;
+    }
+  }
+  /* Sizes by role, at 1440 (and on phones): 40 (32), 72 (56), 96 (64), 128 (72), 160 (80). */
+  .site-numeral-40 {
+    font-size: var(--rssb-space-32);
+  }
+  .site-numeral-72 {
+    font-size: calc(var(--rssb-space-48) + var(--rssb-space-8));
+  }
+  .site-numeral-96 {
+    font-size: var(--rssb-space-64);
+  }
+  .site-numeral-128 {
+    font-size: calc(var(--rssb-space-24) * 3);
+  }
+  .site-numeral-160 {
+    font-size: calc(var(--rssb-space-40) * 2);
+  }
+  @media (min-width: 1024px) {
+    .site-numeral-40 {
+      font-size: var(--rssb-space-40);
+    }
+    .site-numeral-72 {
+      font-size: calc(var(--rssb-space-24) * 3);
+    }
+    .site-numeral-96 {
+      font-size: calc(var(--rssb-space-48) * 2);
+    }
+    .site-numeral-128 {
+      font-size: calc(var(--rssb-space-64) * 2);
+    }
+    .site-numeral-160 {
+      font-size: calc(var(--rssb-space-32) * 5);
+    }
+    .site-numeral-96 .site-numeral-word {
+      font-size: var(--rssb-space-24);
+    }
+    .site-numeral-128 .site-numeral-word,
+    .site-numeral-160 .site-numeral-word {
+      font-size: var(--rssb-space-32);
+    }
+  }
+
+  /* 5 · The small line pictogram above a cell's title (20, the secondary colour). */
+  .site-cell-icon {
+    color: var(--rssb-text-secondary);
+  }
+
+  /* Reveal: a story visual below the fold is armed (hidden) and plays once as it enters. */
+  .site-reveal-item {
+    transition-property: opacity, transform;
+    transition-duration: 400ms;
+    transition-timing-function: var(--site-ease-rise);
+    transition-delay: calc(var(--i, 0) * 80ms + var(--site-reveal-after, 0ms));
+  }
+  [data-armed]:not([data-play]) .site-reveal-item {
+    opacity: 0;
+    transform: translateY(var(--rssb-space-16));
+    transition: none;
+  }
+
+  /* S65 · The hero's cluster: the six scheme objects floating at the right of the words, mixed sizes,
+     each with its glow, rising once at load 60ms apart. Below 1024 one row of six at 64 under the lead. */
+  .site-hero-split {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+  }
+  /* On phones six boxes of 56 touching (the objects fill about 80% of their box), so the row fits 342. */
+  .site-cluster {
+    display: flex;
+    margin-left: calc(-1 * var(--rssb-space-4));
+  }
+  .site-cluster-item {
+    width: calc(var(--rssb-space-48) + var(--rssb-space-8));
+    height: calc(var(--rssb-space-48) + var(--rssb-space-8));
+    animation: site-enter var(--site-duration-enter) var(--site-ease-rise) both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+  @media (min-width: 640px) {
+    .site-cluster {
+      gap: var(--rssb-space-8);
+      margin-left: calc(-1 * var(--rssb-space-8));
+    }
+    .site-cluster-item {
+      width: var(--rssb-space-64);
+      height: var(--rssb-space-64);
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--rssb-space-24);
+    }
+    .site-cluster {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 600 / 440;
+      margin: calc(-1 * var(--rssb-space-32)) 0;
+    }
+    .site-cluster-item {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--s);
+      height: auto;
+      aspect-ratio: 1;
+    }
+  }
+
+  /* S33 × S65 · The journey: six moments of life on one glowing line. From 1024 the line is a wave
+     across the container and each moment's object rides it (its plinth on the line), the name and the
+     schemes under it; the line draws once on entering and the stops rise as it passes. Below 1024
+     the line runs down the left, behind the objects. */
+  .site-journey {
+    position: relative;
+  }
+  .site-journey-line {
+    display: none;
+  }
+  .site-journey-stops {
+    position: relative;
+    display: grid;
+    gap: var(--rssb-space-8);
+  }
+  .site-journey-stops::before {
+    content: "";
+    position: absolute;
+    top: var(--rssb-space-40);
+    bottom: var(--rssb-space-40);
+    left: calc(var(--rssb-space-32) + var(--rssb-space-4) - 1px); /* the objects' centre line, 36 */
+    width: 2px;
+    border-radius: var(--rssb-radius-full);
+    background: linear-gradient(180deg, var(--site-story-indigo), var(--site-story-violet) 55%, var(--site-story-cyan));
+  }
+  .site-journey-stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: calc(var(--rssb-space-48) + var(--rssb-space-24)) minmax(0, 1fr); /* 72 */
+    align-items: center;
+    column-gap: var(--rssb-space-16);
+    padding-block: var(--rssb-space-8);
+    border-radius: var(--rssb-radius-xl);
+  }
+  .site-journey-art {
+    width: calc(var(--rssb-space-48) + var(--rssb-space-24)); /* 72 */
+    height: calc(var(--rssb-space-48) + var(--rssb-space-24));
+    transition: transform var(--site-duration-hover) var(--site-ease);
+  }
+  .site-journey-stop:hover .site-journey-art {
+    transform: translateY(-2px);
+  }
+  .site-journey-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-4);
+  }
+  @media (min-width: 1024px) {
+    .site-journey-line {
+      position: absolute;
+      inset: 0 0 auto;
+      display: block;
+      width: 100%;
+      height: calc(var(--rssb-space-48) * 5); /* 240, the viewBox height */
+      overflow: visible;
+      pointer-events: none;
+    }
+    .site-journey-stops {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0 var(--rssb-space-8);
+    }
+    .site-journey-stops::before {
+      display: none;
+    }
+    .site-journey-stop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--rssb-space-16);
+      padding: var(--y) var(--rssb-space-8) var(--rssb-space-8);
+      text-align: center;
+    }
+    .site-journey-art {
+      width: calc(var(--rssb-space-40) * 3); /* 120 */
+      height: calc(var(--rssb-space-40) * 3);
+    }
+  }
+  .site-journey-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .site-journey[data-play] .site-journey-path {
+    transition: stroke-dashoffset 1400ms var(--site-ease);
+  }
+  .site-journey[data-armed]:not([data-play]) .site-journey-path {
+    stroke-dashoffset: 1;
+  }
+  .site-journey .site-reveal-item {
+    --site-reveal-after: 300ms;
+  }
+
+  /* N02 + S22 + S57 · The six schemes as a bento: one clipped radius-24 object, 8 of page white
+     between cells; each cell ink with its own colour field, the object top right with a small glow,
+     the headline number large, what it means under it, and the name with its arrow at the foot. */
+  .site-bento {
+    display: grid;
+    gap: var(--rssb-space-8);
+    overflow: hidden;
+  }
+  .site-bento-cell {
+    display: flex;
+    min-height: calc(var(--rssb-space-64) * 5); /* 320 */
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--rssb-space-24);
+    padding: calc(var(--rssb-space-64) + var(--rssb-space-48)) var(--rssb-space-24) var(--rssb-space-24); /* clear of the object above */
+  }
+  /* On phones the EjoHeza cell is tall (the phone under the words): its bloom stays at the top. */
+  .site-bento-full {
+    --site-field-size: 100% 14%;
+  }
+  /* The bloom stays in the cell's upper part, behind the object, clear of the number. */
+  .site-bento-wide {
+    --site-field-size: 64% 62%;
+  }
+  .site-bento-third {
+    --site-field-size: 100% 46%;
+  }
+  .site-bento-art {
+    position: absolute;
+    top: var(--rssb-space-16);
+    right: var(--rssb-space-16);
+    width: calc(var(--rssb-space-64) + var(--rssb-space-24)); /* 88: a 72 object */
+    height: calc(var(--rssb-space-64) + var(--rssb-space-24));
+    transition: transform var(--site-duration-hover) var(--site-ease);
+  }
+  .site-bento-cell:hover .site-bento-art {
+    transform: translateY(-2px);
+  }
+  .site-bento-figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-12);
+  }
+  .site-bento-foot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-4);
+  }
+  @media (min-width: 768px) {
+    .site-bento {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .site-bento-wide {
+      grid-column: span 4;
+    }
+    .site-bento-third {
+      grid-column: span 2;
+    }
+    .site-bento-full {
+      grid-column: span 6;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-bento-cell {
+      min-height: calc(var(--rssb-space-40) * 11); /* 440 */
+      padding: var(--rssb-space-32);
+    }
+    .site-bento-art {
+      top: var(--rssb-space-24);
+      right: var(--rssb-space-24);
+    }
+    .site-bento-full {
+      min-height: calc(var(--rssb-space-48) * 10); /* 480 */
+    }
+  }
+  /* UI04 · The phone dialling *506#, offset into the EjoHeza cell and cut by its foot. */
+  .site-dial {
+    position: relative;
+    width: calc(var(--rssb-space-48) * 5); /* 240 */
+    margin: var(--rssb-space-8) auto calc(-1 * var(--rssb-space-64) * 2);
+    padding: var(--rssb-space-8);
+    border-radius: calc(var(--rssb-space-40) + var(--rssb-space-4)); /* 44 */
+    background: color-mix(in oklab, var(--rssb-white) 8%, var(--site-ishema-navy));
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--rssb-white) 16%, transparent),
+      0 var(--rssb-space-32) var(--rssb-space-64) color-mix(in oklab, var(--rssb-neutral-950) 45%, transparent);
+  }
+  .site-dial-screen {
+    display: flex;
+    min-height: calc(var(--rssb-space-48) * 10); /* 480 */
+    flex-direction: column;
+    align-items: center;
+    gap: var(--rssb-space-24);
+    padding: var(--rssb-space-48) var(--rssb-space-24) var(--rssb-space-24);
+    border-radius: calc(var(--rssb-space-32) + var(--rssb-space-4)); /* 36 */
+    background: color-mix(in oklab, var(--rssb-neutral-950) 35%, var(--site-ishema-navy));
+  }
+  .site-dial-number {
+    color: var(--rssb-white);
+    font-size: var(--rssb-space-32);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .site-dial-keys {
+    display: grid;
+    grid-template-columns: repeat(3, var(--rssb-space-48));
+    gap: var(--rssb-space-8) var(--rssb-space-16);
+  }
+  .site-dial-key {
+    display: grid;
+    width: var(--rssb-space-48);
+    height: var(--rssb-space-48);
+    place-items: center;
+    border-radius: var(--rssb-radius-full);
+    background: color-mix(in oklab, var(--rssb-white) 10%, transparent);
+    color: color-mix(in oklab, var(--rssb-white) 88%, transparent);
+    font-size: calc(var(--rssb-space-16) + var(--rssb-space-4));
+  }
+  .site-dial-call {
+    display: grid;
+    width: var(--rssb-space-48);
+    height: var(--rssb-space-48);
+    place-items: center;
+    border-radius: var(--rssb-radius-full);
+    background: var(--rssb-success-600);
+    color: var(--rssb-white);
+  }
+  @media (min-width: 768px) {
+    .site-bento-full {
+      --site-field-size: 64% 52%;
+    }
+    .site-bento-full .site-bento-figure,
+    .site-bento-full .site-bento-foot {
+      max-width: 50%;
+    }
+    .site-dial {
+      position: absolute;
+      top: var(--rssb-space-40);
+      right: 18%;
+      margin: 0;
+    }
+  }
+
+  /* S20 · Chapters: from 1024 a sticky ink stage (5/12) shows the chapter in view, its object large
+     with a strong glow and its number; the chapters (7/12) each take at least 60% of the viewport, the
+     one at the centre at full strength and the rest at 35%. The stage swaps the old scene out and the
+     new one in (rise 8, scale .96 to 1, 400ms). Phones: no stage; each chapter has its own ink panel. */
+  .site-chapters {
+    display: grid;
+    gap: var(--rssb-space-48);
+  }
+  .site-chapters-stage {
+    display: none;
+  }
+  .site-chapter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-16);
+  }
+  .site-chapter-panel {
+    display: flex;
+    align-items: center;
+    gap: var(--rssb-space-16);
+    margin-bottom: var(--rssb-space-8);
+    padding: var(--rssb-space-16) var(--rssb-space-24) var(--rssb-space-16) var(--rssb-space-8);
+  }
+  .site-chapter-panel-art {
+    width: calc(var(--rssb-space-40) * 3); /* 120 */
+    height: calc(var(--rssb-space-40) * 3);
+    flex-shrink: 0;
+  }
+  @media (min-width: 1024px) {
+    .site-chapters {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+      gap: 0 var(--rssb-space-64);
+    }
+    .site-chapters-stage {
+      position: sticky;
+      top: calc(var(--site-header-height) + var(--rssb-space-32));
+      display: block;
+      height: calc(var(--rssb-space-40) * 14); /* 560 */
+    }
+    .site-chapter {
+      min-height: 60vh;
+      justify-content: center;
+      padding-block: var(--rssb-space-48);
+    }
+    .site-chapter-panel {
+      display: none;
+    }
+    [data-live] .site-chapter {
+      opacity: 0.35;
+      transition: opacity 400ms var(--site-ease);
+    }
+    [data-live] .site-chapter[data-active] {
+      opacity: 1;
+    }
+  }
+  .site-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--rssb-space-12);
+    padding: var(--rssb-space-40);
+    opacity: 0;
+    transform: translateY(var(--rssb-space-8)) scale(0.96);
+    transition:
+      opacity 200ms var(--site-ease),
+      transform 0ms linear 200ms;
+  }
+  .site-scene[data-active] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 400ms var(--site-ease-rise),
+      transform 400ms var(--site-ease-rise);
+  }
+  .site-scene-art {
+    position: absolute;
+    top: var(--rssb-space-40);
+    left: 50%;
+    width: calc(var(--rssb-space-48) * 5); /* 240 */
+    height: calc(var(--rssb-space-48) * 5);
+    translate: -50% 0;
+  }
+  .site-scene-progress {
+    position: absolute;
+    right: var(--rssb-space-40);
+    bottom: var(--rssb-space-40);
+    font-size: 13px; /* RSSB-GAP: token · a 13px counter · app/globals.css · literal · the type scale has 12 and 14. */
+    line-height: var(--rssb-space-16);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Stack-score tiers: four ink cells, the pension's object growing from one to the next with a
+     stronger glow; the share as a 96 numeral under it. The objects rise 80ms apart, their glows after. */
+  .site-tiers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--rssb-space-8);
+    overflow: hidden;
+  }
+  .site-tier {
+    display: flex;
+    min-height: calc(var(--rssb-space-64) * 5); /* 320 */
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+    padding: var(--rssb-space-24);
+    background-color: var(--site-ishema-navy);
+  }
+  .site-tier-stage {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: center;
+    padding-block: var(--rssb-space-16) var(--rssb-space-8);
+  }
+  .site-tier-art {
+    width: var(--tier-size);
+    aspect-ratio: 1;
+    height: auto;
+  }
+  [data-armed]:not([data-play]) .site-tier-art::before,
+  [data-armed]:not([data-play]) .site-tier-art::after {
+    opacity: 0;
+  }
+  [data-play] .site-tier-art::before,
+  [data-play] .site-tier-art::after {
+    transition-delay: calc(var(--i, 0) * 80ms + 300ms);
+  }
+  @media (min-width: 1024px) {
+    .site-tiers {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .site-tier {
+      min-height: calc(var(--rssb-space-40) * 11); /* 440 */
+      padding: var(--rssb-space-32);
+    }
+  }
+  .site-tier-minimum {
+    display: grid;
+    gap: var(--rssb-space-16);
+    padding: var(--rssb-space-24);
+  }
+  @media (min-width: 1024px) {
+    .site-tier-minimum {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: var(--rssb-space-24);
+      padding: var(--rssb-space-40);
+    }
+  }
+
+  /* S59 + S58 · Why the rate is rising, the one dark band: the statement in giant figures at the left,
+     the rate climbing to 2030 at the right as bars filled with the glowing line, the rate in force
+     capped in gold. The bars grow from nothing once, 600ms, 60ms apart. */
+  .site-climb {
+    display: grid;
+    gap: var(--rssb-space-64);
+  }
+  .site-climb-lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-40);
+  }
+  .site-climb-line {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+  }
+  .site-climb-change {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--rssb-space-12);
+  }
+  @media (min-width: 768px) {
+    .site-climb-change {
+      column-gap: var(--rssb-space-16);
+    }
+  }
+  .site-climb-arrow {
+    width: var(--rssb-space-48);
+    height: var(--rssb-space-32);
+    align-self: center;
+    overflow: visible;
+  }
+  @media (min-width: 768px) {
+    .site-climb-arrow {
+      width: calc(var(--rssb-space-48) * 2); /* 96 */
+    }
+  }
+  .site-climb-bars {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--rssb-space-12);
+    align-items: end;
+  }
+  .site-climb-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--rssb-space-12);
+    text-align: center;
+  }
+  .site-climb-track {
+    display: flex;
+    height: calc(var(--rssb-space-48) * 6); /* 288 */
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--rssb-space-12);
+  }
+  /* The value rides on its bar's top; the tallest bar leaves room for it. */
+  .site-climb-fill {
+    position: relative;
+    height: calc(var(--v) * (100% - var(--rssb-space-48) - var(--rssb-space-4)));
+    border-radius: var(--rssb-radius-lg) var(--rssb-radius-lg) var(--rssb-radius-sm) var(--rssb-radius-sm);
+    background: linear-gradient(0deg, var(--site-story-indigo-deep) 0%, var(--site-story-indigo) 30%, var(--site-story-violet) 78%, var(--site-story-cyan) 100%);
+    box-shadow: 0 0 var(--rssb-space-32) color-mix(in oklab, var(--site-story-indigo) 45%, transparent);
+    transform-origin: 50% 100%;
+    transition: transform 600ms var(--site-ease);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  [data-armed]:not([data-play]) .site-climb-fill {
+    transform: scaleY(0);
+    transition: none;
+  }
+  .site-climb-value {
+    transition: opacity 400ms var(--site-ease);
+    transition-delay: calc(var(--i, 0) * 60ms + 400ms);
+  }
+  [data-armed]:not([data-play]) .site-climb-value {
+    opacity: 0;
+    transition: none;
+  }
+  .site-climb-now {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--rssb-space-4);
+    border-radius: var(--rssb-radius-full);
+    background: var(--site-story-gold);
+    box-shadow: 0 0 var(--rssb-space-16) color-mix(in oklab, var(--site-story-gold) 70%, transparent);
+  }
+  @media (min-width: 1024px) {
+    .site-climb {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: var(--rssb-space-64);
+    }
+    .site-climb-bars {
+      gap: var(--rssb-space-16);
+    }
+    .site-climb-track {
+      height: calc(var(--rssb-space-40) * 9); /* 360 */
+    }
+  }
+
+  /* On a colour field, as on ink, a whole-card link's focus ring is white. */
+  .site-field .site-stretch:focus-visible::after {
+    outline-color: var(--rssb-white);
+  }
+
+  /* Reduced motion: every story visual is still and visible; the chapter scenes and dimming swap at once. */
+  @media (prefers-reduced-motion: reduce) {
+    .site-scene,
+    .site-scene[data-active],
+    [data-live] .site-chapter,
+    .site-reveal-item,
+    .site-climb-fill,
+    .site-climb-value,
+    .site-journey-path,
+    .site-glow::before,
+    .site-glow::after {
+      transition: none !important;
+    }
+    .site-scene {
+      transform: none;
+    }
+  }
+
+  /* S57 + N05 · Report cards: four equal ink cards, each with its colour field from a different corner;
+     the figure at 72 on near-solid ink, what it counts under it, the stamp at the foot. */
+  .site-report-cards {
+    display: grid;
+    gap: var(--rssb-space-8);
+  }
+  .site-report-card {
+    display: flex;
+    min-height: calc(var(--rssb-space-48) * 7); /* 336 */
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--rssb-space-12);
+    padding: var(--rssb-space-24);
+  }
+  @media (min-width: 768px) {
+    .site-report-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-report-cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .site-report-card {
+      min-height: calc(var(--rssb-space-48) * 9 - var(--rssb-space-12)); /* 420 */
+    }
+  }
+
+  /* S25 · Working on your own: the words and four rows at the left, the photo at the right (4:5). */
+  .site-own {
+    display: grid;
+    gap: var(--rssb-space-40);
+  }
+  .site-own-rows {
+    display: grid;
+    gap: var(--rssb-space-24);
+  }
+  .site-own-row {
+    display: grid;
+    grid-template-columns: var(--rssb-space-24) minmax(0, 1fr);
+    column-gap: var(--rssb-space-12);
+  }
+  .site-own-photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  @media (min-width: 1024px) {
+    .site-own {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      align-items: center;
+      gap: var(--rssb-space-64);
+    }
+    .site-own-rows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--rssb-space-32) var(--rssb-space-24);
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */

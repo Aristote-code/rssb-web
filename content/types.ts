@@ -287,7 +287,16 @@ export type PictogramName =
   | "ejoheza"
   | "individuals"
   | "employers"
-  | "health-facilities";
+  | "health-facilities"
+  /* Story objects (8 Dec 2026): rendered in the same Blender scene, used at story moments. */
+  | "salary"
+  | "calendar"
+  | "family"
+  | "shield"
+  | "briefcase";
+
+/** A scheme's one headline number (the schemes overview bento): the value large, what it means under it, its stamp. */
+export type SchemeHeadline = { value: Localized; label: Localized; stamp: Stamp };
 
 export type Scheme = {
   id: string;
@@ -302,6 +311,8 @@ export type Scheme = {
   /** The contribution in one line, with its stamp (the schemes overview cards). */
   contribution: { text: Localized } & Stamp;
   pictogram: PictogramName;
+  /** The one number that says what the scheme gives you (the schemes overview bento). */
+  headline: SchemeHeadline;
   /** Figure ids shown on the scheme page. */
   figureIds: string[];
   check: boolean;
@@ -456,6 +467,55 @@ export type SchemePage = {
   documents: SectionCopy & { items: DocumentRef[]; link?: LinkRef };
   faq: SectionCopy & { items: FaqItem[] };
   related: SectionCopy;
+  /**
+   * The scheme told as a story (8 Dec 2026, the schemes showcase): when present, the page renders its
+   * own composition instead of the shared template. Only the pension has one so far.
+   */
+  story?: SchemeStory;
+};
+
+/** A chapter of a scheme's story (Framer S20): its 3D object and numeral on the sticky stage, then its words. */
+export type StoryChapter = Checked & {
+  id: string;
+  pictogram: PictogramName;
+  /** The chapter's number, large ("12%"), and what it counts ("of your gross salary"). */
+  numeral: { value: Localized; label: Localized };
+  title: Localized;
+  body: Localized;
+  stamp: Stamp;
+};
+
+/** One step of a scale that grows (Framer stack-score tiers): "15 years" → "30%". */
+export type StoryTier = { id: string; label: Localized; value: Localized };
+
+/** One giant line of a statement: a label and its figure ("Not reviewed since" · "1962"). */
+export type StoryStatement = {
+  id: string;
+  label: Localized;
+  /** The figure as it reads ("43 → almost 70"): also its accessible text. */
+  value: Localized;
+  /** Drawn as a change, from → to, with a short word before `to` ("almost"). */
+  change?: { from: string; to: string; toLead?: Localized };
+};
+
+/** The sections of a scheme told as a story. Figures, rates, steps, proof, answers and documents come from the page. */
+export type SchemeStory = {
+  /** How it builds up: the chapters beside a sticky stage. */
+  chapters: SectionCopy & { items: StoryChapter[] };
+  /** How much you get: tiers that grow, the minimum as one figure, then what happens once you retire. */
+  tiers: SectionCopy & {
+    pictogram: PictogramName;
+    items: StoryTier[];
+    /** The one quiet line under the tiers: how they are worked out, and from where. */
+    note: { text: Localized; check: boolean };
+    /** The figure shown on its own under the tiers (figures.ts id). */
+    figureId: string;
+    after: SectionCopy & { items: FeatureItem[] };
+  };
+  /** Why the rate is rising: the statement and the climb of the rate (the bars are the contribution table's timeline). */
+  climb: SectionCopy & { statements: StoryStatement[]; body: Localized; stamp: Stamp };
+  /** Saving on your own: the words beside a photograph. */
+  voluntary: SectionCopy & { items: FeatureItem[]; action: LinkRef; image: ImageRef; imagePosition?: string };
 };
 
 /** The schemes overview (SITEMAP T16). */

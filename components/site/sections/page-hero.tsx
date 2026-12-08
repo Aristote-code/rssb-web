@@ -50,6 +50,8 @@ type PageHeroProps = {
   titleMark?: React.ReactNode;
   /** A visual of the page's own instead of a photo or screen (the About hero's photo with its facts), hanging off the stage's foot. */
   visual?: React.ReactNode;
+  /** A visual beside the words from 1024 (the schemes overview's cluster of objects), under them below 1024. */
+  aside?: React.ReactNode;
 };
 
 /**
@@ -57,7 +59,8 @@ type PageHeroProps = {
  * purple glow) joined to the header bar. The breadcrumb small at 62% white; the H1 at the left and the
  * lead directly under it at 76%; at most one white filled button (the page's main task) and one quiet
  * button; then the page's visual across the container: a photo as a radius-24 picture or a product
- * screen as a vignette in a lit well, both sitting across the stage's foot, or a row of bare pictograms.
+ * screen as a vignette in a lit well, both sitting across the stage's foot, or a row of bare pictograms;
+ * or, as an aside, a visual beside the words from 1024 (the schemes overview's floating objects).
  * With no visual the hero is shorter. Phones: the same order, stacked. An action to another site
  * (a portal's sign-in) opens in a new tab and says so.
  */
@@ -84,6 +87,7 @@ export function PageHero({
   layout = "page",
   visual: ownVisual,
   titleMark,
+  aside,
 }: PageHeroProps) {
   const story = layout === "story";
   const [main, second] = actions ?? [];
@@ -138,6 +142,31 @@ export function PageHero({
     <ScreenWell screen={screen} card priority className="site-hero-well" sizes="(min-width: 1248px) 1400px, 150vw" phoneSizes="(min-width: 768px) 320px, 60vw" />
   ) : null;
 
+  const words = (
+    <div className={cn("flex flex-col gap-24", story && "site-story-head w-full")}>
+      <HeroCrumbs lang={lang} trail={breadcrumbs ?? []} current={eyebrow} label={breadcrumbLabel} tone={dark ? "dark" : "light"} />
+      {pictogram && !pictograms ? <Pictogram name={pictogram} size="fill" className="site-hero-art -my-8 -ml-8" /> : null}
+      <div className="flex flex-col gap-16 md:gap-24">
+        <Title id={id} className={cn("site-measure-hero text-site-h1", dark ? "site-on-dark" : "text-primary")}>
+          {title}
+          {titleMark ? <> {titleMark}</> : null}
+        </Title>
+        {lead ? <p className={cn("site-measure text-site-lead", dark ? "site-on-dark-soft" : "text-secondary")}>{lead}</p> : null}
+        {meta ? <div className={cn("text-caption-regular", dark ? "site-on-dark-faint" : "text-secondary")}>{meta}</div> : null}
+      </div>
+      {actionsNode}
+      {pictograms && pictograms.length > 0 ? (
+        <ul className="-ml-8 flex flex-wrap gap-4 pt-16 md:gap-16 md:pt-24" aria-hidden="true">
+          {pictograms.map((name) => (
+            <li key={name}>
+              <Pictogram name={name} size="fill" className="site-hero-art" />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+
   return (
     <section
       data-theme={dark ? "dark" : "light"}
@@ -150,28 +179,14 @@ export function PageHero({
       )}
     >
       <Container className={cn("site-enter flex flex-col gap-24", story && "items-stretch")}>
-        <div className={cn("flex flex-col gap-24", story && "site-story-head w-full")}>
-        <HeroCrumbs lang={lang} trail={breadcrumbs ?? []} current={eyebrow} label={breadcrumbLabel} tone={dark ? "dark" : "light"} />
-        {pictogram && !pictograms ? <Pictogram name={pictogram} size="fill" className="site-hero-art -my-8 -ml-8" /> : null}
-        <div className="flex flex-col gap-16 md:gap-24">
-          <Title id={id} className={cn("site-measure-hero text-site-h1", dark ? "site-on-dark" : "text-primary")}>
-            {title}
-            {titleMark ? <> {titleMark}</> : null}
-          </Title>
-          {lead ? <p className={cn("site-measure text-site-lead", dark ? "site-on-dark-soft" : "text-secondary")}>{lead}</p> : null}
-          {meta ? <div className={cn("text-caption-regular", dark ? "site-on-dark-faint" : "text-secondary")}>{meta}</div> : null}
-        </div>
-        {actionsNode}
-        {pictograms && pictograms.length > 0 ? (
-          <ul className="-ml-8 flex flex-wrap gap-4 pt-16 md:gap-16 md:pt-24" aria-hidden="true">
-            {pictograms.map((name) => (
-              <li key={name}>
-                <Pictogram name={name} size="fill" className="site-hero-art" />
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        </div>
+        {aside ? (
+          <div className="site-hero-split">
+            {words}
+            <div>{aside}</div>
+          </div>
+        ) : (
+          words
+        )}
         {children ? <div className="pt-24 md:pt-32">{children}</div> : null}
       </Container>
       {visual ? (
