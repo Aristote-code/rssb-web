@@ -134,7 +134,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                   <h3 className="site-title-lg site-on-dark">
                     <CardName>{a.name}</CardName>
                   </h3>
-                  <p className="site-clamp-2 text-caption-regular site-on-dark-soft md:text-content-regular">{a.summary}</p>
+                  <p className="text-caption-regular site-on-dark-soft md:text-content-regular">{a.summary}</p>
                 </PictureCard>
               </li>
             ))}
@@ -166,7 +166,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                     className="site-tint site-scheme-cell site-focus-inset group flex w-full flex-col justify-between gap-24 p-16 md:p-24"
                   >
                     {art.kind === "image" ? (
-                      <Image src={art.src} alt="" width={art.width} height={art.height} sizes="56px" quality={90} className="site-scheme-art -ml-4 -mt-4 object-contain" />
+                      <Image src={art.src} alt="" width={art.width} height={art.height} sizes="88px" quality={90} className="site-scheme-art -ml-4 -mt-4 object-contain" />
                     ) : (
                       <span aria-hidden="true" className="site-scheme-art" />
                     )}
@@ -174,7 +174,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                       <span className="text-highlight-medium text-primary">
                         <CardName>{scheme.name}</CardName>
                       </span>
-                      <span className="site-clamp-2 hidden text-content-regular text-secondary sm:block">{scheme.outcome}</span>
+                      <span className="site-clamp-2 site-two-lines hidden text-content-regular text-secondary sm:block">{scheme.outcome}</span>
                     </span>
                   </SiteLink>
                 </li>
@@ -369,6 +369,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                       playLabel={home.stories.playLabel}
                       sizes="(min-width: 1248px) 600px, (min-width: 1024px) 50vw, 100vw"
                       className="h-full w-full"
+                      play="round"
                     />
                   </div>
                 ) : null}
@@ -380,7 +381,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                 if (s.poster) {
                   return (
                     <li key={s.id}>
-                      <PictureCard lang={lang} path={`/impact/stories/${s.slug}`} image={{ src: s.poster.src }} sizes="(min-width: 1248px) 596px, (min-width: 768px) 50vw, 100vw" position="50% 25%" className="site-story-card h-full gap-12">
+                      <PictureCard lang={lang} path={`/impact/stories/${s.slug}`} image={{ src: s.poster.src }} sizes="(min-width: 1248px) 596px, (min-width: 768px) 50vw, 100vw" position="0% 25%" className="site-story-card h-full gap-12">
                         <p className="text-caption-regular site-on-dark-faint">{s.topic}</p>
                         <h3 className="site-measure-narrow text-highlight-medium site-on-dark">{s.summary}</h3>
                         <p className="text-caption-regular site-on-dark">
@@ -530,16 +531,22 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               <p className="text-caption-regular site-on-dark-soft">{ceo.role}</p>
             </PictureCard>
             <SiteLink lang={lang} path={home.trust.link.path} className="site-ink site-r-card group flex flex-col justify-between gap-40 p-24 focus-visible:focus-ring md:p-40">
-              {audit ? (
-                <span className="flex flex-col gap-12">
-                  <span className="site-card-value site-card-value-xl site-on-dark">{audit.value}</span>
-                  <span className="text-content-regular site-on-dark-soft">{audit.label}</span>
-                  <span className="site-measure text-content-regular site-on-dark-faint">{home.trust.auditBody}</span>
-                  <QuietStamp lang={lang} asAt={audit.asAt} source={audit.source} sourceLong={audit.sourceLong} check={audit.check} />
+              <span className="text-caption-regular site-on-dark-faint">{home.trust.auditHeading}</span>
+              <span className="flex flex-wrap items-end justify-between gap-24">
+                {audit ? (
+                  <span className="flex flex-col gap-12">
+                    <span className="site-card-value site-card-value-xl site-on-dark">{audit.value}</span>
+                    <span className="flex flex-col gap-4">
+                      <span className="text-content-regular site-on-dark-soft">{audit.label}</span>
+                      <span className="site-measure-narrow text-content-regular site-on-dark-faint">{home.trust.auditBody}</span>
+                    </span>
+                    <QuietStamp lang={lang} asAt={audit.asAt} source={audit.source} sourceLong={audit.sourceLong} check={audit.check} />
+                  </span>
+                ) : null}
+                <span className="text-caption-regular site-on-dark">
+                  {home.trust.link.label}
+                  <Arrow />
                 </span>
-              ) : null}
-              <span className="text-highlight-medium site-on-dark">
-                <CardName>{home.trust.link.label}</CardName>
               </span>
             </SiteLink>
           </div>

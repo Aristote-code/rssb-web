@@ -24,7 +24,7 @@ export function QuietStamp({ lang, asAt, source, sourceLong, check = false, tone
   return (
     <p
       title={sourceLong && sourceLong !== source ? `${asAt} · ${sourceLong}` : undefined}
-      className={cn("flex flex-wrap items-center gap-8 font-mono text-site-stamp", tone === "onDark" ? "site-on-dark-faint" : "text-muted", className)}
+      className={cn("flex flex-wrap items-center gap-8 text-site-stamp", tone === "onDark" ? "site-on-dark-faint" : "text-muted", className)}
       {...(check ? { [REVIEW_ATTR]: "" } : {})}
     >
       <span>

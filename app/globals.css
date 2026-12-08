@@ -1162,6 +1162,7 @@ h3,
       to top,
       color-mix(in srgb, var(--site-ishema-navy) 88%, transparent) 0,
       color-mix(in srgb, var(--site-ishema-navy) var(--site-mask-top), transparent) var(--site-caption),
+      color-mix(in srgb, var(--site-ishema-navy) 22%, transparent) calc((var(--site-caption) + var(--site-mask-end)) / 2),
       color-mix(in srgb, var(--site-ishema-navy) 0%, transparent) var(--site-mask-end)
     );
   }
@@ -1173,8 +1174,9 @@ h3,
   .site-picture-strong::before {
     background-image: linear-gradient(
       to top,
-      color-mix(in srgb, var(--site-ishema-navy) 92%, transparent) 0,
+      color-mix(in srgb, var(--site-ishema-navy) 90%, transparent) 0,
       color-mix(in srgb, var(--site-ishema-navy) var(--site-mask-top), transparent) var(--site-caption),
+      color-mix(in srgb, var(--site-ishema-navy) 20%, transparent) calc((var(--site-caption) + var(--site-mask-end)) / 2),
       color-mix(in srgb, var(--site-ishema-navy) 0%, transparent) var(--site-mask-end)
     );
   }
@@ -1267,12 +1269,17 @@ h3,
   }
   @media (min-width: 768px) {
     .site-scheme-art {
-      width: calc(var(--rssb-space-64) + var(--rssb-space-8)); /* 72 */
-      height: calc(var(--rssb-space-64) + var(--rssb-space-8));
+      width: calc(var(--rssb-space-64) + var(--rssb-space-24)); /* 88: a 64 object */
+      height: calc(var(--rssb-space-64) + var(--rssb-space-24));
     }
   }
   .site-scheme-cell:hover .site-scheme-art {
     transform: translateY(-2px);
+  }
+
+  /* Holds two lines, so names in a row of cells sit on one line whether the sentence wraps or not. */
+  .site-two-lines {
+    min-height: 2lh;
   }
 
   /* 1 · The doors: 3:2 on phones, 4:5 from 768. */
@@ -1285,7 +1292,7 @@ h3,
     .site-door {
       aspect-ratio: 4 / 5;
       --site-caption: calc(var(--rssb-space-48) * 4); /* 192 */
-      --site-mask-end: 62%;
+      --site-mask-end: 74%;
     }
   }
 
@@ -1487,7 +1494,13 @@ h3,
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background-color: color-mix(in srgb, var(--site-ishema-navy) 70%, transparent);
+    background-color: var(--site-ishema-navy);
+    background-image: radial-gradient(
+      110% 120% at 85% 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 70%, var(--rssb-primary-500)) 0%,
+      var(--site-ishema-purple) 42%,
+      var(--site-ishema-navy) 100%
+    );
   }
   .site-well-figure {
     z-index: 1;
@@ -1496,14 +1509,8 @@ h3,
   .site-vignette-fade {
     position: absolute;
     inset: 0;
-    -webkit-mask-image:
-      linear-gradient(to bottom, #000 50%, transparent 95%),
-      linear-gradient(to right, #000 55%, transparent 98%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to bottom, #000 50%, transparent 95%),
-      linear-gradient(to right, #000 55%, transparent 98%);
-    mask-composite: intersect;
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
   }
   /* A desktop screen: offset 40 into the well, drawn wider than it, bleeding off the right and the
      bottom; radius 12 on the one visible corner; a soft deep shadow. With a figure beside it, it
@@ -1654,7 +1661,7 @@ h3,
     gap: var(--rssb-space-24) var(--rssb-space-32);
   }
   .site-logo-row img {
-    height: var(--rssb-space-32);
+    height: var(--rssb-space-40);
     width: auto;
     max-width: 100%;
     object-fit: contain;
@@ -1710,6 +1717,25 @@ h3,
     .site-doors-cell {
       min-height: calc(var(--rssb-space-64) * 2); /* 128 */
     }
+  }
+
+  /* The round play control on a film inside a picture card: 56, white, the play glyph in navy.
+     RSSB-GAP: component · a round media play control · app/globals.css · the DS Button has no
+     circular media variant. */
+  .site-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--rssb-space-48) + var(--rssb-space-8));
+    height: calc(var(--rssb-space-48) + var(--rssb-space-8));
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--rssb-white) 92%, transparent);
+    color: var(--site-ishema-navy);
+    transition: transform var(--site-duration-hover) var(--site-ease), background-color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-play:hover {
+    background-color: var(--rssb-white);
+    transform: scale(1.06);
   }
 
   /* Two lines at most for a caption's sentence. */

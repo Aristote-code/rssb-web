@@ -208,9 +208,9 @@ export const homepage: Homepage = {
       },
       {
         figureId: "F-05",
-        // rssb.rw's maternity leave page photo.
-        image: { src: "/images/people/rssb-maternity-couple.webp", width: 1298, height: 1329, alt: { en: "A man and a woman standing together in an office" } },
-        position: "50% 20%",
+        // rssb.rw's pension page photo.
+        image: { src: "/images/people/rssb-pension-woman-on-phone.webp", width: 1600, height: 1067, alt: { en: "An older woman smiling as she talks on a phone" } },
+        position: "74% 40%",
       },
       {
         figureId: "F-24",
