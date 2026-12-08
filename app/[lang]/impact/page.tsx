@@ -6,8 +6,8 @@ import { DoorCards } from "@/components/site/sections/door-cards";
 import { NumberStrip } from "@/components/site/sections/number-strip";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
 import { getFigures, getImpactOverview, getImpactPageUi, getNews, getProjects, getSiteSettings } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { newsPath } from "@/lib/news";
@@ -78,11 +78,9 @@ export default async function ImpactPage({ params }: { params: Promise<{ lang: s
         className="pt-0 md:pt-0"
         heading={page.latest.heading}
         action={
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={page.latest.link.path}>
-              {page.latest.link.label}
-            </SiteLink>
-          </Link>
+          <QuietLink lang={lang} path={page.latest.link.path}>
+{page.latest.link.label}
+</QuietLink>
         }
       >
         <ul className="flex flex-col border-b border-default">

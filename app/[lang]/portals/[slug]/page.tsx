@@ -13,8 +13,7 @@ import { ScreenShowcase } from "@/components/site/sections/screen-showcase";
 import { SectionBand, type Tone } from "@/components/site/sections/section-band";
 import { StepsStrip } from "@/components/site/sections/steps-strip";
 import { VideoRow } from "@/components/site/sections/video-row";
-import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { portals as seedPortals } from "@/content/seed";
 import { getFigures, getPortal, getPortalPageUi, getPortals, getSchemes, getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
@@ -174,11 +173,9 @@ export default async function PortalPage({ params }: Params) {
           heading={page.explore.heading}
           action={
             portalsNav ? (
-              <Link asChild variant="standalone" size="md" arrow="forward">
-                <SiteLink lang={lang} path={portalsNav.path}>
-                  {portalsNav.label}
-                </SiteLink>
-              </Link>
+              <QuietLink lang={lang} path={portalsNav.path}>
+{portalsNav.label}
+</QuietLink>
             ) : undefined
           }
         >

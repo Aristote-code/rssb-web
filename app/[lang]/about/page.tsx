@@ -11,9 +11,8 @@ import { MilestoneLine } from "@/components/site/sections/milestone-line";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { Portrait } from "@/components/site/sections/people-grid";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { SiteLink } from "@/components/site/site-link";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { SourceStamp } from "@/components/site/source-stamp";
-import { Link } from "@/components/ui/link";
 import { getAboutPage, getFigures, getLeadership, getResourcesPageUi, getSiteSettings, getTimeline } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
@@ -128,11 +127,9 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         heading={page.inLaw.heading}
         lead={page.inLaw.lead}
         action={
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={page.inLaw.link.path}>
-              {page.inLaw.link.label}
-            </SiteLink>
-          </Link>
+          <QuietLink lang={lang} path={page.inLaw.link.path}>
+{page.inLaw.link.label}
+</QuietLink>
         }
       >
         <FeatureGrid lang={lang} items={page.inLaw.items} />
@@ -145,11 +142,9 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
             <h2 id="history-heading" className="site-measure text-site-h2 text-primary">
               {page.history.heading}
             </h2>
-            <Link asChild variant="standalone" size="md" arrow="forward">
-              <SiteLink lang={lang} path={page.history.link.path}>
-                {page.history.link.label}
-              </SiteLink>
-            </Link>
+            <QuietLink lang={lang} path={page.history.link.path}>
+{page.history.link.label}
+</QuietLink>
           </div>
           <MilestoneLine lang={lang} items={six} regionLabel={page.history.heading} inverse />
         </Container>
@@ -165,11 +160,9 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         heading={page.leadership.heading}
         lead={page.leadership.lead}
         action={
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={page.leadership.link.path}>
-              {page.leadership.link.label}
-            </SiteLink>
-          </Link>
+          <QuietLink lang={lang} path={page.leadership.link.path}>
+{page.leadership.link.label}
+</QuietLink>
         }
       >
         <ul className="grid grid-cols-2 gap-x-16 gap-y-24 sm:grid-cols-4 lg:grid-cols-8">
@@ -190,11 +183,9 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         <div className="flex flex-col gap-24 border-t border-strong pt-24">
           <p className="text-site-lead text-primary">{page.governance.body}</p>
           {audit ? <SourceStamp lang={lang} asAt={audit.asAt} source={audit.source} sourceLong={audit.sourceLong} check={audit.check} /> : null}
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={page.governance.link.path}>
-              {page.governance.link.label}
-            </SiteLink>
-          </Link>
+          <QuietLink lang={lang} path={page.governance.link.path}>
+{page.governance.link.label}
+</QuietLink>
         </div>
       </SectionBand>
 

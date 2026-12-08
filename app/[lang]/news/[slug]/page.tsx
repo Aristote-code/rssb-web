@@ -7,9 +7,9 @@ import { ArticleBody } from "@/components/site/sections/article-body";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
 import { SectionBand } from "@/components/site/sections/section-band";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { SiteLink } from "@/components/site/site-link";
 import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { Link } from "@/components/ui/link";
 import { news as seedNews } from "@/content/seed";
 import { getFigures, getNews, getNewsArticle, getNewsPage, getResourcesPageUi, getSiteSettings } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
@@ -122,11 +122,9 @@ export default async function NewsArticlePage({ params }: Params) {
           className="pt-0 md:pt-0"
           heading={ui.article.more}
           action={
-            <Link asChild variant="standalone" size="md" arrow="forward">
-              <SiteLink lang={lang} path="/news">
-                {page.meta.title}
-              </SiteLink>
-            </Link>
+            <QuietLink lang={lang} path="/news">
+{page.meta.title}
+</QuietLink>
           }
         >
           <ul className="flex flex-col border-b border-default">

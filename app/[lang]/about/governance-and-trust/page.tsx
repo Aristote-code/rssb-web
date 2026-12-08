@@ -6,9 +6,8 @@ import { DocumentList } from "@/components/site/sections/document-list";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { SiteLink } from "@/components/site/site-link";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { SourceStamp } from "@/components/site/source-stamp";
-import { Link } from "@/components/ui/link";
 import { getGovernancePage, getLaws, getLawsPage, getPublications, getPublicationsPage, getResourcesPageUi } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
@@ -72,11 +71,9 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
               </div>
               <SourceStamp lang={lang} asAt={tile.stamp.asAt} source={tile.stamp.source} sourceLong={tile.stamp.sourceLong} check={tile.stamp.check} />
               {tile.link ? (
-                <Link asChild variant="standalone" size="sm" arrow="forward">
-                  <SiteLink lang={lang} path={tile.link.path}>
-                    {tile.link.label}
-                  </SiteLink>
-                </Link>
+                <QuietLink lang={lang} path={tile.link.path}>
+{tile.link.label}
+</QuietLink>
               ) : null}
             </li>
           ))}
@@ -92,11 +89,9 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
               </h3>
               <p className="text-content-regular text-secondary">{item.body}</p>
               {item.link ? (
-                <Link asChild variant="standalone" size="sm" arrow="forward" className="mt-4">
-                  <SiteLink lang={lang} path={item.link.path}>
-                    {item.link.label}
-                  </SiteLink>
-                </Link>
+                <QuietLink lang={lang} path={item.link.path}>
+{item.link.label}
+</QuietLink>
               ) : null}
             </li>
           ))}
@@ -112,11 +107,9 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
         tone="subtle"
         heading={page.laws.heading}
         action={
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={page.laws.link.path}>
-              {page.laws.link.label}
-            </SiteLink>
-          </Link>
+          <QuietLink lang={lang} path={page.laws.link.path}>
+{page.laws.link.label}
+</QuietLink>
         }
       >
         <DocumentList lang={lang} items={lawDocs} />

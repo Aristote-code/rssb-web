@@ -14,8 +14,7 @@ import { SectionBand, type Tone } from "@/components/site/sections/section-band"
 import { StepsStrip } from "@/components/site/sections/steps-strip";
 import { StoryFeature, type StoryFeatureData } from "@/components/site/sections/story-feature";
 import { TrendBars } from "@/components/site/sections/trend-bars";
-import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { schemes as seedSchemes } from "@/content/seed";
 import { getFigures, getScheme, getSchemePageUi, getSchemes, getSiteSettings, getStories } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
@@ -195,11 +194,9 @@ export default async function SchemePage({ params }: Params) {
             lead={page.documents.lead}
             action={
               page.documents.link ? (
-                <Link asChild variant="standalone" size="md" arrow="forward">
-                  <SiteLink lang={lang} path={page.documents.link.path}>
-                    {page.documents.link.label}
-                  </SiteLink>
-                </Link>
+                <QuietLink lang={lang} path={page.documents.link.path}>
+{page.documents.link.label}
+</QuietLink>
               ) : undefined
             }
           >
@@ -227,11 +224,9 @@ export default async function SchemePage({ params }: Params) {
             lead={page.related.lead}
             action={
               schemesNav ? (
-                <Link asChild variant="standalone" size="md" arrow="forward">
-                  <SiteLink lang={lang} path={schemesNav.path}>
-                    {schemesNav.label}
-                  </SiteLink>
-                </Link>
+                <QuietLink lang={lang} path={schemesNav.path}>
+{schemesNav.label}
+</QuietLink>
               ) : undefined
             }
           >

@@ -1032,7 +1032,7 @@ h3,
     aspect-ratio: 16 / 10;
   }
 
-  /* ---------- Homepage blocks (components/site/blocks): the design language of 8 Dec 2026 ----------
+  /* ---------- Blocks (components/site/blocks): the design language of 8 Dec 2026, on every page ----------
      docs/BRIEF.md "Design language, 8 Dec 2026". No drawn outlines below the hero: cards are pictures
      (a photo or film under a navy mask), ink (the Ishema navy with a purple glow) or tint (the quiet
      grey, cells set apart by 2px page-white gaps). The whole card is the link. */
@@ -1430,30 +1430,7 @@ h3,
     font-size: calc(var(--rssb-space-48) + var(--rssb-space-8));
   }
   @media (min-width: 1024px) {
-    /* A figure set in a well beside a product screen: 44. */
-  .site-well-value {
-    font-weight: 600;
-    font-size: var(--rssb-space-32); /* 32 on phones, 44 from 768 */
-    line-height: 1;
-    letter-spacing: -0.015em;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  @media (min-width: 768px) {
-    .site-well-value {
-      font-size: calc(var(--rssb-space-40) + var(--rssb-space-4)); /* 44 */
-    }
-  }
-  /* The audit opinion: a word, not a number, so 64 at most. */
-  .site-card-value-xl {
-    font-size: var(--rssb-space-48);
-  }
-  @media (min-width: 1024px) {
-    .site-card-value-xl {
-      font-size: var(--rssb-space-64);
-    }
-  }
-  .site-card-value-lg {
+    .site-card-value-lg {
       font-size: calc(var(--rssb-space-48) * 2); /* 96 */
     }
   }
@@ -1480,13 +1457,13 @@ h3,
   /* A card on the stage: white at 4% with the one ring allowed, white at 8%. RSSB-GAP: token ·
      translucent white surfaces on the dark stage · app/globals.css · --rssb-white mixed with
      transparent · the dark theme's surfaces are opaque blue-greys. */
-  .site-portal {
+  .site-soft {
     position: relative;
     background-color: color-mix(in srgb, var(--rssb-white) 4%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rssb-white) 8%, transparent);
     transition: background-color var(--site-duration-quick) var(--site-ease);
   }
-  .site-portal:has(.site-stretch:hover) {
+  .site-soft:has(.site-stretch:hover) {
     background-color: color-mix(in srgb, var(--rssb-white) 6%, transparent);
   }
   /* The visual well: 16:10, inset 8 in the card, radius 16; a deeper navy so a light screen glows. */
@@ -1590,13 +1567,7 @@ h3,
     line-height: var(--rssb-space-32);
   }
   @media (min-width: 1024px) {
-    @media (min-width: 768px) {
-    .site-story-card {
-      aspect-ratio: 16 / 10;
-      min-height: 0;
-    }
-  }
-  .site-quote {
+    .site-quote {
       font-size: calc(var(--rssb-space-24) + var(--rssb-space-4)); /* 28 */
       line-height: calc(var(--rssb-space-32) + var(--rssb-space-4)); /* 36 */
     }
@@ -1751,9 +1722,9 @@ h3,
   .site-closing {
     padding-block: var(--site-section-space);
     background-color: var(--site-ishema-navy);
-    /* The foot meets the footer's indigo (--site-dark) without a seam. */
+    /* The foot meets the footer's navy without a seam. */
     background-image:
-      linear-gradient(to bottom, transparent 72%, var(--site-dark) 100%),
+      linear-gradient(to bottom, transparent 72%, var(--site-ishema-navy) 100%),
       radial-gradient(
         80% 70% at 50% 100%,
         color-mix(in oklab, var(--site-ishema-purple) 90%, var(--rssb-primary-500)) 0%,
@@ -1785,6 +1756,404 @@ h3,
      §6 row 11). The footer itself is unchanged; its help band stays on every other page. */
   main[data-page="home"] ~ footer > section[aria-labelledby="help-band"] {
     display: none;
+  }
+
+
+  /* ---------- Inner-page furniture: the language of 8 Dec 2026 carried to every page ----------
+     docs/BRIEF.md "Design language, 8 Dec 2026" › Inner pages. Header, page hero, help band and
+     footer are one colour family (the Ishema navy); sections between them are white, with a full-bleed
+     grey band only where a long reference block needs setting apart. */
+
+  /* Page hero: the stage under the header, the glow from the top right so the bar's navy joins it. */
+  .site-page-hero {
+    background-color: var(--site-ishema-navy);
+    background-image: radial-gradient(
+      90% 85% at 88% 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 88%, var(--rssb-primary-500)) 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 55%, transparent) 42%,
+      transparent 78%
+    );
+  }
+  /* A hero with a photo or screen: the stage stops part way down the visual and the page's white
+     takes the rest, so the visual sits across the edge (no navy frame under it). */
+  .site-hero-foot {
+    background-image: linear-gradient(to bottom, transparent 0, transparent 58%, var(--rssb-white) 58%);
+  }
+  .site-hero-photo {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 768px) {
+    .site-hero-photo {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-hero-photo {
+      aspect-ratio: 2 / 1;
+    }
+  }
+  /* A hero's product screen: a lit well, wide; the screen bleeds off its right and bottom. */
+  .site-hero-well {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 768px) {
+    .site-hero-well {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-hero-well {
+      aspect-ratio: 2 / 1;
+    }
+    .site-hero-well .site-vignette {
+      top: var(--rssb-space-64);
+      left: var(--rssb-space-64);
+      width: 115%;
+    }
+  }
+  /* A page title's measure: 864. */
+  .site-measure-hero {
+    max-width: calc(var(--rssb-space-48) * 18);
+  }
+  /* The hero's pictograms stand bare on the stage, 64 (48 on phones). */
+  .site-hero-art {
+    width: var(--rssb-space-48);
+    height: var(--rssb-space-48);
+  }
+  @media (min-width: 768px) {
+    .site-hero-art {
+      width: calc(var(--rssb-space-64) + var(--rssb-space-16)); /* 80: a 64 object */
+      height: calc(var(--rssb-space-64) + var(--rssb-space-16));
+    }
+  }
+  /* The trail: 14px at 62% white, the current page at 76%; no chevrons, a slash between. */
+  .site-crumbs a {
+    border-radius: var(--rssb-radius-sm);
+    transition: color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-crumbs.site-on-dark-faint a:hover {
+    color: var(--rssb-white);
+  }
+  .site-crumbs li + li::before {
+    content: "/";
+    margin-inline: var(--rssb-space-8);
+    color: var(--rssb-text-muted);
+  }
+  .site-crumbs.site-on-dark-faint li + li::before {
+    color: color-mix(in srgb, var(--rssb-white) 36%, transparent);
+  }
+
+  /* The page's main task on the stage: a white filled button, 44 tall, radius 8, the label in navy.
+     RSSB-GAP: component · a white filled Button for the dark stage · app/globals.css · site-solid-button
+     · the design system's on-brand Button is the bright accent with a white edge, made for gradients. */
+  .site-solid-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rssb-space-8);
+    height: calc(var(--rssb-space-40) + var(--rssb-space-4)); /* 44 */
+    padding-inline: calc(var(--rssb-space-16) + var(--rssb-space-4)); /* 20 */
+    border-radius: var(--rssb-radius-md);
+    background-color: var(--rssb-white);
+    color: var(--site-ishema-navy);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-solid-button:hover {
+    background-color: var(--rssb-neutral-200);
+  }
+  /* A quiet button beside it, as tall. */
+  .site-quiet-button.site-button-lg {
+    height: calc(var(--rssb-space-40) + var(--rssb-space-4));
+    padding-inline: calc(var(--rssb-space-16) + var(--rssb-space-4));
+  }
+  .site-page-hero .site-quiet-button,
+  .site-help .site-quiet-button {
+    background-color: color-mix(in srgb, var(--rssb-white) 10%, transparent);
+    color: var(--rssb-white);
+  }
+  .site-page-hero .site-quiet-button:hover,
+  .site-help .site-quiet-button:hover {
+    background-color: color-mix(in srgb, var(--rssb-white) 16%, transparent);
+  }
+  /* The stage's soft cards and the help band's: white at 4%, the one ring at 8%. */
+  .site-page-hero .site-stretch:focus-visible::after,
+  .site-soft .site-stretch:focus-visible::after,
+  .site-help .site-stretch:focus-visible::after {
+    outline-color: var(--rssb-white);
+  }
+  a.site-soft:hover {
+    background-color: color-mix(in srgb, var(--rssb-white) 7%, transparent);
+  }
+
+  /* Tint and ink inside the stage (a service hero's facts, the Impact hero's figure) turn soft. */
+  .site-page-hero .site-tint,
+  .site-stage .site-tint {
+    background-color: color-mix(in srgb, var(--rssb-white) 6%, transparent);
+  }
+  .site-page-hero .site-ink,
+  .site-stage .site-ink {
+    background-color: color-mix(in srgb, var(--rssb-white) 4%, transparent);
+    background-image: none;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rssb-white) 8%, transparent);
+  }
+
+  /* The notice bar: one tint bar, radius 16; the whole bar is the link. */
+  .site-notice {
+    min-height: var(--rssb-space-64);
+  }
+
+  /* A full-bleed grey band for a long reference block; tint cells inside it turn white. */
+  .site-band {
+    background-color: var(--rssb-bg-muted);
+  }
+  .site-band .site-tint {
+    background-color: var(--rssb-bg-surface);
+  }
+  .site-band a.site-tint:hover,
+  .site-band .site-tint:has(.site-stretch:hover) {
+    background-color: var(--rssb-bg-subtle);
+  }
+
+  /* Cells: 24 in (32 from 1024); a cell's minimum height where a grid needs its rows to read as cells. */
+  .site-cell {
+    padding: var(--rssb-space-24);
+  }
+  @media (min-width: 1024px) {
+    .site-cell {
+      padding: var(--rssb-space-32);
+    }
+  }
+  .site-cell-tall {
+    min-height: calc(var(--rssb-space-48) * 4); /* 192 */
+  }
+  /* A row in a list of tint rows: 20 down, 24 across. */
+  .site-row-cell {
+    padding: calc(var(--rssb-space-16) + var(--rssb-space-4)) var(--rssb-space-24);
+  }
+  @media (min-width: 1024px) {
+    .site-row-cell {
+      padding-inline: var(--rssb-space-32);
+    }
+  }
+  /* A card title: 20 / 28 semibold (18 / 26 on phones). */
+  .site-title-md {
+    font-size: calc(var(--rssb-space-16) + 2px);
+    line-height: calc(var(--rssb-space-24) + 2px);
+    font-weight: 600;
+  }
+  @media (min-width: 1024px) {
+    .site-title-md {
+      font-size: calc(var(--rssb-space-16) + var(--rssb-space-4)); /* 20 */
+      line-height: calc(var(--rssb-space-24) + var(--rssb-space-4)); /* 28 */
+    }
+  }
+
+  /* Numbers in ink cards: two to four in a row, equal height. */
+  .site-figure-card {
+    min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+  }
+  @media (min-width: 1024px) {
+    .site-figure-card {
+      min-height: calc(var(--rssb-space-48) * 6); /* 288 */
+    }
+  }
+  /* The card's figure steps down for a long value so it never breaks mid-word. */
+  .site-card-value-long {
+    font-size: var(--rssb-space-32);
+  }
+  @media (min-width: 1024px) {
+    .site-card-value-long {
+      font-size: var(--rssb-space-40);
+    }
+  }
+
+  /* Quiet chips (filters, life moments): the tint, radius 8, no border; selected is ink. */
+  .site-chip-quiet {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rssb-space-4);
+    min-height: var(--rssb-space-40);
+    padding-inline: var(--rssb-space-16);
+    border-radius: var(--rssb-radius-md);
+    background-color: var(--rssb-bg-muted);
+    color: var(--rssb-text-primary);
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-chip-quiet:hover {
+    background-color: var(--rssb-bg-muted-hover);
+  }
+  .site-chip-quiet[aria-pressed="true"],
+  .site-chip-quiet[aria-current="true"] {
+    background-color: var(--site-ishema-navy);
+    color: var(--rssb-white);
+  }
+  .site-band .site-chip-quiet {
+    background-color: var(--rssb-bg-surface);
+  }
+
+  /* Tables: one clipped radius-24 object; the header row 14px secondary on the tint, body rows
+     alternating white and a lighter tint, no lines. It scrolls sideways inside itself on phones with
+     the first column held. */
+  .site-data {
+    overflow-x: auto;
+    border-radius: var(--rssb-space-24);
+    background-color: var(--rssb-bg-muted);
+    overscroll-behavior-x: contain;
+  }
+  .site-data:focus-visible {
+    outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+    outline-offset: var(--rssb-focus-ring-offset);
+  }
+  .site-data table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .site-data th,
+  .site-data td {
+    padding: var(--rssb-space-16) var(--rssb-space-16);
+    text-align: start;
+    vertical-align: top;
+  }
+  .site-data th:first-child,
+  .site-data td:first-child {
+    padding-inline-start: var(--rssb-space-24);
+  }
+  .site-data th:last-child,
+  .site-data td:last-child {
+    padding-inline-end: var(--rssb-space-24);
+  }
+  .site-data thead th {
+    background-color: var(--rssb-bg-muted);
+    padding-block: var(--rssb-space-16) var(--rssb-space-12);
+  }
+  .site-data tbody tr > * {
+    background-color: var(--rssb-bg-surface);
+  }
+  .site-data tbody tr:nth-child(even) > * {
+    background-color: color-mix(in srgb, var(--rssb-bg-muted) 55%, var(--rssb-bg-surface));
+  }
+  .site-data [data-align="end"] {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 1023px) {
+    .site-data-wide table {
+      min-width: calc(var(--rssb-space-48) * 18); /* 864 */
+    }
+    .site-data-wide th:first-child,
+    .site-data-wide td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      max-width: calc(var(--rssb-space-48) * 3); /* 144 */
+    }
+  }
+  .site-ink .site-data,
+  .site-ink .site-data thead th {
+    background-color: transparent;
+  }
+
+  /* FAQ: the design system's accordion, each question a tint cell in one clipped object. */
+  .site-faq [data-part="items"] {
+    gap: 2px;
+    overflow: hidden;
+    border-radius: var(--rssb-space-24);
+  }
+  .site-faq [data-rssb="accordion-item"] {
+    border: 0;
+    background-color: var(--rssb-bg-muted);
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-faq [data-rssb="accordion-item"]:has([data-part="trigger"]:hover) {
+    background-color: var(--rssb-bg-muted-hover);
+  }
+  .site-faq [data-rssb="accordion-item"] [data-part="trigger"] {
+    padding: calc(var(--rssb-space-16) + var(--rssb-space-4)) var(--rssb-space-24);
+    font-size: var(--rssb-space-16);
+    line-height: var(--rssb-space-24);
+    font-weight: 600;
+    border-radius: 0;
+  }
+  @media (min-width: 1024px) {
+    .site-faq [data-rssb="accordion-item"] [data-part="trigger"] {
+      padding-inline: var(--rssb-space-32);
+      font-size: calc(var(--rssb-space-16) + 2px);
+      line-height: calc(var(--rssb-space-24) + 2px);
+    }
+  }
+  .site-faq [data-part="trigger"] [data-part="title"] {
+    text-decoration: none;
+  }
+  .site-faq [data-rssb="accordion-item"] [data-part="trigger"]:focus-visible {
+    outline-offset: calc(-1 * var(--rssb-focus-ring-width) - var(--rssb-focus-ring-offset));
+  }
+  .site-faq [data-part="content"] > div {
+    padding: 0 var(--rssb-space-24) var(--rssb-space-24);
+  }
+  @media (min-width: 1024px) {
+    .site-faq [data-part="content"] > div {
+      padding-inline: var(--rssb-space-32);
+      padding-bottom: var(--rssb-space-32);
+    }
+  }
+
+  /* A chart inside a card: bars in the brand indigo from one baseline; quiet bars are the tint one
+     step darker (on ink, white at 14%). */
+  .site-tint .site-quiet-fill,
+  .site-band .site-quiet-fill {
+    background-color: var(--rssb-bg-muted-hover);
+    box-shadow: none;
+  }
+  .site-ink .site-quiet-fill {
+    background-color: color-mix(in srgb, var(--rssb-white) 14%, transparent);
+    box-shadow: none;
+  }
+
+  /* The quiet stamp reads its surface: muted on white and tint, 62% white on photo, ink and stage. */
+  .site-stamp {
+    color: var(--rssb-text-muted);
+  }
+  .site-ink .site-stamp,
+  .site-picture .site-stamp,
+  .site-stage .site-stamp,
+  .site-page-hero .site-stamp,
+  .site-help .site-stamp {
+    color: color-mix(in srgb, var(--rssb-white) 62%, transparent);
+  }
+
+  /* Article images: radius 16, no border. */
+  .site-prose a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Help band: the stage, three soft cards; then the footer in the same navy. */
+  .site-help {
+    background-color: var(--site-ishema-navy);
+    background-image: radial-gradient(
+      70% 60% at 50% 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 90%, var(--rssb-primary-500)) 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 55%, transparent) 45%,
+      transparent 80%
+    );
+  }
+  .site-footer {
+    background-color: var(--site-ishema-navy);
+  }
+  .site-footer-legal {
+    border-top: 1px solid color-mix(in srgb, var(--rssb-white) 8%, transparent);
+  }
+  .site-footer [data-rssb="accordion-item"] {
+    border-color: color-mix(in srgb, var(--rssb-white) 8%, transparent);
+  }
+  .site-on-dark-link {
+    color: color-mix(in srgb, var(--rssb-white) 70%, transparent);
+    transition: color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-on-dark-link:hover {
+    color: var(--rssb-white);
   }
 
   /* ---------- Entrance motion ---------- */

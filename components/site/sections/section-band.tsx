@@ -2,9 +2,8 @@ import * as React from "react";
 import { Container } from "@/components/site/container";
 import { Section } from "@/components/site/section";
 import { SectionHeader } from "@/components/site/section-header";
-import { cn } from "@/lib/cn";
 
-export type Tone = "light" | "subtle" | "dark";
+export type Tone = "light" | "subtle" | "band" | "dark";
 
 type SectionBandProps = {
   /** The section's anchor ("who", "how-to"); the heading gets `${id}-heading`. */
@@ -12,32 +11,30 @@ type SectionBandProps = {
   tone?: Tone;
   heading: string;
   lead?: string;
-  /** One quiet action, bottom-aligned to the heading on the right. */
+  /** The section's one quiet action (QuietLink), at the right end of the heading row. */
   action?: React.ReactNode;
-  /** stack: the header over the content. split: the header in the left column, the content from the midpoint (Harvey). */
+  /** stack: the header over the content. split: the header in the left column, the content from the midpoint (FAQ, short tables). */
   layout?: "stack" | "split";
   className?: string;
   children: React.ReactNode;
 };
 
 /**
- * A page band with the one section-header shape (H2 left, at most one action right) and its content
- * 40 below; or, split, the header beside the content. Every T3 section block sits in one.
+ * A page band with the one section head (H2 left, one lead line, one quiet action right) and its
+ * content 40 below; or, split, the head beside the content, staying in view from 1024.
  */
 export function SectionBand({ id, tone = "light", heading, lead, action, layout = "stack", className, children }: SectionBandProps) {
   const headingId = `${id}-heading`;
+  const onDark = tone === "dark";
   if (layout === "split") {
     return (
       <Section id={id} tone={tone} aria-labelledby={headingId} className={className}>
         <Container className="flex flex-col gap-40 lg:flex-row lg:gap-24">
-          <div className="site-sticky-head flex flex-col gap-16 lg:w-1/2 lg:pr-48">
-            <h2 id={headingId} className="text-site-h2 text-primary">
-              {heading}
-            </h2>
-            {lead ? <p className="text-site-lead text-secondary">{lead}</p> : null}
-            {action ? <div className="flex pt-8">{action}</div> : null}
+          <div className="site-sticky-head flex flex-col gap-24 lg:w-5/12 lg:pr-48">
+            <SectionHeader id={headingId} heading={heading} lead={lead} onDark={onDark} />
+            {action ? <div className="flex">{action}</div> : null}
           </div>
-          <div className={cn("min-w-0 lg:w-1/2")}>{children}</div>
+          <div className="flex min-w-0 flex-col gap-24 lg:w-7/12">{children}</div>
         </Container>
       </Section>
     );
@@ -45,7 +42,7 @@ export function SectionBand({ id, tone = "light", heading, lead, action, layout 
   return (
     <Section id={id} tone={tone} aria-labelledby={headingId} className={className}>
       <Container className="flex flex-col gap-40">
-        <SectionHeader id={headingId} heading={heading} lead={lead} action={action} />
+        <SectionHeader id={headingId} heading={heading} lead={lead} action={action} onDark={onDark} />
         {children}
       </Container>
     </Section>

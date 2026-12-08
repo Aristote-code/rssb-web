@@ -6,8 +6,7 @@ import { CrossLinks } from "@/components/site/sections/cross-links";
 import { NewsFeed } from "@/components/site/sections/news-feed";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { getNews, getNewsPage, getResourcesPageUi } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { newsPath } from "@/lib/news";
@@ -71,11 +70,9 @@ export default async function NewsPage({ params }: { params: Promise<{ lang: str
           />
           <div className="flex flex-col gap-12 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-content-regular text-secondary">{page.older.text}</p>
-            <Link asChild variant="standalone" size="md" arrow="forward">
-              <SiteLink lang={lang} path={page.older.link.path}>
-                {page.older.link.label}
-              </SiteLink>
-            </Link>
+            <QuietLink lang={lang} path={page.older.link.path}>
+{page.older.link.label}
+</QuietLink>
           </div>
         </Container>
       </Section>

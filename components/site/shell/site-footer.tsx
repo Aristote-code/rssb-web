@@ -1,9 +1,9 @@
+import { CardName } from "@/components/site/blocks/arrow";
 import { Container } from "@/components/site/container";
 import { Logo } from "@/components/site/shell/logo";
 import { LanguageLinks } from "@/components/site/shell/language-links";
 import { SiteLink } from "@/components/site/site-link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
 import { Flag } from "@/components/ui/flag";
 import type { FooterColumn, Resolved, SiteSettings } from "@/content/types";
 import type { UiDictionary } from "@/content/ui/en";
@@ -34,21 +34,30 @@ function LinkList({ lang, column }: { lang: Lang; column: Resolved<FooterColumn>
 
 type HelpCell = Resolved<SiteSettings>["helpBand"]["cells"][number];
 
-function HelpCellText({ cell }: { cell: HelpCell }) {
+/** A help band card: one soft card on the stage, the whole card the link; the action in white with its arrow. */
+function HelpCard({ lang, cell }: { lang: Lang; cell: HelpCell }) {
   return (
-    <>
-      <div className="flex flex-1 flex-col gap-4">
-        <h3 className="text-highlight-medium text-primary">{cell.title}</h3>
-        <p className="text-content-regular text-secondary">{cell.body}</p>
-      </div>
-    </>
+    <SiteLink
+      lang={lang}
+      path={cell.link.path}
+      className="site-soft site-r-card group flex h-full flex-col justify-between gap-32 p-24 focus-visible:focus-ring focus-visible:focus-ring-inverse lg:p-32"
+    >
+      <span className="flex flex-col gap-8">
+        <span className="text-highlight-medium site-on-dark">{cell.title}</span>
+        <span className="text-content-regular site-on-dark-faint">{cell.body}</span>
+      </span>
+      <span className="text-content-regular site-on-dark">
+        <CardName>{cell.link.label}</CardName>
+      </span>
+    </SiteLink>
   );
 }
 
 /**
- * The footer (dark, the one solid indigo): the closing help band, the whole site map in six
- * columns (accordions on phones), the giant wordmark and the bottom bar (logo, social, languages; the
- * government line, copyright, legal links with the image credits, and the free line).
+ * The footer, in the header's Ishema navy (8 Dec 2026): the closing help band on the stage, the whole
+ * site map in six columns (accordions on phones), the giant wordmark and the bottom bar (logo, social,
+ * languages; the government line, copyright, legal links with the image credits, and the free line),
+ * with one rule at white 8% above that bar and none elsewhere.
  */
 export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
   const byId = new Map(site.footer.map((c) => [c.id, c]));
@@ -56,50 +65,25 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
   const [call, visit, questions] = site.helpBand.cells;
 
   return (
-    <footer data-theme="dark" className="bg-site-dark text-primary">
-      {/* The closing help band flows into the footer. */}
-      <section aria-labelledby="help-band" className="site-section">
+    <footer data-theme="dark" className="site-footer text-primary">
+      {/* The closing help band: the stage, three soft cards, each one link. */}
+      <section aria-labelledby="help-band" className="site-section site-help">
         <Container className="flex flex-col items-center gap-40">
-          <h2 id="help-band" className="site-measure-wide text-center text-site-h1 text-primary">
+          <h2 id="help-band" className="site-measure text-center text-site-h2 site-on-dark">
             {site.helpBand.heading}
           </h2>
-          {/* Three plain columns under a hairline (no box). Written out (not mapped) so the on-brand
-              Buttons sit directly in this JSX on the dark footer. */}
-          <ul className="grid w-full gap-x-24 md:grid-cols-3">
-            <li className="flex flex-col gap-16 border-t border-default py-32">
-              <HelpCellText cell={call} />
-              <div className="flex">
-                <Button asChild variant="on-brand" size="md">
-                  <a href={call.link.path}>{call.link.label}</a>
-                </Button>
-              </div>
-            </li>
-            <li className="flex flex-col gap-16 border-t border-default py-32">
-              <HelpCellText cell={visit} />
-              <div className="flex">
-                <Button asChild variant="on-brand-ghost" size="md" trailingIcon="arrow-right">
-                  <SiteLink lang={lang} path={visit.link.path}>
-                    {visit.link.label}
-                  </SiteLink>
-                </Button>
-              </div>
-            </li>
-            <li className="flex flex-col gap-16 border-t border-default py-32">
-              <HelpCellText cell={questions} />
-              <div className="flex">
-                <Button asChild variant="on-brand-ghost" size="md" trailingIcon="arrow-right">
-                  <SiteLink lang={lang} path={questions.link.path}>
-                    {questions.link.label}
-                  </SiteLink>
-                </Button>
-              </div>
-            </li>
+          <ul className="grid w-full gap-8 md:grid-cols-3">
+            {[call, visit, questions].map((cell) => (
+              <li key={cell.id}>
+                <HelpCard lang={lang} cell={cell} />
+              </li>
+            ))}
           </ul>
         </Container>
       </section>
 
       <Container className="flex flex-col">
-        <nav aria-labelledby="footer-sitemap" className="border-t border-default pb-40 pt-64">
+        <nav aria-labelledby="footer-sitemap" className="pb-40 pt-64">
           <h2 id="footer-sitemap" className="sr-only">
             {ui.footerNav}
           </h2>
@@ -131,7 +115,7 @@ export function SiteFooter({ lang, site, ui }: SiteFooterProps) {
           {site.shortName}
         </p>
 
-        <div className="flex flex-col gap-16 border-t border-default py-24">
+        <div className="site-footer-legal flex flex-col gap-16 py-24">
           <div className="flex flex-wrap items-center justify-between gap-16">
             <Logo lang={lang} label={ui.home} />
             <div className="flex flex-wrap items-center gap-x-24 gap-y-12">

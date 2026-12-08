@@ -1,8 +1,5 @@
-import { ReviewMarker } from "@/components/site/review-mode";
-import { REVIEW_ATTR } from "@/lib/review";
-import { getDictionary } from "@/lib/dictionary";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
 import type { Lang } from "@/lib/i18n";
-import { cn } from "@/lib/cn";
 
 type SourceStampProps = {
   lang: Lang;
@@ -16,19 +13,11 @@ type SourceStampProps = {
   className?: string;
 };
 
-/** The signature: the date and source under every figure, in small mono text. */
+/**
+ * The signature, gone quiet (BRIEF "Design language, 8 Dec 2026" rule 7): the date and source under
+ * every figure as one 12px line, "FY2024/25 · Source", no mono, icon or border. It is the QuietStamp
+ * reading its surface: the muted role on white and tint, 62% white on a photo, ink or the stage.
+ */
 export function SourceStamp({ lang, asAt, source, check = false, sourceLong, className }: SourceStampProps) {
-  const ui = getDictionary(lang);
-  return (
-    <p
-      title={sourceLong && sourceLong !== source ? `${asAt} · ${sourceLong}` : undefined}
-      className={cn("flex flex-wrap items-center gap-8 font-mono text-site-stamp text-muted", className)}
-      {...(check ? { [REVIEW_ATTR]: "" } : {})}
-    >
-      <span>
-        {asAt} · {source}
-      </span>
-      {check ? <ReviewMarker text={ui.review.marker} label={ui.review.markerLabel} /> : null}
-    </p>
-  );
+  return <QuietStamp lang={lang} asAt={asAt} source={source} sourceLong={sourceLong} check={check} tone="auto" className={className} />;
 }

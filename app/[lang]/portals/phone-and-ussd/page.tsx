@@ -9,7 +9,6 @@ import { RatesTable } from "@/components/site/sections/rates-table";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { StepsStrip } from "@/components/site/sections/steps-strip";
 import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
 import { getPhoneAndUssd, getPortalPageUi, getPortals, getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
@@ -88,11 +87,10 @@ export default async function PhoneAndUssdPage({ params }: { params: Promise<{ l
         layout="split"
         action={
           page.irembo.link ? (
-            <Link asChild variant="standalone" size="md" external newTabLabel={dictionary.newTab}>
-              <SiteLink lang={lang} path={page.irembo.link.path} target="_blank" rel="noopener noreferrer">
-                {page.irembo.link.label}
-              </SiteLink>
-            </Link>
+            <SiteLink lang={lang} path={page.irembo.link.path} target="_blank" rel="noopener noreferrer" className="site-quiet-button text-caption-regular focus-visible:focus-ring">
+              {page.irembo.link.label}
+              <span className="sr-only"> {dictionary.newTab}</span>
+            </SiteLink>
           ) : undefined
         }
       >

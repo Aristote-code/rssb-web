@@ -271,7 +271,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               const panel = panelId ? figure(panelId) : undefined;
               return (
                 <li key={portal.id} className="flex">
-                  <article aria-labelledby={`portal-${portal.id}`} className="site-portal site-r-card group flex w-full flex-col p-8">
+                  <article aria-labelledby={`portal-${portal.id}`} className="site-soft site-r-card group flex w-full flex-col p-8">
                     <div className="site-well site-r-media">
                       {panel ? (
                         <div className="site-well-figure absolute left-16 top-16 flex w-1/2 flex-col gap-8 md:w-2/5 md:left-24 md:top-24">

@@ -10,8 +10,9 @@ type QuietStampProps = {
   source: string;
   sourceLong?: string;
   check?: boolean;
-  /** onDark: 62% white (on a photo, ink or the dark stage). light: the muted text role. */
-  tone?: "onDark" | "light";
+  /** onDark: 62% white (on a photo, ink or the dark stage). light: the muted text role. auto: reads its
+   *  surface (muted on white and tint, 62% white inside a picture, ink, stage, hero or help band). */
+  tone?: "onDark" | "light" | "auto";
   className?: string;
 };
 
@@ -24,7 +25,7 @@ export function QuietStamp({ lang, asAt, source, sourceLong, check = false, tone
   return (
     <p
       title={sourceLong && sourceLong !== source ? `${asAt} · ${sourceLong}` : undefined}
-      className={cn("flex flex-wrap items-center gap-8 text-site-stamp", tone === "onDark" ? "site-on-dark-faint" : "text-muted", className)}
+      className={cn("flex flex-wrap items-center gap-8 text-site-stamp", tone === "onDark" ? "site-on-dark-faint" : tone === "light" ? "text-muted" : "site-stamp", className)}
       {...(check ? { [REVIEW_ATTR]: "" } : {})}
     >
       <span>

@@ -1,7 +1,6 @@
+import { HeroCrumbs } from "@/components/site/blocks/hero-crumbs";
 import { Container } from "@/components/site/container";
 import { HeroSearch } from "@/components/site/home/hero-search";
-import { SiteLink } from "@/components/site/site-link";
-import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
 import type { LinkRef, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 
@@ -14,30 +13,22 @@ type ServicesHeroProps = {
 };
 
 /**
- * The services overview hero (dark, SITEMAP T16): the question as the H1, one line, and the homepage's
- * task search as the page's one action.
+ * The services overview hero on the stage (8 Dec 2026): the trail, the question as the H1, the lead
+ * under it, and the homepage's task search as the page's one action.
  */
 export function ServicesHero({ lang, breadcrumbs, title, lead, search }: ServicesHeroProps) {
   return (
-    <section data-theme="dark" aria-labelledby="page-title" className="site-hero bg-site-dark text-primary">
-      <Container className="site-enter flex flex-col gap-40">
-        <div className="flex min-w-0 flex-col gap-24 lg:w-7/12">
-          <Breadcrumbs parentsOnly>
-            {breadcrumbs.map((crumb) => (
-              <BreadcrumbItem key={crumb.path} asChild>
-                <SiteLink lang={lang} path={crumb.path}>
-                  {crumb.label}
-                </SiteLink>
-              </BreadcrumbItem>
-            ))}
-          </Breadcrumbs>
-          <h1 id="page-title" className="text-site-h1 text-primary">
+    <section data-theme="dark" aria-labelledby="page-title" className="site-hero site-page-hero text-primary">
+      <Container className="site-enter flex flex-col gap-24">
+        <HeroCrumbs lang={lang} trail={breadcrumbs} />
+        <div className="flex flex-col gap-16 md:gap-24">
+          <h1 id="page-title" className="site-measure-hero text-site-h1 site-on-dark">
             {title}
           </h1>
-          <p className="site-measure text-site-lead text-secondary">{lead}</p>
-          <div className="pt-8">
-            <HeroSearch lang={lang} label={search.label} placeholder={search.placeholder} submit={search.submit} />
-          </div>
+          <p className="site-measure text-site-lead site-on-dark-soft">{lead}</p>
+        </div>
+        <div className="site-hero-search pt-8">
+          <HeroSearch lang={lang} label={search.label} placeholder={search.placeholder} submit={search.submit} />
         </div>
       </Container>
     </section>

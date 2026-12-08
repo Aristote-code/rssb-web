@@ -11,9 +11,8 @@ import { RankedList } from "@/components/site/sections/ranked-list";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { SeriesChart } from "@/components/site/sections/series-chart";
 import { StackedBar } from "@/components/site/sections/stacked-bar";
-import { SiteLink } from "@/components/site/site-link";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { SourceStamp } from "@/components/site/source-stamp";
-import { Link } from "@/components/ui/link";
 import { getFigures, getImpactPageUi, getInvestment, getInvestmentHub, getSiteSettings } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
@@ -106,11 +105,9 @@ export default async function InvestmentPage({ params }: { params: Promise<{ lan
         heading={page.landmarks.heading}
         lead={page.landmarks.lead}
         action={
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={page.landmarks.link.path}>
-              {page.landmarks.link.label}
-            </SiteLink>
-          </Link>
+          <QuietLink lang={lang} path={page.landmarks.link.path}>
+{page.landmarks.link.label}
+</QuietLink>
         }
       >
         <FeatureRows lang={lang} rows={investment.landmarks} />
@@ -129,11 +126,9 @@ export default async function InvestmentPage({ params }: { params: Promise<{ lan
         tone="light"
         heading={page.portfolio.heading}
         action={
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={page.portfolio.link.path}>
-              {page.portfolio.link.label}
-            </SiteLink>
-          </Link>
+          <QuietLink lang={lang} path={page.portfolio.link.path}>
+{page.portfolio.link.label}
+</QuietLink>
         }
       >
         <CompanyGrid lang={lang} companies={companies} variant="compact" label={page.portfolio.heading} />

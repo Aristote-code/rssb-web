@@ -8,8 +8,7 @@ import { Faq } from "@/components/site/sections/faq";
 import { MilestoneLine } from "@/components/site/sections/milestone-line";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { getPortalPageUi, getPortals, getPortalsOverview, getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
@@ -77,11 +76,9 @@ export default async function PortalsPage({ params }: { params: Promise<{ lang: 
         lead={overview.offline.lead}
         layout="split"
         action={
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={overview.offline.link.path}>
-              {overview.offline.link.label}
-            </SiteLink>
-          </Link>
+          <QuietLink lang={lang} path={overview.offline.link.path}>
+{overview.offline.link.label}
+</QuietLink>
         }
       >
         <SupportLines lang={lang} lines={overview.offline.lines} className="md:grid md:grid-cols-2 md:gap-x-24" />

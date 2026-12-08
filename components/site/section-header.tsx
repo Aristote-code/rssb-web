@@ -1,26 +1,6 @@
-import * as React from "react";
-import { cn } from "@/lib/cn";
-
-type SectionHeaderProps = {
-  id: string;
-  heading: string;
-  lead?: string;
-  /** A small link or button, bottom-aligned to the heading's last line on the right (PATTERNS §1.2). */
-  action?: React.ReactNode;
-  className?: string;
-};
-
-/** The one section header shape: H2 on the left (two lines at most), one quiet action on the right. */
-export function SectionHeader({ id, heading, lead, action, className }: SectionHeaderProps) {
-  return (
-    <div className={cn("flex flex-col gap-24 md:flex-row md:items-end md:justify-between", className)}>
-      <div className="site-measure flex flex-col gap-16">
-        <h2 id={id} className="text-site-h2 text-primary">
-          {heading}
-        </h2>
-        {lead ? <p className="text-site-lead text-secondary">{lead}</p> : null}
-      </div>
-      {action ? <div className="flex shrink-0">{action}</div> : null}
-    </div>
-  );
-}
+/**
+ * The one section head (BRIEF "Design language, 8 Dec 2026" rule 5): the homepage's BlockHeader, used
+ * on every page. H2 at the left (two lines at most), one lead line, the one quiet action at the right
+ * end of the row. Nothing above it, no rule.
+ */
+export { BlockHeader as SectionHeader } from "@/components/site/blocks/block-header";

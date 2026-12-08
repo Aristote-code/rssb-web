@@ -8,9 +8,8 @@ import { CrossLinks } from "@/components/site/sections/cross-links";
 import { Faq } from "@/components/site/sections/faq";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { SiteLink } from "@/components/site/site-link";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { SiteSearch } from "@/components/site/site-search";
-import { Link } from "@/components/ui/link";
 import { getHelpPage, getPortals, getResourcesPageUi, getSchemes } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
@@ -73,11 +72,9 @@ export default async function HelpPage({ params }: { params: Promise<{ lang: str
                   <h3 id={`asked-${g.id}`} className="text-site-h3 text-primary">
                     {g.name}
                   </h3>
-                  <Link asChild variant="standalone" size="sm" arrow="forward">
-                    <SiteLink lang={lang} path={g.path}>
-                      {g.linkLabel}
-                    </SiteLink>
-                  </Link>
+                  <QuietLink lang={lang} path={g.path}>
+{g.linkLabel}
+</QuietLink>
                 </div>
                 <div className="min-w-0 lg:col-span-8">
                   <Faq lang={lang} items={g.items} headingLevel={4} />

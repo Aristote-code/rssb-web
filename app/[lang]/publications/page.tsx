@@ -5,9 +5,8 @@ import { CrossLinks } from "@/components/site/sections/cross-links";
 import { Library } from "@/components/site/sections/library";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { SiteLink } from "@/components/site/site-link";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { SourceStamp } from "@/components/site/source-stamp";
-import { Link } from "@/components/ui/link";
 import { getDictionary } from "@/lib/dictionary";
 import { getPublications, getPublicationsPage, getResourcesPageUi, getSchemes } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
@@ -80,11 +79,9 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
                 {featured.title} <CheckMark lang={lang} check={featured.check} refId={featured.ref} />
               </h3>
               <p className="text-site-lead text-secondary">{page.featured.body}</p>
-              <Link asChild variant="standalone" size="md" arrow="forward">
-                <SiteLink lang={lang} path={page.featured.link.path}>
-                  {page.featured.link.label}
-                </SiteLink>
-              </Link>
+              <QuietLink lang={lang} path={page.featured.link.path}>
+{page.featured.link.label}
+</QuietLink>
             </div>
             <div className="flex flex-col justify-end gap-8 border-t border-default pt-24 md:col-span-4 md:col-start-9 md:border-l md:border-t-0 md:pl-32 md:pt-0">
               <p className="text-content-regular text-secondary">{featured.issuer}</p>
