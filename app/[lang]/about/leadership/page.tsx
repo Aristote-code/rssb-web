@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { DataTable } from "@/components/site/blocks/data-table";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { CheckMark } from "@/components/site/check-mark";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { PeopleGrid } from "@/components/site/sections/people-grid";
 import { PersonFeature } from "@/components/site/sections/person-feature";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { SourceStamp } from "@/components/site/source-stamp";
 import { getCeoMessage, getLeadership, getLeadershipPage, getResourcesPageUi, getSiteSettings } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
@@ -49,10 +51,11 @@ export default async function LeadershipPage({ params }: { params: Promise<{ lan
   return (
     <main id="main" tabIndex={-1} className="site-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
-      <PageHero lang={lang} tone="light" breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead} />
+      <PageHero lang={lang} breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead} />
 
+      <RiseIn />
       {ceo ? (
-        <SectionBand id="ceo" tone="light" heading={page.ceo.heading} className="pt-0 md:pt-0">
+        <SectionBand id="ceo" tone="light" heading={page.ceo.heading}>
           <PersonFeature
             lang={lang}
             person={ceo}
@@ -63,31 +66,39 @@ export default async function LeadershipPage({ params }: { params: Promise<{ lan
         </SectionBand>
       ) : null}
 
-      <SectionBand id="management" tone="subtle" heading={page.management.heading} lead={page.management.lead}>
+      <SectionBand id="management" tone="light" heading={page.management.heading} lead={page.management.lead}>
         <PeopleGrid lang={lang} people={management} bioLabel={page.bioLabel} sinceLabel={page.sinceLabel} />
-        <SourceStamp lang={lang} asAt={page.source.asAt} source={page.source.source} />
+        <QuietStamp lang={lang} tone="light" asAt={page.source.asAt} source={page.source.source} className="px-8" />
       </SectionBand>
 
       <SectionBand id="board" tone="light" layout="split" heading={page.board.heading} lead={page.board.lead}>
         <div className="flex flex-col gap-24">
-          <ul aria-label={page.board.heading} className="flex flex-col border-b border-default">
-            {board.map((member) => (
-              <li key={member.id} className="flex flex-col gap-4 border-t border-default py-24 sm:flex-row sm:items-baseline sm:justify-between sm:gap-24">
-                <span className="text-highlight-medium text-primary">
-                  {member.name} <CheckMark lang={lang} check={member.check} refId={member.ref} />
-                </span>
-                <span className="text-content-regular text-secondary">{member.role}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="text-caption-regular text-secondary">
+          <DataTable
+            caption={page.board.heading}
+            columns={[
+              { id: "name", label: page.board.nameColumn },
+              { id: "role", label: page.board.roleColumn },
+            ]}
+            rows={board.map((member) => ({
+              id: member.id,
+              cells: {
+                name: (
+                  <span className="text-content-accent text-primary">
+                    {member.name} <CheckMark lang={lang} check={member.check} refId={member.ref} />
+                  </span>
+                ),
+                role: <span className="text-content-regular text-secondary">{member.role}</span>,
+              },
+            }))}
+          />
+          <p className="px-8 text-caption-regular text-secondary">
             {page.board.note} <CheckMark lang={lang} check={page.board.noteCheck} refId={page.board.noteRef} />
           </p>
-          <SourceStamp lang={lang} asAt={page.source.asAt} source={page.source.source} />
+          <QuietStamp lang={lang} tone="light" asAt={page.source.asAt} source={page.source.source} className="px-8" />
         </div>
       </SectionBand>
 
-      <SectionBand id="explore" tone="subtle" heading={page.explore.heading}>
+      <SectionBand id="explore" tone="light" heading={page.explore.heading}>
         <CrossLinks lang={lang} links={page.explore.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path }))} />
       </SectionBand>
     </main>
