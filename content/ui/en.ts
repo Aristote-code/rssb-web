@@ -48,6 +48,8 @@ export const en = {
   scrollHint: "Scroll sideways to see every stage",
   /** The previous and next controls of a sideways row of cards (the homepage's life stages). */
   rowPrevious: "Previous",
+  /** The chip that clears a chip filter (stories, sectors, news). */
+  filterAll: "All",
   rowNext: "Next",
   review: {
     marker: "Check",

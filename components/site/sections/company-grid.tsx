@@ -19,10 +19,10 @@ type CompanyGridProps = {
   className?: string;
 };
 
-/** The logo on the page surface (no plate, no grey square), or, when RSSB has no logo yet, the name set at the headline weight. */
+/** The logo on the tint (blended, so a white logo box disappears into it), or, when RSSB has no logo yet, the name set at the headline weight. */
 function Plate({ company, size }: { company: Resolved<PortfolioCompany>; size: "md" | "lg" }) {
   return (
-    <div className={cn("flex items-center justify-start py-16", size === "lg" ? "site-logo-plate-lg" : "site-logo-plate")}>
+    <div className={cn("flex items-center justify-start py-16", size === "lg" ? "site-logo-plate-lg" : "site-logo-plate px-16")}>
       {company.logo ? (
         <Image
           src={company.logo.src}
@@ -30,10 +30,10 @@ function Plate({ company, size }: { company: Resolved<PortfolioCompany>; size: "
           width={company.logo.width}
           height={company.logo.height}
           unoptimized={company.logo.src.endsWith(".svg")}
-          className="h-full w-auto max-w-full object-contain"
+          className="site-logo-blend h-full w-auto max-w-full object-contain"
         />
       ) : (
-        <span aria-hidden="true" className="text-center text-site-h3 text-primary">
+        <span aria-hidden="true" className="text-site-h3 text-primary">
           {company.name}
         </span>
       )}
@@ -42,10 +42,11 @@ function Plate({ company, size }: { company: Resolved<PortfolioCompany>; size: "
 }
 
 /**
- * Portfolio companies as plain columns under a hairline (Harvey's customer tiles without the box, PATTERNS T9 §5; BRIEF §3: cards on the
- * portfolio page, no page per company). A logo, or the name on a plate when there is none; the name,
+ * Portfolio companies (8 Dec 2026): tint cells in one clipped radius-24 object, 2px apart (BRIEF §3:
+ * cards on the portfolio page, no page per company). A logo, or the name on a plate when there is none; the name,
  * sector and what it is in one line; RSSB's stake and since when, only where public and sourced; the
- * card's stamp. Three a row from 1024, two from 768. The compact variant is the preview row of logo plates.
+ * card's stamp. Three a row from 1024, two from 768. The compact variant is the preview row of logos,
+ * each on its own tint plate (radius 16).
  */
 export function CompanyGrid({ lang, companies, variant = "full", labels, headingLevel = 3, label, className }: CompanyGridProps) {
   if (companies.length === 0) return null;
@@ -55,7 +56,9 @@ export function CompanyGrid({ lang, companies, variant = "full", labels, heading
       <ul aria-label={label} className={cn("site-logo-grid", className)}>
         {companies.map((c) => (
           <li key={c.id} className="flex flex-col gap-12">
-            <Plate company={c} size="md" />
+            <div className="site-tint rounded-xl">
+              <Plate company={c} size="md" />
+            </div>
             <div className="flex flex-col">
               <Name className="text-caption-medium text-primary">{c.name}</Name>
               <p className="text-caption-regular text-secondary">{c.sector}</p>
@@ -66,10 +69,10 @@ export function CompanyGrid({ lang, companies, variant = "full", labels, heading
     );
   }
   return (
-    <ul aria-label={label} className={cn("grid gap-x-24 gap-y-48 md:grid-cols-2 lg:grid-cols-3", className)}>
+    <ul aria-label={label} className={cn("site-tint-grid site-r-card md:grid-cols-2 lg:grid-cols-3", className)}>
       {companies.map((c) => (
         <li key={c.id} className="flex">
-          <article aria-labelledby={`company-${c.id}`} className="flex w-full flex-col border-t border-strong">
+          <article aria-labelledby={`company-${c.id}`} className="site-tint site-cell flex w-full flex-col gap-8">
             <Plate company={c} size="lg" />
             <div className="flex flex-1 flex-col gap-16">
               <div className="flex flex-col gap-4">
@@ -80,7 +83,7 @@ export function CompanyGrid({ lang, companies, variant = "full", labels, heading
               </div>
               <p className="text-content-regular text-secondary">{c.summary}</p>
               {labels && (c.position || c.since) ? (
-                <dl className="mt-auto grid grid-cols-2 gap-16 border-t border-default pt-16">
+                <dl className="mt-auto grid grid-cols-2 gap-16 pt-8">
                   {c.position ? (
                     <div className="flex flex-col gap-4">
                       <dt className="text-caption-regular text-secondary">{labels.position}</dt>

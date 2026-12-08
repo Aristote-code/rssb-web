@@ -23,19 +23,19 @@ function telHref(code: string) {
 export function DialTiles({ table, ids, codeColumn = "code", doesColumn = "does", whereColumn = "where" }: DialTilesProps) {
   const rows = ids.map((id) => table.rows.find((r) => r.id === id)).filter((r): r is NonNullable<typeof r> => Boolean(r));
   return (
-    <ul className="grid gap-x-24 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="site-tint-grid site-r-card sm:grid-cols-2 lg:grid-cols-4">
       {rows.map((row) => {
         const code = row.cells[codeColumn];
         return (
-          <li key={row.id} className="grid">
+          <li key={row.id} className="flex">
             <a
               href={telHref(code)}
-              className="group flex flex-col gap-16 border-t border-strong py-24 focus-visible:focus-ring"
+              className="site-tint site-cell site-focus-inset group flex w-full flex-col gap-16"
             >
-              <span className="font-mono text-site-h2 tabular-nums text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{code}</span>
+              <span className="font-mono text-site-h2 tabular-nums text-primary">{code}</span>
               <span className="flex flex-col gap-4">
                 <span className="text-content-regular text-primary">{row.cells[doesColumn]}</span>
-                <span className="text-caption-regular text-muted">{row.cells[whereColumn]}</span>
+                <span className="text-caption-regular text-secondary">{row.cells[whereColumn]}</span>
               </span>
             </a>
           </li>

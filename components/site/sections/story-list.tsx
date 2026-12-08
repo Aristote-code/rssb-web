@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { CardName } from "@/components/site/blocks/arrow";
+import { ChipFilter } from "@/components/site/blocks/chip-filter";
 import { SiteLink } from "@/components/site/site-link";
-import { FilterBar, FilterMenu, type FilterOption } from "@/components/ui/filter-bar";
-import { Icon } from "@/components/ui/icon";
+import type { FilterOption } from "@/components/ui/filter-bar";
+import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
 
 export type StoryListItem = {
@@ -38,10 +40,10 @@ type StoryListProps = {
 };
 
 /**
- * Framer's ruled story list ("How teams win", PATTERNS §5.2): one rounded box, a row per story with the
- * outcome as the row's text (not the name), who it is about, the scheme as a tag, the date in the mono
- * and "Read story". The whole row is the link. A filter by scheme (FilterBar, keyboard-operable) appears
- * once scripts run; without them every story is listed. Empty-safe.
+ * The story list (8 Dec 2026): tint rows in one clipped radius-24 object, 2px apart, a row per story
+ * and each row one link: the outcome as the row's title with its arrow (not the name), who it is about
+ * under it, and the scheme and date on the right. A filter by scheme as quiet chips (keyboard-operable
+ * toggles) appears once scripts run; without them every story is listed. Empty-safe.
  */
 export function StoryList({ lang, items, topics, labels, filter = true }: StoryListProps) {
   const [ready, setReady] = React.useState(false);
@@ -52,21 +54,13 @@ export function StoryList({ lang, items, topics, labels, filter = true }: StoryL
   const options = topics.filter((t) => items.some((i) => i.topicId === t.value));
   const shown = items.filter((i) => selected.length === 0 || selected.includes(i.topicId));
   const countText = shown.length === 1 ? labels.countOne : labels.countOther.replace("{count}", String(shown.length));
-  const nameOf = (value: string) => options.find((o) => o.value === value)?.label ?? value;
 
   return (
     <div className="flex flex-col gap-24">
-      {filter && ready ? (
+      {filter && ready && options.length > 1 ? (
         <div className="flex flex-col gap-12">
-          <FilterBar
-            label={labels.filter}
-            text={{ clearAll: labels.clearAll }}
-            onClearAll={() => setSelected([])}
-            activeFilters={selected.map((v) => ({ key: v, label: `${labels.topic}: ${nameOf(v)}`, onRemove: () => setSelected((a) => a.filter((x) => x !== v)) }))}
-          >
-            <FilterMenu label={labels.topic} options={options} value={selected} onValueChange={setSelected} />
-          </FilterBar>
-          <p aria-live="polite" className="text-caption-regular text-muted">
+          <ChipFilter label={labels.filter} allLabel={getDictionary(lang).filterAll} options={options} value={selected} onValueChange={setSelected} />
+          <p aria-live="polite" className="text-caption-regular text-secondary">
             {countText}
           </p>
         </div>
@@ -74,28 +68,27 @@ export function StoryList({ lang, items, topics, labels, filter = true }: StoryL
       {shown.length === 0 ? (
         <p className="text-content-regular text-secondary">{labels.empty}</p>
       ) : (
-        <ul className="flex flex-col divide-y divide-default border-y border-default">
+        <ul className="site-tint-grid site-r-card">
           {shown.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} className="flex">
               <SiteLink
                 lang={lang}
                 path={item.path}
-                className="group grid gap-16 py-24 focus-visible:focus-ring md:grid-cols-12 md:items-center md:gap-24"
+                className="site-tint site-row-cell site-focus-inset group grid w-full gap-12 md:grid-cols-12 md:items-center md:gap-24"
               >
-                <span className="text-content-accent text-primary transition-colors duration-site-quick ease-site group-hover:text-link md:col-span-5">{item.outcome}</span>
-                <span className="flex flex-col md:col-span-3">
-                  <span className="text-caption-medium text-primary">{item.who}</span>
-                  {item.role ? <span className="text-caption-regular text-secondary">{item.role}</span> : null}
+                <span className="flex min-w-0 flex-col gap-4 md:col-span-8">
+                  <span className="text-content-accent text-primary">
+                    <CardName>{item.outcome}</CardName>
+                  </span>
+                  <span className="text-caption-regular text-secondary">
+                    {item.who}
+                    {item.role ? ` · ${item.role}` : null}
+                  </span>
                 </span>
-                <span className="flex flex-wrap items-center gap-12 md:col-span-4 md:justify-end">
-                  <span className="text-caption-regular text-muted">
-                    {item.topic}
-                  </span>
-                  <span className="text-caption-regular tabular-nums text-muted">{item.date}</span>
-                  <span className="inline-flex items-center gap-4 text-caption-medium text-link">
-                    {labels.read}
-                    <Icon name="arrow-right" size={16} className="transition-colors duration-site-quick ease-site" />
-                  </span>
+                <span className="flex flex-wrap items-center gap-12 text-caption-regular text-secondary md:col-span-4 md:justify-end">
+                  <span>{item.topic}</span>
+                  <span className="tabular-nums">{item.date}</span>
+                  <span className="sr-only">{labels.read}</span>
                 </span>
               </SiteLink>
             </li>

@@ -5,7 +5,6 @@ import { CheckMark } from "@/components/site/check-mark";
 import { TopicFilter, type TopicFilterMenu } from "@/components/site/sections/topic-filter";
 import { SiteLink } from "@/components/site/site-link";
 import { Icon } from "@/components/ui/icon";
-import { Link } from "@/components/ui/link";
 import type { Lang } from "@/lib/i18n";
 
 export type LibraryRow = {
@@ -75,9 +74,9 @@ type LibraryProps = {
 const RSSB = "rssb";
 
 /**
- * A filterable library of documents (PATTERNS T11): one rounded box of ruled rows per type, each row the
- * title and one line, who issued it or the scheme pages that use it, its date in the mono, and either the
- * file (only where a public one exists) or a quiet "File to be supplied by RSSB". The whole library is
+ * A filterable library of documents (PATTERNS T11; 8 Dec 2026): tint rows in one clipped radius-24
+ * object per type, 2px apart, no rules; each row the title and one line, who issued it or the scheme pages that use it, its date in the mono, and either the
+ * file (only where a public one exists, "Open" with its new-tab mark) or a quiet "File to be supplied by RSSB". The whole library is
  * rendered grouped by type, so it reads without scripts; filters by type, year, scheme and status
  * (TopicFilter) appear once they can run, hide what does not match and announce the count. Empty-safe.
  */
@@ -116,7 +115,7 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
     <div className="flex flex-col gap-48">
       {ready ? <TopicFilter label={labels.filter} clearAll={labels.clearAll} count={countText} menus={menus} /> : null}
       {shown.length === 0 ? <p className="text-content-regular text-secondary">{labels.empty}</p> : null}
-      {labels.noFiles && shown.some((r) => !r.url && !r.status) ? <p className="-mt-24 text-caption-regular text-muted">{labels.noFiles}</p> : null}
+      {labels.noFiles && shown.some((r) => !r.url && !r.status) ? <p className="-mt-24 text-caption-regular text-secondary">{labels.noFiles}</p> : null}
       {typeOptions.map((group) => {
         const items = shown.filter((r) => r.typeId === group.value);
         if (items.length === 0) return null;
@@ -125,57 +124,52 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
           <section key={group.value} aria-labelledby={headingId} className="flex flex-col gap-16">
             <h3 id={headingId} className="flex items-baseline gap-12 text-site-h3 text-primary">
               {group.label}
-              <span className="font-sans text-caption-regular tabular-nums text-muted">{items.length}</span>
+              <span className="font-sans text-caption-regular tabular-nums text-secondary">{items.length}</span>
             </h3>
-            <ul className="flex flex-col divide-y divide-default border-y border-default">
+            <ul className="site-tint-grid site-r-card">
               {items.map((row) => (
-                <li key={row.id} className="grid gap-12 py-24 md:grid-cols-12 md:gap-24">
+                <li key={row.id} className="site-tint site-row-cell grid gap-12 md:grid-cols-12 md:gap-24">
                   <div className="flex min-w-0 flex-col gap-4 md:col-span-7">
                     <p className="text-content-accent text-primary">
                       {row.title} <CheckMark lang={lang} check={row.check} refId={row.refId} />
                     </p>
-                    {row.summary ? <p className="text-caption-regular text-secondary">{row.summary}</p> : null}
-                    {row.status?.note ? <p className="text-caption-regular text-muted">{row.status.note}</p> : null}
+                    {row.summary ? <p className="text-content-regular text-secondary">{row.summary}</p> : null}
+                    {row.status?.note ? <p className="text-caption-regular text-secondary">{row.status.note}</p> : null}
                   </div>
                   <div className="flex min-w-0 flex-col gap-4 md:col-span-2">
                     {row.links && row.links.length > 0 ? (
-                      <p className="flex flex-wrap items-baseline gap-x-12 gap-y-4 text-caption-regular text-secondary">
-                        {labels.usedOn ? <span className="text-caption-regular text-muted">{labels.usedOn}</span> : null}
-                        {row.links.map((l) => (
-                          <SiteLink
-                            key={l.path}
-                            lang={lang}
-                            path={l.path}
-                            className="rounded-sm text-link underline-offset-4 transition-colors duration-site-quick ease-site hover:underline focus-visible:focus-ring"
-                          >
-                            {l.label}
-                          </SiteLink>
-                        ))}
-                      </p>
+                      <div className="flex flex-col gap-8">
+                        {labels.usedOn ? <span className="text-caption-regular text-secondary">{labels.usedOn}</span> : null}
+                        <span className="flex flex-wrap gap-4">
+                          {row.links.map((l) => (
+                            <SiteLink key={l.path} lang={lang} path={l.path} className="site-chip-quiet site-chip-on-tint text-caption-regular">
+                              {l.label}
+                            </SiteLink>
+                          ))}
+                        </span>
+                      </div>
                     ) : row.schemeIds.length > 0 && !row.links ? (
                       <p className="text-caption-regular text-secondary">{row.schemeIds.map(schemeName).join(" · ")}</p>
                     ) : null}
                     {row.meta ? <p className="text-caption-regular text-secondary">{row.meta}</p> : null}
                   </div>
                   <div className="flex flex-wrap items-center gap-x-12 gap-y-8 md:col-span-3 md:flex-col md:items-end md:text-end">
-                    <p className="text-caption-regular tabular-nums text-muted">{row.date}</p>
+                    <p className="text-caption-regular tabular-nums text-secondary">{row.date}</p>
                     {row.status ? (
-                      <span className="text-caption-regular text-muted">
+                      <span className="text-caption-regular text-secondary">
                         {row.status.label}
                       </span>
                     ) : null}
                     {row.url ? (
-                      <Link asChild variant="standalone" size="sm">
-                        <a href={row.url} target="_blank" rel="noopener noreferrer">
-                          {labels.open}
-                          <span className="sr-only"> {labels.newTab}</span>
-                          <Icon name="export" size={16} />
-                        </a>
-                      </Link>
+                      <a href={row.url} target="_blank" rel="noopener noreferrer" className="site-chip-quiet site-chip-on-tint text-caption-regular">
+                        {labels.open}
+                        <span className="sr-only"> {labels.newTab}</span>
+                        <Icon name="export" size={16} />
+                      </a>
                     ) : !row.status && !labels.noFiles ? (
-                      <p className="text-caption-regular text-muted">{row.archived ? `${labels.noFile} · ${labels.archived}` : labels.noFile}</p>
+                      <p className="text-caption-regular text-secondary">{row.archived ? `${labels.noFile} · ${labels.archived}` : labels.noFile}</p>
                     ) : !row.status && row.archived ? (
-                      <p className="text-caption-regular text-muted">{labels.archived}</p>
+                      <p className="text-caption-regular text-secondary">{labels.archived}</p>
                     ) : null}
                   </div>
                 </li>

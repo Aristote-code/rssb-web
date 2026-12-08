@@ -1,3 +1,4 @@
+import { CardName } from "@/components/site/blocks/arrow";
 import { SiteLink } from "@/components/site/site-link";
 import { Icon, type IconName } from "@/components/ui/icon";
 import type { Lang } from "@/lib/i18n";
@@ -45,8 +46,8 @@ function Node({ icon, current }: { icon: string; current?: boolean }) {
 
 /**
  * Moves between the six stages of life (services/individuals.md › Life moments). Every stage is a
- * link; the current one is marked aria-current="page". Renders nothing when the current stage is
- * unknown.
+ * link; the current one is marked aria-current="page". The cards variant is two tint cells in one
+ * clipped object (8 Dec 2026). Renders nothing when the current stage is unknown.
  */
 export function MomentNav({ lang, moments, currentId, labels, variant = "line", inverse, className }: MomentNavProps) {
   const index = moments.findIndex((m) => m.id === currentId);
@@ -62,24 +63,28 @@ export function MomentNav({ lang, moments, currentId, labels, variant = "line", 
     if (cards.length === 0) return null;
     return (
       <nav aria-label={labels.moments} className={className}>
-        <ul className={cn("grid gap-x-24", cards.length === 2 && "md:grid-cols-2")}>
+        <ul className={cn("site-tint-grid site-r-card", cards.length === 2 && "md:grid-cols-2")}>
           {cards.map(({ m, label, back }) => (
-            <li key={m.id} className="grid border-t border-strong">
+            <li key={m.id} className="flex">
               <SiteLink
                 lang={lang}
                 path={path(m)}
-                className={cn(
-                  "group flex items-center gap-24 rounded-sm py-24",
-                  ring,
-                )}
+                className={cn("site-tint site-cell site-focus-inset group flex w-full items-center gap-24", !back && "md:flex-row-reverse md:text-end")}
               >
-                {back ? <Icon name="arrow-left" size={24} className="shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" /> : null}
                 <Node icon={m.icon} />
                 <span className="flex min-w-0 flex-1 flex-col gap-4">
                   <span className="text-caption-regular text-secondary">{label}</span>
-                  <span className="text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{m.title}</span>
+                  <span className="site-title-md text-primary">
+                    {back ? (
+                      <span className="inline-flex items-center gap-8">
+                        <Icon name="arrow-left" size={20} className="shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" />
+                        {m.title}
+                      </span>
+                    ) : (
+                      <CardName>{m.title}</CardName>
+                    )}
+                  </span>
                 </span>
-                {back ? null : <Icon name="arrow-right" size={24} className="shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" />}
               </SiteLink>
             </li>
           ))}

@@ -17,7 +17,7 @@ type PersonFeatureProps = {
 /**
  * One person given room (Framer About's founders, PATTERNS §5.6): the portrait at the left, then the name
  * set large, the role, the biography in the reading measure, and their own line to members
- * as a quote with its rendering. For the Chief Executive Officer on the leadership page.
+ * as a quote with its rendering, in a tint card (no rule). For the Chief Executive Officer on the leadership page.
  */
 export function PersonFeature({ lang, person, quote, quoteLabel, sinceLabel, stamp }: PersonFeatureProps) {
   return (
@@ -32,14 +32,14 @@ export function PersonFeature({ lang, person, quote, quoteLabel, sinceLabel, sta
           </h3>
           <p className="text-site-lead text-secondary">{person.role}</p>
           {person.since ? (
-            <p className="text-caption-regular text-muted">
+            <p className="text-caption-regular text-secondary">
               {sinceLabel} {person.since}
             </p>
           ) : null}
         </div>
         {person.bio ? <p className="site-reading text-site-lead text-primary">{person.bio}</p> : null}
         {quote ? (
-          <figure className="flex flex-col gap-12 border-l border-strong pl-24">
+          <figure className="site-tint site-r-card flex flex-col gap-12 p-24 md:p-32">
             {quoteLabel ? <figcaption className="text-caption-medium text-secondary">{quoteLabel}</figcaption> : null}
             <blockquote className="flex flex-col gap-4">
               <p lang={quote.quote.lang} className="text-site-h2 text-primary">
@@ -47,7 +47,7 @@ export function PersonFeature({ lang, person, quote, quoteLabel, sinceLabel, sta
               </p>
               <p className="text-site-h3 text-secondary">{quote.translation}</p>
             </blockquote>
-            <p className="text-caption-regular text-muted">{quote.source}</p>
+            <p className="text-caption-regular text-secondary">{quote.source}</p>
           </figure>
         ) : null}
         {stamp ? <SourceStamp lang={lang} asAt={stamp.asAt} source={stamp.source} check={stamp.check} /> : null}

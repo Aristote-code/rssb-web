@@ -1,6 +1,6 @@
+import { CardName } from "@/components/site/blocks/arrow";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
 import { SiteLink } from "@/components/site/site-link";
-import { SourceStamp } from "@/components/site/source-stamp";
-import { Link } from "@/components/ui/link";
 import type { Figure, LinkRef, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -8,36 +8,34 @@ import { cn } from "@/lib/cn";
 type BigNumberProps = {
   lang: Lang;
   figure?: Resolved<Figure>;
-  /** One sentence under the number: what it is for. */
+  /** One sentence beside the number: what it is for. */
   line?: string;
   link?: Resolved<LinkRef>;
   className?: string;
 };
 
 /**
- * NBIM's one number (PATTERNS T9 §1): what it counts in a small label, the figure at display size, its
- * date and source directly under it (CPP prints "Fund at September 30" under its number), then
- * one sentence and one link. Left-aligned under a hairline, so it reads as a statement of record, not a
- * ticker. On a dark band it takes the dark tokens. Renders nothing without a figure.
+ * One number given the room (8 Dec 2026): an ink card (soft on the stage, as in the Impact hero), the
+ * value as large as the homepage's numbers (64, 104 from 1024), what it counts under it at 76% and the
+ * quiet stamp; the one sentence on the right from 1024, and where the card leads as "Name →" at its
+ * foot, the whole card being the link. Renders nothing without a figure.
  */
 export function BigNumber({ lang, figure, line, link, className }: BigNumberProps) {
   if (!figure) return null;
   return (
-    <div className={cn("flex flex-col gap-24 border-t border-default pt-32 lg:flex-row lg:items-end lg:justify-between lg:gap-64", className)}>
+    <div className={cn("site-ink site-r-card group relative flex flex-col gap-32 p-24 md:p-40 lg:flex-row lg:items-end lg:justify-between lg:gap-64", className)}>
       <div className="flex min-w-0 flex-col gap-12">
-        <p className="text-highlight-medium text-secondary">{figure.label}</p>
-        <p className="text-site-display tabular-nums text-primary">{figure.value}</p>
-        <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
+        <p className={cn("site-number-value site-on-dark", figure.value.length > 12 && "site-number-value-long")}>{figure.value}</p>
+        <p className="text-content-regular site-on-dark-soft">{figure.label}</p>
+        <QuietStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
       </div>
       {line || link ? (
-        <div className="flex flex-col gap-16 lg:w-5/12 lg:pb-8">
-          {line ? <p className="text-site-lead text-secondary">{line}</p> : null}
+        <div className="flex flex-col gap-16 lg:w-5/12">
+          {line ? <p className="text-site-lead site-on-dark-soft">{line}</p> : null}
           {link ? (
-            <Link asChild variant="standalone" size="md" arrow="forward">
-              <SiteLink lang={lang} path={link.path}>
-                {link.label}
-              </SiteLink>
-            </Link>
+            <SiteLink lang={lang} path={link.path} className="site-stretch text-content-regular site-on-dark">
+              <CardName>{link.label}</CardName>
+            </SiteLink>
           ) : null}
         </div>
       ) : null}

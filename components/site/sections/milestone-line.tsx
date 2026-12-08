@@ -15,7 +15,7 @@ type MilestoneLineProps = {
 };
 
 /**
- * Dated milestones on one horizontal line: the homepage lifeline's line and nodes (globals.css ›
+ * Dated milestones on one horizontal line: the homepage lifeline's line and nodes in the tint colour (globals.css ›
  * Lifeline), a column per milestone from 1024, scrolling sideways with snap on phones and tablets (the
  * region is focusable so the keyboard can scroll it). Each has its date, what happened, one line and
  * its source.
@@ -40,12 +40,12 @@ export function MilestoneLine({ lang, items, regionLabel, inverse }: MilestoneLi
               <Icon name={item.icon as IconName} variant="bulk" size={20} className="text-icon-brand" />
             </span>
             <div className="flex flex-col gap-12">
-              <p className="text-caption-regular text-muted">{item.date}</p>
+              <p className="text-caption-regular tabular-nums text-secondary">{item.date}</p>
               <h3 className="text-highlight-medium text-primary">
                 {item.title} <CheckMark lang={lang} check={item.check} refId={item.ref} />
               </h3>
-              <p className="text-caption-regular text-secondary">{item.body}</p>
-              <p className="text-caption-regular text-muted">{item.source}</p>
+              <p className="text-content-regular text-secondary">{item.body}</p>
+              <p className="text-caption-regular text-secondary">{item.source}</p>
             </div>
           </li>
         ))}

@@ -17,7 +17,7 @@ type PeopleGridProps = {
 /** A leader's portrait on its square tile, or their initial where no photo is matched to the name. */
 export function Portrait({ person, sizes, priority }: { person: Resolved<Leader>; sizes: string; priority?: boolean }) {
   return (
-    <div className="site-portrait-square relative flex items-end justify-center overflow-hidden rounded-xl bg-muted">
+    <div className="site-portrait-square site-r-card relative flex items-end justify-center overflow-hidden bg-muted">
       {person.portrait ? (
         <Image src={person.portrait.src} alt={person.portrait.alt} fill sizes={sizes} priority={priority} className="object-contain object-bottom" />
       ) : (
@@ -30,7 +30,7 @@ export function Portrait({ person, sizes, priority }: { person: Resolved<Leader>
 }
 
 /**
- * Framer's team cards adapted for an institution (PATTERNS §5.6): a square portrait, the name in full
+ * Framer's team cards adapted for an institution (PATTERNS §5.6): a square portrait on the tint (radius 24), the name in full
  * strength and the role quieter under it, the date they took the role in the stamp's mono, and the short
  * biography in a disclosure (the design-system Accordion: Enter and Space open it), so nothing waits on a
  * hover. Four across from 1024, two below it. Empty-safe.
@@ -38,7 +38,7 @@ export function Portrait({ person, sizes, priority }: { person: Resolved<Leader>
 export function PeopleGrid({ lang, people, bioLabel, sinceLabel }: PeopleGridProps) {
   if (people.length === 0) return null;
   return (
-    <ul className="grid grid-cols-2 gap-x-16 gap-y-40 sm:gap-x-24 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-8 gap-y-40 lg:grid-cols-4">
       {people.map((person) => (
         <li key={person.id} className="flex flex-col gap-16">
           <Portrait person={person} sizes="(min-width: 1024px) 282px, 50vw" />
@@ -48,7 +48,7 @@ export function PeopleGrid({ lang, people, bioLabel, sinceLabel }: PeopleGridPro
             </h3>
             <p className="text-content-regular text-secondary">{person.role}</p>
             {person.since ? (
-              <p className="text-caption-regular text-muted">
+              <p className="text-caption-regular text-secondary">
                 {sinceLabel} {person.since}
               </p>
             ) : null}

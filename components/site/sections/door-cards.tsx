@@ -1,7 +1,7 @@
-import Image from "next/image";
+import { CardName } from "@/components/site/blocks/arrow";
+import { PictureCard } from "@/components/site/blocks/picture-card";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
 import { SiteLink } from "@/components/site/site-link";
-import { SourceStamp } from "@/components/site/source-stamp";
-import { Icon } from "@/components/ui/icon";
 import type { DoorCard, Figure, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -18,46 +18,63 @@ type DoorCardsProps = {
 const SPAN = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"] as const;
 
 /**
- * Large doors into a section (the Impact overview): each door is one link (no card box) with one thing on
- * it, either a photo or one stamped figure under a hairline, then its title and a line. Two a row from 1024, wide and
- * narrow alternating so the two rows do not repeat; one a row below. A card without its figure or photo
- * still shows its title and line. `thirds` sets three equal doors in a row instead.
+ * Large doors into a section (8 Dec 2026): each door is one card and one link, radius 24, 8 apart.
+ * A door with a photo is a picture card (its name "Name →" and a line on the navy mask); a door with a
+ * stamped figure is an ink card (the value large and white, what it counts, the stamp, then its name);
+ * a door with neither is a tint cell. Two a row from 1024, wide and narrow alternating so the two rows
+ * do not repeat; one a row below. `thirds` sets three equal doors in a row instead.
  */
 export function DoorCards({ lang, items, figures, layout = "alternate" }: DoorCardsProps) {
   if (items.length === 0) return null;
   return (
-    <ul className="grid gap-x-24 gap-y-48 lg:grid-cols-12">
+    <ul className="grid gap-8 lg:grid-cols-12">
       {items.map((item, i) => {
         const figure = item.figureId ? figures.find((f) => f.id === item.figureId) : undefined;
-        return (
-          <li key={item.id} className={cn("flex min-w-0", layout === "thirds" ? "lg:col-span-4" : SPAN[i % SPAN.length])}>
-            <SiteLink
-              lang={lang}
-              path={item.path}
-              className="group flex w-full flex-col gap-24 rounded-sm focus-visible:focus-ring"
-            >
-              {item.image ? (
-                <span className="site-media-door relative block overflow-hidden rounded-xl">
-                  <Image src={item.image.src} alt={item.image.alt} fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" />
+        const span = cn("flex min-w-0", layout === "thirds" ? "lg:col-span-4" : SPAN[i % SPAN.length]);
+        if (item.image) {
+          return (
+            <li key={item.id} className={span}>
+              <PictureCard
+                lang={lang}
+                path={item.path}
+                image={{ src: item.image.src }}
+                sizes="(min-width: 1024px) 760px, 100vw"
+                className="site-door-card w-full gap-8"
+              >
+                <span className="site-title-md site-on-dark">
+                  <CardName>{item.title}</CardName>
                 </span>
-              ) : figure ? (
-                <span className={cn("flex flex-col justify-end", layout !== "thirds" && "site-media-door")}>
-                  <span className="flex flex-col gap-12 border-t border-strong pt-24">
-                    <span className={cn("tabular-nums text-primary", layout === "thirds" && figure.value.length > 12 ? "text-site-h2" : "text-site-figure")}>{figure.value}</span>
-                    <span className="flex flex-col gap-4">
-                      <span className="text-content-regular text-secondary">{figure.label}</span>
-                      <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
-                    </span>
+                <span className="text-content-regular site-on-dark-soft">{item.line}</span>
+              </PictureCard>
+            </li>
+          );
+        }
+        if (figure) {
+          return (
+            <li key={item.id} className={span}>
+              <SiteLink lang={lang} path={item.path} className="site-ink site-door-card site-r-card group flex w-full flex-col justify-between gap-32 p-24 focus-visible:focus-ring lg:p-32">
+                <span className="flex flex-col gap-12">
+                  <span className={cn("site-card-value site-on-dark", figure.value.length > 10 && "site-card-value-long")}>{figure.value}</span>
+                  <span className="text-content-regular site-on-dark-soft">{figure.label}</span>
+                  <QuietStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
+                </span>
+                <span className="flex flex-col gap-8">
+                  <span className="site-title-md site-on-dark">
+                    <CardName>{item.title}</CardName>
                   </span>
+                  <span className="text-content-regular site-on-dark-soft">{item.line}</span>
                 </span>
-              ) : null}
-              <span className="flex flex-1 items-end justify-between gap-16">
-                <span className="flex min-w-0 flex-col gap-8">
-                  <span className="text-site-h3 text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{item.title}</span>
-                  <span className="text-content-regular text-secondary">{item.line}</span>
-                </span>
-                <Icon name="arrow-right" size={24} className="shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong" />
+              </SiteLink>
+            </li>
+          );
+        }
+        return (
+          <li key={item.id} className={span}>
+            <SiteLink lang={lang} path={item.path} className="site-tint site-cell site-r-card site-focus-inset group flex w-full flex-col justify-end gap-8">
+              <span className="site-title-md text-primary">
+                <CardName>{item.title}</CardName>
               </span>
+              <span className="text-content-regular text-secondary">{item.line}</span>
             </SiteLink>
           </li>
         );

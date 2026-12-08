@@ -703,7 +703,10 @@ h3,
     left: calc(var(--rssb-space-40) + var(--rssb-space-8));
     right: var(--rssb-space-8);
     height: 2px;
-    background-color: var(--rssb-border-strong);
+    background-color: var(--rssb-bg-muted-hover); /* the line is the content: tint colour, never dark grey */
+  }
+  [data-theme="dark"] .site-lifeline-line {
+    background-color: color-mix(in srgb, var(--rssb-white) 16%, transparent);
   }
   .site-lifeline-item:last-child .site-lifeline-line {
     right: 0;
@@ -712,7 +715,10 @@ h3,
     width: var(--rssb-space-40);
     height: var(--rssb-space-40);
     border-radius: var(--rssb-radius-full);
-    box-shadow: inset 0 0 0 2px var(--rssb-border-strong);
+    background-color: var(--rssb-bg-muted);
+  }
+  [data-theme="dark"] .site-lifeline-node {
+    background-color: color-mix(in srgb, var(--rssb-white) 8%, transparent);
   }
 
   .site-phone {
@@ -905,9 +911,9 @@ h3,
       top: calc(var(--site-nav-height) + var(--rssb-space-32));
     }
   }
-  /* The current feature: a brand bar at the start of its row. */
+  /* The current feature (8 Dec 2026): its row on the tint, no bar. */
   .site-showcase-link[aria-current="true"] {
-    box-shadow: inset var(--rssb-space-2) 0 0 var(--rssb-border-primary);
+    background-color: var(--rssb-bg-muted);
   }
   @media (prefers-reduced-motion: no-preference) {
     html:has(.site-showcase) {
@@ -947,13 +953,12 @@ h3,
   .site-moments-item:last-child .site-lifeline-line {
     display: none;
   }
-  /* This stage's node: the brand ring, filled with the on-brand step on indigo (no neutral grey). */
-  .site-moment-current {
+  /* This stage's node: filled white on the stage (the brand tint on white), the icon in the brand. */
+  .site-lifeline-node.site-moment-current {
     background-color: var(--rssb-bg-primary-subtle);
-    box-shadow: inset 0 0 0 2px var(--rssb-border-primary);
   }
-  [data-theme="dark"] .site-moment-current {
-    background-color: var(--rssb-bg-on-brand-pressed);
+  [data-theme="dark"] .site-lifeline-node.site-moment-current {
+    background-color: var(--rssb-white);
   }
 
   /* ---------- Impact (T6) ---------- */
@@ -980,7 +985,8 @@ h3,
 
   /* ---------- About, resources and help (T7) ---------- */
 
-  /* The history timeline: one hairline down the entries, a node on it per entry (12, the brand ring). */
+  /* The history timeline (8 Dec 2026): the lifeline's line down the entries, 2 wide in the tint's
+     hover step, a filled tint node on it per entry (12, no ring). */
   .site-timeline {
     position: relative;
   }
@@ -988,16 +994,15 @@ h3,
     content: "";
     position: absolute;
     inset-block: var(--rssb-space-8);
-    inset-inline-start: calc(var(--rssb-space-4) + 1px);
-    width: 1px;
-    background-color: var(--rssb-border-default);
+    inset-inline-start: var(--rssb-space-4);
+    width: 2px;
+    background-color: var(--rssb-bg-muted-hover);
   }
   .site-timeline-node {
     width: var(--rssb-space-12);
     height: var(--rssb-space-12);
     border-radius: var(--rssb-radius-full);
-    background-color: var(--rssb-bg-page);
-    box-shadow: inset 0 0 0 2px var(--rssb-border-primary);
+    background-color: var(--rssb-bg-primary);
   }
   /* On indigo the node keeps the brand: the on-brand step, never a neutral dark disc. */
   [data-theme="dark"] .site-timeline-node {
@@ -1108,11 +1113,13 @@ h3,
   .site-quiet-button-icon {
     padding-inline: 0;
   }
-  .site-stage .site-quiet-button {
+  .site-stage .site-quiet-button,
+  .site-ink .site-quiet-button {
     background-color: color-mix(in srgb, var(--rssb-white) 10%, transparent);
     color: var(--rssb-white);
   }
-  .site-stage .site-quiet-button:hover {
+  .site-stage .site-quiet-button:hover,
+  .site-ink .site-quiet-button:hover {
     background-color: color-mix(in srgb, var(--rssb-white) 16%, transparent);
   }
 
@@ -1981,16 +1988,32 @@ h3,
     color: var(--rssb-text-primary);
     transition: background-color var(--site-duration-quick) var(--site-ease);
   }
-  .site-chip-quiet:hover {
+  a.site-chip-quiet:hover,
+  button.site-chip-quiet:hover {
     background-color: var(--rssb-bg-muted-hover);
+  }
+  a.site-chip-quiet:focus-visible,
+  button.site-chip-quiet:focus-visible {
+    outline: 2px solid var(--rssb-border-focus, var(--rssb-border-primary));
+    outline-offset: 2px;
   }
   .site-chip-quiet[aria-pressed="true"],
   .site-chip-quiet[aria-current="true"] {
     background-color: var(--site-ishema-navy);
     color: var(--rssb-white);
   }
-  .site-band .site-chip-quiet {
+  .site-band .site-chip-quiet,
+  .site-chip-on-tint {
     background-color: var(--rssb-bg-surface);
+  }
+  /* A chip inside a tint row (a library row's pages, its file): white on the tint, 32 tall. */
+  .site-chip-on-tint {
+    min-height: var(--rssb-space-32);
+    padding-inline: var(--rssb-space-12);
+  }
+  a.site-chip-on-tint:hover {
+    background-color: var(--rssb-bg-page);
+    color: var(--rssb-text-link);
   }
 
   /* Tables: one clipped radius-24 object; the header row 14px secondary on the tint, body rows
@@ -2154,6 +2177,36 @@ h3,
   }
   .site-on-dark-link:hover {
     color: var(--rssb-white);
+  }
+
+  /* A feature row's photo: 4:3 on phones and tablets; from 1024 it fills its half of the object, at
+     least 440 tall. */
+  .site-feature-photo {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 1024px) {
+    .site-feature-photo {
+      aspect-ratio: auto;
+      min-height: calc(var(--rssb-space-40) * 11); /* 440 */
+    }
+  }
+  /* A door into a section (DoorCards): 360 tall on phones, 440 from 1024, the caption's mask 160. */
+  .site-door-card {
+    min-height: calc(var(--rssb-space-40) * 9); /* 360 */
+    --site-caption: calc(var(--rssb-space-40) * 4); /* 160 */
+    --site-mask-end: 72%;
+  }
+  @media (min-width: 1024px) {
+    .site-door-card {
+      min-height: calc(var(--rssb-space-40) * 11); /* 440 */
+    }
+  }
+  /* A featured story without a film: the ink panel takes the object's width. */
+  @media (min-width: 1024px) {
+    .site-feature-story-solo {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
   }
 
   /* ---------- Entrance motion ---------- */

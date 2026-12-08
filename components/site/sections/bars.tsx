@@ -12,8 +12,8 @@ type BarsProps = {
 };
 
 /**
- * A small bar chart drawn from tokens: one baseline, one accent on the bar that matters now, the
- * rest as quiet outlines, values at the headline weight above and labels in the stamp's mono below. Read as a
+ * A small bar chart drawn from tokens (8 Dec 2026: no baseline rule): the bar that matters now in brand
+ * indigo, the rest in the quiet fill, values at the headline weight above and labels at 14 below. Read as a
  * list by screen readers ("2027: 14%").
  */
 export function Bars({ bars, max, label, className }: BarsProps) {
@@ -33,7 +33,7 @@ export function Bars({ bars, max, label, className }: BarsProps) {
                 style={{ height: `${Math.max(4, Math.round((bar.value / top) * 100))}%` }}
               />
             </div>
-            <span className="border-t border-strong pt-8 text-caption-regular text-muted">
+            <span className="text-caption-regular text-secondary">
               <span className="sr-only">{bar.display}, </span>
               {bar.label}
             </span>

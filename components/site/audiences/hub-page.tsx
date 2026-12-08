@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import * as React from "react";
 import { Container } from "@/components/site/container";
-import { Figure } from "@/components/site/figure";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { PortalRow } from "@/components/site/audiences/portal-row";
 import { SchemeTiles } from "@/components/site/audiences/scheme-tiles";
 import { SupportLines } from "@/components/site/portals/support-lines";
@@ -18,13 +18,10 @@ import { StoryFeature } from "@/components/site/sections/story-feature";
 import { TaskList } from "@/components/site/sections/task-list";
 import { VideoRow } from "@/components/site/sections/video-row";
 import { MomentsStrip } from "@/components/site/services/moments-strip";
-import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
 import type { Audience } from "@/content/types";
 import { getAudience, getAudiencePageUi, getAudiences, getFigures, getLifeMoments, getPortals, getSchemes, getServicePageUi, getSiteSettings, getStories } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { getLanguage, href, languages, type Lang } from "@/lib/i18n";
-import { cn } from "@/lib/cn";
 
 type HubId = Extract<Audience["id"], "individuals" | "employers" | "health-facilities">;
 
@@ -98,11 +95,9 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
             heading={hub.tasks.heading}
             lead={hub.tasks.lead}
             action={
-              <Link asChild variant="standalone" size="md" arrow="forward">
-                <SiteLink lang={lang} path={hub.tasks.link.path}>
-                  {hub.tasks.link.label}
-                </SiteLink>
-              </Link>
+              <QuietLink lang={lang} path={hub.tasks.link.path}>
+                {hub.tasks.link.label}
+              </QuietLink>
             }
           >
             <TaskList
@@ -110,7 +105,6 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
               items={hub.tasks.items.map((t) => ({ id: t.path, title: t.title, description: t.description, path: t.path }))}
               comingLabel={serviceUi.comingLabel}
               pendingLabel={serviceUi.pendingLabel}
-              className="border-b border-default"
             />
           </SectionBand>
         ) : null,
@@ -188,13 +182,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
             <SectionBand id="proof" tone={tone} heading={proof.heading} lead={proof.lead}>
               <VideoRow lang={lang} videos={proof.videos} playLabel={dictionary.play} />
               {proofFigures.length > 0 ? (
-                <ul className={cn("grid gap-x-24 gap-y-32", proofFigures.length > 1 && "md:grid-cols-2")}>
-                  {proofFigures.map((figure) => (
-                    <li key={figure.id} className="border-t border-strong pt-24">
-                      <Figure lang={lang} figure={figure} />
-                    </li>
-                  ))}
-                </ul>
+                <FigureRows lang={lang} figures={proofFigures} />
               ) : null}
             </SectionBand>
           );
@@ -212,7 +200,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
         hub.duties.columns.length > 0 ? (
           <SectionBand id="duties" tone={tone} heading={hub.duties.heading} lead={hub.duties.lead}>
             {hub.duties.table ? (
-              <div className="flex flex-col gap-24 border-t border-strong pt-32 lg:flex-row lg:gap-24">
+              <div className="flex flex-col gap-24 lg:flex-row lg:gap-24">
                 <div className="flex flex-col gap-16 lg:w-5/12 lg:pr-48">
                   <h3 className="text-site-h3 text-primary">{hub.duties.table.heading}</h3>
                   {hub.duties.table.lead ? <p className="text-site-lead text-secondary">{hub.duties.table.lead}</p> : null}
@@ -224,7 +212,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
               {hub.duties.columns.map((column) => (
                 <div key={column.id} className="flex flex-col gap-16">
                   <h3 className="text-site-h3 text-primary">{column.heading}</h3>
-                  <Checklist lang={lang} items={column.items} className="border-b border-default" />
+                  <Checklist lang={lang} items={column.items} />
                 </div>
               ))}
             </div>

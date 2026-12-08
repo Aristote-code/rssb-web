@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import { TaskList, type TaskListItem } from "@/components/site/sections/task-list";
-import { SiteLink } from "@/components/site/site-link";
-import { FilterBar, FilterMenu, type FilterOption } from "@/components/ui/filter-bar";
-import { Link } from "@/components/ui/link";
+import { ChipFilter } from "@/components/site/blocks/chip-filter";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
+import type { FilterOption } from "@/components/ui/filter-bar";
+import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
 
 export type TaskFilterItem = TaskListItem & { schemeIds: string[] };
@@ -39,8 +40,8 @@ type TaskFilterProps = {
 };
 
 /**
- * Every task, grouped by audience, with a filter by audience and by scheme (the design-system
- * FilterBar: two filter menus, the filters that are on as removable Tags, Clear all). The groups are
+ * Every task, grouped by audience, with a filter by audience and by scheme (8 Dec 2026: two rows of
+ * quiet chips, each with "All", selected in ink). The groups are
  * rendered on the server as a plain list, so without scripts every task is there; the filters appear
  * once the page can run them, and the number of tasks shown is announced as it changes.
  */
@@ -57,28 +58,14 @@ export function TaskFilter({ lang, groups, schemes, labels }: TaskFilterProps) {
     .filter((g) => g.items.length > 0);
   const count = shown.reduce((n, g) => n + g.items.length, 0);
   const countText = count === 1 ? labels.countOne : labels.countOther.replace("{count}", String(count));
-  const nameOf = (options: FilterOption[], value: string) => options.find((o) => o.value === value)?.label ?? value;
 
   return (
     <div className="flex flex-col gap-40">
       {ready ? (
         <div className="flex flex-col gap-12">
-          <FilterBar
-            label={labels.filter}
-            text={{ clearAll: labels.clearAll }}
-            onClearAll={() => {
-              setAudiences([]);
-              setSchemeIds([]);
-            }}
-            activeFilters={[
-              ...audiences.map((v) => ({ key: `audience:${v}`, label: `${labels.audience}: ${nameOf(audienceOptions, v)}`, onRemove: () => setAudiences((a) => a.filter((x) => x !== v)) })),
-              ...schemeIds.map((v) => ({ key: `scheme:${v}`, label: `${labels.scheme}: ${nameOf(schemes, v)}`, onRemove: () => setSchemeIds((a) => a.filter((x) => x !== v)) })),
-            ]}
-          >
-            <FilterMenu label={labels.audience} options={audienceOptions} value={audiences} onValueChange={setAudiences} />
-            <FilterMenu label={labels.scheme} options={schemes} value={schemeIds} onValueChange={setSchemeIds} />
-          </FilterBar>
-          <p aria-live="polite" className="text-caption-regular text-muted">
+          <ChipFilter label={`${labels.filter}: ${labels.audience}`} allLabel={getDictionary(lang).filterAll} options={audienceOptions} value={audiences} onValueChange={setAudiences} />
+          <ChipFilter label={`${labels.filter}: ${labels.scheme}`} allLabel={getDictionary(lang).filterAll} options={schemes} value={schemeIds} onValueChange={setSchemeIds} />
+          <p aria-live="polite" className="text-caption-regular text-secondary">
             {countText}
           </p>
         </div>
@@ -91,14 +78,14 @@ export function TaskFilter({ lang, groups, schemes, labels }: TaskFilterProps) {
               {group.heading}
             </h3>
             {group.hub ? (
-              <Link asChild variant="standalone" size="sm" arrow="forward">
-                <SiteLink lang={lang} path={group.hub.path}>
+              <div className="flex">
+                <QuietLink lang={lang} path={group.hub.path}>
                   {group.hub.label}
-                </SiteLink>
-              </Link>
+                </QuietLink>
+              </div>
             ) : null}
           </div>
-          <TaskList lang={lang} items={group.items} comingLabel={labels.coming} className="min-w-0 flex-1 lg:border-b lg:border-default" />
+          <TaskList lang={lang} items={group.items} comingLabel={labels.coming} className="min-w-0 flex-1" />
         </section>
       ))}
     </div>

@@ -1,4 +1,5 @@
 import { CheckMark } from "@/components/site/check-mark";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
 import { SourceStamp } from "@/components/site/source-stamp";
 import type { BeforeAfterItem, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -12,54 +13,48 @@ type BeforeAfterProps = {
   /** "With Ishema", "Now". */
   afterLabel: string;
   /**
-   * rows (default): one ruled row per change, what it took before on the left in the quieter colour,
-   * what it takes now on the right at full strength. figures: one column per change, the old value
-   * small and the new one large (the portals overview's three measures).
+   * rows (default): one tint object per change, what it took before in the quieter colour and what it
+   * takes now at full strength. figures: an ink card per change, the old value small and the new one
+   * large (the portals overview's three measures).
    */
   layout?: "rows" | "figures";
 };
 
-function Stamp({ lang, item }: { lang: Lang; item: Resolved<BeforeAfterItem> }) {
-  if (!item.stamp) return null;
-  return <SourceStamp lang={lang} asAt={item.stamp.asAt} source={item.stamp.source} sourceLong={item.stamp.sourceLong} check={item.stamp.check} />;
-}
-
 /**
- * Before and after (PATTERNS T5 §3), built from tokens: what a task took before the portal and what it
- * takes now. Rows sit under one header row from 768 (the labels repeat in each cell on phones), with a
- * hairline between the two halves; a row with values leads with them at the headline weight. Every change with
- * a number carries its stamp.
+ * Before and after (8 Dec 2026): what a task took before the portal and what it takes now. Rows: tint
+ * cells in one clipped object, the two halves side by side from 768 with their labels at 14; figures:
+ * ink cards, the new value large and white, the old one at 62% above it, and the quiet stamp.
  */
 export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "rows" }: BeforeAfterProps) {
   if (items.length === 0) return null;
 
   if (layout === "figures") {
     return (
-      <ul className={cn("grid gap-x-24 gap-y-48 md:grid-cols-2", items.length % 3 === 0 && "lg:grid-cols-3")}>
+      <ul className={cn("grid gap-8 md:grid-cols-2", items.length % 3 === 0 && "lg:grid-cols-3")}>
         {items.map((item) => (
-          <li key={item.id} className="flex flex-col gap-24 border-t border-strong pt-24">
+          <li key={item.id} className="site-ink site-figure-card site-r-card flex flex-col justify-between gap-32 p-24 lg:p-32">
             {item.label ? (
-              <h3 className="text-highlight-medium text-primary">
+              <h3 className="text-highlight-medium site-on-dark">
                 {item.label} <CheckMark lang={lang} check={item.check} refId={item.ref} />
               </h3>
             ) : null}
             <dl className="flex flex-col gap-16">
               <div className="flex flex-col gap-4">
-                <dt className="text-caption-regular text-muted">{beforeLabel}</dt>
+                <dt className="text-caption-regular site-on-dark-faint">{beforeLabel}</dt>
                 <dd className="flex flex-col gap-4">
-                  {item.beforeValue ? <span className="text-site-h3 tabular-nums text-secondary">{item.beforeValue}</span> : null}
-                  <span className="text-caption-regular text-secondary">{item.before}</span>
+                  {item.beforeValue ? <span className="text-site-h3 tabular-nums site-on-dark-faint">{item.beforeValue}</span> : null}
+                  <span className="text-content-regular site-on-dark-faint">{item.before}</span>
                 </dd>
               </div>
-              <div className="flex flex-col gap-4 border-t border-default pt-16">
-                <dt className="text-caption-regular text-muted">{afterLabel}</dt>
+              <div className="flex flex-col gap-4">
+                <dt className="text-caption-regular site-on-dark-faint">{afterLabel}</dt>
                 <dd className="flex flex-col gap-4">
-                  {item.afterValue ? <span className="text-site-figure tabular-nums text-primary">{item.afterValue}</span> : null}
-                  <span className="text-caption-regular text-secondary">{item.after}</span>
+                  {item.afterValue ? <span className="site-card-value site-on-dark">{item.afterValue}</span> : null}
+                  <span className="text-content-regular site-on-dark-soft">{item.after}</span>
                 </dd>
               </div>
             </dl>
-            <Stamp lang={lang} item={item} />
+            {item.stamp ? <QuietStamp lang={lang} asAt={item.stamp.asAt} source={item.stamp.source} sourceLong={item.stamp.sourceLong} check={item.stamp.check} /> : null}
           </li>
         ))}
       </ul>
@@ -67,37 +62,31 @@ export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "ro
   }
 
   return (
-    <div className="flex flex-col">
-      <div aria-hidden="true" className="hidden border-b border-strong pb-16 md:flex md:gap-24">
-        <p className="text-caption-regular text-muted md:w-1/2">{beforeLabel}</p>
-        <p className="text-caption-regular text-muted md:w-1/2 md:pl-24">{afterLabel}</p>
-      </div>
-      <ul className="flex flex-col">
-        {items.map((item) => (
-          <li key={item.id} className="flex flex-col gap-16 border-b border-default py-32">
-            {item.label ? (
-              <h3 className="text-content-accent text-primary">
-                {item.label} <CheckMark lang={lang} check={item.check} refId={item.ref} />
-              </h3>
-            ) : null}
-            <div className="flex flex-col gap-16 md:flex-row md:gap-24">
-              <div className="flex flex-col gap-8 md:w-1/2 md:pr-48">
-                <p className="text-caption-regular text-muted md:sr-only">{beforeLabel}</p>
-                {item.beforeValue ? <p className="text-site-h2 tabular-nums text-secondary">{item.beforeValue}</p> : null}
-                <p className="text-site-lead text-secondary">{item.before}</p>
-              </div>
-              <div className="flex flex-col gap-8 border-t border-default pt-16 md:w-1/2 md:border-l md:border-t-0 md:pl-24 md:pt-0">
-                <p className="text-caption-regular text-muted md:sr-only">{afterLabel}</p>
-                {item.afterValue ? <p className="text-site-h2 tabular-nums text-primary">{item.afterValue}</p> : null}
-                <p className="text-site-lead text-primary">
-                  {item.after} {item.label ? null : <CheckMark lang={lang} check={item.check} refId={item.ref} />}
-                </p>
-                <Stamp lang={lang} item={item} />
-              </div>
+    <ul className="site-tint-grid site-r-card">
+      {items.map((item) => (
+        <li key={item.id} className="site-tint site-cell flex flex-col gap-24">
+          {item.label ? (
+            <h3 className="site-title-md text-primary">
+              {item.label} <CheckMark lang={lang} check={item.check} refId={item.ref} />
+            </h3>
+          ) : null}
+          <div className="grid gap-24 md:grid-cols-2">
+            <div className="flex flex-col gap-8">
+              <p className="text-caption-regular text-secondary">{beforeLabel}</p>
+              {item.beforeValue ? <p className="text-site-h2 tabular-nums text-secondary">{item.beforeValue}</p> : null}
+              <p className="text-site-lead text-secondary">{item.before}</p>
             </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+            <div className="flex flex-col gap-8">
+              <p className="text-caption-regular text-secondary">{afterLabel}</p>
+              {item.afterValue ? <p className="text-site-h2 tabular-nums text-primary">{item.afterValue}</p> : null}
+              <p className="text-site-lead text-primary">
+                {item.after} {item.label ? null : <CheckMark lang={lang} check={item.check} refId={item.ref} />}
+              </p>
+              {item.stamp ? <SourceStamp lang={lang} asAt={item.stamp.asAt} source={item.stamp.source} sourceLong={item.stamp.sourceLong} check={item.stamp.check} /> : null}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }

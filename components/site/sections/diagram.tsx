@@ -8,12 +8,12 @@ type DiagramProps = { lang: Lang; diagram: Resolved<DiagramData> };
 /**
  * The two diagrams a feature row can carry, drawn from tokens: weeks (14 weeks of maternity leave,
  * who pays which) and split (who pays what share of a bill). The accent marks RSSB's part; the
- * rest is a quiet outline. The words beside them carry the meaning, so they are not colour alone.
+ * rest is the quiet fill, all in one tint card (8 Dec 2026). The words beside them carry the meaning, so they are not colour alone.
  */
 export function Diagram({ lang, diagram }: DiagramProps) {
   const stamp = diagram.stamp;
   return (
-    <figure className="flex flex-col gap-24 rounded-xl border border-default p-24 md:p-32">
+    <figure className="site-tint site-r-card flex flex-col gap-24 p-24 md:p-32">
       {diagram.kind === "weeks" ? <Weeks diagram={diagram} /> : <Split diagram={diagram} />}
       <SourceStamp lang={lang} asAt={stamp.asAt} source={stamp.source} sourceLong={stamp.sourceLong} check={stamp.check} />
     </figure>
@@ -31,7 +31,7 @@ function Weeks({ diagram }: { diagram: Extract<Resolved<DiagramData>, { kind: "w
           return (
             <li key={week} className="flex min-w-0 flex-1 flex-col items-center gap-8">
               <span className={cn("block h-48 w-full rounded-sm", accent ? "bg-primary" : "site-quiet-fill")} />
-              <span className="text-caption-regular tabular-nums text-muted">{week}</span>
+              <span className="text-caption-regular tabular-nums text-secondary">{week}</span>
             </li>
           );
         })}

@@ -13,17 +13,17 @@ type SupportLinesProps = { lang: Lang; lines: Resolved<SupportLine>[]; className
 export function SupportLines({ lang, lines, className }: SupportLinesProps) {
   if (lines.length === 0) return null;
   return (
-    <ul className={cn("flex flex-col", className)}>
+    <ul className={cn("site-tint-grid site-r-card", className)}>
       {lines.map((line) => {
         /* Mono only for a number or code to dial (so * and # read clearly); an address is at the headline weight. */
         const value = <span className={cn("text-site-h3 text-primary", /^[\d*#+ ]+$/.test(line.value) ? "font-mono tabular-nums" : undefined)}>{line.value}</span>;
         return (
-          <li key={line.id} className="flex flex-col gap-4 border-t border-default py-16">
+          <li key={line.id} className="site-tint site-row-cell flex flex-col gap-4">
             {line.href ? (
               <SiteLink
                 lang={lang}
                 path={line.href}
-                className="w-fit rounded-sm underline underline-offset-4 transition-colors duration-site-quick ease-site hover:text-secondary focus-visible:focus-ring"
+                className="w-fit rounded-sm transition-colors duration-site-quick ease-site hover:text-link focus-visible:focus-ring"
               >
                 {value}
               </SiteLink>
@@ -32,7 +32,7 @@ export function SupportLines({ lang, lines, className }: SupportLinesProps) {
             )}
             <p className="text-content-regular text-secondary">
               {line.label}
-              {line.note ? <span className="text-muted"> · {line.note}</span> : null} <CheckMark lang={lang} check={line.check} refId={line.ref} />
+              {line.note ? <span> · {line.note}</span> : null} <CheckMark lang={lang} check={line.check} refId={line.ref} />
             </p>
           </li>
         );

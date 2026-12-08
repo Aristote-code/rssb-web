@@ -6,21 +6,20 @@ import { cn } from "@/lib/cn";
 type ChecklistProps = { lang: Lang; items: Resolved<ChecklistItem>[]; className?: string };
 
 /**
- * What you need before you start (Harvey's "Key highlights"): a ruled list (no tick icons), each line
- * the thing to have in full strength and a note under it. Not interactive: nothing to tick.
+ * What you need before you start (8 Dec 2026): tint cells in one clipped object, one per thing to have,
+ * at 16 in full strength with its note under it in the secondary colour. No ticks, no rules; nothing
+ * to tick.
  */
 export function Checklist({ lang, items, className }: ChecklistProps) {
   if (items.length === 0) return null;
   return (
-    <ul className={cn("flex flex-col", className)}>
+    <ul className={cn("site-tint-grid site-r-card", className)}>
       {items.map((item) => (
-        <li key={item.id} className="flex border-t border-default py-16">
-          <span className="flex min-w-0 flex-col gap-4">
-            <span className="text-content-regular text-primary">
-              {item.text} <CheckMark lang={lang} check={item.check} refId={item.ref} />
-            </span>
-            {item.note ? <span className="text-caption-regular text-secondary">{item.note}</span> : null}
+        <li key={item.id} className="site-tint site-row-cell flex flex-col gap-4">
+          <span className="text-content-accent text-primary">
+            {item.text} <CheckMark lang={lang} check={item.check} refId={item.ref} />
           </span>
+          {item.note ? <span className="text-content-regular text-secondary">{item.note}</span> : null}
         </li>
       ))}
     </ul>

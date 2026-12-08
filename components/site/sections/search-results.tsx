@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { CardName } from "@/components/site/blocks/arrow";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { EmptyNote } from "@/components/site/sections/empty-note";
 import { SiteLink } from "@/components/site/site-link";
-import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
 import type { SearchEntry, SearchGroup } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { groupHits, search } from "@/lib/search";
@@ -92,11 +92,9 @@ export function SearchResults({ lang, entries, groups, labels, popular, help, in
           title={labels.emptyTitle.replace("{query}", trimmed)}
           body={labels.emptyBody}
           action={
-            <Button asChild variant="secondary">
-              <SiteLink lang={lang} path={help.path}>
-                {help.label}
-              </SiteLink>
-            </Button>
+            <QuietLink lang={lang} path={help.path}>
+              {help.label}
+            </QuietLink>
           }
         />
       ) : null}
@@ -106,22 +104,17 @@ export function SearchResults({ lang, entries, groups, labels, popular, help, in
             <section key={group} aria-labelledby={`search-${group}`} className="flex flex-col gap-16">
               <h3 id={`search-${group}`} className="flex items-baseline gap-12 text-highlight-medium text-primary">
                 {groups.find((g) => g.id === group)?.name}
-                <span className="font-sans text-caption-regular tabular-nums text-muted">{list.length}</span>
+                <span className="font-sans text-caption-regular tabular-nums text-secondary">{list.length}</span>
               </h3>
-              <ul className="site-card flex flex-col divide-y divide-default overflow-hidden rounded-xl border border-default bg-surface">
+              <ul className="site-tint-grid site-r-card">
                 {list.map((hit) => (
-                  <li key={hit.path}>
-                    <SiteLink
-                      lang={lang}
-                      path={hit.path}
-                      className="site-row group flex items-start justify-between gap-16 p-24 transition-colors duration-site-quick ease-site hover:bg-subtle focus-visible:focus-ring md:px-32"
-                    >
-                      <span className="flex min-w-0 flex-col gap-4">
-                        <span className="text-content-accent text-primary">{hit.title}</span>
-                        <span className="text-caption-regular text-secondary">{hit.description}</span>
-                        <span className="text-caption-regular text-muted">{hit.section}</span>
+                  <li key={hit.path} className="flex">
+                    <SiteLink lang={lang} path={hit.path} className="site-tint site-row-cell site-focus-inset group flex w-full flex-col gap-4">
+                      <span className="text-content-accent text-primary">
+                        <CardName>{hit.title}</CardName>
                       </span>
-                      <Icon name="arrow-right" size={20} className="mt-4 shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-brand" />
+                      <span className="text-content-regular text-secondary">{hit.description}</span>
+                      <span className="text-caption-regular text-secondary">{hit.section}</span>
                     </SiteLink>
                   </li>
                 ))}
@@ -137,11 +130,9 @@ export function SearchResults({ lang, entries, groups, labels, popular, help, in
           <ul className="flex flex-wrap gap-8">
             {popular.map((p) => (
               <li key={p.path}>
-                <Button asChild variant="outline" size="md">
-                  <SiteLink lang={lang} path={p.path}>
-                    {p.label}
-                  </SiteLink>
-                </Button>
+                <SiteLink lang={lang} path={p.path} className="site-chip-quiet text-content-regular">
+                  {p.label}
+                </SiteLink>
               </li>
             ))}
           </ul>
