@@ -14,6 +14,7 @@ import { SiteSearch } from "@/components/site/site-search";
 import type { ImageRef, NavGroup, NavMenu, PortalSignIn, Resolved } from "@/content/types";
 import type { UiDictionary } from "@/content/ui/en";
 import { languages, type Lang } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
 import { hasDarkHero } from "@/lib/routes";
 
 /** The picture of the page a menu's "Latest" item links to, where that page has one. */
@@ -424,21 +425,22 @@ function MegaMenu({ lang, menu, image, open, latestLabel, panelRef, onKeyDown }:
         {menu.featured ? (
           <div data-menu-col="" className="site-mega-latest ms-auto flex flex-col">
             <p className="site-mega-label text-caption-regular text-muted">{latestLabel}</p>
+            {/* With a picture: the picture card, then the title and date under it (our titles are sentences, too
+                long to read over a photo). Without one: the title and date inside the card. */}
             <SiteLink
               lang={lang}
               path={menu.featured.path ?? "/news"}
               data-menu-item=""
-              className="site-mega-card group relative flex flex-col justify-end overflow-hidden rounded-lg border border-default bg-surface p-12 focus-visible:focus-ring focus-visible:focus-ring-inverse"
+              className="group flex flex-col gap-8 rounded-lg focus-visible:focus-ring focus-visible:focus-ring-inverse"
             >
               {image ? (
-                <>
+                <span className="site-mega-card relative block overflow-hidden rounded-lg border border-default">
                   <Image src={image.src} alt="" fill sizes="(min-width: 1024px) 240px, 0px" className="object-cover" />
-                  <span aria-hidden="true" className="site-mega-scrim absolute inset-0" />
-                </>
+                </span>
               ) : null}
-              <span className="relative flex flex-col">
+              <span className={cn("flex flex-col", !image && "site-mega-card justify-end rounded-lg border border-default bg-surface p-12")}>
                 <span className="text-caption-regular text-primary group-hover:underline group-hover:underline-offset-4">{menu.featured.title}</span>
-                <span className="text-caption-regular text-secondary">
+                <span className="text-caption-regular text-muted">
                   {menu.featured.kind} · {menu.featured.date}
                 </span>
               </span>
@@ -449,10 +451,6 @@ function MegaMenu({ lang, menu, image, open, latestLabel, panelRef, onKeyDown }:
     </div>
   );
 }
-
-/** A hub link's title up to its last word (with the space), and the last word on its own. */
-const hubLead = (title: string) => title.slice(0, title.lastIndexOf(" ") + 1);
-const hubLast = (title: string) => title.slice(title.lastIndexOf(" ") + 1);
 
 /** One group of a mega-menu: the muted label, the items, then the hub link (if any) as the last row. */
 function MegaGroup({ lang, group }: { lang: Lang; group: Resolved<NavGroup> }) {
@@ -481,14 +479,11 @@ function MegaGroup({ lang, group }: { lang: Lang; group: Resolved<NavGroup> }) {
               lang={lang}
               path={item.path}
               data-menu-item=""
-              className="site-mega-item block w-fit rounded-sm text-highlight-medium text-muted transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
+              className="inline-flex w-fit items-center gap-4 whitespace-nowrap rounded-sm text-caption-regular text-muted transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
             >
-              {/* The arrow stays with the last word, so a hub link that wraps never leaves it alone on a line. */}
-              {hubLead(item.title)}
-              <span className="whitespace-nowrap">
-                {hubLast(item.title)}
-                <Icon name="arrow-right" size={16} className="ms-4 inline-block align-middle" />
-              </span>
+              {/* The hub link is the small muted last row (the label's size), so it stays on one line in a 220 column. */}
+              {item.title}
+              <Icon name="arrow-right" size={16} />
             </SiteLink>
           </li>
         ))}

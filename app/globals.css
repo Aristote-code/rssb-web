@@ -346,13 +346,7 @@ h3,
   }
   /* The "Latest" card: 100 tall (Framer), radius 12, the page's picture filling it. */
   .site-mega-card {
-    height: calc(var(--rssb-space-48) * 2 + var(--rssb-space-4)); /* 100 */
-  }
-  /* A soft dark scrim under the card's title, so it reads on any picture (as the hero tiles' captions).
-     RSSB-GAP: token · a bottom-up image scrim · app/globals.css · the dark theme's bg-scrim fading to
-     clear · the system has the flat scrim only. */
-  .site-mega-scrim {
-    background: linear-gradient(to top, var(--rssb-bg-scrim) 40%, color-mix(in oklab, var(--rssb-bg-scrim) 40%, transparent));
+    min-height: calc(var(--rssb-space-48) * 2 + var(--rssb-space-4)); /* 100 */
   }
   .site-signin {
     width: calc(var(--rssb-space-48) * 8); /* 384 */
