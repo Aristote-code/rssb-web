@@ -50,6 +50,13 @@ export const en = {
   rowPrevious: "Previous",
   /** The chip that clears a chip filter (stories, sectors, news). */
   filterAll: "All",
+  /** The help centre's category cells, and the count at each cell's foot. */
+  helpTopics: "Choose a topic",
+  questionsCount: { one: "1 question", other: "{count} questions" },
+  /** Names the chips that narrow search results to one kind. */
+  searchFilter: "Show results from",
+  /** A legal page's contents list. */
+  onThisPage: "On this page",
   rowNext: "Next",
   review: {
     marker: "Check",

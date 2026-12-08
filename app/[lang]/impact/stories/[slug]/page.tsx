@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { BigFigure } from "@/components/site/blocks/big-figure";
-import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { CardName } from "@/components/site/blocks/arrow";
 import { RiseIn } from "@/components/site/blocks/rise-in";
 import { CheckMark } from "@/components/site/check-mark";
 import { Container } from "@/components/site/container";
 import { VideoPoster } from "@/components/site/media/video-poster";
 import { Section } from "@/components/site/section";
+import { SiteLink } from "@/components/site/site-link";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
@@ -134,24 +135,37 @@ export default async function StoryPage({ params }: Params) {
               </p>
             ))}
           </div>
-          <aside aria-label={ui.storyTask} className="site-reading-col site-tint site-r-card flex w-full flex-col gap-24 p-24 md:flex-row md:items-center md:justify-between lg:p-32">
-            <div className="flex items-center gap-16">
-              {story.logo ? (
-                <span className="flex h-48 w-48 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface p-4">
-                  <Image src={story.logo.src} alt="" width={story.logo.width} height={story.logo.height} className="h-full w-auto object-contain" />
+          {/* S46 inline card: one tint card, the whole card the link to the task (no button inside a card). */}
+          {(() => {
+            const who = (
+              <span className="flex items-center gap-16">
+                {story.logo ? (
+                  <span className="flex h-48 w-48 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface p-4">
+                    <Image src={story.logo.src} alt="" width={story.logo.width} height={story.logo.height} className="h-full w-auto object-contain" />
+                  </span>
+                ) : null}
+                <span className="flex flex-col gap-4">
+                  <span className="site-title-sm text-primary">{story.who}</span>
+                  <span className="text-content-regular text-secondary">{story.role ?? story.topic}</span>
                 </span>
-              ) : null}
-              <p className="flex flex-col gap-4">
-                <span className="site-title-sm text-primary">{story.who}</span>
-                <span className="text-content-regular text-secondary">{story.role ?? story.topic}</span>
-              </p>
-            </div>
-            {page.task ? (
-              <QuietLink lang={lang} path={page.task.path}>
-                {page.task.label}
-              </QuietLink>
-            ) : null}
-          </aside>
+              </span>
+            );
+            const card = "site-reading-col site-tint site-r-card flex w-full flex-col gap-16 p-24 md:flex-row md:items-center md:justify-between md:gap-24 lg:p-32";
+            return page.task ? (
+              <aside aria-label={ui.storyTask} className="flex w-full justify-center">
+                <SiteLink lang={lang} path={page.task.path} className={`${card} site-focus-inset group`}>
+                  {who}
+                  <span className="shrink-0 text-content-accent text-primary">
+                    <CardName>{page.task.label}</CardName>
+                  </span>
+                </SiteLink>
+              </aside>
+            ) : (
+              <aside aria-label={ui.storyTask} className={card}>
+                {who}
+              </aside>
+            );
+          })()}
         </Container>
       </Section>
 

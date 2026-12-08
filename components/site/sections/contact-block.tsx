@@ -1,7 +1,9 @@
 import { CheckMark } from "@/components/site/check-mark";
+import { ReviewOnly } from "@/components/site/review-mode";
 import { SiteLink } from "@/components/site/site-link";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
+import { isInternalSource, REVIEW_ATTR } from "@/lib/review";
 
 export type ContactLine = {
   id: string;
@@ -64,7 +66,17 @@ export function ContactBlock({ lang, lines, size = "numbers", className }: Conta
               <p className="break-words text-primary">{value}</p>
             )}
             {line.note ? <p className="text-content-regular text-secondary">{line.note}</p> : null}
-            {line.source ? <p className="mt-auto text-caption-regular text-secondary">{line.source}</p> : null}
+            {line.source ? (
+              isInternalSource(line.source) ? (
+                <ReviewOnly>
+                  <p className="mt-auto text-caption-regular text-secondary" {...{ [REVIEW_ATTR]: "" }}>
+                    {line.source}
+                  </p>
+                </ReviewOnly>
+              ) : (
+                <p className="mt-auto text-caption-regular text-secondary">{line.source}</p>
+              )
+            ) : null}
           </li>
         );
       })}

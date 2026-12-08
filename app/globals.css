@@ -2662,6 +2662,169 @@ h3,
     opacity: 0.6;
   }
 
+  /* ---------- Help, contact, careers, publications and legal pages (rollout D, 8 Dec 2026) ---------- */
+
+  /* An in-page target clears the fixed bar with room to spare. */
+  .site-anchor {
+    scroll-margin-top: var(--rssb-space-24);
+  }
+
+  /* S55 help categories: tint cells, one column on phones, two from 768, three from 1024 (Framer's
+     300 × 187 cell at 187 tall). The chosen category is ink with white words. */
+  .site-help-topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 768px) {
+    .site-help-topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .site-help-topic {
+      min-height: calc(var(--rssb-space-40) * 4); /* 160 */
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-help-topics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .site-help-topic {
+      min-height: calc(var(--rssb-space-48) * 4 - var(--rssb-space-4)); /* 188 */
+    }
+  }
+  .site-help-topic[aria-current="true"],
+  a.site-help-topic[aria-current="true"]:hover {
+    background-color: var(--site-ishema-navy);
+  }
+  .site-help-topic[aria-current="true"] .text-primary {
+    color: var(--rssb-white);
+  }
+  .site-help-topic[aria-current="true"] .text-secondary {
+    color: color-mix(in srgb, var(--rssb-white) 76%, transparent);
+  }
+  .site-help-topic[aria-current="true"]:focus-visible {
+    outline-color: var(--rssb-white);
+  }
+
+  /* The FAQ in two columns of cells from 1024, at full container width; an odd last question spans
+     the row, and a row's cells share its height, so the object never shows a hole. */
+  @media (min-width: 1024px) {
+    .site-faq-cols [data-part="items"] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .site-faq-cols [data-rssb="accordion-item"]:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* S51 offers (contact's ways to write): a 20 line icon at the top left, the words at the foot. */
+  .site-offer-cell {
+    min-height: calc(var(--rssb-space-40) * 4); /* 160 */
+  }
+  @media (min-width: 1024px) {
+    .site-offer-cell {
+      min-height: calc(var(--rssb-space-48) * 5 + var(--rssb-space-16)); /* 256 */
+    }
+  }
+  /* A cell's source line keeps its room when the public view leaves it out, so names line up. */
+  .site-stamp-slot {
+    display: block;
+    min-height: 1lh; /* one caption line */
+  }
+  /* The head office on ink: the address set large, 360 tall from 1024. */
+  .site-address-panel {
+    min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+  }
+  @media (min-width: 1024px) {
+    .site-address-panel {
+      min-height: calc(var(--rssb-space-40) * 9); /* 360 */
+    }
+  }
+  /* S26 compact cells (social channels): 80 tall. */
+  .site-compact-cell {
+    min-height: calc(var(--rssb-space-64) + var(--rssb-space-16)); /* 80 */
+  }
+
+  /* S62 careers mosaic: the staff collage hangs off the stage at its own shape (1920 × 758). */
+  .site-mosaic {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 768px) {
+    .site-mosaic {
+      aspect-ratio: 1920 / 758;
+    }
+  }
+  /* The collage carries its own white edge (10–20 of 1920): cropped away so only its inner gaps show. */
+  .site-mosaic img {
+    transform: scale(1.035);
+  }
+  /* What staff get: six tint cells beside a photo, one clipped object. */
+  .site-perks {
+    display: grid;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .site-perks .site-cell {
+    min-height: calc(var(--rssb-space-48) * 2 + var(--rssb-space-24)); /* 120 */
+  }
+  .site-perks-photo {
+    position: relative;
+    min-height: calc(var(--rssb-space-48) * 6); /* 288 */
+  }
+  @media (min-width: 1024px) {
+    .site-perks {
+      grid-template-columns: 7fr 5fr;
+    }
+    .site-perks-photo {
+      min-height: 0;
+    }
+  }
+
+  /* A legal page: the contents at the left, sticky under the bar from 1024; the text in the 648 column. */
+  .site-legal-nav {
+    position: sticky;
+    top: calc(var(--site-header-height) + var(--rssb-space-24));
+  }
+  .site-legal ul.site-legal-list {
+    list-style: disc;
+    padding-inline-start: var(--rssb-space-24);
+  }
+  .site-legal ul.site-legal-list > li::marker {
+    color: var(--rssb-text-muted);
+  }
+
+  /* S42 credit rows: the thumbnail 96 × 72 at radius 8 at the row's left, the words beside it. */
+  .site-credit-row {
+    min-height: calc(var(--rssb-space-48) * 2); /* 96 */
+  }
+  /* Two across from 1024: an odd last row spans both, so the object never shows a hole. */
+  @media (min-width: 1024px) {
+    .site-credit-row:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  .site-credit-row a:not(.site-chip-quiet) {
+    border-radius: var(--rssb-radius-sm);
+    color: var(--rssb-text-link);
+    text-underline-offset: 4px;
+  }
+  .site-credit-row a:not(.site-chip-quiet):hover {
+    text-decoration-line: underline;
+  }
+
+  /* S50 not found: the stage fills the first screen; four soft doors under the search. */
+  .site-not-found {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .site-soft-door {
+    min-height: calc(var(--rssb-space-48) * 2 + var(--rssb-space-16)); /* 112 */
+  }
+  main[data-page="not-found"] ~ footer > section[aria-labelledby="help-band"] {
+    display: none;
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */

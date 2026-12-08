@@ -28,6 +28,15 @@ export function ReviewMarker({ label, text }: { label: string; text: string }) {
   );
 }
 
+/**
+ * What only the reviewer sees: a source line that names an internal working note (lib/review.ts ›
+ * isInternalSource). Hidden in the public view, shown in review mode (?review=1) for the owner to confirm.
+ */
+export function ReviewOnly({ children }: { children: React.ReactNode }) {
+  const on = useReviewMode();
+  return on ? <>{children}</> : null;
+}
+
 /** A fixed corner badge with the number of items to check on the page. Only in review mode. */
 export function ReviewBadge({ label, format, notes }: { label: string; format: { one: string; other: string }; notes?: { label: string; href: string } }) {
   const on = useReviewMode();

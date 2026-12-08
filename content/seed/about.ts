@@ -596,6 +596,7 @@ export const careersPage: CareersPage = {
       { id: "wellness", title: en("Wellness membership") },
     ],
     stamp: stamp("2 Dec 2026", "rssb.rw, Careers"),
+    image: { src: "/images/people/rssb-staff-at-event.webp", width: 1920, height: 1280, alt: en("Two RSSB staff at an RSSB event stand") },
   },
   roles: {
     heading: en("Open roles"),

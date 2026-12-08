@@ -1482,7 +1482,7 @@ export type CareersPage = {
   meta: PageMeta;
   hero: { title: Localized; lead: Localized; image: ImageRef; stamp: Stamp };
   why: SectionCopy & { items: FeatureItem[] };
-  benefits: SectionCopy & { items: { id: string; title: Localized }[]; stamp: Stamp };
+  benefits: SectionCopy & { items: { id: string; title: Localized }[]; stamp: Stamp; /** RSSB staff, beside the list (S31: cells and a picture in one object). */ image?: ImageRef };
   roles: SectionCopy & { emptyTitle: Localized; emptyBody: Localized; emptyRef: string; link: LinkRef };
   process: SectionCopy & { steps: Step[]; stamp: Stamp };
   video?: SectionCopy & { video: VideoRef };

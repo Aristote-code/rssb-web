@@ -1,6 +1,6 @@
-import { ReviewMarker } from "@/components/site/review-mode";
+import { ReviewMarker, ReviewOnly } from "@/components/site/review-mode";
 import { getDictionary } from "@/lib/dictionary";
-import { REVIEW_ATTR } from "@/lib/review";
+import { isInternalSource, REVIEW_ATTR } from "@/lib/review";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
@@ -22,11 +22,11 @@ type QuietStampProps = {
  */
 export function QuietStamp({ lang, asAt, source, sourceLong, check = false, tone = "onDark", className }: QuietStampProps) {
   const ui = getDictionary(lang);
-  return (
+  const stamp = (
     <p
       title={sourceLong && sourceLong !== source ? `${asAt} · ${sourceLong}` : undefined}
       className={cn("flex flex-wrap items-center gap-8 text-site-stamp", tone === "onDark" ? "site-on-dark-faint" : tone === "light" ? "text-muted" : "site-stamp", className)}
-      {...(check ? { [REVIEW_ATTR]: "" } : {})}
+      {...(check || isInternalSource(source) ? { [REVIEW_ATTR]: "" } : {})}
     >
       <span>
         {asAt} · {source}
@@ -34,4 +34,6 @@ export function QuietStamp({ lang, asAt, source, sourceLong, check = false, tone
       {check ? <ReviewMarker text={ui.review.marker} label={ui.review.markerLabel} /> : null}
     </p>
   );
+  // A source that names an internal working note is the reviewer's, not the public's.
+  return isInternalSource(source) ? <ReviewOnly>{stamp}</ReviewOnly> : stamp;
 }

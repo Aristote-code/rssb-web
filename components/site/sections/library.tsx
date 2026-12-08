@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { CardName } from "@/components/site/blocks/arrow";
+import { ChipFilter } from "@/components/site/blocks/chip-filter";
 import { CheckMark } from "@/components/site/check-mark";
 import { TopicFilter, type TopicFilterMenu } from "@/components/site/sections/topic-filter";
-import { SiteLink } from "@/components/site/site-link";
 import { Icon } from "@/components/ui/icon";
 import type { Lang } from "@/lib/i18n";
 
@@ -69,18 +70,24 @@ type LibraryProps = {
   labels: LibraryLabels;
   /** The id prefix for the groups' headings (two libraries on one page stay unique). */
   id: string;
+  /** bar (default): the design system's FilterBar on every dimension. chips: quiet chips by scheme only (the laws). */
+  filter?: "bar" | "chips";
+  /** "All", the chip that clears the chips. */
+  allLabel?: string;
 };
 
 const RSSB = "rssb";
 
 /**
- * A filterable library of documents (PATTERNS T11; 8 Dec 2026): tint rows in one clipped radius-24
- * object per type, 2px apart, no rules; each row the title and one line, who issued it or the scheme pages that use it, its date in the mono, and either the
- * file (only where a public one exists, "Open" with its new-tab mark) or a quiet "File to be supplied by RSSB". The whole library is
- * rendered grouped by type, so it reads without scripts; filters by type, year, scheme and status
- * (TopicFilter) appear once they can run, hide what does not match and announce the count. Empty-safe.
+ * A filterable library of documents (PATTERNS T11; Framer's S54 table list, 8 Dec 2026): tint rows in one
+ * clipped radius-24 object per type, 2px apart, no rules. Each row: the title at 18, one line, a meta
+ * line (who issued it, the schemes, a law's note, whether the file is still to come) and the date and a
+ * law's status at the right. Only a row with a public file is a link: the whole row opens it in a new
+ * tab, its title carrying the arrow. Rendered grouped by type, so it reads without scripts; once scripts
+ * run, the design system's FilterBar filters by type, year, scheme and status (`filter="bar"`), or quiet
+ * chips filter by scheme (`filter="chips"`), and the count is announced. Empty-safe.
  */
-export function Library({ lang, rows, types, schemes, statuses, labels, id }: LibraryProps) {
+export function Library({ lang, rows, types, schemes, statuses, labels, id, filter = "bar", allLabel = "All" }: LibraryProps) {
   const [ready, setReady] = React.useState(false);
   const [type, setType] = React.useState<string[]>([]);
   const [year, setYear] = React.useState<string[]>([]);
@@ -113,7 +120,15 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
 
   return (
     <div className="flex flex-col gap-48">
-      {ready ? <TopicFilter label={labels.filter} clearAll={labels.clearAll} count={countText} menus={menus} /> : null}
+      {ready && filter === "bar" ? <TopicFilter label={labels.filter} clearAll={labels.clearAll} count={countText} menus={menus} /> : null}
+      {ready && filter === "chips" ? (
+        <div className="flex flex-col gap-12">
+          <ChipFilter label={labels.scheme} allLabel={allLabel} options={schemeOptions} value={scheme} onValueChange={setScheme} />
+          <p aria-live="polite" className="text-caption-regular text-secondary">
+            {countText}
+          </p>
+        </div>
+      ) : null}
       {shown.length === 0 ? <p className="text-content-regular text-secondary">{labels.empty}</p> : null}
       {labels.noFiles && shown.some((r) => !r.url && !r.status) ? <p className="-mt-24 text-caption-regular text-secondary">{labels.noFiles}</p> : null}
       {typeOptions.map((group) => {
@@ -122,58 +137,57 @@ export function Library({ lang, rows, types, schemes, statuses, labels, id }: Li
         const headingId = `${id}-${group.value}`;
         return (
           <section key={group.value} aria-labelledby={headingId} className="flex flex-col gap-16">
-            <h3 id={headingId} className="flex items-baseline gap-12 text-site-h3 text-primary">
+            <h3 id={headingId} className="site-anchor flex items-baseline gap-12 site-title-lg text-primary">
               {group.label}
               <span className="font-sans text-caption-regular tabular-nums text-secondary">{items.length}</span>
             </h3>
-            <ul className="site-tint-grid site-r-card">
-              {items.map((row) => (
-                <li key={row.id} className="site-tint site-row-cell grid gap-12 md:grid-cols-12 md:gap-24">
-                  <div className="flex min-w-0 flex-col gap-4 md:col-span-7">
-                    <p className="text-content-accent text-primary">
-                      {row.title} <CheckMark lang={lang} check={row.check} refId={row.refId} />
-                    </p>
-                    {row.summary ? <p className="text-content-regular text-secondary">{row.summary}</p> : null}
-                    {row.status?.note ? <p className="text-caption-regular text-secondary">{row.status.note}</p> : null}
-                  </div>
-                  <div className="flex min-w-0 flex-col gap-4 md:col-span-2">
-                    {row.links && row.links.length > 0 ? (
-                      <div className="flex flex-col gap-8">
-                        {labels.usedOn ? <span className="text-caption-regular text-secondary">{labels.usedOn}</span> : null}
-                        <span className="flex flex-wrap gap-4">
-                          {row.links.map((l) => (
-                            <SiteLink key={l.path} lang={lang} path={l.path} className="site-chip-quiet site-chip-on-tint text-caption-regular">
-                              {l.label}
-                            </SiteLink>
-                          ))}
-                        </span>
-                      </div>
-                    ) : row.schemeIds.length > 0 && !row.links ? (
-                      <p className="text-caption-regular text-secondary">{row.schemeIds.map(schemeName).join(" · ")}</p>
-                    ) : null}
-                    {row.meta ? <p className="text-caption-regular text-secondary">{row.meta}</p> : null}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-x-12 gap-y-8 md:col-span-3 md:flex-col md:items-end md:text-end">
-                    <p className="text-caption-regular tabular-nums text-secondary">{row.date}</p>
-                    {row.status ? (
-                      <span className="text-caption-regular text-secondary">
-                        {row.status.label}
+            <ul data-rise className="site-tint-grid site-r-card">
+              {items.map((row) => {
+                // S54: the title (with its arrow where the row opens a file), one line, a meta line; the date at the right.
+                const meta = [
+                  row.meta,
+                  row.schemeIds.length > 0 ? row.schemeIds.map(schemeName).join(" · ") : null,
+                  row.status?.note,
+                  !row.url && !row.status && !labels.noFiles ? (row.archived ? `${labels.noFile} · ${labels.archived}` : labels.noFile) : null,
+                  !row.url && !row.status && labels.noFiles && row.archived ? labels.archived : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ");
+                const inner = (
+                  <>
+                    <span className="flex min-w-0 flex-col gap-4 md:col-span-9">
+                      <span className="site-title-sm text-primary">
+                        {row.url ? <CardName>{row.title}</CardName> : row.title} <CheckMark lang={lang} check={row.check} refId={row.refId} />
                       </span>
-                    ) : null}
+                      {row.summary ? <span className="site-reading text-content-regular text-secondary">{row.summary}</span> : null}
+                      {meta ? <span className="text-caption-regular text-secondary">{meta}</span> : null}
+                    </span>
+                    <span className="flex flex-wrap items-baseline gap-x-12 gap-y-4 text-caption-regular text-secondary md:col-span-3 md:flex-col md:items-end md:pt-4 md:text-end">
+                      <span className="tabular-nums">{row.date}</span>
+                      {row.status ? <span className="text-primary">{row.status.label}</span> : null}
+                      {row.url ? (
+                        <span className="inline-flex items-center gap-4">
+                          {labels.open}
+                          <Icon name="export" size={16} />
+                          <span className="sr-only"> {labels.newTab}</span>
+                        </span>
+                      ) : null}
+                    </span>
+                  </>
+                );
+                const cell = "site-tint site-row-cell grid w-full gap-8 md:grid-cols-12 md:gap-24";
+                return (
+                  <li key={row.id} className="flex">
                     {row.url ? (
-                      <a href={row.url} target="_blank" rel="noopener noreferrer" className="site-chip-quiet site-chip-on-tint text-caption-regular">
-                        {labels.open}
-                        <span className="sr-only"> {labels.newTab}</span>
-                        <Icon name="export" size={16} />
+                      <a href={row.url} target="_blank" rel="noopener noreferrer" className={`${cell} site-focus-inset group`}>
+                        {inner}
                       </a>
-                    ) : !row.status && !labels.noFiles ? (
-                      <p className="text-caption-regular text-secondary">{row.archived ? `${labels.noFile} · ${labels.archived}` : labels.noFile}</p>
-                    ) : !row.status && row.archived ? (
-                      <p className="text-caption-regular text-secondary">{labels.archived}</p>
-                    ) : null}
-                  </div>
-                </li>
-              ))}
+                    ) : (
+                      <div className={cell}>{inner}</div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         );

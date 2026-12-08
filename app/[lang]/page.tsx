@@ -616,9 +616,9 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             <p>
               <a
                 href={call.link.path}
-                className="rounded-sm site-on-dark underline underline-offset-4 transition-colors duration-site-quick ease-site focus-visible:focus-ring focus-visible:focus-ring-inverse"
+                className="group rounded-sm site-on-dark transition-colors duration-site-quick ease-site focus-visible:focus-ring focus-visible:focus-ring-inverse"
               >
-                {call.link.label}
+                <CardName>{call.link.label}</CardName>
               </a>{" "}
               {call.body}
             </p>
