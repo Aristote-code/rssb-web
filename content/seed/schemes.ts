@@ -1339,6 +1339,15 @@ export const schemesOverview: SchemesOverview = {
     payLabel: { en: "What it costs" },
     linkLabel: { en: "About" },
   },
+  journey: {
+    heading: { en: "Where the schemes meet your life" },
+    lead: { en: "Six moments, and the schemes that help in each" },
+  },
+  bento: {
+    heading: { en: "The six schemes" },
+    lead: { en: "What each one gives you, at a glance" },
+    schemeIds: ["pension", "medical", "mutuelle", "maternity-leave", "occupational-hazards", "ejoheza"],
+  },
   compare: {
     heading: { en: "The six schemes side by side" },
     lead: { en: "Who each scheme covers, who pays, and where to start" },

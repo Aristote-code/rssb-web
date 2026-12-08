@@ -524,6 +524,10 @@ export type SchemesOverview = {
   hero: { title: Localized; lead: Localized };
   latest: Notice;
   cards: { coversLabel: Localized; getLabel: Localized; payLabel: Localized; linkLabel: Localized };
+  /** The six moments of life drawn as one journey (the moments are `guide.moments`). */
+  journey: SectionCopy;
+  /** The six schemes as a bento of headline numbers, in `schemeIds` order (scheme ids). */
+  bento: SectionCopy & { schemeIds: string[] };
   compare: SectionCopy & { table: RateTable };
   guide: SectionCopy & { audiences: FeatureItem[]; momentsLabel: Localized; moments: LinkRef[] };
 };
