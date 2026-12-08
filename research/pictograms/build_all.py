@@ -282,13 +282,108 @@ def health_facilities():
     box("Base", (2.5, 1.65, 0.15), (0, 0, -1.18), PALE)
 
 
+
+# ---------- story objects (9 Dec 2026): the same family, for chapters inside scheme pages ----------
+def dome(name, scale, loc, mat):
+    """The top half of a sphere, scaled: shoulders and bodies."""
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=96, ring_count=48)
+    ob = bpy.context.active_object; ob.name = name
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.001], context="VERTS")
+    bm.to_mesh(ob.data); bm.free()
+    ob.scale = scale; ob.location = loc; smooth(ob); ob.data.materials.append(mat); return ob
+
+
+def salary():
+    # a payslip: a frosted glass sheet with indigo and pale lines, a stack of coins in front, on a pale base
+    outline("Sheet", rounded_rect_pts(1.7, 2.25, 0.28), 0.12, (-0.28, 0.38, 0.04), GLASS, bevel=0.05)
+    box("Line1", (1.05, 0.07, 0.17), (-0.36, 0.27, 0.66), INDIGO, bevel=0.05)
+    box("Line2", (0.7, 0.07, 0.17), (-0.53, 0.27, 0.3), PALE, bevel=0.05)
+    box("Line3", (0.9, 0.07, 0.17), (-0.43, 0.27, -0.06), PALE, bevel=0.05)
+    for i, mat in enumerate((INDIGO, PALE, INDIGO, PALE)):
+        cyl("Coin%d" % i, 0.5, 0.2, (0.62 + (0.03 if i % 2 else 0), -0.3, -0.98 + i * 0.215), mat, bevel=0.06)
+    box("Base", (2.5, 1.6, 0.15), (0, 0, -1.16), PALE)
+
+
+def calendar():
+    # a desk calendar: an indigo header with two pale rings, a frosted glass page with a grid of days, the first one lit
+    box("Page", (1.9, 0.42, 1.55), (0, 0.15, -0.31), GLASS, bevel=0.1)
+    box("Header", (1.96, 0.5, 0.5), (0, 0.15, 0.71), INDIGO, bevel=0.12, seg=10)
+    for x in (-0.48, 0.48):
+        cyl("Ring%+.0f" % (x * 10), 0.085, 0.42, (x, 0.15, 1.02), PALE, bevel=0.03, verts=32)
+    for r, z in enumerate((0.12, -0.28, -0.68)):
+        for c, x in enumerate((-0.55, 0.0, 0.55)):
+            mat = GLOW if (r, c) == (0, 0) else (INDIGO if (r + c) % 2 == 0 else PALE)
+            box("Day%d%d" % (r, c), (0.36, 0.08, 0.26), (x, -0.08, z), mat, bevel=0.05)
+    box("Base", (2.4, 1.4, 0.15), (0, 0.1, -1.16), PALE)
+
+
+def family():
+    # two adults and a child in front of a frosted glass heart, on a pale base
+    outline("Heart", heart_pts(1.25), 0.16, (0.0, 0.62, -0.55), GLASS, bevel=0.05)
+    ball("HeadA", 0.31, (-0.66, 0.0, 0.2), SAND)
+    dome("BodyA", (0.58, 0.42, 0.72), (-0.66, 0.0, -1.09), INDIGO)
+    ball("HeadB", 0.3, (0.66, 0.0, 0.16), SAND)
+    dome("BodyB", (0.56, 0.42, 0.68), (0.66, 0.0, -1.09), INDIGO)
+    ball("HeadC", 0.22, (0.0, -0.5, -0.36), INDIGO)
+    dome("BodyC", (0.4, 0.3, 0.46), (0.0, -0.5, -1.09), PALE)
+    box("Base", (2.8, 1.7, 0.15), (0, 0.05, -1.16), PALE)
+
+
+def shield_pts(w=0.95, top=0.95, bottom=1.15, r=0.22, n=24):
+    """A shield in the XZ plane: flat top with rounded corners, sides curving down to a point."""
+    right = [(0.0, top)]
+    for i in range(n + 1):
+        a = math.radians(90 * i / n); right.append((w - r + r * math.sin(a), top - r + r * math.cos(a)))
+    p0, c, p1 = (w, top - r), (w, -bottom * 0.55), (0.0, -bottom)
+    for i in range(1, n + 1):
+        t = i / n
+        right.append(((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1]))
+    return right + [(-x, z) for x, z in reversed(right[1:-1])]
+
+
+def tick_pts(v=(-0.12, -0.3), short=(-0.5, 0.06), long=(0.56, 0.44), t=0.26):
+    """A tick as one outline: two strokes of width t from the corner v, mitred at v, square at the ends."""
+    def unit(p, q):
+        dx, dz = q[0] - p[0], q[1] - p[1]; l = math.hypot(dx, dz); return dx / l, dz / l
+    def off(p, d, s):  # p moved by s along the left normal of direction d
+        return p[0] - d[1] * s, p[1] + d[0] * s
+    def meet(p1, d1, p2, d2):
+        den = d1[0] * d2[1] - d1[1] * d2[0]; u = ((p2[0] - p1[0]) * d2[1] - (p2[1] - p1[1]) * d2[0]) / den
+        return p1[0] + d1[0] * u, p1[1] + d1[1] * u
+    d1 = unit(short, v); d2 = unit(v, long); h = t / 2
+    a1, b1 = off(short, d1, h), off(short, d1, -h)
+    a2, b2 = off(long, d2, h), off(long, d2, -h)
+    upper = meet(a1, d1, a2, d2); lower = meet(b1, d1, b2, d2)
+    return [a1, upper, a2, b2, lower, b1]
+
+
+def shield():
+    # a frosted glass shield with an indigo tick in front, on a pale base
+    outline("Shield", shield_pts(), 0.22, (0, 0.25, 0.05), GLASS, bevel=0.07)
+    outline("Tick", tick_pts(), 0.2, (0, -0.02, 0.02), INDIGO, bevel=0.07)
+    box("Base", (2.3, 1.4, 0.15), (0, 0.1, -1.16), PALE)
+
+
+def briefcase():
+    # a briefcase: an indigo case under a frosted glass lid, a pale handle, a lit clasp
+    box("Case", (2.1, 0.8, 1.05), (0, 0, -0.58), INDIGO, bevel=0.15, seg=10)
+    box("Lid", (2.12, 0.82, 0.46), (0, 0, 0.12), GLASS, bevel=0.12, seg=8)
+    for x in (-0.36, 0.36):
+        box("Post%+.0f" % (x * 10), (0.12, 0.2, 0.34), (x, 0, 0.5), PALE, bevel=0.04)
+    box("Grip", (0.86, 0.22, 0.13), (0, 0, 0.68), PALE, bevel=0.06)
+    box("Clasp", (0.34, 0.1, 0.2), (0, -0.43, -0.08), PALE, bevel=0.04)
+    ball("Light", 0.06, (0, -0.49, -0.08), GLOW)
+    box("Base", (2.5, 1.4, 0.15), (0, 0, -1.16), PALE)
+
 BUILDERS = {
     "pension": pension, "medical": medical, "mutuelle": mutuelle, "maternity-leave": maternity_leave,
     "occupational-hazards": occupational_hazards, "ejoheza": ejoheza, "individuals": individuals,
     "employers": employers, "health-facilities": health_facilities,
+    "salary": salary, "calendar": calendar, "family": family, "shield": shield, "briefcase": briefcase,
 }
 # yaw of the three-quarter view per object (pension's 38 is the default)
-YAW = {"maternity-leave": 22, "occupational-hazards": 30, "medical": 26, "health-facilities": 32, "mutuelle": 34, "individuals": 28}
+YAW = {"shield": 24, "calendar": 30, "salary": 30, "maternity-leave": 22, "occupational-hazards": 30, "medical": 26, "health-facilities": 32, "mutuelle": 34, "individuals": 28}
 
 BUILDERS[NAME]()
 
