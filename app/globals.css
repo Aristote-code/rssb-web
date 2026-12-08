@@ -1105,15 +1105,11 @@ h3,
     gap: var(--rssb-space-8);
   }
   .site-feature-media {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .site-feature-row {
-      grid-template-columns: minmax(0, 1fr) calc(var(--rssb-space-48) * 5 + var(--rssb-space-24)); /* 264 */
-      height: calc(var(--rssb-space-64) * 10); /* 640 */
-    }
-    .site-feature-media {
-      aspect-ratio: auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

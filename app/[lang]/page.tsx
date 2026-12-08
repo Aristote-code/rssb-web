@@ -56,7 +56,7 @@ function Action({ lang, label, path }: { lang: Lang; label: string; path: string
 /** A figure set in a card: the value, its label and its source stamp, under a hairline. */
 function StampedFigure({ lang, figure }: { lang: Lang; figure: Resolved<Figure> }) {
   return (
-    <div className="flex flex-col gap-4 border-t border-default pt-16">
+    <div className="flex flex-col gap-4">
       <p className="text-site-h3 tabular-nums text-primary">{figure.value}</p>
       <p className="text-caption-regular text-secondary">{figure.label}</p>
       <SourceStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} className="pt-4" />
@@ -281,7 +281,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <Section aria-labelledby="home-portals">
         <Container className="flex flex-col gap-40">
           <BlockHeader id="home-portals" heading={home.portals.heading} lead={home.portals.lead} />
-          <ul className="flex flex-col gap-64">
+          <ul className="site-feature-row">
             {portals.map((portal) => {
               const screen = portal.screens?.[0];
               const panelId = home.portals.panelFigureIds?.find((p) => p.portalId === portal.id)?.figureId;
@@ -303,7 +303,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                             src={screen.image.src}
                             alt={screen.image.alt}
                             fill
-                            sizes="(min-width: 1248px) 912px, 100vw"
+                            sizes="(min-width: 1248px) 580px, (min-width: 768px) 50vw, 100vw"
                             className="object-cover"
                             style={{ objectPosition: `${(screen.focus?.x ?? 0.5) * 100}% ${(screen.focus?.y ?? 0) * 100}%` }}
                           />
@@ -316,7 +316,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                           {home.portals.forLabel} {portal.audience.toLowerCase()}
                         </p>
                         {panelFigure ? <StampedFigure lang={lang} figure={panelFigure} /> : null}
-                        <div className="mt-auto flex flex-col items-start gap-16">
+                        <div className="mt-auto flex flex-wrap items-center gap-x-24 gap-y-12 pt-8">
                           <Button asChild variant="outline" size="md">
                             <a href={portal.url}>
                               {home.portals.signInLabel} {portal.name}
