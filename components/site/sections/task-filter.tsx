@@ -30,6 +30,8 @@ export type TaskFilterLabels = {
   clearAll: string;
   empty: string;
   coming: string;
+  /** Over the tasks with no page yet: "Not yet online here". */
+  pending?: string;
 };
 
 type TaskFilterProps = {
@@ -60,7 +62,7 @@ export function TaskFilter({ lang, groups, schemes, labels }: TaskFilterProps) {
   const countText = count === 1 ? labels.countOne : labels.countOther.replace("{count}", String(count));
 
   return (
-    <div className="flex flex-col gap-40">
+    <div className="flex flex-col gap-64">
       {ready ? (
         <div className="flex flex-col gap-12">
           <ChipFilter label={`${labels.filter}: ${labels.audience}`} allLabel={getDictionary(lang).filterAll} options={audienceOptions} value={audiences} onValueChange={setAudiences} />
@@ -72,20 +74,20 @@ export function TaskFilter({ lang, groups, schemes, labels }: TaskFilterProps) {
       ) : null}
       {shown.length === 0 ? <p className="text-content-regular text-secondary">{labels.empty}</p> : null}
       {shown.map((group) => (
-        <section key={group.id} id={group.id} aria-labelledby={`tasks-${group.id}`} className="flex flex-col gap-16 lg:flex-row lg:gap-24">
-          <div className="flex flex-col gap-8 lg:w-3/12 lg:pr-24">
+        <section key={group.id} id={group.id} aria-labelledby={`tasks-${group.id}`} className="flex flex-col gap-24">
+          <div className="flex flex-col gap-16 md:flex-row md:items-center md:justify-between md:gap-24">
             <h3 id={`tasks-${group.id}`} className="text-site-h3 text-primary">
               {group.heading}
             </h3>
             {group.hub ? (
-              <div className="flex">
+              <div className="flex shrink-0">
                 <QuietLink lang={lang} path={group.hub.path}>
                   {group.hub.label}
                 </QuietLink>
               </div>
             ) : null}
           </div>
-          <TaskList lang={lang} items={group.items} comingLabel={labels.coming} className="min-w-0 flex-1" />
+          <TaskList lang={lang} items={group.items} comingLabel={labels.coming} pendingLabel={labels.pending} />
         </section>
       ))}
     </div>

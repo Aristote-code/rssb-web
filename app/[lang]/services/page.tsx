@@ -83,6 +83,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
         title={overview.hero.title}
         lead={overview.hero.lead}
         search={{ label: overview.hero.searchLabel, placeholder: overview.hero.searchPlaceholder, submit: overview.hero.searchSubmit }}
+        pictograms={AUDIENCES.map((id) => audiences.find((a) => a.id === id)?.pictogram).filter((p): p is NonNullable<typeof p> => Boolean(p))}
       />
       <SectionBand id="tasks" tone="light" heading={list.heading} lead={list.lead}>
         <TaskFilter
@@ -98,10 +99,11 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
             clearAll: list.clearLabel,
             empty: list.emptyLabel,
             coming: list.comingLabel,
+            pending: list.pendingLabel,
           }}
         />
       </SectionBand>
-      <SectionBand id="moments" tone="subtle" heading={overview.moments.heading} lead={overview.moments.lead}>
+      <SectionBand id="moments" tone="light" heading={overview.moments.heading} lead={overview.moments.lead}>
         <MomentsStrip lang={lang} moments={moments} label={audienceUi.lifeMomentsLabel} />
       </SectionBand>
     </main>

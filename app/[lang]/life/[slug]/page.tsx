@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  * A life-moment page (SITEMAP T6, Wabi's life cards): human and short. The hero carries the
  * homepage lifeline on, with this stage filled and its neighbours linked; then what RSSB does for you
  * now (a row per scheme with the one figure or rule that matters), what to do in order (each step to
- * its service page), the facts people miss, a public story where the library has one, and the stage
- * before and after. The help band closes the page in the footer. Every word and fact comes from the
+ * its service page), the facts people miss, a public story where the library has one (the ink object on
+ * white, so it never meets the dark hero's tone twice), and the stage before and after as two picture doors. The help band closes the page in the footer. Every word and fact comes from the
  * content layer.
  */
 export default async function LifeMomentPage({ params }: Params) {
@@ -66,7 +66,7 @@ export default async function LifeMomentPage({ params }: Params) {
   if (!moment?.page) notFound();
   const page = moment.page;
   const dictionary = getDictionary(lang);
-  const navItems = moments.map((m) => ({ id: m.id, slug: m.slug, title: m.title, icon: m.icon }));
+  const navItems = moments.map((m) => ({ id: m.id, slug: m.slug, title: m.title, icon: m.icon, image: m.page?.hero.image ? { src: m.page.hero.image.src } : undefined }));
   const navLabels = { moments: ui.momentsLabel, previous: ui.previousLabel, next: ui.nextLabel, current: ui.currentLabel };
   const cover = page.cover.items.map((item) => ({ ...item, pictogram: schemes.find((s) => s.id === item.schemeId)?.pictogram }));
   const story = page.storyId ? stories.find((s) => s.id === page.storyId) : undefined;
@@ -98,11 +98,11 @@ export default async function LifeMomentPage({ params }: Params) {
       <SectionBand id="cover" tone="light" heading={page.cover.heading} lead={page.cover.lead}>
         <CoverRows lang={lang} items={cover} />
       </SectionBand>
-      <SectionBand id="what-to-do" tone="subtle" heading={page.steps.heading} lead={page.steps.lead}>
+      <SectionBand id="what-to-do" tone="light" heading={page.steps.heading} lead={page.steps.lead}>
         <StepsStrip lang={lang} steps={page.steps.items} stepLabel={ui.stepLabel} />
       </SectionBand>
       {story ? (
-        <SectionBand id="story" tone="dark" heading={page.storyHeading ?? ui.storyHeading}>
+        <SectionBand id="story" tone="light" heading={page.storyHeading ?? ui.storyHeading}>
           <StoryFeature
             lang={lang}
             playLabel={dictionary.play}
@@ -126,7 +126,7 @@ export default async function LifeMomentPage({ params }: Params) {
       <SectionBand id="good-to-know" tone="light" heading={page.goodToKnow.heading} lead={page.goodToKnow.lead}>
         <FeatureGrid lang={lang} items={page.goodToKnow.items} />
       </SectionBand>
-      <SectionBand id="moments" tone="subtle" heading={ui.momentsLabel}>
+      <SectionBand id="moments" tone="light" heading={ui.momentsLabel}>
         <MomentNav lang={lang} moments={navItems} currentId={moment.id} labels={navLabels} variant="cards" />
       </SectionBand>
     </main>

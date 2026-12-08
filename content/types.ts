@@ -777,6 +777,8 @@ export type ServicesOverview = {
     emptyLabel: Localized;
     /** Marks a task whose page is coming: "Page coming". */
     comingLabel: Localized;
+    /** Over the tasks with no page yet, listed after the live ones: "Not yet online here". */
+    pendingLabel: Localized;
     hubLabel: Localized;
   };
   moments: SectionCopy;

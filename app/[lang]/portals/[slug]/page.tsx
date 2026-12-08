@@ -57,8 +57,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  * a large product screen rising from the hero; by the numbers; before and after; what you can do,
  * each feature with its own screen beside a sticky list; who uses it; how to start; videos; what it
  * works with; help and questions; the other portals and the schemes it serves. A section the portal
- * has nothing for is left out. Light bands alternate with the quieter tint; the videos (or, without
- * videos, the roles) sit on indigo.
+ * has nothing for is left out. Rollout B (8 Dec 2026): the numbers as ink cards, before and after as one
+ * tint-and-ink object, the features as a two-column grid of ink cards, the roles on the page's one
+ * stage, the videos as picture cards on white.
  * Every word and fact comes from the content layer.
  */
 export default async function PortalPage({ params }: Params) {
@@ -95,7 +96,7 @@ export default async function PortalPage({ params }: Params) {
       render: (tone) =>
         page.beforeAfter.items.length > 0 ? (
           <SectionBand id="before-after" tone={tone} heading={page.beforeAfter.heading} lead={page.beforeAfter.lead}>
-            <BeforeAfter lang={lang} items={page.beforeAfter.items} beforeLabel={page.beforeAfter.beforeLabel} afterLabel={page.beforeAfter.afterLabel} />
+            <BeforeAfter lang={lang} items={page.beforeAfter.items} beforeLabel={page.beforeAfter.beforeLabel} afterLabel={page.beforeAfter.afterLabel} layout="pair" />
           </SectionBand>
         ) : null,
     },
@@ -110,8 +111,8 @@ export default async function PortalPage({ params }: Params) {
     },
     {
       key: "roles",
-      // Indigo when the page has no videos, so every portal page has one dark band between light ones.
-      dark: !(page.videos && page.videos.items.length > 0),
+      // The page's one stage: between the feature cards and the steps, so two tint lists never meet.
+      dark: true,
       render: (tone) =>
         page.roles.items.length > 0 ? (
           <SectionBand id="who" tone={tone} heading={page.roles.heading} lead={page.roles.lead}>
@@ -130,7 +131,6 @@ export default async function PortalPage({ params }: Params) {
     },
     {
       key: "videos",
-      dark: true,
       render: (tone) =>
         page.videos && page.videos.items.length > 0 ? (
           <SectionBand id="watch" tone={tone} heading={page.videos.heading} lead={page.videos.lead}>
@@ -152,15 +152,13 @@ export default async function PortalPage({ params }: Params) {
       render: (tone) =>
         page.help.lines.length > 0 || page.help.faq.length > 0 ? (
           <SectionBand id="help" tone={tone} heading={page.help.heading} lead={page.help.lead}>
-            <div className="flex flex-col gap-48 lg:flex-row lg:gap-24">
-              <SupportLines lang={lang} lines={page.help.lines} className="lg:w-5/12 lg:pr-48" />
-              {page.help.faq.length > 0 ? (
-                <div className="flex flex-col gap-16 lg:w-7/12">
-                  <h3 className="text-site-h3 text-primary">{page.help.faqHeading}</h3>
-                  <Faq lang={lang} items={page.help.faq} headingLevel={4} />
-                </div>
-              ) : null}
-            </div>
+            <SupportLines lang={lang} lines={page.help.lines} variant="cards" />
+            {page.help.faq.length > 0 ? (
+              <div className="flex flex-col gap-16 lg:w-8/12">
+                <h3 className="text-site-h3 text-primary">{page.help.faqHeading}</h3>
+                <Faq lang={lang} items={page.help.faq} headingLevel={4} />
+              </div>
+            ) : null}
           </SectionBand>
         ) : null,
     },
@@ -197,18 +195,11 @@ export default async function PortalPage({ params }: Params) {
     },
   ];
 
-  /* Tones: the dark band is indigo; the light bands around it alternate page and tint. */
-  const rendered = bands.map((band) => ({ band, node: band.render("light") })).filter((b) => b.node !== null);
-  let lastLight: Tone = "subtle";
-  const toned = rendered.map(({ band }) => {
-    if (band.dark) {
-      lastLight = "subtle";
-      return { band, tone: "dark" as Tone };
-    }
-    const tone: Tone = lastLight === "light" ? "subtle" : "light";
-    lastLight = tone;
-    return { band, tone };
-  });
+  /* Tones: the one dark band is the stage; every other band is the white page (8 Dec 2026). */
+  const toned = bands
+    .map((band) => ({ band, node: band.render("light") }))
+    .filter((b) => b.node !== null)
+    .map(({ band }) => ({ band, tone: (band.dark ? "dark" : "light") as Tone }));
 
   const jsonLd = {
     "@context": "https://schema.org",

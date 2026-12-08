@@ -28,10 +28,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 /**
- * The portals overview (SITEMAP T16): which portal is yours, each with its screen, three tasks and its
- * sign-in; the phone route for people without internet; the dated milestones on the lifeline's line
- * (indigo); what changed, in three stamped before-and-after measures; questions, among them whether
- * there is an app; and the other sections. The help band closes the page in the footer.
+ * The portals overview (SITEMAP T16; rollout B, 8 Dec 2026): which portal is yours, each an ink card that
+ * is one link to its page, with its screen, three tasks and "Sign in →"; the phone codes as one ink
+ * object, the codes large; the dated milestones as soft cells on the stage; what changed, in three
+ * stamped ink figure cards; questions, among them whether there is an app; and the other sections. The
+ * help band closes the page in the footer.
  */
 export default async function PortalsPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -66,30 +67,29 @@ export default async function PortalsPage({ params }: { params: Promise<{ lang: 
         <PortalCards
           lang={lang}
           portals={portals}
-          labels={{ tasks: overview.chooser.tasksLabel, signIn: ui.signInLabel, about: overview.chooser.aboutLabel, newTab: dictionary.newTab }}
+          labels={{ tasks: overview.chooser.tasksLabel, signIn: dictionary.signIn, signInTo: ui.signInLabel, newTab: dictionary.newTab }}
         />
       </SectionBand>
       <SectionBand
         id="no-internet"
-        tone="subtle"
+        tone="light"
         heading={overview.offline.heading}
         lead={overview.offline.lead}
-        layout="split"
         action={
           <QuietLink lang={lang} path={overview.offline.link.path}>
             {overview.offline.link.label}
           </QuietLink>
         }
       >
-        <SupportLines lang={lang} lines={overview.offline.lines} className="md:grid md:grid-cols-2 md:gap-x-24" />
+        <SupportLines lang={lang} lines={overview.offline.lines} variant="board" />
       </SectionBand>
       <SectionBand id="milestones" tone="dark" heading={overview.milestones.heading} lead={overview.milestones.lead}>
-        <MilestoneLine lang={lang} items={overview.milestones.items} regionLabel={overview.milestones.heading} inverse />
+        <MilestoneLine lang={lang} items={overview.milestones.items} regionLabel={overview.milestones.heading} inverse variant="cells" />
       </SectionBand>
       <SectionBand id="what-changed" tone="light" heading={overview.change.heading} lead={overview.change.lead}>
         <BeforeAfter lang={lang} items={overview.change.items} beforeLabel={overview.change.beforeLabel} afterLabel={overview.change.afterLabel} layout="figures" />
       </SectionBand>
-      <SectionBand id="faq" tone="subtle" heading={overview.faq.heading} layout="split">
+      <SectionBand id="faq" tone="light" heading={overview.faq.heading} layout="split">
         <Faq lang={lang} items={overview.faq.items} />
       </SectionBand>
       <SectionBand id="explore" tone="light" heading={overview.explore.heading}>

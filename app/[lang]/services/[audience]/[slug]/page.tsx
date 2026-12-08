@@ -98,6 +98,9 @@ export default async function ServicePage({ params }: Params) {
   ];
 
   const splitSteps = channels.length === 1 && !channels[0].visual;
+  /* Where the task happens in a portal, that portal's screen hangs off the hero's foot. */
+  const portal = page.related.portalId ? portals.find((p) => p.id === page.related.portalId) : undefined;
+  const heroScreen = portal?.page?.hero.screen;
   const faq = page.faq ?? [];
 
   /* The bands after the hero, in order; each renders nothing when its content is missing. */
@@ -154,7 +157,7 @@ export default async function ServicePage({ params }: Params) {
       key: "next",
       render: (tone) =>
         page.next && page.next.items.length > 0 ? (
-          <SectionBand id="next" tone={tone} heading={page.next.heading} lead={page.next.lead} layout="split">
+          <SectionBand id="next" tone={tone} heading={page.next.heading} lead={page.next.lead}>
             <NextList lang={lang} items={page.next.items} />
           </SectionBand>
         ) : null,
@@ -162,13 +165,15 @@ export default async function ServicePage({ params }: Params) {
     {
       key: "problems",
       render: (tone) => (
-        <SectionBand id="problems" tone={tone} heading={ui.problemsHeading} layout="split">
-          <div className="flex flex-col gap-40">
-            {faq.length > 0 ? <Faq lang={lang} items={faq} /> : null}
-            <div className="flex flex-col gap-8">
-              <h3 className="text-highlight-medium text-primary">{ui.somethingWrong}</h3>
-              <SupportLines lang={lang} lines={page.support} />
+        <SectionBand id="problems" tone={tone} heading={ui.problemsHeading}>
+          {faq.length > 0 ? (
+            <div className="lg:w-8/12">
+              <Faq lang={lang} items={faq} />
             </div>
+          ) : null}
+          <div className="flex flex-col gap-16">
+            <h3 className="text-site-h3 text-primary">{ui.somethingWrong}</h3>
+            <SupportLines lang={lang} lines={page.support} variant="cards" />
           </div>
         </SectionBand>
       ),
@@ -188,7 +193,7 @@ export default async function ServicePage({ params }: Params) {
               {relatedTasks.length > 0 ? (
                 <div className="flex flex-col gap-16">
                   <h3 className="text-content-accent text-secondary">{ui.relatedTasksLabel}</h3>
-                  <TaskList lang={lang} items={relatedTasks} comingLabel={ui.comingLabel} className="border-b border-default" />
+                  <TaskList lang={lang} items={relatedTasks} comingLabel={ui.comingLabel} pendingLabel={ui.pendingLabel} />
                 </div>
               ) : null}
             </div>
@@ -235,6 +240,7 @@ export default async function ServicePage({ params }: Params) {
           </div>
         }
         glance={<AtAGlance lang={lang} heading={ui.glanceHeading} items={page.glance} />}
+        screen={heroScreen}
       />
       <NoticeBar lang={lang} notice={page.notice} tone={tones[0] === "subtle" ? "subtle" : "light"} label={ui.noticeLabel} />
       {bands

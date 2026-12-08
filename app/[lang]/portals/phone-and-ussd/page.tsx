@@ -73,10 +73,10 @@ export default async function PhoneAndUssdPage({ params }: { params: Promise<{ l
         newTabLabel={dictionary.newTab}
       />
       <SectionBand id="codes" tone="light" heading={page.codes.heading} lead={page.codes.lead}>
-        {page.codes.dial && page.codes.dial.length > 0 ? <DialTiles table={page.codes.table} ids={page.codes.dial} /> : null}
+        {page.codes.dial && page.codes.dial.length > 0 ? <DialTiles lang={lang} table={page.codes.table} ids={page.codes.dial} /> : null}
         <RatesTable lang={lang} table={page.codes.table} />
       </SectionBand>
-      <SectionBand id="how-it-works" tone="subtle" heading={page.howTo.heading} lead={page.howTo.lead}>
+      <SectionBand id="how-it-works" tone="light" heading={page.howTo.heading} lead={page.howTo.lead}>
         <StepsStrip lang={lang} steps={page.howTo.steps} stepLabel={ui.stepLabel} />
       </SectionBand>
       <SectionBand
@@ -96,7 +96,7 @@ export default async function PhoneAndUssdPage({ params }: { params: Promise<{ l
       >
         <ChipList lang={lang} groups={page.irembo.groups} />
       </SectionBand>
-      <SectionBand id="faq" tone="subtle" heading={page.faq.heading} layout="split">
+      <SectionBand id="faq" tone="light" heading={page.faq.heading} layout="split">
         <Faq lang={lang} items={page.faq.items} />
       </SectionBand>
       <SectionBand id="portals" tone="light" heading={page.explore.heading}>

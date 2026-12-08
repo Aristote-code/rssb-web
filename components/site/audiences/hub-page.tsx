@@ -6,7 +6,7 @@ import { PortalRow } from "@/components/site/audiences/portal-row";
 import { SchemeTiles } from "@/components/site/audiences/scheme-tiles";
 import { SupportLines } from "@/components/site/portals/support-lines";
 import { Section } from "@/components/site/section";
-import { Checklist } from "@/components/site/sections/checklist";
+import { CheckMark } from "@/components/site/check-mark";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { Faq } from "@/components/site/sections/faq";
 import { FigureRows } from "@/components/site/sections/figure-rows";
@@ -21,6 +21,7 @@ import { MomentsStrip } from "@/components/site/services/moments-strip";
 import type { Audience } from "@/content/types";
 import { getAudience, getAudiencePageUi, getAudiences, getFigures, getLifeMoments, getPortals, getSchemes, getServicePageUi, getSiteSettings, getStories } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
+import { cn } from "@/lib/cn";
 import { getLanguage, href, languages, type Lang } from "@/lib/i18n";
 
 type HubId = Extract<Audience["id"], "individuals" | "employers" | "health-facilities">;
@@ -81,9 +82,9 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
     .filter((a) => a.hub && a.id !== audience.id)
     .map((a) => ({ id: a.id, title: a.hub!.hero.eyebrow, line: portals.find((p) => p.id === a.portalId)?.name ?? "", path: `/${a.slug}` }));
 
-  /* The bands after the hero, in order. One is on indigo: the changes for individuals, the proof for
-     employers and facilities. */
-  const darkBand = id === "individuals" ? "changes" : "proof";
+  /* The bands after the hero, in order. The proof sits on the stage when it is figures or films; a story
+     is already an ink object, so then no band is dark (the portal block above is ink too). */
+  const darkBand = hub.proof.kind === "story" ? undefined : "proof";
   const bands: { key: string; render: (tone: Tone) => React.ReactNode }[] = [
     {
       key: "tasks",
@@ -131,7 +132,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
                 body={hub.portal.body}
                 screen={hub.portal.screen}
                 figure={portalFigure}
-                signIn={{ label: `${ui.signInLabel} ${portal.name}`, url: signIn.url }}
+                signIn={{ label: `${ui.signInLabel} ${portal.name}`, short: dictionary.signIn, url: signIn.url }}
                 about={{ label: hub.portal.aboutLabel, path: `/portals/${portal.slug}` }}
                 newTabLabel={dictionary.newTab}
               />
@@ -144,7 +145,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
       render: (tone) =>
         hub.changes.items.length > 0 ? (
           <SectionBand id="changes" tone={tone} heading={hub.changes.heading} lead={hub.changes.lead}>
-            <MilestoneLine lang={lang} items={hub.changes.items} regionLabel={hub.changes.heading} inverse={tone === "dark"} />
+            <MilestoneLine lang={lang} items={hub.changes.items} regionLabel={hub.changes.heading} inverse={tone === "dark"} variant="cells" />
           </SectionBand>
         ) : null,
     },
@@ -208,13 +209,26 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
                 <RatesTable lang={lang} table={hub.duties.table} className="min-w-0 lg:w-7/12" />
               </div>
             ) : null}
-            <div className="grid gap-x-24 gap-y-40 md:grid-cols-2">
-              {hub.duties.columns.map((column) => (
-                <div key={column.id} className="flex flex-col gap-16">
-                  <h3 className="text-site-h3 text-primary">{column.heading}</h3>
-                  <Checklist lang={lang} items={column.items} />
-                </div>
-              ))}
+            {/* One object, two columns: what you can count on in tint, what is asked of you in ink. */}
+            <div className={cn("site-tint-grid site-r-card", hub.duties.columns.length > 1 && "md:grid-cols-2")}>
+              {hub.duties.columns.map((column, i) => {
+                const ink = i % 2 === 1;
+                return (
+                  <div key={column.id} className={cn("site-cell flex flex-col gap-24", ink ? "site-ink" : "site-tint")}>
+                    <h3 className={cn("text-site-h3", ink ? "site-on-dark" : "text-primary")}>{column.heading}</h3>
+                    <ul className="flex flex-col gap-16">
+                      {column.items.map((item) => (
+                        <li key={item.id} className="flex flex-col gap-4">
+                          <span className={cn("text-content-accent", ink ? "site-on-dark" : "text-primary")}>
+                            {item.text} <CheckMark lang={lang} check={item.check} refId={item.ref} />
+                          </span>
+                          {item.note ? <span className={cn("text-content-regular", ink ? "site-on-dark-soft" : "text-secondary")}>{item.note}</span> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
           </SectionBand>
         ) : null,
@@ -223,14 +237,11 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
       key: "faq",
       render: (tone) =>
         hub.faq.items.length > 0 ? (
-          <SectionBand
-            id="questions"
-            tone={tone}
-            heading={hub.faq.heading}
-            layout="split"
-            action={<SupportLines lang={lang} lines={hub.support} className="w-full" />}
-          >
-            <Faq lang={lang} items={hub.faq.items} />
+          <SectionBand id="questions" tone={tone} heading={hub.faq.heading}>
+            <SupportLines lang={lang} lines={hub.support} variant="cards" />
+            <div className="lg:w-8/12">
+              <Faq lang={lang} items={hub.faq.items} />
+            </div>
           </SectionBand>
         ) : null,
     },

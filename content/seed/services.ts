@@ -2021,6 +2021,7 @@ export const servicesOverview: ServicesOverview = {
     clearLabel: { en: "Clear all" },
     emptyLabel: { en: "No task matches both filters" },
     comingLabel: { en: "Page coming" },
+    pendingLabel: { en: "Not yet online here" },
     hubLabel: { en: "Everything for" },
   },
   moments: {
