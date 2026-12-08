@@ -38,8 +38,8 @@ const INTENT_CLOSE = 150;
 /**
  * The fixed header, after harvey.ai (owner's request, 7 Dec 2026): one full-bleed bar, 72 tall from
  * 1024 (64 below), the logo 32 from the left edge, the six menus centred in the viewport (from 1280;
- * after the logo between 1024 and 1280), and on the right the search, the language (an outlined
- * button) and Sign in (the one white button). Over a dark hero the bar is clear until the page has
+ * after the logo between 1024 and 1280), and on the right the search, the language (a clear
+ * button with a globe, as on ishema.rssb.rw) and Sign in (the one white button). Over a dark hero the bar is clear until the page has
  * scrolled 80; elsewhere, and while a menu is open, it is the navy shell surface with a hairline.
  * The mega-menu panels under the six menus follow framer.com instead (owner, 8 Dec 2026): see MegaMenu.
  *
@@ -257,17 +257,16 @@ export function SiteHeader({ lang, nav, portals, helpNumber, helpLabel, ui, feat
               <Button {...triggerProps("search")} variant="on-brand-ghost" size="sm" iconOnly aria-label={ui.openSearch}>
                 <Icon name="search-normal" />
               </Button>
-              <span className="site-outlined inline-flex">
-                <Button {...triggerProps("lang")} variant="on-brand-ghost" size="sm" trailingIcon="chevron-down" className="site-flip">
-                  <span className="sr-only">{`${ui.languageLabel}: `}</span>
-                  <span lang={current.code} className="site-xl-hide">
-                    {current.code.toUpperCase()}
-                  </span>
-                  <span lang={current.code} className="site-xl-show">
-                    {current.name}
-                  </span>
-                </Button>
-              </span>
+              {/* The language, as on ishema.rssb.rw: a clear button, no border, the language then a globe. */}
+              <Button {...triggerProps("lang")} variant="on-brand-ghost" size="sm" trailingIcon="global">
+                <span className="sr-only">{`${ui.languageLabel}: `}</span>
+                <span lang={current.code} className="site-xl-hide">
+                  {current.code.toUpperCase()}
+                </span>
+                <span lang={current.code} className="site-xl-show">
+                  {current.name}
+                </span>
+              </Button>
             </div>
             {/* The one white button on the bar (Harvey's "Request a Demo"): the light theme's outline Button, so this
                 control sits outside the bar's dark-themed parts. RSSB-GAP: variant · a solid white Button for a dark
