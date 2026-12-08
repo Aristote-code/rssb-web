@@ -4,7 +4,6 @@ import * as React from "react";
 import { CardName } from "@/components/site/blocks/arrow";
 import { ChipFilter } from "@/components/site/blocks/chip-filter";
 import { SiteLink } from "@/components/site/site-link";
-import { PaginationLoadMore } from "@/components/ui/pagination";
 import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
 
@@ -53,7 +52,7 @@ type NewsFeedProps = {
  * The news feed (8 Dec 2026): tint rows in one clipped radius-24 object, 2px apart, newest first. Each
  * row is one link (to the article or to the page that tells the whole story): the headline with its
  * arrow, one or two lines, the topic and source on a meta line, and the date on the right. A topic
- * filter as quiet chips and "Show older updates" (the design-system PaginationLoadMore) appear once
+ * filter as quiet chips and "Show older updates" (one quiet button, centred under the rows, with the count announced) appear once
  * scripts run; without them every entry is listed. Empty-safe.
  */
 export function NewsFeed({ lang, items, topics, labels, pageSize = 12, headingLevel = 3 }: NewsFeedProps) {
@@ -98,16 +97,16 @@ export function NewsFeed({ lang, items, topics, labels, pageSize = 12, headingLe
           {shown.map((item) => {
             const inner = (
               <>
-                <span className="flex min-w-0 flex-col gap-8 md:col-span-9">
+                <span className="text-caption-regular tabular-nums text-secondary md:col-span-2 md:pt-4">
+                  <time>{item.date}</time>
+                </span>
+                <span className="flex min-w-0 flex-col gap-8 md:col-span-10">
                   <Heading className="site-title-md text-primary">{item.path ? <CardName>{item.title}</CardName> : item.title}</Heading>
-                  <span className="site-reading text-content-regular text-secondary">{item.summary}</span>
+                  <span className="site-reading site-clamp-2 text-content-regular text-secondary">{item.summary}</span>
                   <span className="text-caption-regular text-secondary">
                     {item.upcoming ? `${labels.upcoming} · ` : null}
                     {item.topic} · {labels.source}: {item.source}
                   </span>
-                </span>
-                <span className="text-caption-regular tabular-nums text-secondary md:col-span-3 md:text-end">
-                  <time>{item.date}</time>
                 </span>
               </>
             );
@@ -126,17 +125,19 @@ export function NewsFeed({ lang, items, topics, labels, pageSize = 12, headingLe
           })}
         </ol>
       )}
-      {ready && matching.length > limit ? (
-        <PaginationLoadMore
-          shown={shown.length}
-          total={matching.length}
-          onLoadMore={loadMore}
-          text={{
-            loadMore: labels.more,
-            shownOf: (s, t) => labels.shownOf.replace("{shown}", s).replace("{total}", t),
-            shownAll: (t) => labels.shownAll.replace("{total}", t),
-          }}
-        />
+      {ready && matching.length > pageSize ? (
+        <div className="flex flex-col items-center gap-12 pt-16">
+          <p aria-live="polite" className="text-caption-regular text-secondary">
+            {matching.length > limit
+              ? labels.shownOf.replace("{shown}", String(shown.length)).replace("{total}", String(matching.length))
+              : labels.shownAll.replace("{total}", String(matching.length))}
+          </p>
+          {matching.length > limit ? (
+            <button type="button" onClick={loadMore} className="site-quiet-button text-content-regular focus-visible:focus-ring">
+              {labels.more}
+            </button>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

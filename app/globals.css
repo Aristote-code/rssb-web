@@ -19,6 +19,9 @@
   --site-duration-picture: 400ms; /* a picture card's photo scaling to 1.03 on hover */
   --site-rise-menu: var(--rssb-space-4);
   --site-rise-enter: var(--rssb-space-8);
+  /* Framer's 400ms entrance spring (ref/home/motion/motion-specs.md), sampled. RSSB-GAP: token · a
+     spring easing · app/globals.css · literal linear() · the design system has one cubic easing. */
+  --site-ease-rise: linear(0 0%, 0.0823 5.13%, 0.2448 10.26%, 0.4152 15.38%, 0.5646 20.51%, 0.6844 25.64%, 0.7758 30.77%, 0.8432 35.9%, 0.8916 41.03%, 0.9258 46.15%, 0.9496 51.28%, 0.966 56.41%, 0.9772 61.54%, 0.9848 66.67%, 0.9899 71.79%, 0.9933 76.92%, 0.9956 82.05%, 0.9971 87.18%, 0.9981 92.31%, 0.9988 97.44%, 1 100%);
 
   /* The one dark surface: a solid deep indigo for every dark band, the shell and the footer (no
      gradient). RSSB-GAP: token · a semantic "brand dark surface" for marketing bands · app/globals.css
@@ -2308,6 +2311,355 @@ h3,
      on the screen. RSSB-GAP: token · a floating shadow · literal, as .site-vignette's. */
   .site-video-cover .site-play {
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  }
+
+  /* ---------- Storytelling pages (rollout C, 8 Dec 2026): impact, investment, stories, news, about ----------
+     Every section is built from the Framer section the section map names
+     (.claude/orchestration/2026-12-08-framer-revamp/section-map.md); the ids are noted beside each block. */
+
+  /* Entrance (map › translation table, Framer's rise-in): a card below the fold fades in and rises 16
+     once as it enters, 400ms on Framer's spring (ref/home/motion: linear() sampled from the 400ms
+     spring), 60ms after the card before it. components/site/blocks/rise-in.tsx adds the classes, so
+     without scripts nothing is hidden. This replaces BRIEF §5's "no scroll entrances" on these pages. */
+  .site-rise {
+    opacity: 0;
+    transform: translateY(var(--rssb-space-16));
+  }
+  .site-rise.site-risen {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 400ms var(--site-ease-rise),
+      transform 400ms var(--site-ease-rise);
+    transition-delay: var(--site-rise-delay, 0ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-rise {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* S07 story and article head: the words in a 648 column centred on the stage, the lead picture 896
+     wide (3:2, radius 24) hanging off the stage's foot. Phones: the picture runs edge to edge. */
+  .site-story-head {
+    max-width: calc(var(--rssb-space-48) * 13 + var(--rssb-space-24)); /* 648 */
+    margin-inline: auto;
+  }
+  .site-story-visual {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    max-width: calc(var(--rssb-space-64) * 14); /* 896 */
+    margin-inline: auto;
+    background-color: var(--site-ishema-navy);
+  }
+  @media (max-width: 767px) {
+    .site-story-visual {
+      margin-inline: calc(-1 * var(--rssb-space-16));
+      border-radius: 0;
+    }
+  }
+  /* The chart card's own "View as table" toggle as a quiet button (no drawn outline). */
+  .site-chart [data-part="view-toggle"] {
+    border-color: transparent;
+    background-color: color-mix(in srgb, var(--rssb-neutral-900) 6%, transparent);
+  }
+
+  /* The story's film: 896 wide, centred, 16:9 (the poster carries its own round play button). */
+  .site-story-film {
+    max-width: calc(var(--rssb-space-64) * 14); /* 896 */
+    margin-inline: auto;
+  }
+
+  /* S57 big-number cards: tall cards (500 from 1024), each lower than the one before (48 steps, as
+     Framer's 100 on a 3-card row), the number at 72–104 over a photo far larger than the card. */
+  .site-big-cards {
+    display: grid;
+    gap: var(--rssb-space-8);
+  }
+  .site-big-card {
+    min-height: calc(var(--rssb-space-40) * 9); /* 360 */
+    --site-caption: calc(var(--rssb-space-48) * 5);
+    --site-mask-end: 82%;
+  }
+  @media (min-width: 768px) {
+    .site-big-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-big-cards[data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .site-big-cards[data-count="4"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .site-big-cards > :nth-child(2) {
+      margin-top: var(--rssb-space-48);
+    }
+    .site-big-cards > :nth-child(3) {
+      margin-top: calc(var(--rssb-space-48) * 2);
+    }
+    .site-big-cards > :nth-child(4) {
+      margin-top: calc(var(--rssb-space-48) * 3);
+    }
+    .site-big-card {
+      min-height: calc(var(--rssb-space-48) * 10 + var(--rssb-space-16) + var(--rssb-space-4)); /* 500 */
+    }
+  }
+  /* A number in a four-across card: 64, as the long values ("Rwf 223 billion") need two even lines. */
+  .site-big-cards[data-count="4"] .site-number-value {
+    font-size: var(--rssb-space-64);
+  }
+  .site-big-cards[data-count="4"] .site-number-value-long {
+    font-size: var(--rssb-space-48);
+  }
+
+  /* S23 big-number cell: the number centred-left in a 240-tall picture or ink cell, caption at its foot. */
+  .site-number-cell {
+    min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+    --site-caption: calc(var(--rssb-space-48) * 4);
+    --site-mask-end: 96%;
+  }
+  @media (min-width: 1024px) {
+    .site-number-cell {
+      min-height: calc(var(--rssb-space-40) * 8); /* 320 */
+    }
+  }
+
+  /* S33 giant-number timeline: the year at 160 (Framer 235 on a black page; 160 keeps four digits in
+     five columns), tight, the brand navy; it stays in view beside its entries from 1024. Phones: 48. */
+  .site-year {
+    font-weight: 600;
+    font-size: var(--rssb-space-48);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--site-ishema-navy);
+  }
+  @media (min-width: 768px) {
+    .site-year {
+      font-size: calc(var(--rssb-space-48) * 2); /* 96 */
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-year {
+      font-size: calc(var(--rssb-space-40) * 4); /* 160 */
+      letter-spacing: -0.045em;
+    }
+    .site-year-sticky {
+      position: sticky;
+      top: calc(var(--site-header-height) + var(--rssb-space-48));
+    }
+  }
+  [data-theme="dark"] .site-year {
+    color: var(--rssb-white);
+  }
+  /* The year's media tile (Framer's 220 × 140 film tile): a photo or an ink figure, radius 16. */
+  .site-year-tile {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: calc(var(--rssb-space-48) * 7); /* 336 */
+    aspect-ratio: 11 / 7;
+  }
+  /* A year's entries: Framer's text column, 18 title and 18 secondary line. */
+  .site-year-text {
+    max-width: calc(var(--rssb-space-48) * 10); /* 480 */
+  }
+  /* About's six dates on the stage: one row of soft cards from 1248, sideways with snap below it. */
+  .site-date-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(var(--rssb-space-48) * 5 + var(--rssb-space-16)); /* 256 */
+    gap: var(--rssb-space-8);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .site-date-row::-webkit-scrollbar {
+    display: none;
+  }
+  .site-date-row > * {
+    scroll-snap-align: start;
+    min-height: calc(var(--rssb-space-48) * 7); /* 336 */
+  }
+  .site-date-row:focus-visible {
+    outline: var(--rssb-focus-ring-width) solid var(--rssb-white);
+    outline-offset: var(--rssb-focus-ring-offset);
+  }
+  @media (min-width: 1248px) {
+    .site-date-row {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+  .site-date-year {
+    font-weight: 600;
+    font-size: var(--rssb-space-48);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* S06 about hero: the three facts set large in the photo's foot. */
+  .site-hero-facts {
+    --site-caption: calc(var(--rssb-space-48) * 4);
+    --site-mask-end: 70%;
+  }
+  @media (max-width: 767px) {
+    .site-hero-facts {
+      aspect-ratio: 3 / 4;
+      --site-caption: calc(var(--rssb-space-48) * 7);
+      --site-mask-end: 92%;
+    }
+  }
+
+  /* S32 portraits: 285 × 319 cards (radius 24 here), the cut-out standing on the ink; name and role under. */
+  .site-portrait-card {
+    aspect-ratio: 285 / 319;
+    --site-caption: 0px;
+    --site-mask-end: 0%;
+  }
+  .site-portrait-card::before {
+    display: none;
+  }
+  /* S32 mission: two portrait-shaped photos beside the statements. */
+  .site-mission-photo {
+    aspect-ratio: 285 / 319;
+  }
+  .site-statement {
+    font-weight: 600;
+    font-size: var(--rssb-space-24);
+    line-height: var(--rssb-space-32);
+  }
+  @media (min-width: 1024px) {
+    .site-statement {
+      font-size: calc(var(--rssb-space-24) + var(--rssb-space-4) + 2px); /* 30 */
+      line-height: calc(var(--rssb-space-32) + var(--rssb-space-4) + 2px); /* 38 */
+    }
+  }
+
+  /* S53 news: the featured item (7 of 12) and the side list of four (5 of 12), equal height from 1024. */
+  .site-news-lead {
+    display: grid;
+    gap: var(--rssb-space-8);
+  }
+  @media (min-width: 1024px) {
+    .site-news-lead {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+  .site-news-feature {
+    min-height: calc(var(--rssb-space-48) * 9); /* 432 */
+  }
+  @media (min-width: 1024px) {
+    .site-news-feature {
+      min-height: calc(var(--rssb-space-64) * 9); /* 576 */
+    }
+  }
+  .site-news-side {
+    display: grid;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .site-news-side > * {
+    min-height: calc(var(--rssb-space-48) * 3); /* 144 */
+  }
+  /* A headline at 28 in a featured card (S53 h5 24, one step up on the 8 Dec scale). */
+  .site-title-xl {
+    font-size: var(--rssb-space-24);
+    line-height: calc(var(--rssb-space-32));
+    font-weight: 600;
+  }
+  @media (min-width: 1024px) {
+    .site-title-xl {
+      font-size: calc(var(--rssb-space-24) + var(--rssb-space-4)); /* 28 */
+      line-height: calc(var(--rssb-space-32) + var(--rssb-space-4)); /* 36 */
+    }
+  }
+
+  /* S17 logo wall: cells 155 tall, the logo 40 tall centred, a name under it where there is no logo. */
+  .site-logo-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 768px) {
+    .site-logo-wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-logo-wall {
+      grid-template-columns: repeat(var(--site-columns, 4), minmax(0, 1fr));
+    }
+  }
+  .site-logo-cell {
+    min-height: calc(var(--rssb-space-48) * 3 + var(--rssb-space-8)); /* 152 */
+  }
+  .site-logo-cell img {
+    height: var(--rssb-space-40);
+    width: auto;
+    max-width: 80%;
+    object-fit: contain;
+  }
+  /* A portfolio cell: the logo in a 72 band at the top, then the name and the meta. */
+  .site-company-logo {
+    height: calc(var(--rssb-space-64) + var(--rssb-space-8)); /* 72 */
+  }
+  .site-company-logo img {
+    height: 100%;
+    width: auto;
+    max-width: 70%;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  /* S11 places: a wide picture tile (700 × 450) beside a narrow one (220 × 450); one tall object. */
+  .site-place-tile {
+    min-height: calc(var(--rssb-space-40) * 9); /* 360 */
+    --site-caption: calc(var(--rssb-space-48) * 4);
+    --site-mask-end: 70%;
+  }
+  @media (min-width: 1024px) {
+    .site-place-tile {
+      min-height: calc(var(--rssb-space-48) * 9 + var(--rssb-space-16) + 2px); /* 450 */
+    }
+  }
+  @media (max-width: 1023px) {
+    /* The caption stacks (name, line, two numbers): the mask runs nearly the whole tile. */
+    .site-place-tile {
+      min-height: calc(var(--rssb-space-48) * 10); /* 480 */
+      --site-caption: calc(var(--rssb-space-48) * 8);
+      --site-mask-end: 95%;
+    }
+  }
+
+  /* S14 outcome cells: the sentence at the foot, its key phrase in full strength. */
+  .site-outcome-cell {
+    min-height: calc(var(--rssb-space-40) * 4); /* 160 */
+  }
+  @media (min-width: 1024px) {
+    .site-outcome-cell {
+      min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+    }
+  }
+
+  /* S47 more stories and S46 inline card: the 648 reading column. */
+  .site-reading-col {
+    max-width: calc(var(--rssb-space-48) * 13 + var(--rssb-space-24)); /* 648 */
+  }
+
+  /* A text link with its arrow and no underline (a timeline entry's page). */
+  .site-arrow-link {
+    display: inline-block;
+    border-radius: var(--rssb-radius-sm);
+    color: var(--rssb-text-primary);
+    transition: opacity var(--site-duration-quick) var(--site-ease);
+  }
+  .site-arrow-link:hover {
+    opacity: 0.6;
   }
 
   /* ---------- Entrance motion ---------- */

@@ -34,6 +34,8 @@ export const impactPageUi: ImpactPageUi = {
   stepLabel: en("Step"),
   sourceColumn: en("Source"),
   asAtColumn: en("As at"),
+  valueColumn: en("Figure"),
+  labelColumn: en("What it counts"),
   confidence: { audited: en("Audited"), official: en("RSSB"), press: en("Press"), plan: en("Strategic plan") },
   storyNumbers: en("In numbers"),
   storyScheme: en("The scheme behind the story"),
@@ -101,6 +103,20 @@ export const impactOverview: ImpactOverview = {
       { id: "facilities", value: en("23 days"), text: en("to pay a health facility, down from up to 6 months"), stamp: stamp("FY2024/25", "RSSB results", true), path: "/impact/stories/zero-paper-zero-trip" },
       { id: "ejoheza", value: en("4.7 million"), text: en("EjoHeza savers registered, about 4 million active"), stamp: stamp("11 Dec 2025", "RSSB", true, "K-25"), path: "/schemes/ejoheza" },
     ],
+    // Rollout C (S57): photographs behind two of the four numbers, the same stand-ins the homepage's
+    // numbers use for the same subjects (rssb.rw's pension and Mutuelle page photos).
+    photos: [
+      {
+        cellId: "benefits",
+        image: { src: "/images/people/rssb-pension-woman-on-phone.webp", width: 1600, height: 1067, alt: en("An older woman smiling as she talks on a phone") },
+        position: "74% 40%",
+      },
+      {
+        cellId: "mutuelle",
+        image: { src: "/images/people/rssb-father-and-child.webp", width: 1920, height: 1280, alt: en("A father carrying his small child along a path") },
+        position: "62% 30%",
+      },
+    ],
   },
   latest: {
     heading: en("Latest"),
@@ -144,6 +160,31 @@ export const investmentHub: InvestmentHub = {
     heading: en("Where members’ contributions are invested"),
     lead: en("What RSSB manages, what it earned in its last financial year, and how much of it stays in Rwanda."),
     figureIds: ["F-01", "F-02", "F-09"],
+    // Rollout C (S23): F-01 on the RSSB-owned convention centre, F-09 (invested in Rwanda) over Kigali.
+    photos: [
+      {
+        figureId: "F-01",
+        image: {
+          src: "/images/places/kigali-convention-centre-night.webp",
+          width: 1920,
+          height: 1282,
+          alt: en("The Kigali Convention Centre dome lit at night, with fountains in front"),
+          credit: en("Photo: IGANZE, CC0"),
+        },
+        position: "50% 40%",
+      },
+      {
+        figureId: "F-09",
+        image: {
+          src: "/images/places/kigali-city-aerial.webp",
+          width: 1920,
+          height: 1322,
+          alt: en("A high view over a Kigali avenue and the city centre"),
+          credit: en("Photo: Emmanuelkwizera, CC BY-SA 4.0"),
+        },
+        position: "50% 30%",
+      },
+    ],
   },
   growth: {
     heading: en("Growth, year by year"),
@@ -434,11 +475,75 @@ export const keyFiguresPage: KeyFiguresPage = {
     lead: en("The numbers RSSB publishes about its members, money, investments and service. Each shows the date it is true for and where it comes from."),
   },
   // fact-sheet.md › Headline figures (latest). F-22 (Net Promoter Score) waits for permission (Q-12); F-25 is not an RSSB figure.
+  // Rollout C (S57): each group opens with its headline figures set large, on a photograph where a
+  // stand-in of the right subject exists (RSSB's own scheme-page photos and credited free-licence photos).
   groups: [
-    { id: "members", heading: en("Members and coverage"), figureIds: ["F-13", "F-14", "F-15", "F-10", "F-11", "F-12", "F-16"] },
-    { id: "money", heading: en("Contributions and benefits"), figureIds: ["F-04", "F-05", "PEN-01", "PEN-02", "F-21", "F-17"] },
-    { id: "investment", heading: { en: "Investment", rw: "Ishoramari" }, figureIds: ["F-01", "F-02", "F-03", "F-06", "F-07", "F-08", "F-09"] },
-    { id: "service", heading: en("Service"), figureIds: ["F-19", "F-18", "F-20", "MAT-01", "F-23", "F-24"] },
+    {
+      id: "members",
+      heading: en("Members and coverage"),
+      figureIds: ["F-13", "F-14", "F-15", "F-10", "F-11", "F-12", "F-16"],
+      leads: [
+        {
+          figureId: "F-13",
+          image: { src: "/images/people/market-hall.webp", width: 1920, height: 1440, alt: en("Inside the Kimironko market hall"), credit: en("Photo: Hanay, CC BY-SA 3.0") },
+          position: "50% 50%",
+        },
+        {
+          figureId: "F-10",
+          image: { src: "/images/people/rssb-father-and-child.webp", width: 1920, height: 1280, alt: en("A father carrying his small child along a path") },
+          position: "62% 30%",
+        },
+      ],
+    },
+    {
+      id: "money",
+      heading: en("Contributions and benefits"),
+      figureIds: ["F-04", "F-05", "PEN-01", "PEN-02", "F-21", "F-17"],
+      leads: [
+        {
+          figureId: "F-04",
+          image: { src: "/images/people/builders-brick-wall.webp", width: 1920, height: 1280, alt: en("Two men building a brick wall"), credit: en("Photo: Masako Kato, CC BY-SA 4.0") },
+          position: "50% 40%",
+        },
+        {
+          figureId: "F-05",
+          image: { src: "/images/people/rssb-pension-woman-on-phone.webp", width: 1600, height: 1067, alt: en("An older woman smiling as she talks on a phone") },
+          position: "74% 40%",
+        },
+      ],
+    },
+    {
+      id: "investment",
+      heading: { en: "Investment", rw: "Ishoramari" },
+      figureIds: ["F-01", "F-02", "F-03", "F-06", "F-07", "F-08", "F-09"],
+      leads: [
+        {
+          figureId: "F-01",
+          image: {
+            src: "/images/places/kigali-convention-centre-night.webp",
+            width: 1920,
+            height: 1282,
+            alt: en("The Kigali Convention Centre dome lit at night, with fountains in front"),
+            credit: en("Photo: IGANZE, CC0"),
+          },
+          position: "50% 40%",
+        },
+        { figureId: "F-02" },
+      ],
+    },
+    {
+      id: "service",
+      heading: en("Service"),
+      figureIds: ["F-19", "F-18", "F-20", "MAT-01", "F-23", "F-24"],
+      leads: [
+        {
+          figureId: "F-19",
+          image: { src: "/images/places/health-post-rugobagoba.webp", width: 1920, height: 1440, alt: en("A health post building in Rugobagoba"), credit: en("Photo: Patricia Debinta, CC BY-SA 4.0") },
+          position: "50% 50%",
+        },
+        { figureId: "F-23" },
+      ],
+    },
   ],
   chart: {
     heading: en("Paid to members, year by year"),

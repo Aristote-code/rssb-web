@@ -130,6 +130,9 @@ export type ImageRef = {
 
 export type LinkRef = { label: Localized; path: string };
 
+/** A photograph chosen to sit behind a figure (a big-number card); `position` is its CSS object-position. */
+export type FigurePhoto = { figureId: string; image?: ImageRef; position?: string };
+
 /** A design-system icon name (specs/icon.spec.json). */
 export type IconRef = string;
 
@@ -1222,7 +1225,7 @@ export type ImpactOverview = {
   meta: PageMeta;
   hero: { title: Localized; lead: Localized; bigNumber: { figureId: string; line: Localized; link: LinkRef } };
   doors: SectionCopy & { items: DoorCard[] };
-  outcomes: SectionCopy & { cells: StripCell[] };
+  outcomes: SectionCopy & { cells: StripCell[]; /** Photos behind some cells, by cell id (S57). */ photos?: { cellId: string; image: ImageRef; position?: string }[] };
   latest: SectionCopy & { newsIds: string[]; link: LinkRef };
   projects: SectionCopy;
   explore: SectionCopy & { links: (LinkRef & { line: Localized; pictogram?: PictogramName })[] };
@@ -1232,7 +1235,7 @@ export type ImpactOverview = {
 export type InvestmentHub = {
   meta: PageMeta;
   hero: { title: Localized; lead: Localized; image: ImageRef; actions: LinkRef[] };
-  numbers: SectionCopy & { figureIds: string[] };
+  numbers: SectionCopy & { figureIds: string[]; /** Photos behind some figures (S23). */ photos?: FigurePhoto[] };
   growth: SectionCopy & { seriesId: string; points: Localized[]; pointsStamp: Stamp };
   returns: SectionCopy & { seriesId: string };
   allocation: SectionCopy & { sectorsLabel: Localized; sectors: Localized[]; sectorsStamp: Stamp };
@@ -1276,7 +1279,13 @@ export type HowWeInvestPage = {
 };
 
 /** A group of headline figures on the key figures page. */
-export type FigureGroup = { id: string; heading: Localized; figureIds: string[] };
+export type FigureGroup = {
+  id: string;
+  heading: Localized;
+  figureIds: string[];
+  /** The group's headline figures, set large on a photo or ink (S57); the rest go in its table. */
+  leads?: FigurePhoto[];
+};
 
 /** The key figures page (SITEMAP T17). */
 export type KeyFiguresPage = {
@@ -1355,6 +1364,9 @@ export type ImpactPageUi = {
   /** The stamped-table column headers. */
   sourceColumn: Localized;
   asAtColumn: Localized;
+  /** Key figures' remaining-figures table: the value and what it counts. */
+  valueColumn: Localized;
+  labelColumn: Localized;
   confidence: { audited: Localized; official: Localized; press: Localized; plan: Localized };
   /** A story page's sections. */
   storyNumbers: Localized;
@@ -1413,6 +1425,8 @@ export type AboutPage = {
     valuesLabel: Localized;
     values: { id: string; title: Localized }[];
     valuesStamp: Stamp;
+    /** Two photographs beside the statements (S32). */
+    photos?: ImageRef[];
   };
   inLaw: SectionCopy & { items: FeatureItem[]; stamp: Stamp; link: LinkRef };
   history: SectionCopy & { entryIds: string[]; link: LinkRef };

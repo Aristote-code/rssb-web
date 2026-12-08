@@ -1,3 +1,4 @@
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
 import { DataTable } from "@/components/site/blocks/data-table";
 import { SourceStamp } from "@/components/site/source-stamp";
 import { Chart } from "@/components/ui/chart";
@@ -61,6 +62,12 @@ type SeriesChartProps = {
   lang: Lang;
   series?: Resolved<Series>;
   labels: SeriesLabels;
+  /**
+   * full (default): the stamped SeriesTable under the chart. stamp (rollout C): one quiet line of the
+   * years and their sources instead, for a page whose figures are tabled in full on key figures; the
+   * chart keeps its own "View as table".
+   */
+  table?: "full" | "stamp";
   className?: string;
 };
 
@@ -70,7 +77,7 @@ type SeriesChartProps = {
  * in one tint card (8 Dec 2026). Under it, always visible, the same values in a SeriesTable with each
  * year's stamp, so every point is dated and sourced.
  */
-export function SeriesChart({ lang, series, labels, className }: SeriesChartProps) {
+export function SeriesChart({ lang, series, labels, table = "full", className }: SeriesChartProps) {
   if (!series || series.points.length === 0) return null;
   const points = ordered(series, "oldest-first");
   return (
@@ -89,7 +96,18 @@ export function SeriesChart({ lang, series, labels, className }: SeriesChartProp
           data={points.map((p) => ({ label: p.label, values: { value: p.value } }))}
         />
       </div>
-      <SeriesTable lang={lang} series={series} labels={labels} order="oldest-first" />
+      {table === "full" ? (
+        <SeriesTable lang={lang} series={series} labels={labels} order="oldest-first" />
+      ) : (
+        <QuietStamp
+          lang={lang}
+          tone="light"
+          asAt={`${points[0].label}–${points[points.length - 1].label}`}
+          source={Array.from(new Set(points.map((p) => p.source))).join(", ")}
+          check={points.some((p) => p.check)}
+          className="px-8"
+        />
+      )}
     </div>
   );
 }

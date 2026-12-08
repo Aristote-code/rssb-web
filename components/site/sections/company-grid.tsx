@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CheckMark } from "@/components/site/check-mark";
-import { SourceStamp } from "@/components/site/source-stamp";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
+import { CompanyLogo } from "@/components/site/sections/logo-wall";
 import type { PortfolioCompany, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -18,6 +19,17 @@ type CompanyGridProps = {
   label?: string;
   className?: string;
 };
+
+/** The last cells stretch so a sector's object has no empty slot (two a row from 768, three from 1024). */
+function fill(count: number, i: number) {
+  const last = i === count - 1;
+  return cn(
+    last && count % 2 === 1 && "md:col-span-2",
+    last && count % 3 === 1 && "lg:col-span-3",
+    last && count % 3 === 2 && "lg:col-span-2",
+    last && count % 3 === 0 && "lg:col-span-1",
+  );
+}
 
 /** The logo on the tint (blended, so a white logo box disappears into it), or, when RSSB has no logo yet, the name set at the headline weight. */
 function Plate({ company, size }: { company: Resolved<PortfolioCompany>; size: "md" | "lg" }) {
@@ -69,44 +81,30 @@ export function CompanyGrid({ lang, companies, variant = "full", labels, heading
     );
   }
   return (
-    <ul aria-label={label} className={cn("site-tint-grid site-r-card md:grid-cols-2 lg:grid-cols-3", className)}>
-      {companies.map((c) => (
-        <li key={c.id} className="flex">
-          <article aria-labelledby={`company-${c.id}`} className="site-tint site-cell flex w-full flex-col gap-8">
-            <Plate company={c} size="lg" />
+    <ul data-rise aria-label={label} className={cn("site-tint-grid site-r-card md:grid-cols-2 lg:grid-cols-3", className)}>
+      {companies.map((c, i) => (
+        <li key={c.id} className={cn("flex", fill(companies.length, i))}>
+          <article aria-labelledby={`company-${c.id}`} className="site-tint site-cell flex w-full flex-col gap-24">
+            {c.logo ? <CompanyLogo company={c} /> : null}
             <div className="flex flex-1 flex-col gap-16">
+              {labels && c.position ? (
+                <p className="flex flex-col gap-4">
+                  <span className="site-title-lg tabular-nums text-primary">{c.position}</span>
+                  <span className="text-caption-regular text-secondary">
+                    {labels.position}
+                    {c.since ? ` · ${labels.since} ${c.since}` : null}
+                  </span>
+                </p>
+              ) : null}
               <div className="flex flex-col gap-4">
-                <Name id={`company-${c.id}`} className="text-highlight-medium text-primary">
+                <Name id={`company-${c.id}`} className="site-title-sm text-primary">
                   {c.name} <CheckMark lang={lang} check={c.check && !c.stamp} refId={c.ref} />
                 </Name>
                 <p className="text-caption-regular text-secondary">{c.sector}</p>
               </div>
               <p className="text-content-regular text-secondary">{c.summary}</p>
-              {labels && (c.position || c.since) ? (
-                <dl className="mt-auto grid grid-cols-2 gap-16 pt-8">
-                  {c.position ? (
-                    <div className="flex flex-col gap-4">
-                      <dt className="text-caption-regular text-secondary">{labels.position}</dt>
-                      <dd className="text-content-accent tabular-nums text-primary">{c.position}</dd>
-                    </div>
-                  ) : null}
-                  {c.since ? (
-                    <div className="flex flex-col gap-4">
-                      <dt className="text-caption-regular text-secondary">{labels.since}</dt>
-                      <dd className="text-content-accent tabular-nums text-primary">{c.since}</dd>
-                    </div>
-                  ) : null}
-                </dl>
-              ) : null}
               {c.stamp ? (
-                <SourceStamp
-                  lang={lang}
-                  asAt={c.stamp.asAt}
-                  source={c.stamp.source}
-                  sourceLong={c.stamp.sourceLong}
-                  check={c.stamp.check}
-                  className={cn(!(labels && (c.position || c.since)) && "mt-auto")}
-                />
+                <QuietStamp lang={lang} tone="light" asAt={c.stamp.asAt} source={c.stamp.source} sourceLong={c.stamp.sourceLong} check={c.stamp.check} className="mt-auto" />
               ) : null}
             </div>
           </article>

@@ -42,6 +42,14 @@ type PageHeroProps = {
   underNav?: boolean;
   /** More of the hero under the actions: the Impact overview's key figure. */
   children?: React.ReactNode;
+  /** One quiet line under the lead: an article's "date · source" (S07). */
+  meta?: React.ReactNode;
+  /** story: Framer's story head (S07), the words in a 648 column centred on the stage and the visual 896 wide under it. */
+  layout?: "page" | "story";
+  /** After the title, inside the heading: its review marker. */
+  titleMark?: React.ReactNode;
+  /** A visual of the page's own instead of a photo or screen (the About hero's photo with its facts), hanging off the stage's foot. */
+  visual?: React.ReactNode;
 };
 
 /**
@@ -72,7 +80,12 @@ export function PageHero({
   titleAs: Title = "h1",
   underNav = true,
   children,
+  meta,
+  layout = "page",
+  visual: ownVisual,
+  titleMark,
 }: PageHeroProps) {
+  const story = layout === "story";
   const [main, second] = actions ?? [];
   const dark = tone === "dark";
   const newTab = (path: string) => /^https?:/.test(path);
@@ -105,11 +118,19 @@ export function PageHero({
     </div>
   ) : null;
 
-  const visual = Boolean(image || screen);
+  const visual = Boolean(image || screen || ownVisual);
 
   const photo = image ? (
-    <div className="site-hero-photo site-r-card relative overflow-hidden bg-muted">
-      <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1248px) 1200px, 100vw" className="object-cover" style={imagePosition ? { objectPosition: imagePosition } : undefined} />
+    <div className={cn(story ? "site-story-visual" : "site-hero-photo bg-muted", "site-r-card relative overflow-hidden")}>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        priority
+        sizes={story ? "(min-width: 944px) 896px, 100vw" : "(min-width: 1248px) 1200px, 100vw"}
+        className="object-cover"
+        style={imagePosition ? { objectPosition: imagePosition } : undefined}
+      />
     </div>
   ) : null;
 
@@ -128,14 +149,17 @@ export function PageHero({
         "text-primary",
       )}
     >
-      <Container className="site-enter flex flex-col gap-24">
+      <Container className={cn("site-enter flex flex-col gap-24", story && "items-stretch")}>
+        <div className={cn("flex flex-col gap-24", story && "site-story-head w-full")}>
         <HeroCrumbs lang={lang} trail={breadcrumbs ?? []} current={eyebrow} label={breadcrumbLabel} tone={dark ? "dark" : "light"} />
         {pictogram && !pictograms ? <Pictogram name={pictogram} size="fill" className="site-hero-art -my-8 -ml-8" /> : null}
         <div className="flex flex-col gap-16 md:gap-24">
           <Title id={id} className={cn("site-measure-hero text-site-h1", dark ? "site-on-dark" : "text-primary")}>
             {title}
+            {titleMark ? <> {titleMark}</> : null}
           </Title>
           {lead ? <p className={cn("site-measure text-site-lead", dark ? "site-on-dark-soft" : "text-secondary")}>{lead}</p> : null}
+          {meta ? <div className={cn("text-caption-regular", dark ? "site-on-dark-faint" : "text-secondary")}>{meta}</div> : null}
         </div>
         {actionsNode}
         {pictograms && pictograms.length > 0 ? (
@@ -147,11 +171,12 @@ export function PageHero({
             ))}
           </ul>
         ) : null}
+        </div>
         {children ? <div className="pt-24 md:pt-32">{children}</div> : null}
       </Container>
       {visual ? (
         <div className={cn("pt-48 md:pt-64", dark && "site-hero-foot")}>
-          <Container>{shot ?? photo}</Container>
+          <Container>{ownVisual ?? shot ?? photo}</Container>
         </div>
       ) : null}
     </section>
