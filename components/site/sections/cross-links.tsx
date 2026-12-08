@@ -11,11 +11,17 @@ export type CrossLink = { id: string; title: string; line: string; path: string;
 type CrossLinksProps = { lang: Lang; links: CrossLink[] };
 
 function columns(count: number) {
-  if (count >= 5) return "md:grid-cols-2 lg:grid-cols-3";
+  if (count === 5) return "md:grid-cols-2 lg:grid-cols-6";
+  if (count >= 6) return "md:grid-cols-2 lg:grid-cols-3";
   if (count === 4) return "md:grid-cols-2 lg:grid-cols-4";
   if (count === 3) return "md:grid-cols-3";
   if (count === 2) return "md:grid-cols-2";
   return "";
+}
+
+/** Five links: three then two across the six columns from 1024, so the object stays whole; an odd last cell spans the row on tablets. */
+function span(i: number, count: number) {
+  return cn(count === 5 && (i < 3 ? "lg:col-span-2" : "lg:col-span-3"), (count === 5 || (count > 6 && count % 2 === 1)) && i === count - 1 && "md:col-span-2");
 }
 
 /**
@@ -27,10 +33,10 @@ export function CrossLinks({ lang, links }: CrossLinksProps) {
   if (links.length === 0) return null;
   return (
     <ul className={cn("site-tint-grid site-r-card", columns(links.length))}>
-      {links.map((link) => {
+      {links.map((link, i) => {
         const art = link.pictogram ? pictograms[link.pictogram] : undefined;
         return (
-          <li key={link.id} className="flex min-w-0">
+          <li key={link.id} className={cn("flex min-w-0", span(i, links.length))}>
             <SiteLink
               lang={lang}
               path={link.path}

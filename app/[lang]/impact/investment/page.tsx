@@ -106,8 +106,8 @@ export default async function InvestmentPage({ params }: { params: Promise<{ lan
         lead={page.landmarks.lead}
         action={
           <QuietLink lang={lang} path={page.landmarks.link.path}>
-{page.landmarks.link.label}
-</QuietLink>
+            {page.landmarks.link.label}
+          </QuietLink>
         }
       >
         <FeatureRows lang={lang} rows={investment.landmarks} />
@@ -127,8 +127,8 @@ export default async function InvestmentPage({ params }: { params: Promise<{ lan
         heading={page.portfolio.heading}
         action={
           <QuietLink lang={lang} path={page.portfolio.link.path}>
-{page.portfolio.link.label}
-</QuietLink>
+            {page.portfolio.link.label}
+          </QuietLink>
         }
       >
         <CompanyGrid lang={lang} companies={companies} variant="compact" label={page.portfolio.heading} />

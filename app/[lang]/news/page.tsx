@@ -71,8 +71,8 @@ export default async function NewsPage({ params }: { params: Promise<{ lang: str
           <div className="flex flex-col gap-12 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-content-regular text-secondary">{page.older.text}</p>
             <QuietLink lang={lang} path={page.older.link.path}>
-{page.older.link.label}
-</QuietLink>
+              {page.older.link.label}
+            </QuietLink>
           </div>
         </Container>
       </Section>

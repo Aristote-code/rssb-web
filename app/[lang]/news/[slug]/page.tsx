@@ -123,8 +123,8 @@ export default async function NewsArticlePage({ params }: Params) {
           heading={ui.article.more}
           action={
             <QuietLink lang={lang} path="/news">
-{page.meta.title}
-</QuietLink>
+              {page.meta.title}
+            </QuietLink>
           }
         >
           <ul className="flex flex-col border-b border-default">

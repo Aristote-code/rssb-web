@@ -777,7 +777,7 @@ h3,
   .site-bars {
     height: calc(var(--rssb-space-40) * 4);
   }
-  .site-bar {
+  .site-chart-bar {
     min-height: var(--rssb-space-4);
   }
   /* A quiet bar or week: filled with the ramp's hairline colour, as the hero's beads are, so it reads
@@ -1959,7 +1959,12 @@ h3,
 
   /* Numbers in ink cards: two to four in a row, equal height. */
   .site-figure-card {
-    min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+    min-height: calc(var(--rssb-space-40) * 4); /* 160 on phones, where the cards stack */
+  }
+  @media (min-width: 768px) {
+    .site-figure-card {
+      min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+    }
   }
   @media (min-width: 1024px) {
     .site-figure-card {

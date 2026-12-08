@@ -174,8 +174,8 @@ export default async function PortalPage({ params }: Params) {
           action={
             portalsNav ? (
               <QuietLink lang={lang} path={portalsNav.path}>
-{portalsNav.label}
-</QuietLink>
+                {portalsNav.label}
+              </QuietLink>
             ) : undefined
           }
         >

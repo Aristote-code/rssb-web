@@ -16,7 +16,7 @@ import { StoryFeature, type StoryFeatureData } from "@/components/site/sections/
 import { TrendBars } from "@/components/site/sections/trend-bars";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { schemes as seedSchemes } from "@/content/seed";
-import { getFigures, getScheme, getSchemePageUi, getSchemes, getSiteSettings, getStories } from "@/lib/content";
+import { getFigures, getImpactPageUi, getScheme, getSchemePageUi, getSchemes, getSiteSettings, getStories } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
 
@@ -56,13 +56,22 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  * A scheme page (SITEMAP T2, PATTERNS §4 T2), its sections in the pattern's order: hero, the dated
  * change, by the numbers, who it's for, what you get, contributions, how to, proof, laws and
  * documents, questions, other schemes; the help band closes the page in the footer. A section the
- * scheme has nothing for is left out, and light bands alternate with the quieter tint so neighbours
- * part without boxes. Every word and fact comes from the content layer.
+ * scheme has nothing for is left out. Sections sit on white and their objects carry the 8 Dec 2026
+ * surfaces: numbers on ink, who it covers and the steps as tint cells, each benefit with its photo,
+ * tables and charts in their own objects, the story as the homepage's featured object. Every word and
+ * fact comes from the content layer.
  */
 export default async function SchemePage({ params }: Params) {
   const { lang, slug } = await params;
   if (!isLang(lang)) notFound();
-  const [scheme, schemes, ui, site, stories] = await Promise.all([getScheme(lang, slug), getSchemes(lang), getSchemePageUi(lang), getSiteSettings(lang), getStories(lang)]);
+  const [scheme, schemes, ui, site, stories, impactUi] = await Promise.all([
+    getScheme(lang, slug),
+    getSchemes(lang),
+    getSchemePageUi(lang),
+    getSiteSettings(lang),
+    getStories(lang),
+    getImpactPageUi(lang),
+  ]);
   if (!scheme) notFound();
   const dictionary = getDictionary(lang);
   const page = scheme.page;
@@ -85,6 +94,7 @@ export default async function SchemePage({ params }: Params) {
         videoId: story.videoId,
         videoTitle: story.videoTitle ?? story.title,
         poster: story.poster,
+        link: story.page ? { label: impactUi.readStory, path: `/impact/stories/${story.slug}` } : undefined,
       };
     const card = page.proof.card;
     return card ? { id: `${scheme.id}-proof`, ...card } : undefined;
@@ -93,7 +103,7 @@ export default async function SchemePage({ params }: Params) {
   const schemesNav = site.nav.find((m) => m.id === "schemes");
   const others = schemes
     .filter((s) => s.id !== scheme.id)
-    .map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}` }));
+    .map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}`, pictogram: s.pictogram }));
 
   /* One short table and nothing else sits beside its heading rather than across the page. */
   const contributionTables = page.contributions.tables;
@@ -106,7 +116,7 @@ export default async function SchemePage({ params }: Params) {
       key: "numbers",
       render: (tone) =>
         figures.length > 0 ? (
-          <SectionBand id="numbers" tone={tone} heading={page.numbers.heading} lead={page.numbers.lead} layout="split">
+          <SectionBand id="numbers" tone={tone} heading={page.numbers.heading} lead={page.numbers.lead}>
             <FigureRows lang={lang} figures={figures} />
           </SectionBand>
         ) : null,
@@ -127,12 +137,12 @@ export default async function SchemePage({ params }: Params) {
           <SectionBand id="benefits" tone={tone} heading={page.benefits.heading} lead={page.benefits.lead}>
             <FeatureRows lang={lang} rows={page.benefits.rows} />
             {page.benefits.table ? (
-              <div className="flex flex-col gap-24 border-t border-strong pt-32 lg:flex-row lg:gap-24">
-                <div className="flex flex-col gap-16 lg:w-1/2 lg:pr-48">
+              <div className="flex flex-col gap-24 pt-24 lg:flex-row lg:gap-24">
+                <div className="flex flex-col gap-16 lg:w-5/12 lg:pr-48">
                   <h3 className="text-site-h3 text-primary">{page.benefits.table.heading}</h3>
                   {page.benefits.table.lead ? <p className="text-site-lead text-secondary">{page.benefits.table.lead}</p> : null}
                 </div>
-                <RatesTable lang={lang} table={page.benefits.table} className="lg:w-1/2" />
+                <RatesTable lang={lang} table={page.benefits.table} className="min-w-0 lg:w-7/12" />
               </div>
             ) : null}
           </SectionBand>
@@ -195,8 +205,8 @@ export default async function SchemePage({ params }: Params) {
             action={
               page.documents.link ? (
                 <QuietLink lang={lang} path={page.documents.link.path}>
-{page.documents.link.label}
-</QuietLink>
+                  {page.documents.link.label}
+                </QuietLink>
               ) : undefined
             }
           >
@@ -225,8 +235,8 @@ export default async function SchemePage({ params }: Params) {
             action={
               schemesNav ? (
                 <QuietLink lang={lang} path={schemesNav.path}>
-{schemesNav.label}
-</QuietLink>
+                  {schemesNav.label}
+                </QuietLink>
               ) : undefined
             }
           >
@@ -236,7 +246,8 @@ export default async function SchemePage({ params }: Params) {
     },
   ];
   const rendered = bands.map((band) => ({ key: band.key, node: band.render("light") })).filter((b) => b.node !== null);
-  const tones: Tone[] = rendered.map((_, i) => (i % 2 === 0 ? "light" : "subtle"));
+  /* 8 Dec 2026: every section on white; the objects in them carry the surfaces (tint, ink, picture). */
+  const tones: Tone[] = rendered.map(() => "light");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -264,7 +275,7 @@ export default async function SchemePage({ params }: Params) {
         actions={page.hero.actions}
         image={page.hero.image}
       />
-      <NoticeBar lang={lang} notice={page.notice} tone={tones[0] === "subtle" ? "subtle" : "light"} label={ui.noticeLabel} />
+      <NoticeBar lang={lang} notice={page.notice} label={ui.noticeLabel} />
       {bands
         .filter((band) => rendered.some((r) => r.key === band.key))
         .map((band, i) => (

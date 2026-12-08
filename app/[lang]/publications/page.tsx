@@ -80,8 +80,8 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
               </h3>
               <p className="text-site-lead text-secondary">{page.featured.body}</p>
               <QuietLink lang={lang} path={page.featured.link.path}>
-{page.featured.link.label}
-</QuietLink>
+                {page.featured.link.label}
+              </QuietLink>
             </div>
             <div className="flex flex-col justify-end gap-8 border-t border-default pt-24 md:col-span-4 md:col-start-9 md:border-l md:border-t-0 md:pl-32 md:pt-0">
               <p className="text-content-regular text-secondary">{featured.issuer}</p>

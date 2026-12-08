@@ -128,8 +128,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         lead={page.inLaw.lead}
         action={
           <QuietLink lang={lang} path={page.inLaw.link.path}>
-{page.inLaw.link.label}
-</QuietLink>
+            {page.inLaw.link.label}
+          </QuietLink>
         }
       >
         <FeatureGrid lang={lang} items={page.inLaw.items} />
@@ -143,8 +143,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               {page.history.heading}
             </h2>
             <QuietLink lang={lang} path={page.history.link.path}>
-{page.history.link.label}
-</QuietLink>
+              {page.history.link.label}
+            </QuietLink>
           </div>
           <MilestoneLine lang={lang} items={six} regionLabel={page.history.heading} inverse />
         </Container>
@@ -161,8 +161,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         lead={page.leadership.lead}
         action={
           <QuietLink lang={lang} path={page.leadership.link.path}>
-{page.leadership.link.label}
-</QuietLink>
+            {page.leadership.link.label}
+          </QuietLink>
         }
       >
         <ul className="grid grid-cols-2 gap-x-16 gap-y-24 sm:grid-cols-4 lg:grid-cols-8">
@@ -184,8 +184,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
           <p className="text-site-lead text-primary">{page.governance.body}</p>
           {audit ? <SourceStamp lang={lang} asAt={audit.asAt} source={audit.source} sourceLong={audit.sourceLong} check={audit.check} /> : null}
           <QuietLink lang={lang} path={page.governance.link.path}>
-{page.governance.link.label}
-</QuietLink>
+            {page.governance.link.label}
+          </QuietLink>
         </div>
       </SectionBand>
 

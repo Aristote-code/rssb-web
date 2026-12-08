@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CardName } from "@/components/site/blocks/arrow";
+import { PictureCard } from "@/components/site/blocks/picture-card";
 import { Container } from "@/components/site/container";
 import { SchemeCards } from "@/components/site/schemes/scheme-cards";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
@@ -9,9 +11,9 @@ import { RatesTable } from "@/components/site/sections/rates-table";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { Section } from "@/components/site/section";
 import { SiteLink } from "@/components/site/site-link";
-import { Button } from "@/components/ui/button";
-import { getSchemeGroups, getSchemePageUi, getSchemes, getSchemesOverview, getSiteSettings } from "@/lib/content";
+import { getAudiences, getSchemeGroups, getSchemePageUi, getSchemes, getSchemesOverview, getSiteSettings } from "@/lib/content";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
+import { AUDIENCE_PHOTO_POSITION } from "@/lib/photo-positions";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -28,14 +30,26 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 /**
- * The schemes overview (SITEMAP T16): the hero with the six pictograms, the latest dated change, the
- * six schemes grouped by need, every scheme side by side in one table, and where to start when you
- * are not sure which applies. The help band closes the page in the footer.
+ * The schemes overview (SITEMAP T16; 8 Dec 2026): the hero on the stage with the six pictograms bare,
+ * the latest dated change as a tint bar, the six schemes as one 3 × 2 object of tint cells (in the
+ * order of need, no group labels), every scheme side by side in one table, and where to start when you
+ * are not sure which applies: three picture doors by audience and the life moments as quiet chips.
+ * The help band closes the page in the footer.
  */
 export default async function SchemesPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const [overview, schemes, groups, ui, site] = await Promise.all([getSchemesOverview(lang), getSchemes(lang), getSchemeGroups(lang), getSchemePageUi(lang), getSiteSettings(lang)]);
+  const [overview, schemes, groups, ui, site, audiences] = await Promise.all([
+    getSchemesOverview(lang),
+    getSchemes(lang),
+    getSchemeGroups(lang),
+    getSchemePageUi(lang),
+    getSiteSettings(lang),
+    getAudiences(lang),
+  ]);
+  // A door has its audience's photo when the library has one; otherwise the three are tint cells.
+  const doors = overview.guide.audiences.map((item) => ({ item, image: audiences.find((a) => a.id === item.id)?.image }));
+  const pictureDoors = doors.every((d) => d.image?.src && d.item.link);
   const order = groups.flatMap((g) => schemes.filter((s) => s.group === g.id));
 
   const jsonLd = {
@@ -70,21 +84,42 @@ export default async function SchemesPage({ params }: { params: Promise<{ lang: 
           <SchemeCards lang={lang} schemes={schemes} groups={groups} labels={overview.cards} />
         </Container>
       </Section>
-      <SectionBand id="compare" tone="subtle" heading={overview.compare.heading} lead={overview.compare.lead}>
+      <SectionBand id="compare" tone="light" heading={overview.compare.heading} lead={overview.compare.lead}>
         <RatesTable lang={lang} table={overview.compare.table} />
       </SectionBand>
       <SectionBand id="where-to-start" tone="light" heading={overview.guide.heading} lead={overview.guide.lead}>
-        <FeatureGrid lang={lang} items={overview.guide.audiences} />
-        <div className="flex flex-col gap-16 border-t border-default pt-24">
+        {pictureDoors ? (
+          <ul className="grid gap-8 md:grid-cols-3">
+            {doors.map(({ item, image }) => (
+              <li key={item.id}>
+                <PictureCard
+                  lang={lang}
+                  path={item.link!.path}
+                  image={{ src: image!.src }}
+                  sizes="(min-width: 1248px) 395px, (min-width: 768px) 33vw, 100vw"
+                  position={AUDIENCE_PHOTO_POSITION[item.id]}
+                  className="site-door gap-8"
+                >
+                  <h3 className="site-title-lg site-on-dark">
+                    <CardName>{item.title}</CardName>
+                  </h3>
+                  <p className="text-caption-regular site-on-dark-soft md:text-content-regular">{item.body}</p>
+                  <span className="sr-only">{item.link!.label}</span>
+                </PictureCard>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <FeatureGrid lang={lang} items={overview.guide.audiences} />
+        )}
+        <div className="flex flex-col gap-16">
           <h3 className="text-highlight-medium text-primary">{overview.guide.momentsLabel}</h3>
-          <ul className="flex flex-wrap gap-12">
+          <ul className="flex flex-wrap gap-8">
             {overview.guide.moments.map((moment) => (
               <li key={moment.path}>
-                <Button asChild variant="outline" size="md" trailingIcon="arrow-right">
-                  <SiteLink lang={lang} path={moment.path}>
-                    {moment.label}
-                  </SiteLink>
-                </Button>
+                <SiteLink lang={lang} path={moment.path} className="site-chip-quiet group text-content-regular">
+                  <CardName>{moment.label}</CardName>
+                </SiteLink>
               </li>
             ))}
           </ul>

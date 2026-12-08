@@ -29,7 +29,7 @@ export function Bars({ bars, max, label, className }: BarsProps) {
               <span className={cn("text-highlight-medium tabular-nums", bar.current ? "text-primary" : "text-secondary")}>{bar.display}</span>
               <span
                 aria-hidden="true"
-                className={cn("site-bar block w-full rounded-md", bar.current ? "bg-primary" : "site-quiet-fill")}
+                className={cn("site-chart-bar block w-full rounded-md", bar.current ? "bg-primary" : "site-quiet-fill")}
                 style={{ height: `${Math.max(4, Math.round((bar.value / top) * 100))}%` }}
               />
             </div>

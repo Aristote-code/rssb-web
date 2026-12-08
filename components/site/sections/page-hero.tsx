@@ -142,7 +142,7 @@ export function PageHero({
     >
       <Container className="site-enter flex flex-col gap-24">
         <HeroCrumbs lang={lang} trail={breadcrumbs ?? []} current={eyebrow} label={breadcrumbLabel} tone={dark ? "dark" : "light"} />
-        {pictogram && !pictograms ? <Pictogram name={pictogram} size={64} className="site-hero-art -my-8 -ml-8" /> : null}
+        {pictogram && !pictograms ? <Pictogram name={pictogram} size="fill" className="site-hero-art -my-8 -ml-8" /> : null}
         <div className="flex flex-col gap-16 md:gap-24">
           <Title id={id} className={cn("site-measure-hero text-site-h1", dark ? "site-on-dark" : "text-primary")}>
             {title}
@@ -154,7 +154,7 @@ export function PageHero({
           <ul className="-ml-8 flex flex-wrap gap-4 pt-16 md:gap-16 md:pt-24" aria-hidden="true">
             {pictograms.map((name) => (
               <li key={name}>
-                <Pictogram name={name} size={64} className="site-hero-art" />
+                <Pictogram name={name} size="fill" className="site-hero-art" />
               </li>
             ))}
           </ul>

@@ -77,8 +77,8 @@ export default async function PortalsPage({ params }: { params: Promise<{ lang: 
         layout="split"
         action={
           <QuietLink lang={lang} path={overview.offline.link.path}>
-{overview.offline.link.label}
-</QuietLink>
+            {overview.offline.link.label}
+          </QuietLink>
         }
       >
         <SupportLines lang={lang} lines={overview.offline.lines} className="md:grid md:grid-cols-2 md:gap-x-24" />

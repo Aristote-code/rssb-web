@@ -12,6 +12,7 @@ import { Hero } from "@/components/site/home/hero";
 import { PhoneFrame } from "@/components/site/media/screen-frame";
 import { VideoPoster } from "@/components/site/media/video-poster";
 import { Section } from "@/components/site/section";
+import { AUDIENCE_PHOTO_POSITION } from "@/lib/photo-positions";
 import { SiteLink } from "@/components/site/site-link";
 import type { Figure, Resolved, Story } from "@/content/types";
 import {
@@ -39,11 +40,7 @@ import { cn } from "@/lib/cn";
  * Where each photo's subject sits, as CSS object-position, so faces stay clear of the crop and of
  * the caption (checked at 1440 and 390, 8 Dec 2026).
  */
-const DOOR_POSITION: Record<string, string> = {
-  individuals: "55% 30%",
-  employers: "50% 40%",
-  "health-facilities": "62% 35%",
-};
+const DOOR_POSITION = AUDIENCE_PHOTO_POSITION;
 const STAGE_POSITION: Record<string, string> = {
   "starting-work": "18% 30%",
   "having-a-baby": "52% 30%",

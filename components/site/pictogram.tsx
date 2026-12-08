@@ -6,8 +6,8 @@ import { pictograms } from "@/lib/pictograms";
 
 type PictogramProps = {
   name: PictogramName;
-  /** The tile: 48, 64 or 96 (scheme cards, where the pictogram is the card's moment). */
-  size?: 48 | 64 | 96;
+  /** 48, 64 or 96; "fill" takes its size from className (the hero's row, sized in app/globals.css). */
+  size?: 48 | 64 | 96 | "fill";
   /** Kept for callers; the art stands bare on every surface now (8 Dec 2026: no tiles). */
   onDark?: boolean;
   className?: string;
@@ -25,7 +25,7 @@ export function Pictogram({ name, size = 64, className }: PictogramProps) {
       aria-hidden="true"
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center",
-        size === 96 ? "site-tile-96" : size === 64 ? "h-64 w-64" : "h-48 w-48",
+        size === "fill" ? undefined : size === 96 ? "site-tile-96" : size === 64 ? "h-64 w-64" : "h-48 w-48",
         className,
       )}
     >
@@ -35,7 +35,7 @@ export function Pictogram({ name, size = 64, className }: PictogramProps) {
           alt=""
           width={art.width}
           height={art.height}
-          sizes={`${size}px`}
+          sizes={size === "fill" ? "80px" : `${size}px`}
           quality={90}
           className="h-full w-full object-contain"
         />

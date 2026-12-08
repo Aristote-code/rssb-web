@@ -79,8 +79,8 @@ export default async function ImpactPage({ params }: { params: Promise<{ lang: s
         heading={page.latest.heading}
         action={
           <QuietLink lang={lang} path={page.latest.link.path}>
-{page.latest.link.label}
-</QuietLink>
+            {page.latest.link.label}
+          </QuietLink>
         }
       >
         <ul className="flex flex-col border-b border-default">

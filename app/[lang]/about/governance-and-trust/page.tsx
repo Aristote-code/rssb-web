@@ -72,8 +72,8 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
               <SourceStamp lang={lang} asAt={tile.stamp.asAt} source={tile.stamp.source} sourceLong={tile.stamp.sourceLong} check={tile.stamp.check} />
               {tile.link ? (
                 <QuietLink lang={lang} path={tile.link.path}>
-{tile.link.label}
-</QuietLink>
+                  {tile.link.label}
+                </QuietLink>
               ) : null}
             </li>
           ))}
@@ -90,8 +90,8 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
               <p className="text-content-regular text-secondary">{item.body}</p>
               {item.link ? (
                 <QuietLink lang={lang} path={item.link.path}>
-{item.link.label}
-</QuietLink>
+                  {item.link.label}
+                </QuietLink>
               ) : null}
             </li>
           ))}
@@ -108,8 +108,8 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
         heading={page.laws.heading}
         action={
           <QuietLink lang={lang} path={page.laws.link.path}>
-{page.laws.link.label}
-</QuietLink>
+            {page.laws.link.label}
+          </QuietLink>
         }
       >
         <DocumentList lang={lang} items={lawDocs} />

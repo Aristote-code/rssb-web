@@ -73,8 +73,8 @@ export default async function HelpPage({ params }: { params: Promise<{ lang: str
                     {g.name}
                   </h3>
                   <QuietLink lang={lang} path={g.path}>
-{g.linkLabel}
-</QuietLink>
+                    {g.linkLabel}
+                  </QuietLink>
                 </div>
                 <div className="min-w-0 lg:col-span-8">
                   <Faq lang={lang} items={g.items} headingLevel={4} />
