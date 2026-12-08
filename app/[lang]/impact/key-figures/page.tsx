@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BigFigure } from "@/components/site/blocks/big-figure";
+import { DataTable } from "@/components/site/blocks/data-table";
+import { RiseIn } from "@/components/site/blocks/rise-in";
+import { CheckMark } from "@/components/site/check-mark";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
-import { FigureRows } from "@/components/site/sections/figure-rows";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { RatesTable } from "@/components/site/sections/rates-table";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { SeriesChart, SeriesTable } from "@/components/site/sections/series-chart";
-import { Container } from "@/components/site/container";
-import { Section } from "@/components/site/section";
 import { getFigures, getImpactOverview, getImpactPageUi, getInvestment, getKeyFiguresPage, getSiteSettings } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 /**
  * Key figures (SITEMAP T17): the one page where every headline number lives, and the proof of the site's
- * signature. Four groups of ruled figure rows (label and stamp left, figure from the midpoint); the one
+ * signature. Four groups, each led by two big-number cards (a photo or ink, Framer S57) and the rest of its figures as one stamped table; the one
  * chart, benefits paid by year, with each year's stamp; the series the library holds as stamped tables;
  * how to read the figures; and Money by year as one plain table, every column, for anyone who wants to
  * copy it.
@@ -62,24 +63,59 @@ export default async function KeyFiguresPage({ params }: { params: Promise<{ lan
   return (
     <main id="main" tabIndex={-1} className="site-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
-      <PageHero lang={lang} tone="light" breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead} />
+      <PageHero lang={lang} breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead} />
 
-      <Section tone="light" className="pt-0 md:pt-0">
-        <Container className="flex flex-col gap-64">
-          {page.groups.map((group) => (
-            <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="flex flex-col gap-24 lg:flex-row lg:gap-24">
-              <h2 id={`${group.id}-heading`} className="site-sticky-head text-site-h2 text-primary lg:w-4/12 lg:pr-48">
-                {group.heading}
-              </h2>
-              <div className="min-w-0 lg:w-8/12">
-                <FigureRows lang={lang} figures={pick(group.figureIds)} layout="ledger" />
-              </div>
-            </section>
-          ))}
-        </Container>
-      </Section>
+      <RiseIn />
+      {page.groups.map((group) => {
+        const all = pick(group.figureIds);
+        const leads = (group.leads ?? []).map((l) => ({ lead: l, figure: all.find((f) => f.id === l.figureId) })).filter((l) => l.figure);
+        const rest = all.filter((f) => !leads.some((l) => l.figure?.id === f.id));
+        return (
+          <SectionBand key={group.id} id={group.id} tone="light" heading={group.heading}>
+            {leads.length > 0 ? (
+              <ul data-rise className="grid gap-8 md:grid-cols-2">
+                {leads.map(({ lead, figure }) => (
+                  <li key={lead.figureId}>
+                    <BigFigure
+                      lang={lang}
+                      figure={figure!}
+                      image={lead.image ? { src: lead.image.src, position: lead.position } : undefined}
+                      sizes="(min-width: 1024px) 620px, 100vw"
+                      className="site-number-cell"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {rest.length > 0 ? (
+              <DataTable
+                caption={group.heading}
+                columns={[
+                  { id: "value", label: ui.valueColumn, align: "end" },
+                  { id: "label", label: ui.labelColumn },
+                  { id: "asAt", label: ui.asAtColumn },
+                  { id: "source", label: ui.sourceColumn },
+                ]}
+                rows={rest.map((f) => ({
+                  id: f.id,
+                  cells: {
+                    value: <span className="site-title-sm tabular-nums text-primary">{f.value}</span>,
+                    label: (
+                      <span className="text-content-regular text-primary">
+                        {f.label} <CheckMark lang={lang} check={f.check} refId={f.id} />
+                      </span>
+                    ),
+                    asAt: <span className="tabular-nums text-secondary">{f.asAt}</span>,
+                    source: <span className="text-secondary" title={f.sourceLong && f.sourceLong !== f.source ? f.sourceLong : undefined}>{f.source}</span>,
+                  },
+                }))}
+              />
+            ) : null}
+          </SectionBand>
+        );
+      })}
 
-      <SectionBand id="chart" tone="subtle" heading={page.chart.heading} lead={page.chart.lead}>
+      <SectionBand id="chart" tone="light" heading={page.chart.heading} lead={page.chart.lead}>
         <SeriesChart lang={lang} series={series(page.chart.seriesId)} labels={{ source: ui.sourceColumn }} />
       </SectionBand>
 
@@ -91,7 +127,7 @@ export default async function KeyFiguresPage({ params }: { params: Promise<{ lan
         </div>
       </SectionBand>
 
-      <SectionBand id="read" tone="subtle" heading={page.reading.heading} lead={page.reading.lead}>
+      <SectionBand id="read" tone="light" heading={page.reading.heading} lead={page.reading.lead}>
         <FeatureGrid lang={lang} items={page.reading.items} />
       </SectionBand>
 
@@ -99,7 +135,7 @@ export default async function KeyFiguresPage({ params }: { params: Promise<{ lan
         <RatesTable lang={lang} table={page.ledger.table} />
       </SectionBand>
 
-      <SectionBand id="explore" tone="subtle" heading={overview.explore.heading}>
+      <SectionBand id="explore" tone="light" heading={overview.explore.heading}>
         <CrossLinks
           lang={lang}
           links={overview.doors.items.filter((d) => d.id !== "key-figures").map((d) => ({ id: d.id, title: d.title, line: d.line, path: d.path }))}

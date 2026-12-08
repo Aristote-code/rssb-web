@@ -1,15 +1,16 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CardName } from "@/components/site/blocks/arrow";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { Container } from "@/components/site/container";
 import { Section } from "@/components/site/section";
 import { ArticleBody } from "@/components/site/sections/article-body";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
+import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { SiteLink } from "@/components/site/site-link";
-import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { news as seedNews } from "@/content/seed";
 import { getFigures, getNews, getNewsArticle, getNewsPage, getResourcesPageUi, getSiteSettings } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
@@ -68,58 +69,37 @@ export default async function NewsArticlePage({ params }: Params) {
   return (
     <main id="main" tabIndex={-1} className="site-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
-      <Section tone="light" aria-labelledby="page-title">
-        <Container className="flex flex-col gap-48">
-          <header className="flex flex-col gap-24">
-            <Breadcrumbs parentsOnly>
-              {trail.map((crumb) => (
-                <BreadcrumbItem key={crumb.path} asChild>
-                  <SiteLink lang={lang} path={crumb.path}>
-                    {crumb.label}
-                  </SiteLink>
-                </BreadcrumbItem>
-              ))}
-            </Breadcrumbs>
-            <p className="flex flex-wrap items-center gap-12">
-              <span className="text-caption-regular tabular-nums text-muted">
-                {ui.article.published} <time dateTime={item.sortDate}>{item.date}</time>
-              </span>
-              {topic ? (
-                <span className="text-caption-regular text-muted">
-                  {topic}
-                </span>
-              ) : null}
-            </p>
-            <h1 id="page-title" className="site-measure text-site-h1 text-primary">
-              {article.meta.title}
-            </h1>
-          </header>
-          {article.image ? (
-            <figure className="site-measure-wide flex flex-col gap-12">
-              <div className="relative aspect-video overflow-hidden rounded-xl">
-                <Image src={article.image.src} alt={article.image.alt} fill priority sizes="(min-width: 816px) 768px, 100vw" className="object-cover" />
-              </div>
-            </figure>
-          ) : null}
-          <ArticleBody lang={lang} article={article} figures={figures} ownFigures={article.figures} numbersLabel={ui.article.numbers} sourcesLabel={ui.article.sources} />
+      <PageHero
+        lang={lang}
+        layout="story"
+        breadcrumbs={trail}
+        title={article.meta.title}
+        lead={item.summary}
+        meta={
+          <>
+            <time dateTime={item.sortDate}>{item.date}</time> · {item.source}
+            {topic ? ` · ${topic}` : null}
+          </>
+        }
+        image={article.image}
+      />
+      <RiseIn />
+      <Section tone="light">
+        <Container className="flex flex-col items-center">
+          <div className="w-full">
+            <ArticleBody lang={lang} article={article} figures={figures} ownFigures={article.figures} numbersLabel={ui.article.numbers} sourcesLabel={ui.article.sources} />
+          </div>
         </Container>
       </Section>
 
-      <SectionBand id="meaning" tone="subtle" heading={article.meaning.heading}>
+      <SectionBand id="meaning" tone="light" className="pt-0 md:pt-0" heading={article.meaning.heading}>
         <FeatureGrid lang={lang} items={article.meaning.items} />
       </SectionBand>
-
-      {article.links.length > 0 ? (
-        <SectionBand id="next" tone="light" heading={ui.article.next}>
-          <CrossLinks lang={lang} links={article.links.map((l) => ({ id: l.path, title: l.label, line: l.line ?? "", path: l.path }))} />
-        </SectionBand>
-      ) : null}
 
       {more.length > 0 ? (
         <SectionBand
           id="more"
           tone="light"
-          className="pt-0 md:pt-0"
           heading={ui.article.more}
           action={
             <QuietLink lang={lang} path="/news">
@@ -127,27 +107,31 @@ export default async function NewsArticlePage({ params }: Params) {
             </QuietLink>
           }
         >
-          <ul className="flex flex-col border-b border-default">
+          <ul className="site-tint-grid site-r-card">
             {more.map((n) => (
-              <li key={n.id} className="grid gap-8 border-t border-default py-24 md:grid-cols-12 md:items-baseline md:gap-24">
-                <p className="text-caption-regular tabular-nums text-muted md:col-span-2">
-                  <time>{n.date}</time>
-                </p>
-                <h3 className="text-highlight-medium text-primary md:col-span-6">
-                  <SiteLink
-                    lang={lang}
-                    path={newsPath(n)}
-                    className="rounded-sm underline-offset-4 transition-colors duration-site-quick ease-site hover:text-link hover:underline focus-visible:focus-ring"
-                  >
-                    {n.title}
-                  </SiteLink>
-                </h3>
-                <p className="text-content-regular text-secondary md:col-span-4">{n.summary}</p>
+              <li key={n.id} className="flex">
+                <SiteLink lang={lang} path={newsPath(n)} className="site-tint site-row-cell site-focus-inset group grid w-full gap-8 md:grid-cols-12 md:gap-24">
+                  <span className="text-caption-regular tabular-nums text-secondary md:col-span-2 md:pt-4">
+                    <time>{n.date}</time>
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-8 md:col-span-10">
+                    <span className="site-title-sm text-primary">
+                      <CardName>{n.title}</CardName>
+                    </span>
+                    <span className="site-clamp-2 text-content-regular text-secondary">{n.summary}</span>
+                  </span>
+                </SiteLink>
               </li>
             ))}
           </ul>
         </SectionBand>
       ) : null}
+      {article.links.length > 0 ? (
+        <SectionBand id="next" tone="light" heading={ui.article.next}>
+          <CrossLinks lang={lang} links={article.links.map((l) => ({ id: l.path, title: l.label, line: l.line ?? "", path: l.path }))} />
+        </SectionBand>
+      ) : null}
+
     </main>
   );
 }

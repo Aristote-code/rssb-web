@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BigFigure } from "@/components/site/blocks/big-figure";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { CheckMark } from "@/components/site/check-mark";
 import { CrossLinks } from "@/components/site/sections/cross-links";
-import { FigureRows } from "@/components/site/sections/figure-rows";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { SectorFilter } from "@/components/site/sections/sector-filter";
@@ -55,12 +56,13 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
   return (
     <main id="main" tabIndex={-1} className="site-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
-      <PageHero lang={lang} tone="light" breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead} />
+      <PageHero lang={lang} breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead} />
 
-      <SectionBand id="count" tone="subtle" heading={page.count.heading} layout="split">
+      <RiseIn />
+      <SectionBand id="count" tone="light" heading={page.count.heading} layout="split">
         <div className="flex flex-col gap-16">
-          {count ? <FigureRows lang={lang} figures={[count]} /> : null}
-          <p className="text-content-regular text-secondary">
+          {count ? <BigFigure lang={lang} figure={count} className="site-number-cell" /> : null}
+          <p className="px-8 text-content-regular text-secondary">
             {page.count.note} <CheckMark lang={lang} check refId={page.count.noteRef} />
           </p>
         </div>
@@ -84,7 +86,7 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
         />
       </SectionBand>
 
-      <SectionBand id="explore" tone="subtle" heading={page.explore.heading}>
+      <SectionBand id="explore" tone="light" heading={page.explore.heading}>
         <CrossLinks lang={lang} links={page.explore.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path }))} />
       </SectionBand>
     </main>

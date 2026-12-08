@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BigFigure } from "@/components/site/blocks/big-figure";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
+import { RiseIn } from "@/components/site/blocks/rise-in";
+import { LogoWall } from "@/components/site/sections/logo-wall";
+import { PlaceTiles } from "@/components/site/sections/place-tiles";
 import { CheckMark } from "@/components/site/check-mark";
-import { CompanyGrid } from "@/components/site/sections/company-grid";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
-import { FeatureRows } from "@/components/site/sections/feature-rows";
 import { MilestoneLine } from "@/components/site/sections/milestone-line";
-import { NumberStrip } from "@/components/site/sections/number-strip";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { RankedList } from "@/components/site/sections/ranked-list";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { SeriesChart } from "@/components/site/sections/series-chart";
 import { StackedBar } from "@/components/site/sections/stacked-bar";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
-import { SourceStamp } from "@/components/site/source-stamp";
 import { getFigures, getImpactPageUi, getInvestment, getInvestmentHub, getSiteSettings } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
@@ -61,37 +62,47 @@ export default async function InvestmentPage({ params }: { params: Promise<{ lan
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
       <PageHero lang={lang} breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead} actions={page.hero.actions} image={page.hero.image} />
 
+      <RiseIn />
       <SectionBand id="numbers" tone="light" heading={page.numbers.heading} lead={page.numbers.lead}>
-        <NumberStrip lang={lang} kind="figures" figures={figures} label={page.numbers.heading} />
+        <ul data-rise aria-label={page.numbers.heading} className="grid gap-8 md:grid-cols-3">
+          {figures.map((figure) => {
+            const photo = page.numbers.photos?.find((p) => p.figureId === figure.id);
+            return (
+              <li key={figure.id}>
+                <BigFigure lang={lang} figure={figure} image={photo?.image ? { src: photo.image.src, position: photo.position } : undefined} sizes="(min-width: 1024px) 416px, 100vw" className="site-number-cell" />
+              </li>
+            );
+          })}
+        </ul>
       </SectionBand>
 
-      <SectionBand id="growth" tone="subtle" heading={page.growth.heading} lead={page.growth.lead}>
-        <div className="flex flex-col gap-24">
-          <ol className="grid gap-x-24 gap-y-16 md:grid-cols-2 lg:grid-cols-4">
+      <SectionBand id="growth" tone="light" heading={page.growth.heading} lead={page.growth.lead}>
+        <SeriesChart lang={lang} series={growth} labels={{ source: ui.sourceColumn }} table="stamp" />
+        <div className="flex flex-col gap-16">
+          <ol data-rise className="site-tint-grid site-r-card md:grid-cols-2 lg:grid-cols-4">
             {page.growth.points.map((point) => (
-              <li key={point} className="flex flex-col gap-8 border-t border-strong pt-16">
-                <span className="text-content-accent text-primary">{point}</span>
+              <li key={point} className="site-tint site-cell flex">
+                <span className="text-site-lead text-primary">{point}</span>
               </li>
             ))}
           </ol>
-          <SourceStamp lang={lang} asAt={page.growth.pointsStamp.asAt} source={page.growth.pointsStamp.source} check={page.growth.pointsStamp.check} />
+          <QuietStamp lang={lang} tone="light" asAt={page.growth.pointsStamp.asAt} source={page.growth.pointsStamp.source} check={page.growth.pointsStamp.check} className="px-8" />
         </div>
-        <SeriesChart lang={lang} series={growth} labels={{ source: ui.sourceColumn }} />
       </SectionBand>
 
       <SectionBand id="returns" tone="light" heading={page.returns.heading} lead={page.returns.lead} layout="split">
         <RankedList lang={lang} series={returns} />
       </SectionBand>
 
-      <SectionBand id="allocation" tone="subtle" heading={page.allocation.heading} lead={page.allocation.lead}>
+      <SectionBand id="allocation" tone="light" heading={page.allocation.heading} lead={page.allocation.lead}>
         <StackedBar lang={lang} allocation={investment.allocation} label={ui.allocationLabel} />
-        <div className="flex flex-col gap-12 border-t border-default pt-24">
-          <p className="text-content-accent text-primary">
+        <div className="flex flex-col gap-16">
+          <h3 className="site-title-sm text-primary">
             {page.allocation.sectorsLabel} <CheckMark lang={lang} check={page.allocation.sectorsStamp.check} refId={page.allocation.sectorsStamp.ref} />
-          </p>
-          <ul className="flex flex-wrap gap-x-24 gap-y-8">
+          </h3>
+          <ul className="flex flex-wrap gap-8">
             {page.allocation.sectors.map((s) => (
-              <li key={s} className="text-content-regular text-secondary">
+              <li key={s} className="site-chip-quiet">
                 {s}
               </li>
             ))}
@@ -99,25 +110,17 @@ export default async function InvestmentPage({ params }: { params: Promise<{ lan
         </div>
       </SectionBand>
 
-      <SectionBand
-        id="landmarks"
-        tone="light"
-        heading={page.landmarks.heading}
-        lead={page.landmarks.lead}
-        action={
-          <QuietLink lang={lang} path={page.landmarks.link.path}>
-            {page.landmarks.link.label}
-          </QuietLink>
-        }
-      >
-        <FeatureRows lang={lang} rows={investment.landmarks} />
+      <SectionBand id="landmarks" tone="light" heading={page.landmarks.heading} lead={page.landmarks.lead}>
+        <PlaceTiles lang={lang} places={investment.landmarks} label={page.landmarks.heading} />
       </SectionBand>
 
       <SectionBand id="deals" tone="dark" heading={page.deals.heading} lead={page.deals.lead}>
-        <MilestoneLine lang={lang} items={investment.deals} regionLabel={page.deals.heading} inverse />
-        <div className="flex flex-col gap-8 border-t border-default pt-24 lg:w-7/12">
-          <p className="text-site-lead text-primary">{page.deals.strategy}</p>
-          <SourceStamp lang={lang} asAt={page.deals.strategyStamp.asAt} source={page.deals.strategyStamp.source} check={page.deals.strategyStamp.check} />
+        <div data-rise className="contents">
+          <MilestoneLine lang={lang} items={investment.deals} regionLabel={page.deals.heading} inverse variant="cells" />
+        </div>
+        <div className="flex flex-col gap-12 lg:w-7/12">
+          <p className="text-site-lead site-on-dark">{page.deals.strategy}</p>
+          <QuietStamp lang={lang} asAt={page.deals.strategyStamp.asAt} source={page.deals.strategyStamp.source} check={page.deals.strategyStamp.check} />
         </div>
       </SectionBand>
 
@@ -131,11 +134,13 @@ export default async function InvestmentPage({ params }: { params: Promise<{ lan
           </QuietLink>
         }
       >
-        <CompanyGrid lang={lang} companies={companies} variant="compact" label={page.portfolio.heading} />
+        <LogoWall lang={lang} companies={companies} path={page.portfolio.link.path} label={page.portfolio.heading} />
       </SectionBand>
 
-      <SectionBand id="governance" tone="subtle" heading={page.governance.heading} lead={page.governance.lead}>
-        <FeatureGrid lang={lang} items={page.governance.items} />
+      <SectionBand id="governance" tone="light" heading={page.governance.heading} lead={page.governance.lead}>
+        <div data-rise className="contents">
+          <FeatureGrid lang={lang} items={page.governance.items} />
+        </div>
       </SectionBand>
     </main>
   );

@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { BigFigure } from "@/components/site/blocks/big-figure";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { CheckMark } from "@/components/site/check-mark";
 import { Container } from "@/components/site/container";
 import { VideoPoster } from "@/components/site/media/video-poster";
 import { Section } from "@/components/site/section";
 import { CrossLinks } from "@/components/site/sections/cross-links";
-import { NumberStrip } from "@/components/site/sections/number-strip";
+import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { StoryList } from "@/components/site/sections/story-list";
-import { SiteLink } from "@/components/site/site-link";
-import { SourceStamp } from "@/components/site/source-stamp";
-import { BreadcrumbItem, Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { Button } from "@/components/ui/button";
 import { stories as seedStories } from "@/content/seed";
 import { getFigures, getImpactPageUi, getSchemes, getStories, getStoriesHub, getStory } from "@/lib/content";
+import { cn } from "@/lib/cn";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
 
@@ -80,86 +80,80 @@ export default async function StoryPage({ params }: Params) {
   return (
     <main id="main" tabIndex={-1} className="site-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
-      <Section tone="light" aria-labelledby="page-title">
-        <Container className="flex flex-col items-center gap-40">
-          <header className="site-reading flex w-full flex-col gap-24">
-            <Breadcrumbs parentsOnly>
-              {trail.map((crumb) => (
-                <BreadcrumbItem key={crumb.path} asChild>
-                  <SiteLink lang={lang} path={crumb.path}>
-                    {crumb.label}
-                  </SiteLink>
-                </BreadcrumbItem>
-              ))}
-            </Breadcrumbs>
-            <h1 id="page-title" className="text-site-h1 text-primary">
-              {story.summary} <CheckMark lang={lang} check={story.check} refId={story.ref} />
-            </h1>
-            {story.body ? <p className="text-site-lead text-secondary">{story.body}</p> : null}
-          </header>
-
-          <div className="site-story-media w-full">
-            {story.videoId && story.poster ? (
+      <PageHero
+        lang={lang}
+        layout="story"
+        breadcrumbs={trail}
+        title={story.summary}
+        titleMark={<CheckMark lang={lang} check={story.check} refId={story.ref} />}
+        lead={story.body}
+        meta={
+          <>
+            {story.topic} · {story.date} · {story.source}
+          </>
+        }
+        image={!story.videoId && story.image ? story.image : undefined}
+        visual={
+          story.videoId && story.poster ? (
+            <div className="site-story-film">
               <VideoPoster
                 videoId={story.videoId}
                 title={story.videoTitle ?? story.title}
                 poster={story.poster}
                 playLabel={ui.playLabel}
+                play="round"
                 sizes="(min-width: 944px) 896px, 100vw"
-                className="aspect-video rounded-xl"
+                className="aspect-video site-r-card"
               />
-            ) : story.image ? (
-              <figure className="flex flex-col gap-8">
-                <div className="relative aspect-video overflow-hidden rounded-xl">
-                  <Image src={story.image.src} alt={story.image.alt} fill priority sizes="(min-width: 944px) 896px, 100vw" className="object-cover" />
-                </div>
-              </figure>
-            ) : figures.length > 0 ? (
-              <NumberStrip lang={lang} kind="figures" figures={figures} label={ui.storyNumbers} />
-            ) : null}
-          </div>
-
-          <div className="site-reading flex w-full flex-col gap-40">
-            <div className="flex flex-col gap-16 border-y border-default py-16 md:flex-row md:items-center md:justify-between">
-              <div className="flex items-center gap-12">
-                {story.logo ? <Image src={story.logo.src} alt="" width={story.logo.width} height={story.logo.height} className="h-40 w-auto" /> : null}
-                <p className="flex flex-col">
-                  <span className="text-content-accent text-primary">{story.who}</span>
-                  {story.role ? <span className="text-caption-regular text-secondary">{story.role}</span> : null}
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-12">
-                <span className="text-caption-regular text-muted">
-                  {story.topic}
-                </span>
-                <SourceStamp lang={lang} asAt={story.date} source={story.source} />
-              </div>
             </div>
-            <div className="flex flex-col gap-24">
-              {page.paragraphs.map((p, i) => (
-                <p key={p.id} className={i === 0 ? "text-site-lead text-primary" : "text-site-lead text-secondary"}>
-                  {p.text} <CheckMark lang={lang} check={p.check} refId={p.ref} />
-                </p>
+          ) : undefined
+        }
+      />
+      <RiseIn />
+
+      {figures.length > 0 ? (
+        <Section tone="light" aria-label={ui.storyNumbers}>
+          <Container>
+            <ul data-rise aria-label={ui.storyNumbers} className={cn("grid gap-8", figures.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3")}>
+              {figures.map((figure) => (
+                <li key={figure.id}>
+                  <BigFigure lang={lang} figure={figure} className="site-number-cell" />
+                </li>
               ))}
+            </ul>
+          </Container>
+        </Section>
+      ) : null}
+
+      <Section tone="light" className={figures.length > 0 ? "pt-0 md:pt-0" : undefined}>
+        <Container className="flex flex-col items-center gap-48">
+          <div className="site-reading-col flex w-full flex-col gap-24">
+            {page.paragraphs.map((p, i) => (
+              <p key={p.id} className={i === 0 ? "text-site-lead text-primary" : "text-site-lead text-secondary"}>
+                {p.text} <CheckMark lang={lang} check={p.check} refId={p.ref} />
+              </p>
+            ))}
+          </div>
+          <aside aria-label={ui.storyTask} className="site-reading-col site-tint site-r-card flex w-full flex-col gap-24 p-24 md:flex-row md:items-center md:justify-between lg:p-32">
+            <div className="flex items-center gap-16">
+              {story.logo ? (
+                <span className="flex h-48 w-48 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface p-4">
+                  <Image src={story.logo.src} alt="" width={story.logo.width} height={story.logo.height} className="h-full w-auto object-contain" />
+                </span>
+              ) : null}
+              <p className="flex flex-col gap-4">
+                <span className="site-title-sm text-primary">{story.who}</span>
+                <span className="text-content-regular text-secondary">{story.role ?? story.topic}</span>
+              </p>
             </div>
             {page.task ? (
-              <div className="flex">
-                <Button asChild variant="primary" size="lg" trailingIcon="arrow-right">
-                  <SiteLink lang={lang} path={page.task.path}>
-                    {page.task.label}
-                  </SiteLink>
-                </Button>
-              </div>
+              <QuietLink lang={lang} path={page.task.path}>
+                {page.task.label}
+              </QuietLink>
             ) : null}
-          </div>
+          </aside>
         </Container>
       </Section>
-
-      {figures.length > 0 && (story.videoId || story.image) ? (
-        <SectionBand id="numbers" tone="subtle" heading={ui.storyNumbers}>
-          <NumberStrip lang={lang} kind="figures" figures={figures} label={ui.storyNumbers} />
-        </SectionBand>
-      ) : null}
 
       {related.length > 0 ? (
         <SectionBand id="related" tone="light" heading={scheme ? ui.storyScheme : ui.storyRelated}>
@@ -167,7 +161,7 @@ export default async function StoryPage({ params }: Params) {
         </SectionBand>
       ) : null}
 
-      <SectionBand id="more" tone="subtle" heading={ui.storyMore}>
+      <SectionBand id="more" tone="light" heading={ui.storyMore}>
         <StoryList
           lang={lang}
           filter={false}

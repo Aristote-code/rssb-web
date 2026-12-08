@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { DocumentList } from "@/components/site/sections/document-list";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
@@ -7,7 +9,6 @@ import { PageHero } from "@/components/site/sections/page-hero";
 import { RatesTable } from "@/components/site/sections/rates-table";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { StepsStrip } from "@/components/site/sections/steps-strip";
-import { SourceStamp } from "@/components/site/source-stamp";
 import { getHowWeInvest, getImpactPageUi } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
@@ -42,44 +43,38 @@ export default async function HowWeInvestPage({ params }: { params: Promise<{ la
   return (
     <main id="main" tabIndex={-1} className="site-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
-      <PageHero lang={lang} tone="light" breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead} />
+      <PageHero lang={lang} breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead} />
 
-      <SectionBand id="process" tone="subtle" heading={page.process.heading} lead={page.process.lead}>
+      <SectionBand id="process" tone="light" heading={page.process.heading} lead={page.process.lead}>
+        <RiseIn />
         <StepsStrip lang={lang} steps={page.process.steps} stepLabel={ui.stepLabel} />
-        <SourceStamp lang={lang} asAt={page.process.stamp.asAt} source={page.process.stamp.source} check={page.process.stamp.check} />
+        <QuietStamp lang={lang} tone="light" asAt={page.process.stamp.asAt} source={page.process.stamp.source} check={page.process.stamp.check} className="px-8" />
       </SectionBand>
 
       <SectionBand id="turnaround" tone="light" heading={page.turnaround.heading} lead={page.turnaround.lead}>
         <FeatureGrid lang={lang} items={page.turnaround.items} />
-        <SourceStamp lang={lang} asAt={page.turnaround.stamp.asAt} source={page.turnaround.stamp.source} check={page.turnaround.stamp.check} />
+        <QuietStamp lang={lang} tone="light" asAt={page.turnaround.stamp.asAt} source={page.turnaround.stamp.source} check={page.turnaround.stamp.check} className="px-8" />
       </SectionBand>
 
-      <SectionBand id="holdings" tone="subtle" heading={page.classes.heading} lead={page.classes.lead} layout="split">
+      <SectionBand id="holdings" tone="light" heading={page.classes.heading} lead={page.classes.lead} layout="split">
         <RatesTable lang={lang} table={page.classes.table} />
       </SectionBand>
 
       <SectionBand id="policy" tone="light" heading={page.policy.heading} lead={page.policy.lead} layout="split">
         <div className="flex flex-col gap-40">
           <RatesTable lang={lang} table={page.policy.table} />
-          <ul className="grid gap-24 sm:grid-cols-2">
-            {page.policy.points.map((point) => (
-              <li key={point.id} className="flex flex-col gap-8 border-t border-strong pt-24">
-                <h3 className="text-highlight-medium text-primary">{point.title}</h3>
-                <p className="text-content-regular text-secondary">{point.body}</p>
-              </li>
-            ))}
-          </ul>
+          <FeatureGrid lang={lang} items={page.policy.points} className="lg:grid-cols-2" />
         </div>
       </SectionBand>
 
-      <SectionBand id="oversight" tone="subtle" heading={page.oversight.heading} lead={page.oversight.lead}>
+      <SectionBand id="oversight" tone="light" heading={page.oversight.heading} lead={page.oversight.lead}>
         <FeatureGrid lang={lang} items={page.oversight.items} />
       </SectionBand>
 
       <SectionBand id="strategy" tone="dark" heading={page.strategy.heading} layout="split">
         <div className="flex flex-col gap-12">
-          <p className="text-site-h3 text-primary">{page.strategy.body}</p>
-          <SourceStamp lang={lang} asAt={page.strategy.stamp.asAt} source={page.strategy.stamp.source} check={page.strategy.stamp.check} />
+          <p className="text-site-h3 site-on-dark">{page.strategy.body}</p>
+          <QuietStamp lang={lang} tone="onDark" asAt={page.strategy.stamp.asAt} source={page.strategy.stamp.source} check={page.strategy.stamp.check} className="px-8" />
         </div>
       </SectionBand>
 
@@ -87,7 +82,7 @@ export default async function HowWeInvestPage({ params }: { params: Promise<{ la
         <DocumentList lang={lang} items={page.documents.items} />
       </SectionBand>
 
-      <SectionBand id="explore" tone="subtle" heading={page.explore.heading}>
+      <SectionBand id="explore" tone="light" heading={page.explore.heading}>
         <CrossLinks lang={lang} links={page.explore.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path }))} />
       </SectionBand>
     </main>
