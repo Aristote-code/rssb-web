@@ -116,7 +116,7 @@ The owner rejected the first Framer-direction homepage (white page, grey hairlin
 
 **Inner pages, 8 Dec 2026 (rollout A).** The same language now runs on every page; code in `components/site/blocks/` and `components/site/sections/`, styles under "Blocks" and "Inner-page furniture" in `app/globals.css`.
 
-- **Hero**: every page and area hero is the stage (`site-page-hero`: Ishema navy, purple glow from the top right). The breadcrumb is one quiet line with slash separators, the page's own name as its last crumb (no separate eyebrow). A scheme's or audience's pictogram stands bare above the H1; an overview's pictograms stand bare in a row under the lead. At most one white button (`site-solid-button`, the page's main task; a new-tab mark when it leaves the site) and one quiet button. A photo or a product screen hangs off the hero's foot into the white page (radius 24); a screen is a vignette in a lit well, never a long-masked white screen. Light heroes (`tone="light"`) keep the same anatomy for reference pages until their composition pass.
+- **Hero**: every page and area hero is the stage (`site-page-hero`: Ishema navy, purple glow from the top right). The breadcrumb is one quiet line with slash separators, the page's own name as its last crumb (no separate eyebrow). A scheme's or audience's pictogram stands bare above the H1; an overview's pictograms stand bare in a row under the lead. At most one white button (`site-solid-button`, the page's main task; a new-tab mark when it leaves the site) and one quiet button. A photo or a product screen hangs off the hero's foot into the white page (radius 24); a screen is a vignette in a lit well, never a long-masked white screen. Since rollout D no page uses a light hero: reference pages (contact, publications, laws, privacy, image credits, search, not found) are the stage too.
 - **Notice bar**: the dated change under the hero is one tint bar (radius 16): kind and date at 14 in the secondary colour, the sentence in the primary colour, an arrow at the right, the whole bar the link.
 - **Sections**: white by default. The grey `band` is only for a long reference block, and tint cells inside it turn white. Section head = the homepage's `BlockHeader` (`SectionHeader` re-exports it).
 - **Tables**: one clipped radius-24 object (`DataTable`, a real `<table>` with a caption): the header row 14 in the secondary colour on the tint, body rows alternating white and a light tint, no lines; amounts right-aligned in tabular figures. A table of sentences keeps a readable width and scrolls sideways inside itself on phones with its first column held; the page never scrolls sideways. A chart sits in a tint card beside or above it, bars in brand indigo.
@@ -126,6 +126,15 @@ The owner rejected the first Framer-direction homepage (white page, grey hairlin
 - **Article body** is the only place underlined links remain (`site-prose`); one column at 16–18, images radius 16 without a border.
 - **Help band**: the closing band before the footer is the stage with three soft cards ("Call 4044 →", "All contact details →", "Go to the help centre →"), each one link. The homepage keeps its own closing band and hides this one.
 - **Footer**: the same navy; the only rule is one line of white at 8% above the legal row.
+
+**Reference pages, 8 Dec 2026 (rollout D).** Settled while finishing help, contact, careers, publications, laws, privacy, search, image credits and the not-found page:
+
+- **Internal sources never show publicly.** A source that names an internal working note (Notion, a content-library `.md` file, "confirm still current") is left out of the public view and shown, marked, in review mode (`?review=1`). `isInternalSource` in `lib/review.ts`; `QuietStamp` and `ContactBlock` apply it. A cell whose source is hidden keeps the line's room (`site-stamp-slot`) so its neighbours stay level.
+- **Popular tasks on the stage** are quiet chips (white at 10%, at most four, one row on desktop), never underlined links. Off the stage, in a start or empty state, they are white chips on a tint panel.
+- **No control inside a card or panel**, empty states included: the one quiet button goes to the right of the heading row (search's "Go to the help centre", careers' "Vacancies on rssb.rw").
+- **Legal text** (S43): the contents as a sticky tint list at the left from 1024 ("On this page"), the text in the 648 column, H2 at 24, body 18, plain disc bullets; no rules between sections.
+- **Attribution links** in image credits are the one inline-link exception outside prose: link colour at rest, underline on hover only.
+- **Not found** is the stage at the full first screen with the search and four soft doors; the footer's help band is left out there, so two dark bands never meet.
 
 ## 6. How pages present things (the Framer lessons)
 
