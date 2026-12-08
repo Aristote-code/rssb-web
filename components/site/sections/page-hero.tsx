@@ -2,7 +2,7 @@ import Image from "next/image";
 import type * as React from "react";
 import { HeroCrumbs } from "@/components/site/blocks/hero-crumbs";
 import { Container } from "@/components/site/container";
-import { PhoneFrame } from "@/components/site/media/screen-frame";
+import { ScreenWell } from "@/components/site/blocks/screen-well";
 import { Pictogram } from "@/components/site/pictogram";
 import { SiteLink } from "@/components/site/site-link";
 import { Button } from "@/components/ui/button";
@@ -114,19 +114,7 @@ export function PageHero({
   ) : null;
 
   const shot = screen ? (
-    <div className="site-well site-hero-well site-r-card">
-      <div className="site-vignette-fade">
-        {screen.frame === "phone" ? (
-          <div className="site-vignette-phone site-vignette-phone-alone">
-            <PhoneFrame screen={screen} sizes="(min-width: 768px) 320px, 60vw" />
-          </div>
-        ) : (
-          <div className="site-vignette">
-            <Image src={screen.image.src} alt={screen.image.alt} width={screen.image.width} height={screen.image.height} priority sizes="(min-width: 1248px) 1400px, 150vw" className="block h-auto w-full" />
-          </div>
-        )}
-      </div>
-    </div>
+    <ScreenWell screen={screen} card priority className="site-hero-well" sizes="(min-width: 1248px) 1400px, 150vw" phoneSizes="(min-width: 768px) 320px, 60vw" />
   ) : null;
 
   return (

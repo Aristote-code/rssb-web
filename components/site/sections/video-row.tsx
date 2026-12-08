@@ -29,7 +29,8 @@ function Caption({ video, large }: { video: Resolved<VideoRef>; large?: boolean 
  * Help and tutorials (PATTERNS T5 §9): RSSB's own videos as 16:9 posters (radius 24, the round play
  * button) that load the player only when pressed, each with its title as published (in its own language), what it explains, and its
  * date. One video sits beside its caption; two or four make two columns; three, three. A tutorial
- * whose thumbnail repeats another's shows a legible crop of the screen it teaches instead.
+ * whose thumbnail repeats another's shows a legible crop of the screen it teaches instead, offset into
+ * a lit well so a white screen never sits loose on the white page.
  */
 export function VideoRow({ videos, playLabel }: VideoRowProps) {
   if (videos.length === 0) return null;
@@ -62,9 +63,15 @@ export function VideoRow({ videos, playLabel }: VideoRowProps) {
             poster={video.poster}
             playLabel={playLabel}
             sizes="(min-width: 1024px) 600px, 100vw"
-            className="site-r-card aspect-video overflow-hidden"
+            className={cn("site-r-card aspect-video overflow-hidden", video.screen && "site-video-cover")}
             play="round"
-            cover={video.screen ? <ScreenShot screen={video.screen} sizes="1080px" className="absolute inset-0" /> : undefined}
+            cover={
+              video.screen ? (
+                <div className="site-well absolute inset-0">
+                  <ScreenShot screen={video.screen} sizes="1080px" className="absolute bottom-0 left-32 right-0 top-32 overflow-hidden rounded-tl-lg" />
+                </div>
+              ) : undefined
+            }
           />
           <Caption video={video} />
         </li>

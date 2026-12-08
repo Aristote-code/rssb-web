@@ -2214,6 +2214,102 @@ h3,
     }
   }
 
+  /* ---------- Services, portals, life moments and hubs (rollout B, 8 Dec 2026) ---------- */
+  /* A card title at 18 / 26 semibold (dated milestones, feature cards). */
+  .site-title-sm {
+    font-size: calc(var(--rssb-space-16) + 2px); /* 18 */
+    line-height: calc(var(--rssb-space-24) + 2px); /* 26 */
+    font-weight: 600;
+  }
+  /* Dated milestones as cells: one per column from 1024 (in one row), two from 640, one on phones. */
+  .site-milestone-cells {
+    display: grid;
+  }
+  @media (min-width: 640px) {
+    .site-milestone-cells {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-milestone-cells {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1248px) {
+    .site-milestone-cells {
+      grid-template-columns: repeat(var(--site-columns), minmax(0, 1fr));
+    }
+    .site-milestone-cells > .site-cell {
+      padding: var(--rssb-space-24);
+    }
+  }
+  /* A two-column grid of cells never leaves a hole: an odd last cell spans the row. */
+  @media (min-width: 768px) {
+    .site-fill-row > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Phone codes and lines on ink: one ink object with the codes large in a row (board), or an ink card
+     per line (cards). The cell is the link; it lifts to white at 4% on hover. */
+  .site-support-board {
+    display: grid;
+    padding: var(--rssb-space-8);
+    gap: var(--rssb-space-8);
+  }
+  .site-support-board-cell {
+    min-height: calc(var(--rssb-space-48) * 4); /* 192 */
+    padding: var(--rssb-space-24);
+    border-radius: var(--rssb-radius-xl);
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  @media (min-width: 640px) {
+    .site-support-board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-support-board {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .site-support-board-cell {
+      min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+    }
+  }
+  .site-support-card {
+    min-height: calc(var(--rssb-space-48) * 4); /* 192 */
+  }
+  a.site-support-board-cell:hover {
+    background-color: color-mix(in srgb, var(--rssb-white) 6%, transparent);
+  }
+
+  /* The phone page's codes: the dial string large in mono (56, 64 from 1024), the card at least 320 tall. */
+  .site-dial-card {
+    min-height: calc(var(--rssb-space-40) * 8); /* 320 */
+  }
+  .site-dial-code {
+    font-weight: 600;
+    font-size: calc(var(--rssb-space-48) + var(--rssb-space-8)); /* 56 */
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  @media (min-width: 1024px) {
+    .site-dial-code {
+      font-size: var(--rssb-space-64);
+    }
+  }
+  a.site-dial-card:hover,
+  a.site-support-card:hover {
+    background-color: color-mix(in oklab, var(--site-ishema-navy) 88%, var(--rssb-white));
+  }
+
+  /* A tutorial whose cover is a white product screen: the round play gets a soft deep shadow so it reads
+     on the screen. RSSB-GAP: token · a floating shadow · literal, as .site-vignette's. */
+  .site-video-cover .site-play {
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */

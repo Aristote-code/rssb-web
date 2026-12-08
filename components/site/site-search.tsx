@@ -14,6 +14,8 @@ type SiteSearchProps = {
   placeholder: string;
   submit: string;
   className?: string;
+  /** The submit as the stage's white filled button (a page hero's one white button). */
+  solidSubmit?: boolean;
 };
 
 /**
@@ -22,7 +24,7 @@ type SiteSearchProps = {
  * on-brand Button at the field's height. Enter submits; it works without scripts.
  */
 export const SiteSearch = React.forwardRef<HTMLInputElement, SiteSearchProps>(function SiteSearch(
-  { lang, id, label, hideLabel = false, placeholder, submit, className },
+  { lang, id, label, hideLabel = false, placeholder, submit, className, solidSubmit = false },
   ref,
 ) {
   return (
@@ -46,9 +48,15 @@ export const SiteSearch = React.forwardRef<HTMLInputElement, SiteSearchProps>(fu
             className="h-control-lg-height w-full rounded-md border border-default bg-transparent pl-48 pr-16 font-sans text-content-regular text-primary placeholder:text-muted transition-colors duration-site-quick ease-site hover:border-strong focus-visible:focus-ring focus-visible:focus-ring-inverse"
           />
         </div>
-        <Button type="submit" variant="on-brand" size="lg" className="shrink-0">
-          {submit}
-        </Button>
+        {solidSubmit ? (
+          <button type="submit" className="site-solid-button h-control-lg-height shrink-0 text-content-regular focus-visible:focus-ring focus-visible:focus-ring-inverse">
+            {submit}
+          </button>
+        ) : (
+          <Button type="submit" variant="on-brand" size="lg" className="shrink-0">
+            {submit}
+          </Button>
+        )}
       </div>
     </form>
   );

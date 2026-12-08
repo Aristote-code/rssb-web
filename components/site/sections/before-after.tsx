@@ -1,4 +1,5 @@
 import { CheckMark } from "@/components/site/check-mark";
+import { isLongValue } from "@/components/site/blocks/figure-card";
 import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
 import { SourceStamp } from "@/components/site/source-stamp";
 import type { BeforeAfterItem, Resolved } from "@/content/types";
@@ -15,9 +16,10 @@ type BeforeAfterProps = {
   /**
    * rows (default): one tint object per change, what it took before in the quieter colour and what it
    * takes now at full strength. figures: an ink card per change, the old value small and the new one
-   * large (the portals overview's three measures).
+   * large (the portals overview's three measures). pair: one clipped object, a row per change, what it
+   * took before in a tint cell and what it takes now in an ink cell with the new value large (a portal page).
    */
-  layout?: "rows" | "figures";
+  layout?: "rows" | "figures" | "pair";
 };
 
 /**
@@ -55,6 +57,37 @@ export function BeforeAfter({ lang, items, beforeLabel, afterLabel, layout = "ro
               </div>
             </dl>
             {item.stamp ? <QuietStamp lang={lang} asAt={item.stamp.asAt} source={item.stamp.source} sourceLong={item.stamp.sourceLong} check={item.stamp.check} /> : null}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  if (layout === "pair") {
+    return (
+      <ul className="site-tint-grid site-r-card">
+        {items.map((item) => (
+          <li key={item.id} className="site-tint-grid md:grid-cols-2">
+            <div className="site-tint site-cell flex flex-col gap-24">
+              {item.label ? (
+                <h3 className="site-title-md text-primary">
+                  {item.label} <CheckMark lang={lang} check={item.check} refId={item.ref} />
+                </h3>
+              ) : null}
+              <div className="mt-auto flex flex-col gap-8">
+                <p className="text-caption-regular text-secondary">{beforeLabel}</p>
+                {item.beforeValue ? <p className="text-site-h3 tabular-nums text-secondary">{item.beforeValue}</p> : null}
+                <p className="text-content-regular text-secondary">{item.before}</p>
+              </div>
+            </div>
+            <div className="site-ink site-cell flex flex-col justify-end gap-8">
+              <p className="text-caption-regular site-on-dark-faint">{afterLabel}</p>
+              {item.afterValue ? <p className={cn("site-card-value site-on-dark", isLongValue(item.afterValue) && "site-card-value-long")}>{item.afterValue}</p> : null}
+              <p className={cn(item.afterValue ? "text-content-regular" : "site-title-md", "site-on-dark-soft")}>
+                {item.after} {item.label ? null : <CheckMark lang={lang} check={item.check} refId={item.ref} />}
+              </p>
+              {item.stamp ? <QuietStamp lang={lang} asAt={item.stamp.asAt} source={item.stamp.source} sourceLong={item.stamp.sourceLong} check={item.stamp.check} className="pt-8" /> : null}
+            </div>
           </li>
         ))}
       </ul>

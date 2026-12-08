@@ -1,10 +1,11 @@
 import { CardName } from "@/components/site/blocks/arrow";
+import { PictureCard } from "@/components/site/blocks/picture-card";
 import { SiteLink } from "@/components/site/site-link";
 import { Icon, type IconName } from "@/components/ui/icon";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
-export type MomentNavItem = { id: string; slug: string; title: string; icon: string };
+export type MomentNavItem = { id: string; slug: string; title: string; icon: string; /** The stage's hero photo: its door becomes a picture card. */ image?: { src: string } };
 
 export type MomentNavLabels = {
   /** Names the navigation: "Stages of life". */
@@ -61,6 +62,32 @@ export function MomentNav({ lang, moments, currentId, labels, variant = "line", 
       (c): c is { m: MomentNavItem; label: string; back: boolean } => c !== null,
     );
     if (cards.length === 0) return null;
+    /* Picture doors when every stage shown has its photo (rollout B, 8 Dec 2026); tint cells otherwise. */
+    if (cards.every((c) => c.m.image)) {
+      return (
+        <nav aria-label={labels.moments} className={className}>
+          <ul className={cn("grid gap-8", cards.length === 2 && "md:grid-cols-2")}>
+            {cards.map(({ m, label, back }) => (
+              <li key={m.id} className="flex">
+                <PictureCard lang={lang} path={path(m)} image={{ src: m.image!.src }} sizes="(min-width: 768px) 600px, 100vw" className="site-door-card w-full gap-8">
+                  <span className="text-caption-regular site-on-dark-soft">{label}</span>
+                  <span className="site-title-md site-on-dark">
+                    {back ? (
+                      <span className="inline-flex items-center gap-8">
+                        <Icon name="arrow-left" size={20} className="shrink-0" />
+                        {m.title}
+                      </span>
+                    ) : (
+                      <CardName>{m.title}</CardName>
+                    )}
+                  </span>
+                </PictureCard>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      );
+    }
     return (
       <nav aria-label={labels.moments} className={className}>
         <ul className={cn("site-tint-grid site-r-card", cards.length === 2 && "md:grid-cols-2")}>
