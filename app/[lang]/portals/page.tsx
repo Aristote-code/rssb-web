@@ -1,3 +1,4 @@
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PortalCards } from "@/components/site/portals/portal-cards";
@@ -30,9 +31,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 /**
  * The portals overview (SITEMAP T16; rollout B, 8 Dec 2026): which portal is yours, each an ink card that
  * is one link to its page, with its screen, three tasks and "Sign in →"; the phone codes as one ink
- * object, the codes large; the dated milestones as soft cells on the stage; what changed, in three
- * stamped ink figure cards; questions, among them whether there is an app; and the other sections. The
- * help band closes the page in the footer.
+ * object, the codes large; what changed, in three stamped ink figure cards (S57), then the dated
+ * milestones as soft cells on the stage (S33, rollout E order); questions with the answers open (S39),
+ * among them whether there is an app; and the other sections. The help band closes the page in the footer.
  */
 export default async function PortalsPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -63,6 +64,7 @@ export default async function PortalsPage({ params }: { params: Promise<{ lang: 
     <main id="main" tabIndex={-1} className="site-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero lang={lang} breadcrumbs={[{ label: ui.breadcrumbHome, path: "/" }]} title={overview.hero.title} lead={overview.hero.lead} />
+      <RiseIn />
       <SectionBand id="choose" tone="light" heading={overview.chooser.heading} lead={overview.chooser.lead}>
         <PortalCards
           lang={lang}
@@ -83,14 +85,14 @@ export default async function PortalsPage({ params }: { params: Promise<{ lang: 
       >
         <SupportLines lang={lang} lines={overview.offline.lines} variant="board" />
       </SectionBand>
-      <SectionBand id="milestones" tone="dark" heading={overview.milestones.heading} lead={overview.milestones.lead}>
-        <MilestoneLine lang={lang} items={overview.milestones.items} regionLabel={overview.milestones.heading} inverse variant="cells" />
-      </SectionBand>
       <SectionBand id="what-changed" tone="light" heading={overview.change.heading} lead={overview.change.lead}>
         <BeforeAfter lang={lang} items={overview.change.items} beforeLabel={overview.change.beforeLabel} afterLabel={overview.change.afterLabel} layout="figures" />
       </SectionBand>
+      <SectionBand id="milestones" tone="dark" heading={overview.milestones.heading} lead={overview.milestones.lead}>
+        <MilestoneLine lang={lang} items={overview.milestones.items} regionLabel={overview.milestones.heading} inverse variant="cells" />
+      </SectionBand>
       <SectionBand id="faq" tone="light" heading={overview.faq.heading} layout="split">
-        <Faq lang={lang} items={overview.faq.items} />
+        <Faq lang={lang} items={overview.faq.items} open />
       </SectionBand>
       <SectionBand id="explore" tone="light" heading={overview.explore.heading}>
         <CrossLinks lang={lang} links={overview.explore.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path }))} />

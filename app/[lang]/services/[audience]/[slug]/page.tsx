@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import * as React from "react";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { SupportLines } from "@/components/site/portals/support-lines";
 import { AtAGlance } from "@/components/site/sections/at-a-glance";
 import { ChipList } from "@/components/site/sections/chip-list";
@@ -11,6 +12,8 @@ import { NoticeBar } from "@/components/site/sections/notice-bar";
 import { RatesTable } from "@/components/site/sections/rates-table";
 import { SectionBand, type Tone } from "@/components/site/sections/section-band";
 import { StepList } from "@/components/site/sections/step-list";
+import { StepsCanvas } from "@/components/site/sections/steps-canvas";
+import { CheckMark } from "@/components/site/check-mark";
 import { TaskList } from "@/components/site/sections/task-list";
 import { VideoRow } from "@/components/site/sections/video-row";
 import { NextList } from "@/components/site/services/next-list";
@@ -97,7 +100,6 @@ export default async function ServicePage({ params }: Params) {
       .map((m) => ({ id: `life-${m.id}`, title: m.title, description: m.page?.hero.title ?? m.schemes.join(", "), path: `/life/${m.slug}` })),
   ];
 
-  const splitSteps = channels.length === 1 && !channels[0].visual;
   /* Where the task happens in a portal, that portal's screen hangs off the hero's foot. */
   const portal = page.related.portalId ? portals.find((p) => p.id === page.related.portalId) : undefined;
   const heroScreen = portal?.page?.hero.screen;
@@ -121,8 +123,26 @@ export default async function ServicePage({ params }: Params) {
       key: "steps",
       render: (tone) =>
         page.steps && channels.length > 0 ? (
-          <SectionBand id="steps" tone={tone} heading={page.steps.heading} lead={page.steps.lead} layout={splitSteps ? "split" : "stack"}>
-            <StepList lang={lang} channels={channels} stepLabel={ui.stepLabel} channelsLabel={ui.channelsLabel} />
+          <SectionBand id="steps" tone={tone} heading={page.steps.heading} lead={page.steps.lead}>
+            {channels.length === 1 ? (
+              /* One way of doing it: S18, the steps under the one large visual where it happens. */
+              <div className="flex flex-col gap-16">
+                <StepsCanvas
+                  lang={lang}
+                  steps={channels[0].steps}
+                  stepLabel={ui.stepLabel}
+                  screen={channels[0].visual?.kind === "screen" ? channels[0].visual.screen : undefined}
+                  image={channels[0].visual?.kind === "image" ? { src: channels[0].visual.image.src, alt: channels[0].visual.image.alt } : undefined}
+                />
+                {channels[0].note ? (
+                  <p className="site-measure text-content-regular text-secondary">
+                    {channels[0].note.text} <CheckMark lang={lang} check={channels[0].note.check} refId={channels[0].note.ref} />
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <StepList lang={lang} channels={channels} stepLabel={ui.stepLabel} channelsLabel={ui.channelsLabel} />
+            )}
           </SectionBand>
         ) : null,
     },
@@ -168,7 +188,7 @@ export default async function ServicePage({ params }: Params) {
         <SectionBand id="problems" tone={tone} heading={ui.problemsHeading}>
           {faq.length > 0 ? (
             <div className="lg:w-8/12">
-              <Faq lang={lang} items={faq} />
+              <Faq lang={lang} items={faq} open />
             </div>
           ) : null}
           <div className="flex flex-col gap-16">
@@ -202,7 +222,8 @@ export default async function ServicePage({ params }: Params) {
     },
   ];
   const rendered = bands.map((band) => ({ key: band.key, node: band.render("light") })).filter((b) => b.node !== null);
-  const tones: Tone[] = rendered.map((_, i) => (i % 2 === 0 ? "subtle" : "light"));
+  /* 8 Dec 2026: every section on white; the objects in them carry the surfaces. */
+  const tones: Tone[] = rendered.map(() => "light");
 
   /* schema.org: a HowTo when the first way of doing it has three real steps or more. */
   const firstSteps = channels[0]?.steps ?? [];
@@ -242,7 +263,8 @@ export default async function ServicePage({ params }: Params) {
         glance={<AtAGlance lang={lang} heading={ui.glanceHeading} items={page.glance} />}
         screen={heroScreen}
       />
-      <NoticeBar lang={lang} notice={page.notice} tone={tones[0] === "subtle" ? "subtle" : "light"} label={ui.noticeLabel} />
+      <NoticeBar lang={lang} notice={page.notice} tone="light" label={ui.noticeLabel} />
+      <RiseIn />
       {bands
         .filter((band) => rendered.some((r) => r.key === band.key))
         .map((band, i) => (

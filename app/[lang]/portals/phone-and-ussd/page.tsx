@@ -7,7 +7,8 @@ import { Faq } from "@/components/site/sections/faq";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { RatesTable } from "@/components/site/sections/rates-table";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { StepsStrip } from "@/components/site/sections/steps-strip";
+import { StepsCanvas } from "@/components/site/sections/steps-canvas";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { SiteLink } from "@/components/site/site-link";
 import { getPhoneAndUssd, getPortalPageUi, getPortals, getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
@@ -72,12 +73,13 @@ export default async function PhoneAndUssdPage({ params }: { params: Promise<{ l
         actions={page.hero.actions}
         newTabLabel={dictionary.newTab}
       />
+      <RiseIn />
       <SectionBand id="codes" tone="light" heading={page.codes.heading} lead={page.codes.lead}>
         {page.codes.dial && page.codes.dial.length > 0 ? <DialTiles lang={lang} table={page.codes.table} ids={page.codes.dial} /> : null}
         <RatesTable lang={lang} table={page.codes.table} />
       </SectionBand>
       <SectionBand id="how-it-works" tone="light" heading={page.howTo.heading} lead={page.howTo.lead}>
-        <StepsStrip lang={lang} steps={page.howTo.steps} stepLabel={ui.stepLabel} />
+        <StepsCanvas lang={lang} steps={page.howTo.steps} stepLabel={ui.stepLabel} />
       </SectionBand>
       <SectionBand
         id="irembo"
@@ -97,7 +99,7 @@ export default async function PhoneAndUssdPage({ params }: { params: Promise<{ l
         <ChipList lang={lang} groups={page.irembo.groups} />
       </SectionBand>
       <SectionBand id="faq" tone="light" heading={page.faq.heading} layout="split">
-        <Faq lang={lang} items={page.faq.items} />
+        <Faq lang={lang} items={page.faq.items} open />
       </SectionBand>
       <SectionBand id="portals" tone="light" heading={page.explore.heading}>
         <CrossLinks lang={lang} links={portalLinks} />

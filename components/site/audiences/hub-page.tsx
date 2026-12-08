@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import * as React from "react";
 import { Container } from "@/components/site/container";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { CardName } from "@/components/site/blocks/arrow";
+import { RiseIn } from "@/components/site/blocks/rise-in";
+import { SiteLink } from "@/components/site/site-link";
 import { PortalRow } from "@/components/site/audiences/portal-row";
 import { SchemeTiles } from "@/components/site/audiences/scheme-tiles";
 import { SupportLines } from "@/components/site/portals/support-lines";
@@ -52,8 +55,9 @@ export async function hubMetadata(lang: Lang, id: HubId): Promise<Metadata> {
  * the promise on indigo with a real photo or product screen; the top tasks as a ruled two-column list;
  * the schemes that cover them; their portal as one feature row; what is changing for them, dated;
  * proof (a public story or video, or stamped figures); their duties and rights; questions with the
- * line to call; then onward links. Each hub puts a different band on indigo and a different shape of
- * proof, so no two hubs read alike. Every word and fact comes from the content layer.
+ * line to call; then onward links. Rollout E: under the hero, S05's outcome cells (S14) say what each
+ * scheme gives; the tasks are the S26 compact list with an icon each; the answers are open (S39); every
+ * band is on white but the proof on the stage. Every word and fact comes from the content layer.
  */
 export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
   const [audience, audiences, schemes, portals, stories, moments, ui, serviceUi, site] = await Promise.all([
@@ -106,6 +110,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
               items={hub.tasks.items.map((t) => ({ id: t.path, title: t.title, description: t.description, path: t.path }))}
               comingLabel={serviceUi.comingLabel}
               pendingLabel={serviceUi.pendingLabel}
+              variant="compact"
             />
           </SectionBand>
         ) : null,
@@ -240,7 +245,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
           <SectionBand id="questions" tone={tone} heading={hub.faq.heading}>
             <SupportLines lang={lang} lines={hub.support} variant="cards" />
             <div className="lg:w-8/12">
-              <Faq lang={lang} items={hub.faq.items} />
+              <Faq lang={lang} items={hub.faq.items} open />
             </div>
           </SectionBand>
         ) : null,
@@ -261,18 +266,13 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
     },
   ];
 
-  /* Tones: the dark band is indigo; the light bands around it alternate page and tint. */
+  /* Tones (8 Dec 2026, rollout E): every band on the white page, the objects in them carrying the
+     surfaces; the one dark band is the proof on the stage when it is figures or films. */
   const rendered = bands.map((band) => ({ band, node: band.render("light") })).filter((b) => b.node !== null);
-  let lastLight: Tone = "subtle";
-  const toned = rendered.map(({ band }) => {
-    if (band.key === darkBand) {
-      lastLight = "subtle";
-      return { band, tone: "dark" as Tone };
-    }
-    const tone: Tone = lastLight === "light" ? "subtle" : "light";
-    lastLight = tone;
-    return { band, tone };
-  });
+  const toned = rendered.map(({ band }) => ({ band, tone: (band.key === darkBand ? "dark" : "light") as Tone }));
+  /* S05's outcome cells under the hero (S14): what each of the audience's schemes gives, the whole cell
+     the link to the scheme; shown when there are three or more. */
+  const outcomes = hubSchemes.slice(0, 4);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -299,6 +299,25 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
         screen={hub.hero.screen}
         newTabLabel={dictionary.newTab}
       />
+      <RiseIn />
+      {outcomes.length >= 3 ? (
+        <Section tone="light" aria-label={hub.schemes.heading} className="pb-0 md:pb-0">
+          <Container>
+            <ul data-rise className={cn("site-tint-grid site-r-card md:grid-cols-2", outcomes.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
+              {outcomes.map((scheme, i) => (
+                <li key={scheme.id} className={cn("flex", outcomes.length === 3 && i === 2 && "md:col-span-2 lg:col-span-1")}>
+                  <SiteLink lang={lang} path={`/schemes/${scheme.slug}`} className="site-tint site-cell site-outcome-cell site-focus-inset group flex w-full flex-col justify-end gap-8">
+                    <span className="site-title-sm text-primary">
+                      <CardName>{scheme.name}</CardName>
+                    </span>
+                    <span className="text-site-lead text-secondary">{scheme.outcome}</span>
+                  </SiteLink>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      ) : null}
       {toned.map(({ band, tone }) => (
         <React.Fragment key={band.key}>{band.render(tone)}</React.Fragment>
       ))}

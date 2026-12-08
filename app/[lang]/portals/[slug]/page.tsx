@@ -9,11 +9,13 @@ import { Faq } from "@/components/site/sections/faq";
 import { FigureRows } from "@/components/site/sections/figure-rows";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { RoleGrid } from "@/components/site/sections/role-grid";
-import { ScreenShowcase } from "@/components/site/sections/screen-showcase";
+import { isSoftScreen } from "@/components/site/sections/screen-showcase";
+import { FeatureStack } from "@/components/site/sections/feature-stack";
 import { SectionBand, type Tone } from "@/components/site/sections/section-band";
 import { StepsStrip } from "@/components/site/sections/steps-strip";
 import { VideoRow } from "@/components/site/sections/video-row";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { portals as seedPortals } from "@/content/seed";
 import { getFigures, getPortal, getPortalPageUi, getPortals, getSchemes, getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
@@ -105,7 +107,22 @@ export default async function PortalPage({ params }: Params) {
       render: (tone) =>
         page.features.items.length > 0 ? (
           <SectionBand id="features" tone={tone} heading={page.features.heading} lead={page.features.lead}>
-            <ScreenShowcase lang={lang} items={page.features.items} listLabel={page.features.listLabel} />
+            {/* S19 feature stack: one ink card per feature, its screen offset into the well and bleeding off
+                its right and bottom, the sticky list of features at the right from 1024. */}
+            <FeatureStack
+              lang={lang}
+              id="feature"
+              surface="ink"
+              listLabel={page.features.listLabel}
+              items={page.features.items.map((item) => ({
+                id: item.id,
+                title: item.title,
+                body: item.body,
+                check: item.check,
+                ref: item.ref,
+                screen: isSoftScreen(item.screen.image.src) ? undefined : item.screen,
+              }))}
+            />
           </SectionBand>
         ) : null,
     },
@@ -156,7 +173,7 @@ export default async function PortalPage({ params }: Params) {
             {page.help.faq.length > 0 ? (
               <div className="flex flex-col gap-16 lg:w-8/12">
                 <h3 className="text-site-h3 text-primary">{page.help.faqHeading}</h3>
-                <Faq lang={lang} items={page.help.faq} headingLevel={4} />
+                <Faq lang={lang} items={page.help.faq} headingLevel={4} open />
               </div>
             ) : null}
           </SectionBand>
@@ -236,6 +253,7 @@ export default async function PortalPage({ params }: Params) {
         screen={page.hero.screen}
         newTabLabel={dictionary.newTab}
       />
+      <RiseIn />
       {toned.map(({ band, tone }) => (
         <React.Fragment key={band.key}>{band.render(tone)}</React.Fragment>
       ))}

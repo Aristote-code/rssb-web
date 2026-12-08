@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import * as React from "react";
+import { BigFigure } from "@/components/site/blocks/big-figure";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { CrossLinks } from "@/components/site/sections/cross-links";
+import { Diagram } from "@/components/site/sections/diagram";
 import { DocumentList } from "@/components/site/sections/document-list";
 import { Faq } from "@/components/site/sections/faq";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
-import { FeatureRows } from "@/components/site/sections/feature-rows";
-import { FigureRows } from "@/components/site/sections/figure-rows";
+import { FeatureStack } from "@/components/site/sections/feature-stack";
 import { NoticeBar } from "@/components/site/sections/notice-bar";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { RatesTable } from "@/components/site/sections/rates-table";
 import { SectionBand, type Tone } from "@/components/site/sections/section-band";
-import { StepsStrip } from "@/components/site/sections/steps-strip";
+import { StepsCanvas } from "@/components/site/sections/steps-canvas";
 import { StoryFeature, type StoryFeatureData } from "@/components/site/sections/story-feature";
 import { TrendBars } from "@/components/site/sections/trend-bars";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { schemes as seedSchemes } from "@/content/seed";
-import { getFigures, getImpactPageUi, getScheme, getSchemePageUi, getSchemes, getSiteSettings, getStories } from "@/lib/content";
+import { findPortalScreen, getFigures, getImpactPageUi, getScheme, getSchemePageUi, getSchemes, getSiteSettings, getStories } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
 
@@ -57,9 +59,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  * change, by the numbers, who it's for, what you get, contributions, how to, proof, laws and
  * documents, questions, other schemes; the help band closes the page in the footer. A section the
  * scheme has nothing for is left out. Sections sit on white and their objects carry the 8 Dec 2026
- * surfaces: numbers on ink, who it covers and the steps as tint cells, each benefit with its photo,
- * tables and charts in their own objects, the story as the homepage's featured object. Every word and
- * fact comes from the content layer.
+ * surfaces, each section built from its Framer type (rollout E, section map): the numbers as S57 big
+ * cards, half on photographs; who it covers as S27 paragraph cells; the benefits as the S19 feature
+ * stack; the rates as the S38 comparison table beside the S58 chart card; the steps under one canvas
+ * (S18); the answers open in two columns (S39) when there are six or fewer. Every word and fact comes
+ * from the content layer.
  */
 export default async function SchemePage({ params }: Params) {
   const { lang, slug } = await params;
@@ -76,6 +80,9 @@ export default async function SchemePage({ params }: Params) {
   const dictionary = getDictionary(lang);
   const page = scheme.page;
   const figures = await getFigures(lang, page.numbers.figureIds);
+  const howVisual = page.howTo.visual;
+  const howScreen = howVisual && "portalId" in howVisual ? await findPortalScreen(lang, howVisual.portalId, howVisual.screenSrc) : undefined;
+  const howImage = howVisual && "image" in howVisual ? { src: howVisual.image.src, alt: howVisual.image.alt, position: howVisual.position } : undefined;
 
   const proof: StoryFeatureData | undefined = (() => {
     if (!page.proof) return undefined;
@@ -117,7 +124,23 @@ export default async function SchemePage({ params }: Params) {
       render: (tone) =>
         figures.length > 0 ? (
           <SectionBand id="numbers" tone={tone} heading={page.numbers.heading} lead={page.numbers.lead}>
-            <FigureRows lang={lang} figures={figures} />
+            {/* S57 big-number cards: tall cards stepping down, half of them on photographs. */}
+            <ul data-rise data-count={figures.length} aria-label={page.numbers.heading} className="site-big-cards">
+              {figures.map((figure) => {
+                const photo = page.numbers.photos?.find((p) => p.figureId === figure.id);
+                return (
+                  <li key={figure.id}>
+                    <BigFigure
+                      lang={lang}
+                      figure={figure}
+                      image={photo?.image ? { src: photo.image.src, position: photo.position } : undefined}
+                      sizes="(min-width: 1248px) 300px, (min-width: 768px) 50vw, 100vw"
+                      className="site-big-card"
+                    />
+                  </li>
+                );
+              })}
+            </ul>
           </SectionBand>
         ) : null,
     },
@@ -126,7 +149,7 @@ export default async function SchemePage({ params }: Params) {
       render: (tone) =>
         page.audience.items.length > 0 ? (
           <SectionBand id="who" tone={tone} heading={page.audience.heading} lead={page.audience.lead}>
-            <FeatureGrid lang={lang} items={page.audience.items} />
+            <FeatureGrid lang={lang} items={page.audience.items} variant="paragraph" />
           </SectionBand>
         ) : null,
     },
@@ -135,7 +158,23 @@ export default async function SchemePage({ params }: Params) {
       render: (tone) =>
         page.benefits.rows.length > 0 ? (
           <SectionBand id="benefits" tone={tone} heading={page.benefits.heading} lead={page.benefits.lead}>
-            <FeatureRows lang={lang} rows={page.benefits.rows} />
+            {/* S19 feature stack: one card per benefit, its photo or diagram in the well, the list at the right. */}
+            <FeatureStack
+              lang={lang}
+              id="benefit"
+              listLabel={page.benefits.heading}
+              items={page.benefits.rows.map((row) => ({
+                id: row.id,
+                title: row.title,
+                body: row.body,
+                check: row.check,
+                ref: row.ref,
+                image: row.image ? { src: row.image.src, alt: row.image.alt, position: row.imagePosition } : undefined,
+                visual: !row.image && row.diagram ? <Diagram lang={lang} diagram={row.diagram} /> : undefined,
+                points: row.points,
+                link: row.link,
+              }))}
+            />
             {page.benefits.table ? (
               <div className="flex flex-col gap-24 pt-24 lg:flex-row lg:gap-24">
                 <div className="flex flex-col gap-16 lg:w-5/12 lg:pr-48">
@@ -160,9 +199,9 @@ export default async function SchemePage({ params }: Params) {
             layout={compactContributions ? "split" : "stack"}
           >
             {page.contributions.tables.map((table) => (
-              <RatesTable key={table.id} lang={lang} table={table} />
+              <RatesTable key={table.id} lang={lang} table={table} variant={compactContributions ? "default" : "comparison"} />
             ))}
-            {page.contributions.points && page.contributions.points.length > 0 ? <FeatureGrid lang={lang} items={page.contributions.points} /> : null}
+            {page.contributions.points && page.contributions.points.length > 0 ? <FeatureGrid lang={lang} items={page.contributions.points} variant="paragraph" /> : null}
           </SectionBand>
         ) : null,
     },
@@ -171,7 +210,7 @@ export default async function SchemePage({ params }: Params) {
       render: (tone) =>
         page.howTo.steps.length > 0 ? (
           <SectionBand id="how-to" tone={tone} heading={page.howTo.heading} lead={page.howTo.lead}>
-            <StepsStrip lang={lang} steps={page.howTo.steps} stepLabel={ui.stepLabel} />
+            <StepsCanvas lang={lang} steps={page.howTo.steps} stepLabel={ui.stepLabel} screen={howScreen} image={howScreen ? undefined : howImage} />
           </SectionBand>
         ) : null,
     },
@@ -219,7 +258,7 @@ export default async function SchemePage({ params }: Params) {
       render: (tone) =>
         page.faq.items.length > 0 ? (
           <SectionBand id="faq" tone={tone} heading={page.faq.heading} lead={page.faq.lead} layout="split">
-            <Faq lang={lang} items={page.faq.items} />
+            <Faq lang={lang} items={page.faq.items} open />
           </SectionBand>
         ) : null,
     },
@@ -276,6 +315,7 @@ export default async function SchemePage({ params }: Params) {
         image={page.hero.image}
       />
       <NoticeBar lang={lang} notice={page.notice} label={ui.noticeLabel} />
+      <RiseIn />
       {bands
         .filter((band) => rendered.some((r) => r.key === band.key))
         .map((band, i) => (

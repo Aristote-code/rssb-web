@@ -5,7 +5,8 @@ import { LifeHero } from "@/components/site/life/life-hero";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
 import { MomentNav } from "@/components/site/sections/moment-nav";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { StepsStrip } from "@/components/site/sections/steps-strip";
+import { StepsCanvas } from "@/components/site/sections/steps-canvas";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { StoryFeature } from "@/components/site/sections/story-feature";
 import { lifeMoments as seedMoments } from "@/content/seed";
 import { getAudiencePageUi, getLifeMoment, getLifeMoments, getSchemes, getServicePageUi, getSiteSettings, getStories } from "@/lib/content";
@@ -95,11 +96,12 @@ export default async function LifeMomentPage({ params }: Params) {
         image={page.hero.image}
         line={<MomentNav lang={lang} moments={navItems} currentId={moment.id} labels={navLabels} inverse />}
       />
+      <RiseIn />
       <SectionBand id="cover" tone="light" heading={page.cover.heading} lead={page.cover.lead}>
         <CoverRows lang={lang} items={cover} />
       </SectionBand>
       <SectionBand id="what-to-do" tone="light" heading={page.steps.heading} lead={page.steps.lead}>
-        <StepsStrip lang={lang} steps={page.steps.items} stepLabel={ui.stepLabel} />
+        <StepsCanvas lang={lang} steps={page.steps.items} stepLabel={ui.stepLabel} />
       </SectionBand>
       {story ? (
         <SectionBand id="story" tone="light" heading={page.storyHeading ?? ui.storyHeading}>
@@ -124,7 +126,7 @@ export default async function LifeMomentPage({ params }: Params) {
         </SectionBand>
       ) : null}
       <SectionBand id="good-to-know" tone="light" heading={page.goodToKnow.heading} lead={page.goodToKnow.lead}>
-        <FeatureGrid lang={lang} items={page.goodToKnow.items} />
+        <FeatureGrid lang={lang} items={page.goodToKnow.items} variant="paragraph" />
       </SectionBand>
       <SectionBand id="moments" tone="light" heading={ui.momentsLabel}>
         <MomentNav lang={lang} moments={navItems} currentId={moment.id} labels={navLabels} variant="cards" />

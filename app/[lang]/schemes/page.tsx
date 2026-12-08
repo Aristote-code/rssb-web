@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CardName } from "@/components/site/blocks/arrow";
 import { PictureCard } from "@/components/site/blocks/picture-card";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { Container } from "@/components/site/container";
 import { SchemeCards } from "@/components/site/schemes/scheme-cards";
+import { MomentsStrip } from "@/components/site/services/moments-strip";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
 import { NoticeBar } from "@/components/site/sections/notice-bar";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { RatesTable } from "@/components/site/sections/rates-table";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { Section } from "@/components/site/section";
-import { SiteLink } from "@/components/site/site-link";
-import { getAudiences, getSchemeGroups, getSchemePageUi, getSchemes, getSchemesOverview, getSiteSettings } from "@/lib/content";
+import { getAudiences, getLifeMoments, getSchemeGroups, getSchemePageUi, getSchemes, getSchemesOverview, getSiteSettings } from "@/lib/content";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
 import { AUDIENCE_PHOTO_POSITION } from "@/lib/photo-positions";
 
@@ -30,23 +31,28 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 /**
- * The schemes overview (SITEMAP T16; 8 Dec 2026): the hero on the stage with the six pictograms bare,
- * the latest dated change as a tint bar, the six schemes as one 3 × 2 object of tint cells (in the
- * order of need, no group labels), every scheme side by side in one table, and where to start when you
- * are not sure which applies: three picture doors by audience and the life moments as quiet chips.
+ * The schemes overview (SITEMAP T16; 8 Dec 2026, rollout E): the hero on the stage with the six
+ * pictograms bare, the latest dated change as a tint bar, the six schemes as S21 cards (each pictogram
+ * large in its own well), every scheme side by side in one table, and where to start when you are not
+ * sure which applies: three picture doors by audience and the life moments as the S26 strip.
  * The help band closes the page in the footer.
  */
 export default async function SchemesPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const [overview, schemes, groups, ui, site, audiences] = await Promise.all([
+  const [overview, schemes, groups, ui, site, audiences, lifeMoments] = await Promise.all([
     getSchemesOverview(lang),
     getSchemes(lang),
     getSchemeGroups(lang),
     getSchemePageUi(lang),
     getSiteSettings(lang),
     getAudiences(lang),
+    getLifeMoments(lang),
   ]);
+  // The moments the guide names, in its order, as the S26 strip (icon, name, the schemes that apply).
+  const moments = overview.guide.moments
+    .map((m) => lifeMoments.find((lm) => `/life/${lm.slug}` === m.path))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
   // A door has its audience's photo when the library has one; otherwise the three are tint cells.
   const doors = overview.guide.audiences.map((item) => ({ item, image: audiences.find((a) => a.id === item.id)?.image }));
   const pictureDoors = doors.every((d) => d.image?.src && d.item.link);
@@ -79,6 +85,7 @@ export default async function SchemesPage({ params }: { params: Promise<{ lang: 
         pictograms={order.map((s) => s.pictogram)}
       />
       <NoticeBar lang={lang} notice={overview.latest} label={ui.noticeLabel} />
+      <RiseIn />
       <Section tone="light" aria-label={overview.meta.title}>
         <Container>
           <SchemeCards lang={lang} schemes={schemes} groups={groups} labels={overview.cards} />
@@ -89,7 +96,7 @@ export default async function SchemesPage({ params }: { params: Promise<{ lang: 
       </SectionBand>
       <SectionBand id="where-to-start" tone="light" heading={overview.guide.heading} lead={overview.guide.lead}>
         {pictureDoors ? (
-          <ul className="grid gap-8 md:grid-cols-3">
+          <ul data-rise className="grid gap-8 md:grid-cols-3">
             {doors.map(({ item, image }) => (
               <li key={item.id}>
                 <PictureCard
@@ -113,16 +120,8 @@ export default async function SchemesPage({ params }: { params: Promise<{ lang: 
           <FeatureGrid lang={lang} items={overview.guide.audiences} />
         )}
         <div className="flex flex-col gap-16">
-          <h3 className="text-highlight-medium text-primary">{overview.guide.momentsLabel}</h3>
-          <ul className="flex flex-wrap gap-8">
-            {overview.guide.moments.map((moment) => (
-              <li key={moment.path}>
-                <SiteLink lang={lang} path={moment.path} className="site-chip-quiet group text-content-regular">
-                  <CardName>{moment.label}</CardName>
-                </SiteLink>
-              </li>
-            ))}
-          </ul>
+          <h3 className="site-title-sm text-primary">{overview.guide.momentsLabel}</h3>
+          <MomentsStrip lang={lang} moments={moments} label={overview.guide.momentsLabel} />
         </div>
       </SectionBand>
     </main>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { MomentsStrip } from "@/components/site/services/moments-strip";
 import { ServicesHero } from "@/components/site/services/services-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
@@ -85,6 +86,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
         search={{ label: overview.hero.searchLabel, placeholder: overview.hero.searchPlaceholder, submit: overview.hero.searchSubmit }}
         pictograms={AUDIENCES.map((id) => audiences.find((a) => a.id === id)?.pictogram).filter((p): p is NonNullable<typeof p> => Boolean(p))}
       />
+      <RiseIn />
       <SectionBand id="tasks" tone="light" heading={list.heading} lead={list.lead}>
         <TaskFilter
           lang={lang}

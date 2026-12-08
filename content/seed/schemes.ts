@@ -121,7 +121,9 @@ export const schemes: Scheme[] = [
         text: { en: "The contribution rises from 12% to 14%: 7% from you and 7% from your employer" },
         link: { label: { en: "See the rates to 2030" }, path: "/schemes/pension#contributions" },
       },
-      numbers: { heading: { en: "Pension by the numbers" }, figureIds: ["F-14", "F-21", "PEN-01", "PEN-02"] },
+      numbers: { heading: { en: "Pension by the numbers" }, figureIds: ["F-14", "F-21", "PEN-01", "PEN-02"],
+        photos: [{ figureId: "F-14", image: photo("/images/places/kigali-street-scene.webp", 1920, 1280, "A busy street in Kigali with a moto taxi", "Photo: ITU Regional Development Forum for Africa, CC BY 2.0") }, { figureId: "F-21", image: photo("/images/people/elderly-woman-kigali.webp", 1920, 2560, "An elderly woman walking with a stick in Kigali", "Photo: Adam Jones, CC BY-SA 2.0"), position: "50% 30%" }],
+      },
       audience: {
         heading: { en: "Who the pension covers" },
         lead: { en: "Membership comes with your job. If you work on your own, you can join by choice." },
@@ -154,6 +156,7 @@ export const schemes: Scheme[] = [
               en: "From 60, after 15 years of contributions, you get a monthly pension for life, paid on the first day of every month. With fewer years, you get your contributions back as one payment.",
             },
             image: photo("/images/people/elders-playing-igisoro.webp", 1920, 1282, "Older men playing igisoro on a bench while younger men watch", "Photo: Davyimage, CC BY-SA 4.0"),
+            link: { label: { en: "Apply for an old-age pension" }, path: "/services/individuals/apply-old-age-pension" },
             points: [
               { title: { en: "15 years: 30% of your salary" }, body: { en: "Your average gross salary over your last 5 years, not counting transport allowance" } },
               { title: { en: "Each extra year: 2% more" }, body: { en: "16 years gives 32%, 17 years 34%, and so on" } },
@@ -166,6 +169,7 @@ export const schemes: Scheme[] = [
             body: {
               en: "If illness or disability that is not caused by your work stops you working before 60, you get a pension based on the years you contributed.",
             },
+            image: photo("/images/people/vaccination-kigali.webp", 1920, 1282, "A health worker vaccinating a young man in Kigali", "Photo: Davyimage, CC BY-SA 4.0"),
             points: [
               { title: { en: "How it is worked out" }, body: { en: "Your average salary over your last 5 years, times the years you contributed up to your disability. Extra years may be added." } },
               { title: { en: "What you need" }, body: { en: "A certificate from a legal medical commission" } },
@@ -181,6 +185,8 @@ export const schemes: Scheme[] = [
             id: "survivors",
             title: { en: "Survivors’ pension", rw: "Pansiyo y’abasizwe n’uwiteganyirije" },
             body: { en: "If a member dies, their pension passes to the family they leave behind. A claim can be started on Imisanzu without signing in." },
+            image: photo("/images/people/family-harvesting-tea.webp", 1920, 1280, "A family harvesting tea on a hillside", "Photo: Germain92, CC0"),
+            link: { label: { en: "Apply for a survivors’ pension" }, path: "/services/individuals/apply-survivors-pension" },
             points: [
               { title: { en: "Husband or wife" }, body: { en: "For life, or until they remarry" } },
               { title: { en: "Children" }, body: { en: "Until adulthood, or up to 25 while still in school, and longer if disabled" } },
@@ -211,6 +217,7 @@ export const schemes: Scheme[] = [
         ],
       },
       howTo: {
+        visual: { portalId: "imisanzu", screenSrc: "/screens/imisanzu-life-certificate.webp" },
         heading: { en: "How to apply for your pension" },
         lead: { en: "Online in Imisanzu, or at a branch. You can follow your application as it moves." },
         steps: [
@@ -372,7 +379,9 @@ export const schemes: Scheme[] = [
         check: true,
         ref: "Q-62",
       },
-      numbers: { heading: { en: "EjoHeza by the numbers" }, figureIds: ["F-16", "F-17", "EJO-01", "EJO-02"] },
+      numbers: { heading: { en: "EjoHeza by the numbers" }, figureIds: ["F-16", "F-17", "EJO-01", "EJO-02"],
+        photos: [{ figureId: "F-16", image: photo("/images/people/woman-tea-farmer.webp", 1920, 1280, "A woman farmer picking tea in a yellow apron", "Photo: GATETE Pacifique, CC0"), position: "50% 30%" }, { figureId: "EJO-01", image: photo("/images/people/market-stalls.webp", 1920, 1440, "Grain and flour stalls at Kimironko market", "Photo: Hanay, CC BY-SA 3.0") }],
+      },
       audience: {
         heading: { en: "Who can save with EjoHeza" },
         lead: { en: "Made for people who work for themselves, and open to everyone" },
@@ -392,6 +401,7 @@ export const schemes: Scheme[] = [
             title: { en: "A pension from 55" },
             body: { en: "Save more than Rwf 4,000,000 and you get a 25% bonus straight away, then the rest every month for 20 years, kept in step with inflation" },
             image: photo("/images/people/basket-weaving-colour.webp", 1920, 1280, "Hands holding a coloured woven basket in progress", "Photo: Rogerirakoze, CC BY-SA 4.0"),
+            link: { label: { en: "Open an EjoHeza account and save" }, path: "/services/individuals/save-with-ejoheza" },
             points: [
               { title: { en: "Under Rwf 4,000,000" }, body: { en: "You get your savings and interest as one payment" } },
               { title: { en: "Interest and incentives" }, body: { en: "Your savings earn interest, about 12% a year as cited in December 2025, and government incentives are added" }, check: true, ref: "Q-64" },
@@ -402,6 +412,7 @@ export const schemes: Scheme[] = [
             id: "family",
             title: { en: "Cover for your family" },
             body: { en: "If a member dies, before or after 55, their heirs receive the benefits. Savers in social categories 1 and 2 also get life insurance and funeral cover." },
+            image: photo("/images/people/rssb-family-planting.webp", 1600, 1067, "A family planting a pepper plant together"),
             points: [
               { title: { en: "Life and funeral cover" }, body: { en: "For Rwandans with a permanent ID, aged 16 or over, in social category 1 or 2, who save Rwf 15,000 or more a year and have been members for a year" } },
               { title: { en: "Leaving Rwanda for good" }, body: { en: "Members who are not Rwandan get their whole balance as one payment" } },
@@ -441,6 +452,7 @@ export const schemes: Scheme[] = [
         ],
       },
       howTo: {
+        visual: { portalId: "ejoheza", screenSrc: "/screens/ejoheza-live-landing.webp" },
         heading: { en: "How to start saving" },
         steps: [
           {
@@ -542,7 +554,9 @@ export const schemes: Scheme[] = [
         text: { en: "RAMA members can now have their medicines delivered at home, in all 30 districts" },
         link: { label: { en: "How it works" }, path: "/impact/projects/eprescription-and-home-delivery" },
       },
-      numbers: { heading: { en: "RAMA by the numbers" }, figureIds: ["MED-01", "MED-02", "MED-03", "MED-04"] },
+      numbers: { heading: { en: "RAMA by the numbers" }, figureIds: ["MED-01", "MED-02", "MED-03", "MED-04"],
+        photos: [{ figureId: "MED-01", image: photo("/images/places/butaro-hospital.webp", 1920, 1280, "Butaro District Hospital buildings and grounds", "Photo: François Terrier, CC BY 2.0") }, { figureId: "MED-02", image: photo("/images/people/rssb-medical-couple-laptop.webp", 1920, 1282, "A man and a woman at a laptop"), position: "50% 30%" }],
+      },
       audience: {
         heading: { en: "Who the medical scheme covers" },
         items: [
@@ -598,6 +612,7 @@ export const schemes: Scheme[] = [
             id: "digital",
             title: { en: "Prescriptions and medicines, without paper" },
             body: { en: "Since October 2025 your doctor sends prescriptions digitally. Since March 2026 you can have medicines delivered at home." },
+            image: photo("/images/people/pharmacist-kigali.webp", 1920, 1440, "A pharmacist in a white coat in a Kigali pharmacy", "Photo: President’s Malaria Initiative, public domain"),
             points: [
               { title: { en: "Order your medicines" }, body: { en: "By the KASHA app, WhatsApp, *911# or the free line 9111" } },
               { title: { en: "Delivery fee" }, body: { en: "Rwf 590 to 1,770, paid by you, in all 30 districts" } },
@@ -629,6 +644,7 @@ export const schemes: Scheme[] = [
         ],
       },
       howTo: {
+        visual: { portalId: "kwivuza", screenSrc: "/screens/kwivuza-voucher.webp" },
         heading: { en: "How to get and use RAMA" },
         steps: [
           {
@@ -772,7 +788,9 @@ export const schemes: Scheme[] = [
         check: true,
         ref: "Q-45",
       },
-      numbers: { heading: { en: "Mutuelle by the numbers" }, figureIds: ["F-10", "F-12", "MUT-01", "F-11"] },
+      numbers: { heading: { en: "Mutuelle by the numbers" }, figureIds: ["F-10", "F-12", "MUT-01", "F-11"],
+        photos: [{ figureId: "F-10", image: photo("/images/people/women-tea-farmers.webp", 1920, 1280, "Three women farmers in a tea field", "Photo: GATETE Pacifique, CC0"), position: "50% 30%" }, { figureId: "F-12", image: photo("/images/places/kigali-hillside-homes.webp", 1920, 1440, "Homes on a Kigali hillside below Mount Kigali", "Photo: Rytc, CC BY 3.0") }],
+      },
       audience: {
         heading: { en: "Who Mutuelle de Santé covers" },
         lead: { en: "Cover is for the whole household: it starts when every member has paid" },
@@ -791,6 +809,7 @@ export const schemes: Scheme[] = [
             title: { en: "Rwf 200 a visit to the health centre" },
             body: { en: "You pay Rwf 200 for each health-centre visit and 10% of a hospital bill. Mutuelle pays the rest, at every public health facility." },
             image: photo("/images/people/rssb-father-and-child.webp", 1920, 1280, "A father carrying his small child along a path"),
+            link: { label: { en: "Join and pay for Mutuelle de Santé" }, path: "/services/individuals/join-and-pay-mutuelle" },
             points: [
               { title: { en: "Public facilities" }, body: { en: "Every public health facility, from health centres to hospitals" } },
               { title: { en: "Scans" }, body: { en: "CT and MRI scans at more facilities since March 2024" } },
@@ -801,6 +820,7 @@ export const schemes: Scheme[] = [
             id: "added-2026",
             title: { en: "More care since 2026" },
             body: { en: "In its 25th year, Mutuelle started paying for treatments it did not cover before" },
+            image: photo("/images/people/rssb-surgical-team.webp", 1152, 768, "A surgical team at work in theatre"),
             points: [
               { title: { en: "Cancer" }, body: { en: "Diagnosis and treatment" } },
               { title: { en: "Kidneys and heart" }, body: { en: "Haemodialysis, kidney transplants and interventional cardiology" } },
@@ -847,6 +867,7 @@ export const schemes: Scheme[] = [
         ],
       },
       howTo: {
+        visual: { image: photo("/images/people/market-hall.webp", 1920, 1440, "Inside the Kimironko market hall", "Photo: Hanay, CC BY-SA 3.0"), position: "50% 45%" },
         heading: { en: "How to join and pay" },
         steps: [
           { id: "category", title: { en: "Know your category" }, body: { en: "Your village or cell registers your household in the social registry and confirms its category" } },
@@ -963,7 +984,9 @@ export const schemes: Scheme[] = [
           { label: { en: "Check who is eligible" }, path: "/schemes/maternity-leave#who" },
         ],
       },
-      numbers: { heading: { en: "Maternity leave by the numbers" }, figureIds: ["F-15", "MAT-03", "MAT-01", "MAT-02"] },
+      numbers: { heading: { en: "Maternity leave by the numbers" }, figureIds: ["F-15", "MAT-03", "MAT-01", "MAT-02"],
+        photos: [{ figureId: "F-15", image: photo("/images/people/rssb-maternity-couple.webp", 1298, 1329, "A man and a woman standing in an office"), position: "50% 25%" }, { figureId: "MAT-02", image: photo("/images/people/women-winnowing-sorghum.webp", 1920, 1080, "Women winnowing sorghum together", "Photo: Joseph Lionceau, CC BY-SA 4.0") }],
+      },
       audience: {
         heading: { en: "Who gets maternity leave pay" },
         items: [
@@ -993,6 +1016,7 @@ export const schemes: Scheme[] = [
               ],
               stamp: maternityLaw,
             },
+            link: { label: { en: "Claim maternity leave" }, path: "/services/employers/claim-maternity-leave" },
             points: [
               {
                 title: { en: "How much" },
@@ -1040,6 +1064,7 @@ export const schemes: Scheme[] = [
         ],
       },
       howTo: {
+        visual: { portalId: "ishema", screenSrc: "/screens/ishema-dashboard.webp" },
         heading: { en: "How your employer claims" },
         lead: { en: "Online in Ishema since 10 January 2025: no paper, no trip to a branch" },
         steps: [
@@ -1129,7 +1154,9 @@ export const schemes: Scheme[] = [
         text: { en: "Employers now declare and pay work-injury cover separately from pension, each with its own payment number" },
         link: { label: { en: "See what employers pay" }, path: "/schemes/occupational-hazards#contributions" },
       },
-      numbers: { heading: { en: "Work-injury cover by the numbers" }, figureIds: ["F-14", "OH-02", "OH-01"] },
+      numbers: { heading: { en: "Work-injury cover by the numbers" }, figureIds: ["F-14", "OH-02", "OH-01"],
+        photos: [{ figureId: "F-14", image: photo("/images/people/builders-carrying-bricks.webp", 1920, 1280, "Young men carrying bricks on a building site", "Photo: Masako Kato, CC BY-SA 4.0") }, { figureId: "OH-02", image: photo("/images/people/tea-worker.webp", 1920, 1280, "A casual worker picking tea", "Photo: Wood Wildlife Photography, CC BY-SA 4.0"), position: "50% 30%" }],
+      },
       audience: {
         heading: { en: "Who is covered, and for what" },
         lead: { en: "Every employee whose employer is registered with RSSB" },
@@ -1157,6 +1184,7 @@ export const schemes: Scheme[] = [
             id: "permanent",
             title: { en: "If you can’t work as before" },
             body: { en: "When a doctor certifies a lasting injury, RSSB pays according to how much it affects your ability to work" },
+            image: photo("/images/people/rssb-nurse-thumbs-up.webp", 1920, 1280, "A nurse in scrubs giving a thumbs up"),
             points: [
               { title: { en: "Fully unable to work" }, body: { en: "A pension of 85% of your average monthly earnings over the last 3 months" } },
               { title: { en: "Partly unable, 15% or more" }, body: { en: "A pension in proportion to your degree of incapacity" } },
@@ -1209,6 +1237,7 @@ export const schemes: Scheme[] = [
         ],
       },
       howTo: {
+        visual: { image: photo("/images/people/road-repair-kigali.webp", 1920, 1440, "Two men repairing a road in Kigali", "Photo: Adam Jones, CC BY-SA 3.0") },
         heading: { en: "How to claim after an accident" },
         lead: { en: "You, your employer or your next of kin can declare. Everything is online: no branch visit needed." },
         steps: [
