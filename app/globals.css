@@ -7569,6 +7569,44 @@ h3,
       width: min(115%, calc(var(--rssb-space-48) * 25));
     }
   }
+  /* The screen runs off the plate's right and bottom, so the plate's bottom-right corner is the screen's.
+     Painted under the screen there, the navy showed as a thin arc along that curve (the rounded clip
+     anti-aliases the navy and the screen separately). So the plate's navy is painted only where it
+     shows: a band along the top and one down the left, each running 40 under the screen (past its
+     12 radius corner); the curve at the bottom right is the clipped screen alone. */
+  .site-hero-well-cap {
+    --site-well-band: calc(var(--rssb-space-24) + var(--rssb-space-40)); /* the screen's offset, 24, plus 40 */
+    background: none;
+  }
+  .site-hero-well-cap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--site-ishema-navy);
+    background-image: radial-gradient(
+      110% 120% at 85% 0%,
+      color-mix(in oklab, var(--site-ishema-purple) 70%, var(--rssb-primary-500)) 0%,
+      var(--site-ishema-purple) 42%,
+      var(--site-ishema-navy) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) top left / 100% var(--site-well-band) no-repeat,
+      linear-gradient(#000 0 0) top left / var(--site-well-band) 100% no-repeat;
+    mask:
+      linear-gradient(#000 0 0) top left / 100% var(--site-well-band) no-repeat,
+      linear-gradient(#000 0 0) top left / var(--site-well-band) 100% no-repeat;
+  }
+  @media (min-width: 768px) {
+    .site-hero-well-cap {
+      --site-well-band: calc(var(--rssb-space-40) * 2); /* 40 + 40 */
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-hero-well-cap {
+      --site-well-band: calc(var(--rssb-space-64) + var(--rssb-space-40)); /* 64 + 40 */
+    }
+  }
   /* The split hero's screen beside the words: a phone 256 wide (300 from 1024), or a browser window
      drawn 880 wide at most (150% of its column), both running off the stage's foot (and a window off
      its right edge). */
