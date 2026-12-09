@@ -8548,9 +8548,12 @@ h3,
   }
 
   /* ---------- EjoHeza · the annotated phone ---------- */
-  /* A tint stage (radius 24, 480 tall from 1024), the phone 250 wide centred, its foot running off the
-     stage; the notes beside it, each with a 1px indigo leader to a 6px dot on the screen. Below 1024 the
-     phone is 220 wide, the dots numbered, the notes a list under the stage. */
+  /* A tint stage (radius 24, 528 tall from 1024), the phone 360 wide centred (320 from 1024 to 1279), its
+     foot running off the stage just under the Pay button; the notes beside it, each with a 1px indigo
+     leader to a 10px dot. Below 1024 the phone is 220 wide, the dots 20 and numbered, the notes a list
+     under the stage. A spot is a field's edge (--x, --y: shares of the screen inside the frame's 5 of
+     border and padding); its dot sits just outside that edge, touching it, so no dot covers the
+     field's text, and a leader ends at its dot's centre. */
   .site-annotated {
     display: flex;
     flex-direction: column;
@@ -8562,6 +8565,7 @@ h3,
     overflow: hidden;
   }
   .site-annotated-phone {
+    --site-annotated-r: 10px; /* the dot's radius */
     position: absolute;
     top: var(--rssb-space-40);
     left: 50%;
@@ -8598,11 +8602,16 @@ h3,
     height: 20px;
     align-items: center;
     justify-content: center;
-    margin: -10px 0 0 -10px;
+    top: calc(5px + var(--y) * (100% - 10px));
+    left: calc(5px + var(--x) * (100% - 10px));
+    margin: calc(-1 * var(--site-annotated-r)) 0 0 calc(-2 * var(--site-annotated-r));
     border-radius: 50%;
     background-color: var(--site-story-indigo);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-story-indigo) 25%, transparent);
     transition: opacity 200ms var(--site-ease) calc(600ms + var(--i) * 300ms + 300ms);
+  }
+  .site-annotated-dot[data-side="right"] {
+    margin-left: 0;
   }
   .site-annotated-dot-num {
     color: var(--rssb-white);
@@ -8653,16 +8662,16 @@ h3,
   }
   @media (min-width: 1024px) {
     .site-annotated-stage {
-      height: calc(var(--rssb-space-48) * 10); /* 480 */
+      height: calc(var(--rssb-space-48) * 11); /* 528 */
     }
     .site-annotated-phone {
+      --site-annotated-r: 5px;
       top: var(--rssb-space-48);
-      width: 250px;
+      width: calc(var(--rssb-space-40) * 8); /* 320 */
     }
     .site-annotated-dot {
       width: 10px;
       height: 10px;
-      margin: -5px 0 0 -5px;
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--site-story-indigo) 22%, transparent);
     }
     [data-play] .site-annotated-dot {
@@ -8674,18 +8683,20 @@ h3,
     .site-annotated-note {
       position: absolute;
       z-index: 1;
+      top: calc(5px + var(--y) * (100% - 10px));
       display: flex;
       align-items: center;
       margin: 0;
       transform: translateY(-50%);
     }
+    /* Each note's inner end is its dot's centre, a radius outside the field's edge. */
     .site-annotated-note[data-side="left"] {
-      right: calc((1 - var(--x)) * 100% - 5px);
-      width: calc(var(--x) * 100% + 280px);
+      right: calc(100% - 5px - var(--x) * (100% - 10px) + var(--site-annotated-r));
+      width: calc(5px + var(--x) * (100% - 10px) - var(--site-annotated-r) + 280px);
     }
     .site-annotated-note[data-side="right"] {
-      left: calc(var(--x) * 100% + 5px);
-      width: calc((1 - var(--x)) * 100% + 280px);
+      left: calc(5px + var(--x) * (100% - 10px) + var(--site-annotated-r));
+      width: calc(100% - 5px - var(--x) * (100% - 10px) - var(--site-annotated-r) + 280px);
       flex-direction: row-reverse;
     }
     .site-annotated-note-text {
@@ -8715,6 +8726,11 @@ h3,
       overflow: hidden;
       clip-path: inset(50%);
       white-space: nowrap;
+    }
+  }
+  @media (min-width: 1280px) {
+    .site-annotated-phone {
+      width: calc(var(--rssb-space-40) * 9); /* 360 */
     }
   }
   @keyframes site-annotated-pulse {
