@@ -454,12 +454,12 @@ export const figures: Figure[] = [
   /* ---------- Portal figures (digital/*.md › Figures and Timeline, news-timeline.md), shown on the portal pages (T4) ---------- */
   {
     id: "IMI-01",
-    value: { en: "31 Jan 2023" },
-    label: { en: "Imisanzu opens to every member, after a pilot" },
+    value: { en: "2023" },
+    label: { en: "Imisanzu opens to every member on 31 January, after a pilot" },
     asAt: "Feb 2023",
     source: { en: "The New Times" },
     check: false,
-    note: "news-timeline.md ✓ (31 Jan 2023, Imisanzu launches).",
+    note: "news-timeline.md ✓ (31 Jan 2023, Imisanzu launches). The year is the numeral, the day in the label (9 Dec 2026: a day and month inside the numeral read oddly).",
   },
   {
     id: "IMI-02",
