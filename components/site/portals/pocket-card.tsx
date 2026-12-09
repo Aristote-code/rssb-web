@@ -48,31 +48,27 @@ function Rows({ lang, rows, label }: { lang: Lang; rows: Resolved<PocketCardRow>
  * The pocket card (9 Dec 2026, plan-B.md › Phone and USSD): the page's one list of codes, as a card to
  * keep. An ink card with a violet colour field from its top right; a row per code (the code in mono at
  * 32, what it does, who runs it); below a perforation, the stub with the free lines; at its foot what
- * has no code yet, and the stamp. Under it the lip of the tint sleeve it came out of. As it enters the
- * card rises out of the sleeve by its full height, its rows clearing the lip in turn. The codes that a
- * phone can dial straight from the page are tel: links. Out of the sleeve without scripts and under
- * reduced motion.
+ * has no code yet, and the stamp. It rests on the page with a soft shadow and nothing under it. As it
+ * enters the card fades and rises 48 into place. The codes that a phone can dial straight from the page
+ * are tel: links. In place, still, without scripts and under reduced motion.
  */
 export function PocketCard({ lang, rows, stub, foot, stamp, label }: PocketCardProps) {
   return (
     <div data-story-reveal className="site-pocket">
-      <div className="site-pocket-slot">
-        <div className={`site-pocket-card site-r-card ${fieldClasses({ hue: "violet", from: "top-right" })}`}>
-          <Rows lang={lang} rows={rows} label={label} />
-          <div className="site-pocket-perf" aria-hidden="true" />
-          <div className="site-pocket-stub">
-            <p className="text-content-accent site-on-dark">{stub.label}</p>
-            <Rows lang={lang} rows={stub.lines} label={stub.label} />
-          </div>
-          <div className="site-pocket-foot">
-            <p className="text-content-regular site-on-dark-soft">
-              {foot.text} <CheckMark lang={lang} check={foot.check} refId={foot.ref} />
-            </p>
-            <QuietStamp lang={lang} asAt={stamp.asAt} source={stamp.source} sourceLong={stamp.sourceLong} check={stamp.check} tone="ink" />
-          </div>
+      <div className={`site-pocket-card site-r-card ${fieldClasses({ hue: "violet", from: "top-right" })}`}>
+        <Rows lang={lang} rows={rows} label={label} />
+        <div className="site-pocket-perf" aria-hidden="true" />
+        <div className="site-pocket-stub">
+          <p className="text-content-accent site-on-dark">{stub.label}</p>
+          <Rows lang={lang} rows={stub.lines} label={stub.label} />
+        </div>
+        <div className="site-pocket-foot">
+          <p className="text-content-regular site-on-dark-soft">
+            {foot.text} <CheckMark lang={lang} check={foot.check} refId={foot.ref} />
+          </p>
+          <QuietStamp lang={lang} asAt={stamp.asAt} source={stamp.source} sourceLong={stamp.sourceLong} check={stamp.check} tone="ink" />
         </div>
       </div>
-      <div className="site-pocket-sleeve" aria-hidden="true" />
     </div>
   );
 }
