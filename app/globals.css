@@ -8458,6 +8458,13 @@ h3,
     }
   }
 
+  /* EjoHeza · your account: the rows, then *506# in one card under them. */
+  .site-account {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-40);
+  }
+
   /* ---------- EjoHeza · the annotated phone ---------- */
   /* A tint stage (radius 24, 480 tall from 1024), the phone 250 wide centred, its foot running off the
      stage; the notes beside it, each with a 1px indigo leader to a 6px dot on the screen. Below 1024 the

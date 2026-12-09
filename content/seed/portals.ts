@@ -1436,6 +1436,68 @@ export const portals: Portal[] = [
       },
       applicationCategory: "FinanceApplication",
       languages: ["rw", "en", "fr"],
+      /*
+       * Batch B (9 Dec 2026, plan-B.md › EjoHeza portal). digital/ejoheza.md:6, 9–15, 21;
+       * schemes/ejoheza.md:11, 16, 17, 20, 74; digital/ussd.md:11; social-media.md:27. About the portal,
+       * not the scheme: no scheme figures here (they stay on the EjoHeza scheme page, beside its curve).
+       */
+      story: {
+        kind: "ejoheza",
+        hero: {
+          screen: browser(
+            "/screens/ejoheza-live-landing.webp",
+            "ejoheza.rssb.rw as it appears today, in Kinyarwanda: the headline, the buttons to register and log in, and a view of the saver’s dashboard",
+            "ejoheza.rssb.rw",
+            { x: 0.5, y: 0.3 },
+            undefined,
+            undefined,
+            { x: 0.5, y: 0.22 },
+          ),
+          layout: "wide",
+          second: { label: { en: "No smartphone? *506#" }, path: "#no-smartphone" },
+        },
+        faqIds: ["child", "foreign", "claim-self"],
+        phone: {
+          heading: { en: "Any amount, any time, from your phone" },
+          lead: { en: "Sign in with your phone number and send a saving from your mobile money wallet. Your balance is on your dashboard." },
+          // public/hero/manifest.json tile 8: the saving screen with the "Your saving" top-up card hidden.
+          video: {
+            webm: "/hero/ejoheza.webm",
+            mp4: "/hero/ejoheza.mp4",
+            poster: { src: "/hero/ejoheza.webp", width: 500, height: 900, alt: { en: "An amount being typed into the EjoHeza saving screen on a phone, in sample data" } },
+          },
+          notes: [{ en: "How much: any amount, any time" }, { en: "From your mobile money wallet" }, { en: "Pay, then follow your balance on your dashboard" }],
+          action: { label: { en: "Open EjoHeza" }, path: "https://ejoheza.rssb.rw" },
+        },
+        account: {
+          heading: { en: "Your account" },
+          lead: { en: "What you find once you sign in." },
+          rows: [
+            { id: "sign-up", label: { en: "Sign up" }, text: { en: "With your phone number. Savers abroad choose their country’s flag." } },
+            { id: "dashboard", label: { en: "Dashboard" }, text: { en: "Your balance, your contributions and your payments." } },
+            { id: "claims", label: { en: "Claims" }, text: { en: "For yourself, or life insurance for a member who has died." } },
+            { id: "dependants", label: { en: "Dependants and settings" }, text: { en: "Your dependants and your account settings, in the same place." } },
+            {
+              id: "calculator",
+              label: { en: "Calculator" },
+              text: { en: "Plan for a goal, a retirement income or a Dual Account. It assumes a 10% return and gives estimates, not guarantees." },
+            },
+            { id: "languages", label: { en: "Languages" }, text: { en: "Kinyarwanda, English and French." } },
+          ],
+        },
+        offline: {
+          id: "no-smartphone",
+          key: { en: "*506# does the same on any phone:" },
+          rest: { en: "open an account, save for yourself or a child, check your savings. MTN and Airtel." },
+          action: { label: { en: "Every code and line" }, path: "/portals/phone-and-ussd" },
+        },
+        watch: {
+          heading: { en: "Watch the series" },
+          topic: { en: "Film" },
+          source: { en: "RSSB on YouTube" },
+          feature: videos.ejoheza,
+        },
+      },
     },
   },
 ];

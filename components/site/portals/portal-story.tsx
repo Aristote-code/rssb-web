@@ -1,3 +1,4 @@
+import { EjohezaStory } from "@/components/site/portals/ejoheza-story";
 import { ImisanzuStory } from "@/components/site/portals/imisanzu-story";
 import { IshemaStory } from "@/components/site/portals/ishema-story";
 import { KwivuzaStory } from "@/components/site/portals/kwivuza-story";
@@ -40,6 +41,8 @@ export async function PortalStoryView({ lang, portal, story }: PortalStoryViewPr
       const [result] = await getFigures(lang, [story.stack.result.figureId]);
       return <KwivuzaStory lang={lang} story={story} result={result} />;
     }
+    case "ejoheza":
+      return <EjohezaStory lang={lang} story={story} playLabel={getDictionary(lang).play} />;
     default:
       return null;
   }
