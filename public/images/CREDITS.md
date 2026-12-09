@@ -169,7 +169,7 @@ Made for RSSB for the hero carousel. Sizes, durations and alt text are in `publi
 | `hero/maternity-loop.{mp4,webm,webp}` | The maternity cradle swaying, on flat indigo | Rendered in Blender for RSSB, 7 Dec 2026 |
 | `hero/imisanzu.{mp4,webm,webp}` | A member's contribution statement scrolling on a phone | Recorded from the RSSB design system's example screen (sample data), 7 Dec 2026 |
 | `hero/ishema.{mp4,webm,webp}` | A payroll file uploading in the monthly declaration | Recorded from the RSSB design system's example screen (sample data; the sample due date is hidden), 7 Dec 2026 |
-| `hero/ejoheza.{mp4,webm,webp}` | An amount typed into the EjoHeza saving screen | Recorded from the RSSB design system's example screen (sample data; the "Your saving" card is hidden), 7 Dec 2026 |
+| `hero/ejoheza.{mp4,webm,webp}` | An amount typed into the EjoHeza saving screen | Recorded from the RSSB design system's example screen (sample data; the "Your saving" card is hidden, and the hint reads "Any amount, any time", as ejoheza.md says, in place of the example's "Any amount from RWF 1,000."), 7 Dec 2026; re-recorded at 1000 × 1800 on 9 Dec 2026 |
 | `hero/kwivuza.{mp4,webm,webp}` | Slow pan over the Kwivuza voucher screen | From `screens/kwivuza-rssb-mockup.webp` (rssb.rw promotional image); the sample user chip is painted out |
 | `hero/pierre-celestin.webp` | Pierre Celestin | Crop of `posters/wY-q77l9OB4-card.webp` (RSSB YouTube poster), enlarged |
 | `hero/kankindi.webp` | Kankindi | Crop of `posters/ztOBk10428I-card.webp` (RSSB YouTube poster), enlarged |

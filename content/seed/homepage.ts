@@ -107,7 +107,7 @@ export const homepage: Homepage = {
         row: 2,
         kind: "product",
         shape: "phone",
-        video: { webm: "/hero/ejoheza.webm", mp4: "/hero/ejoheza.mp4", poster: "/hero/ejoheza.webp", width: 500, height: 900 },
+        video: { webm: "/hero/ejoheza.webm", mp4: "/hero/ejoheza.mp4", poster: "/hero/ejoheza.webp", width: 1000, height: 1800 },
         // F-16 is savers registered: always say registered or active (K-25).
         caption: { en: "4.7 million registered savers" },
         alt: { en: "An amount being typed into the EjoHeza saving screen on a phone" },

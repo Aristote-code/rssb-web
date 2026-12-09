@@ -1245,10 +1245,10 @@ export const portals: Portal[] = [
       },
     ],
     // The homepage stage (9 Dec 2026): the saving screen without the unconfirmed top-up card
-    // (public/hero/manifest.json tile 8), in its own 500 × 900 proportions.
+    // (public/hero/manifest.json tile 8), in its own 5 : 9 proportions; its hint reads "Any amount, any time".
     stage: {
       frame: "phone",
-      image: { src: "/hero/ejoheza.webp", width: 500, height: 900, alt: { en: "EjoHeza on a phone: an amount typed in to save by mobile money, in sample data" } },
+      image: { src: "/hero/ejoheza.webp", width: 1000, height: 1800, alt: { en: "EjoHeza on a phone: an amount typed in to save by mobile money, in sample data" } },
     },
     figureIds: ["F-16"],
     check: false,
@@ -1482,7 +1482,7 @@ export const portals: Portal[] = [
           video: {
             webm: "/hero/ejoheza.webm",
             mp4: "/hero/ejoheza.mp4",
-            poster: { src: "/hero/ejoheza.webp", width: 500, height: 900, alt: { en: "An amount being typed into the EjoHeza saving screen on a phone, in sample data" } },
+            poster: { src: "/hero/ejoheza.webp", width: 1000, height: 1800, alt: { en: "An amount being typed into the EjoHeza saving screen on a phone, in sample data" } },
           },
           notes: [{ en: "How much: any amount, any time" }, { en: "From your mobile money wallet" }, { en: "Pay, then follow your balance on your dashboard" }],
           action: { label: { en: "Open EjoHeza" }, path: "https://ejoheza.rssb.rw" },
