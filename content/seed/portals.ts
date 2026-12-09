@@ -1294,6 +1294,71 @@ export const portalsOverview: PortalsOverview = {
       { label: { en: "Help centre" }, path: "/help", line: { en: "Answers about every scheme and portal" } },
     ],
   },
+  /*
+   * Batch B (9 Dec 2026, plan-B.md › Portals overview). The router: each task links to its service page.
+   * services/individuals.md › Tasks; services/employers.md › Tasks; services/health-facilities.md ›
+   * Tasks; digital/ussd.md › Codes and lines. Who each portal is for: digital/imisanzu.md:13,
+   * digital/ishema.md:6, digital/kwivuza.md:6, schemes/ejoheza.md:11.
+   */
+  router: {
+    heading: { en: "What do you need to do?" },
+    lead: { en: "Find your task. Its line leads to where you do it." },
+    destinations: [
+      { id: "imisanzu", name: { en: "Imisanzu" }, line: { en: "For members, pensioners and survivors" }, path: "/portals/imisanzu" },
+      { id: "ishema", name: { en: "Ishema" }, line: { en: "For employers" }, path: "/portals/ishema" },
+      { id: "kwivuza", name: { en: "Kwivuza" }, line: { en: "For health facilities" }, path: "/portals/kwivuza" },
+      { id: "ejoheza", name: { en: "EjoHeza" }, line: { en: "For savers, at home and abroad" }, path: "/portals/ejoheza" },
+      { id: "phone", name: { en: "Any phone, no internet" }, line: { en: "Short codes and free lines" }, path: "/portals/phone-and-ussd" },
+    ],
+    tasks: [
+      { id: "contributions", label: { en: "Check every contribution your employers paid" }, path: "/services/individuals/check-contributions", to: ["imisanzu"] },
+      { id: "missing", label: { en: "Report a missing contribution, or merge two RSSB numbers" }, path: "/services/individuals/report-missing-contributions", to: ["imisanzu"] },
+      { id: "pension", label: { en: "Apply for a pension" }, path: "/services/individuals/apply-old-age-pension", to: ["imisanzu"] },
+      { id: "accident", label: { en: "Declare a work accident" }, path: "/services/individuals/declare-a-work-accident", to: ["imisanzu", "ishema"], also: { en: "Also in Ishema, by the employer" } },
+      { id: "declare", label: { en: "Declare salaries, contributions and PAYE each month" }, path: "/services/employers/declare-contributions", to: ["ishema"] },
+      { id: "pay", label: { en: "Pay by bank or mobile money" }, path: "/services/employers/pay-contributions", to: ["ishema"] },
+      { id: "maternity", label: { en: "Claim maternity leave reimbursement" }, path: "/services/employers/claim-maternity-leave", to: ["ishema"] },
+      { id: "clearance", label: { en: "Get a clearance certificate" }, path: "/services/employers/clearance-certificate", to: ["ishema"] },
+      { id: "cover", label: { en: "Check a patient’s cover" }, path: "/services/health-facilities/check-eligibility", to: ["kwivuza"] },
+      { id: "prescribe", label: { en: "Prescribe, dispense and invoice RSSB" }, path: "/services/health-facilities/eprescription", to: ["kwivuza"] },
+      { id: "partner", label: { en: "Apply to become a partner facility" }, path: "/services/health-facilities/become-a-partner", to: ["kwivuza"] },
+      { id: "claim", label: { en: "Claim your savings, or life insurance for a member who died" }, path: "/services/individuals/claim-ejoheza-benefits", to: ["ejoheza"] },
+      { id: "save", label: { en: "Save any amount, for yourself or a child" }, path: "/services/individuals/save-with-ejoheza", to: ["ejoheza", "phone"], also: { en: "Also by *506#" } },
+      { id: "mutuelle", label: { en: "Pay for Mutuelle de Santé and check your household" }, path: "/services/individuals/join-and-pay-mutuelle", to: ["phone"] },
+    ],
+    doneIn: { en: "Done in" },
+    alsoIn: { en: "Also in" },
+    open: { en: "Open" },
+  },
+  // The measured change under three milestones, with the stamps of `change` above.
+  paper: {
+    to: { en: "to" },
+    lines: [
+      {
+        milestoneId: "kwivuza",
+        label: { en: "Time for RSSB to pay a health facility" },
+        before: { en: "up to 6 months" },
+        after: { en: "23 days" },
+        stamp: { asAt: "FY2024/25", source: { en: "RSSB results" }, sourceLong: { en: "press, FY2024/25 results" }, check: true },
+      },
+      {
+        milestoneId: "maternity",
+        label: { en: "Days to repay maternity leave" },
+        before: { en: "up to 63" },
+        after: { en: "under 30" },
+        stamp: { asAt: "2025", source: { en: "The New Times" }, check: true },
+      },
+      {
+        milestoneId: "ishema",
+        label: { en: "Manual steps in a monthly filing" },
+        before: { en: "23" },
+        after: { en: "2" },
+        stamp: { asAt: "2025", source: { en: "The New Times" }, check: true },
+      },
+    ],
+  },
+  // "Which portal do I use?" is answered by the router.
+  faqIds: ["app", "mutuelle", "languages", "phone"],
 };
 
 /* ---------- Phone and USSD (T5, P2) ---------- */
