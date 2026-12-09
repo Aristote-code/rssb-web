@@ -241,6 +241,8 @@ export const lifeMoments: LifeMoment[] = [
     slug: "hurt-at-work",
     icon: "health",
     title: { en: "Hurt at work" },
+    // The homepage cover's line: the H1 below starts with the name (9 Dec 2026).
+    coverLine: { en: "Treatment, then your income" },
     schemes: [{ en: "Occupational hazards" }],
     nextStep: { label: { en: "Declare a work accident" }, path: "/services/individuals/declare-a-work-accident" },
     check: false,
@@ -397,6 +399,8 @@ export const lifeMoments: LifeMoment[] = [
     slug: "retiring",
     icon: "calendar-tick",
     title: { en: "Retiring" },
+    // The homepage cover's line: the H1 below starts with the name (9 Dec 2026).
+    coverLine: { en: "A pension every month" },
     schemes: [{ en: "Pension" }, { en: "RAMA, kept after you retire" }],
     nextStep: { label: { en: "Apply for a pension", rw: "Saba pansiyo iyo ari yo yose" }, path: "/services/individuals/apply-old-age-pension" },
     check: false,

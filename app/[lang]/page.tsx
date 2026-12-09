@@ -89,7 +89,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   // 2 · The six moments, each its life page's hero photo, schemes and promise.
   const covers = moments.flatMap((m) =>
     m.page
-      ? [{ id: m.id, path: `/life/${m.slug}`, image: { src: m.page.hero.image.src }, position: COVER_POSITION[m.slug], tag: m.schemes.join(" · "), title: m.title, line: m.page.hero.title }]
+      ? [{ id: m.id, path: `/life/${m.slug}`, image: { src: m.page.hero.image.src }, position: COVER_POSITION[m.slug], tag: m.schemes.join(" · "), title: m.title, line: m.coverLine ?? m.page.hero.title }]
       : [],
   );
 

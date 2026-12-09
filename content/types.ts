@@ -1305,6 +1305,11 @@ export type LifeMoment = {
   icon: IconRef;
   /** The schemes that apply, as people name them. */
   schemes: Localized[];
+  /**
+   * The line under the moment's name on the homepage cover, where the page's H1 would repeat the
+   * name ("Hurt at work →" over "Hurt at work: …"). Without it the cover shows the H1.
+   */
+  coverLine?: Localized;
   nextStep: LinkRef;
   check: boolean;
   /** The life-moment page (SITEMAP T6). */
