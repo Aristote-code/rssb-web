@@ -14,11 +14,18 @@ import { FeatureStack } from "@/components/site/sections/feature-stack";
 import { SectionBand, type Tone } from "@/components/site/sections/section-band";
 import { StepsStrip } from "@/components/site/sections/steps-strip";
 import { VideoRow } from "@/components/site/sections/video-row";
+import Image from "next/image";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { RiseIn } from "@/components/site/blocks/rise-in";
+import { ScreenWell } from "@/components/site/blocks/screen-well";
+import { PhoneFrame } from "@/components/site/media/screen-frame";
+import { PortalStoryView } from "@/components/site/portals/portal-story";
+import { StoryMotion } from "@/components/site/story/story-motion";
 import { portals as seedPortals } from "@/content/seed";
 import { getFigures, getPortal, getPortalPageUi, getPortals, getSchemes, getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
+import { CheckMark } from "@/components/site/check-mark";
+import { SiteLink } from "@/components/site/site-link";
 import { cn } from "@/lib/cn";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
 
@@ -81,6 +88,40 @@ export default async function PortalPage({ params }: Params) {
     .filter((s): s is NonNullable<typeof s> => Boolean(s))
     .map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}` }));
   const portalsNav = site.nav.find((m) => m.id === "portals");
+
+  /* A story page (batch B): its questions, with the help lines in the left column, then the explore band. */
+  const story = page.story;
+  const helpLines =
+    page.help.lines.length > 0 ? (
+      <ul className="site-help-lines" aria-label={page.help.heading}>
+        {page.help.lines.map((line) => (
+          <li key={line.id} className="flex flex-col gap-4">
+            <span className="text-caption-regular text-secondary">{line.label}</span>
+            {line.href ? (
+              <SiteLink
+                lang={lang}
+                path={line.href}
+                className="w-fit rounded-sm text-content-accent text-primary underline decoration-1 underline-offset-4 focus-visible:focus-ring"
+                {...(/^https?:/.test(line.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {line.value}
+                {/^https?:/.test(line.href) ? <span className="sr-only"> {dictionary.newTab}</span> : null}
+              </SiteLink>
+            ) : (
+              <span className="text-content-accent text-primary">{line.value}</span>
+            )}
+            {line.note ? (
+              <span className="text-caption-regular text-secondary">
+                {line.note} <CheckMark lang={lang} check={line.check} refId={line.ref} />
+              </span>
+            ) : line.check ? (
+              <CheckMark lang={lang} check={line.check} refId={line.ref} />
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    ) : undefined;
+  const storyFaq = story ? story.faqIds.flatMap((id) => page.help.faq.filter((item) => item.id === id)) : [];
 
   /* The bands after the hero, in order; each renders nothing when its content is missing. */
   const bands: { key: string; dark?: boolean; render: (tone: Tone) => React.ReactNode }[] = [
@@ -248,15 +289,52 @@ export default async function PortalPage({ params }: Params) {
         lead={page.hero.lead}
         actions={[
           ...(portal.url ? [{ label: `${ui.signInLabel} ${portal.name}`, path: portal.url }] : []),
-          { label: page.hero.featuresLabel, path: "#features" },
+          story ? story.hero.second : { label: page.hero.featuresLabel, path: "#features" },
         ]}
-        screen={page.hero.screen}
+        screen={story ? undefined : page.hero.screen}
+        visual={
+          story?.hero.layout === "wide" ? (
+            <ScreenWell screen={story.hero.screen} card priority className="site-hero-well site-hero-well-cap" sizes="(min-width: 1248px) 1200px, 150vw" />
+          ) : undefined
+        }
+        aside={
+          story?.hero.layout === "split" ? (
+            story.hero.screen.frame === "phone" ? (
+              <div className="site-portal-hero-phone">
+                <PhoneFrame screen={story.hero.screen} sizes="(min-width: 1024px) 300px, 256px" />
+              </div>
+            ) : (
+              <div className="site-portal-hero-window">
+                <Image
+                  src={story.hero.screen.image.src}
+                  alt={story.hero.screen.image.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 880px, 150vw"
+                  className="object-cover"
+                />
+              </div>
+            )
+          ) : undefined
+        }
+        asideFoot={story?.hero.layout === "split"}
         newTabLabel={dictionary.newTab}
       />
       <RiseIn />
-      {toned.map(({ band, tone }) => (
-        <React.Fragment key={band.key}>{band.render(tone)}</React.Fragment>
-      ))}
+      {story ? (
+        <>
+          <StoryMotion />
+          <PortalStoryView lang={lang} portal={portal} story={story} />
+          {storyFaq.length > 0 ? (
+            <SectionBand id="questions" heading={page.help.faqHeading} layout="split" action={helpLines}>
+              <Faq lang={lang} items={storyFaq} open />
+            </SectionBand>
+          ) : null}
+          {bands.find((band) => band.key === "explore")?.render("light")}
+        </>
+      ) : (
+        toned.map(({ band, tone }) => <React.Fragment key={band.key}>{band.render(tone)}</React.Fragment>)
+      )}
     </main>
   );
 }

@@ -929,6 +929,111 @@ export type PortalPage = {
   applicationCategory: string;
   /** The languages the portal speaks, as BCP 47 codes. */
   languages: string[];
+  /** The page told as its own story (batch B, 9 Dec 2026); without it the page keeps the shared template. */
+  story?: PortalStory;
+};
+
+/* ---------- Portal pages told as stories (batch B, 9 Dec 2026, plan-B.md) ---------- */
+
+/**
+ * What every portal story sets around its middle: the hero's own screen (page.hero.screen stays for the
+ * service pages and the styleguide, which read it), whether the screen sits beside the words (split) or
+ * under them (wide), the hero's quiet action, and which of page.help.faq the page asks, in order.
+ */
+export type PortalStoryFrame = {
+  hero: { screen: ProductScreen; layout: "split" | "wide"; second: LinkRef };
+  faqIds: string[];
+};
+
+/** A muted looping clip: its two encodings and the still that stands in for it (reduced motion, no scripts). */
+export type LoopVideo = { webm: string; mp4: string; poster: ImageRef };
+
+/** A film as a row (S54): its YouTube id, title as published and date. */
+export type PortalStoryWatch = SectionCopy & {
+  /** "RSSB on YouTube": the film's source in its stamp. */
+  source: Localized;
+  /** "Film": the film panel's topic line. */
+  topic: Localized;
+  /** Read after a row's title: "(opens YouTube in a new tab)". */
+  rowsLabel?: Localized;
+  feature: VideoRef;
+  rows?: VideoRef[];
+};
+
+/** Imisanzu: the contribution record (one person's months, by who paid them), what else, the pilot. */
+export type ImisanzuPortalStory = PortalStoryFrame & {
+  kind: "imisanzu";
+  record: SectionCopy & {
+    /** The twelve month initials, January first. */
+    months: Localized[];
+    /** The first and the last row's labels: "5 years ago", "This year". */
+    firstRow: Localized;
+    lastRow: Localized;
+    /** The key: the three employers' tones, then the hollow month. */
+    key: { first: Localized; next: Localized; now: Localized; gap: Localized };
+    gapTag: Localized;
+    window: Localized;
+    nowLabel: Localized;
+    action: LinkRef;
+  };
+  more: SectionCopy & {
+    cell: { title: Localized; body: Localized; screen: ProductScreen; link?: LinkRef };
+    listLabel: Localized;
+    items: { id: string; title: Localized }[];
+  };
+  pilot: SectionCopy & {
+    quote: { text: Localized; who: Localized; stamp: Stamp };
+    figureIds: string[];
+  };
+};
+
+/** Ishema: the untangle (23 manual steps to 2), the figures, what you do in it, the films. */
+export type IshemaPortalStory = PortalStoryFrame & {
+  kind: "ishema";
+  untangle: SectionCopy & {
+    before: { label: Localized; start: Localized; end: Localized; loops: Localized[] };
+    after: { label: Localized; stations: Localized[] };
+    result: { text: Localized; stamp: Stamp };
+  };
+  figures: SectionCopy & { figureIds: string[] };
+  bento: SectionCopy & { cells: (Checked & { id: string; title: Localized; body: Localized; screen?: ProductScreen; link?: LinkRef })[] };
+  watch: PortalStoryWatch;
+};
+
+/** Kwivuza: what it reaches, the layer stack (one visit, four roles, one record), what else, joining. */
+export type KwivuzaPortalStory = PortalStoryFrame & {
+  kind: "kwivuza";
+  outcomes: SectionCopy & { items: OutcomeItem[] };
+  stack: SectionCopy & {
+    layers: (Checked & { id: string; role: Localized; body: Localized; link?: LinkRef })[];
+    /** The figure under the labels (F-19) and its words. */
+    result: { figureId: string; text: Localized };
+  };
+  also: SectionCopy & { items: { id: string; title: Localized }[] };
+  partner: SectionCopy & { steps: Step[]; action: LinkRef };
+};
+
+/** EjoHeza: the annotated phone, your account, no smartphone, the film. */
+export type EjohezaPortalStory = PortalStoryFrame & {
+  kind: "ejoheza";
+  phone: SectionCopy & { video: LoopVideo; notes: Localized[]; action: LinkRef };
+  account: SectionCopy & { rows: (Checked & { id: string; label: Localized; text: Localized })[] };
+  offline: { id: string; key: Localized; rest: Localized; action: LinkRef };
+  watch: PortalStoryWatch;
+};
+
+export type PortalStory = ImisanzuPortalStory | IshemaPortalStory | KwivuzaPortalStory | EjohezaPortalStory;
+
+/** The overview's task router: tasks at the left, each joined by a line to where you do it. */
+export type TaskRouter = SectionCopy & {
+  destinations: { id: string; name: Localized; line: Localized; path: string }[];
+  /** Each task links to its service page; `to` names its destinations (two for a task done in two places). */
+  tasks: (Checked & { id: string; label: Localized; path: string; to: string[]; also?: Localized })[];
+  /** Read before a task's destination, for screen readers and on phones: "Done in", "Also in". */
+  doneIn: Localized;
+  alsoIn: Localized;
+  /** "Open": closes each destination cell. */
+  open: Localized;
 };
 
 /** The portals overview (SITEMAP T16). */
@@ -941,7 +1046,16 @@ export type PortalsOverview = {
   change: SectionCopy & { beforeLabel: Localized; afterLabel: Localized; items: BeforeAfterItem[] };
   faq: SectionCopy & { items: FaqItem[] };
   explore: SectionCopy & { links: (LinkRef & { line: Localized; pictogram?: PictogramName })[] };
+  /** Batch B (9 Dec 2026): which portal does what, drawn. */
+  router?: TaskRouter;
+  /** Batch B: the milestones as dated rows, a measured change under three of them (before → now, stamped). */
+  paper?: { to: Localized; lines: { milestoneId: string; label: Localized; before: Localized; after: Localized; stamp: Stamp }[] };
+  /** Batch B: the questions the overview asks, in order (the router answers "which portal"). */
+  faqIds?: string[];
 };
+
+/** A row on the phone page's pocket card: a code or line, what it does and who runs it. */
+export type PocketCardRow = Checked & { id: string; code: Localized; href?: string; text: Localized; by?: Localized };
 
 /** The phone and USSD page. */
 export type PhoneAndUssdPage = {
@@ -953,6 +1067,17 @@ export type PhoneAndUssdPage = {
   irembo: SectionCopy & { groups: ChipGroup[]; link?: LinkRef };
   faq: SectionCopy & { items: FaqItem[] };
   explore: SectionCopy;
+  /** Batch B (9 Dec 2026): the codes as one card to keep, the free lines on its stub. */
+  card?: SectionCopy & {
+    rows: PocketCardRow[];
+    stub: { label: Localized; lines: PocketCardRow[] };
+    foot: Checked & { text: Localized };
+    stamp: Stamp;
+  };
+  /** Batch B: where to go in person. */
+  inPerson?: SectionCopy & { cells: (Checked & { id: string; title: Localized; body: Localized })[]; link: LinkRef };
+  /** Batch B: certificates and apps, as plain rows. */
+  apps?: SectionCopy & { rows: (Checked & { id: string; label: Localized; text: Localized })[] };
 };
 
 /** Words the portal pages print around the content. */

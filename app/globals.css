@@ -7360,6 +7360,1351 @@ h3,
     }
   }
 
+  /* ---------- The portals told as stories (batch B, 9 Dec 2026, plan-B.md) ---------- */
+  /* Shared pieces first (S44 pull quote, S21/S22 screen cells, S54 film rows and dated rows, S46 inline
+     card, S73 channels), then each page's key device. Gradients stay inside the visuals; everything is
+     drawn and still under reduced motion and without scripts (story-motion.tsx arms only below the fold). */
+
+  /* S44 · A pull quote: a hairline at the left, the words at 28, who and the stamp under them. */
+  .site-pull-quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+    margin: 0;
+    padding-left: var(--rssb-space-24);
+    border-left: var(--rssb-border-width) solid var(--rssb-border-default);
+  }
+  .site-pull-quote blockquote {
+    margin: 0;
+  }
+
+  /* S21 / S22 · Screen cells: tint cells, 2px apart in one clipped radius-24 object; a screen cell's lit
+     well fills the space over its words (at least 240, 320 from 1024). Three columns from 1024. */
+  .site-screen-cells {
+    display: grid;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .site-screen-cell {
+    position: relative;
+    display: flex;
+    min-height: calc(var(--rssb-space-40) * 4); /* 160 */
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--rssb-space-24);
+    padding: var(--rssb-space-8);
+  }
+  .site-screen-cell-well {
+    flex: 1 1 auto;
+    min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+    aspect-ratio: auto;
+  }
+  .site-screen-cell-words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+    padding: var(--rssb-space-16) var(--rssb-space-16) var(--rssb-space-16);
+  }
+  .site-screen-cell .site-stretch {
+    position: static;
+  }
+  @media (min-width: 1024px) {
+    .site-screen-cells {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .site-screen-cells > [data-span="wide"] {
+      grid-column: span 2;
+    }
+    .site-screen-cells > [data-span="full"] {
+      grid-column: 1 / -1;
+    }
+    .site-screen-cell {
+      min-height: calc(var(--rssb-space-48) * 5); /* 240 */
+    }
+    .site-screen-cell-well {
+      min-height: calc(var(--rssb-space-40) * 8); /* 320 */
+    }
+    .site-screen-cell-words {
+      padding: var(--rssb-space-24);
+    }
+  }
+
+  /* S54 · Film rows: a hairline over each and under the last; the whole row is the link. */
+  .site-video-rows {
+    display: flex;
+    flex-direction: column;
+    border-bottom: var(--rssb-border-width) solid var(--rssb-border-default);
+  }
+  .site-video-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--rssb-space-8) var(--rssb-space-24);
+    padding-block: var(--rssb-space-24);
+    border-top: var(--rssb-border-width) solid var(--rssb-border-default);
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-video-row:hover {
+    background-color: var(--rssb-bg-muted);
+  }
+  .site-video-row-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-4);
+    grid-column: 1;
+  }
+  .site-video-row > .text-content-regular {
+    grid-column: 1;
+  }
+  .site-video-row-icon {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    color: var(--rssb-text-secondary);
+  }
+  @media (min-width: 1024px) {
+    .site-video-row {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) auto;
+      align-items: center;
+      padding-inline: var(--rssb-space-8);
+    }
+    .site-video-row > .text-content-regular {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .site-video-row-icon {
+      grid-column: 3;
+    }
+  }
+
+  /* S46 · An inline card: the sentence at the left, one quiet button at the right from 768. */
+  .site-inline-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--rssb-space-24);
+    padding: var(--rssb-space-24);
+  }
+  @media (min-width: 768px) {
+    .site-inline-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--rssb-space-32) var(--rssb-space-40);
+    }
+  }
+
+  /* S73 · A channel panel: one tint panel, a cell per channel, a hairline between them. */
+  .site-channels {
+    display: grid;
+    overflow: hidden;
+  }
+  .site-channel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+    padding: var(--rssb-space-24);
+  }
+  .site-channel + .site-channel {
+    border-top: var(--rssb-border-width) solid var(--rssb-border-default);
+  }
+  @media (min-width: 1024px) {
+    .site-channels {
+      grid-template-columns: repeat(var(--cells, 3), minmax(0, 1fr));
+    }
+    .site-channel {
+      padding: var(--rssb-space-32);
+    }
+    .site-channel + .site-channel {
+      border-top: 0;
+      border-left: var(--rssb-border-width) solid var(--rssb-border-default);
+    }
+  }
+
+  /* S54 / S76 on the stage · Dated rows: white hairlines; the date (3 of 12), what changed (5), the
+     measured change (4) from 1024; stacked on phones. */
+  .site-dated-rows {
+    display: flex;
+    flex-direction: column;
+    border-bottom: var(--rssb-border-width) solid color-mix(in srgb, var(--rssb-white) 16%, transparent);
+  }
+  .site-dated-row {
+    display: grid;
+    gap: var(--rssb-space-8);
+    padding-block: var(--rssb-space-24);
+    border-top: var(--rssb-border-width) solid color-mix(in srgb, var(--rssb-white) 16%, transparent);
+  }
+  .site-dated-change {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-4);
+  }
+  .site-dated-change:empty {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .site-dated-row {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+      gap: var(--rssb-space-24);
+      padding-block: var(--rssb-space-32);
+    }
+    .site-dated-change:empty {
+      display: block;
+    }
+  }
+
+  /* The help lines beside a portal's questions: label small, the line itself, its note. */
+  .site-help-lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-16);
+  }
+
+  /* ---------- Portal heroes ---------- */
+  /* The wide hero screen is drawn at most 1200 wide, so a 1920 source keeps 0.8 of its pixels at 2x. */
+  .site-hero-well-cap .site-vignette {
+    width: min(150%, calc(var(--rssb-space-48) * 25)); /* 1200 */
+  }
+  @media (min-width: 1024px) {
+    .site-hero-well-cap .site-vignette {
+      width: min(115%, calc(var(--rssb-space-48) * 25));
+    }
+  }
+  /* The split hero's screen beside the words: a phone 256 wide (300 from 1024), or a browser window
+     drawn 880 wide at most (150% of its column), both running off the stage's foot (and a window off
+     its right edge). */
+  .site-portal-hero-phone {
+    width: calc(var(--rssb-space-64) * 4); /* 256 */
+    margin: 0 auto calc(-1 * var(--rssb-space-48) * 3);
+    filter: drop-shadow(0 40px 64px rgb(0 0 0 / 0.35)); /* RSSB-GAP: token · the floating shadow on dark · literal (as .site-vignette-phone) */
+  }
+  .site-portal-hero-window {
+    position: relative;
+    width: min(150%, calc(var(--rssb-space-40) * 22)); /* 880 */
+    aspect-ratio: 16 / 9;
+    margin-bottom: calc(-1 * var(--rssb-space-48) * 2);
+    overflow: hidden;
+    border-top-left-radius: var(--rssb-radius-lg);
+    border-top-right-radius: var(--rssb-radius-lg);
+    background-color: var(--rssb-white);
+    box-shadow: 0 40px 64px rgb(0 0 0 / 0.35); /* RSSB-GAP: token · as .site-vignette */
+  }
+  .site-portal-hero-window img {
+    object-position: left top;
+  }
+  @media (min-width: 1024px) {
+    .site-portal-hero-phone {
+      width: calc(var(--rssb-space-48) * 6 + var(--rssb-space-12)); /* 300 */
+      margin: var(--rssb-space-48) auto calc(-1 * var(--rssb-space-48) * 3);
+    }
+    .site-portal-hero-window {
+      margin-top: var(--rssb-space-48);
+      margin-bottom: calc(-1 * var(--rssb-space-48) * 3);
+    }
+  }
+
+  /* ---------- Overview · the task router ---------- */
+  /* On a tint stage, radius 24. From 1024: the tasks (40%), the lines (22%), the places (30%+). Each task
+     row 48 tall, 16 between groups; the places share the list's height, 2 apart, white on the tint. The
+     lines are 1.5px in the glowing line, landing 10 apart on each place's 3px bus. */
+  .site-router {
+    border-radius: var(--rssb-space-24);
+    padding: var(--rssb-space-16);
+  }
+  .site-router-wide {
+    display: none;
+  }
+  .site-router-narrow {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+  }
+  .site-router-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .site-router-place {
+    position: relative;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--rssb-space-4);
+    padding: var(--rssb-space-16) var(--rssb-space-24);
+    background-color: var(--rssb-bg-surface);
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-router-place:hover {
+    background-color: var(--rssb-bg-muted-hover);
+  }
+  .site-router-place-narrow {
+    border-radius: var(--rssb-space-16);
+  }
+  /* Phones: the comb. A glowing spine from the place's foot, a tooth to each task. */
+  .site-router-comb {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-left: var(--rssb-space-24);
+    padding-top: var(--rssb-space-8);
+  }
+  .site-router-comb > li {
+    position: relative;
+  }
+  /* The spine: each task's piece of it, the first from the place's foot, the last stopping at its tooth. */
+  .site-router-comb > li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1.5px;
+    background-color: var(--site-story-indigo);
+  }
+  .site-router-comb > li:first-child::after {
+    top: calc(-1 * var(--rssb-space-8));
+  }
+  .site-router-comb > li:last-child::after {
+    bottom: auto;
+    height: 24.75px;
+  }
+  .site-router-comb > li::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    left: 0;
+    width: var(--rssb-space-16);
+    height: 1.5px;
+    background-color: var(--site-story-indigo);
+  }
+  .site-router-comb-task {
+    display: flex;
+    min-height: var(--rssb-space-48);
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: var(--rssb-space-12) var(--rssb-space-8) var(--rssb-space-12) var(--rssb-space-24);
+    border-radius: var(--rssb-space-8);
+  }
+  .site-router-comb-task:hover {
+    background-color: var(--rssb-bg-muted-hover);
+  }
+  @media (min-width: 1024px) {
+    .site-router {
+      padding: var(--rssb-space-32) var(--rssb-space-40);
+    }
+    .site-router-narrow {
+      display: none;
+    }
+    .site-router-wide {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 40fr) minmax(0, 22fr) minmax(0, 30fr);
+    }
+    .site-router-tasks {
+      display: flex;
+      flex-direction: column;
+    }
+    .site-router-task-item[data-first] {
+      margin-top: var(--rssb-space-16);
+      border-top: var(--rssb-border-width) solid var(--rssb-border-default);
+    }
+    .site-router-task-item[data-first] .site-router-task {
+      min-height: calc(var(--rssb-space-48) - var(--rssb-border-width));
+    }
+    .site-router-task {
+      position: relative;
+      display: flex;
+      min-height: var(--rssb-space-48);
+      align-items: center;
+      padding: var(--rssb-space-12) var(--rssb-space-24) var(--rssb-space-12) var(--rssb-space-8);
+      border-radius: var(--rssb-space-8);
+      color: var(--rssb-text-primary);
+      transition: background-color var(--site-duration-quick) var(--site-ease);
+    }
+    .site-router-task:hover {
+      background-color: var(--rssb-bg-muted-hover);
+    }
+    .site-router-port {
+      position: absolute;
+      top: 50%;
+      right: -3px;
+      width: 6px;
+      height: 6px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background-color: var(--site-story-indigo);
+    }
+    .site-router-lines-cell {
+      position: relative;
+    }
+    .site-router-lines {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .site-router-line {
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      transition:
+        stroke-dashoffset 300ms var(--site-ease) calc(var(--b) * 300ms),
+        opacity var(--site-duration-quick) var(--site-ease),
+        stroke-width var(--site-duration-quick) var(--site-ease);
+    }
+    .site-router-bus {
+      fill: none;
+      stroke: var(--site-story-violet-ink);
+      stroke-width: 3;
+      stroke-linecap: round;
+      transition: opacity 200ms var(--site-ease) calc((var(--b) + 1) * 300ms);
+    }
+    [data-armed]:not([data-play]) .site-router-line {
+      stroke-dashoffset: 1;
+      transition: none;
+    }
+    [data-armed]:not([data-play]) .site-router-bus {
+      opacity: 0.25;
+      transition: none;
+    }
+    .site-router:has(.site-router-task:is(:hover, :focus-visible), .site-router-place:is(:hover, :focus-visible)) .site-router-line {
+      opacity: 0.25;
+      transition-delay: 0s;
+    }
+    .site-router:has(.site-router-task:is(:hover, :focus-visible), .site-router-place:is(:hover, :focus-visible)) .site-router-bus {
+      opacity: 0.4;
+      transition-delay: 0s;
+    }
+    .site-router-places {
+      display: grid;
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 2px;
+      overflow: hidden;
+      border-radius: var(--rssb-space-24);
+    }
+    .site-router-places .site-router-place {
+      padding: var(--rssb-space-16) var(--rssb-space-24);
+    }
+  }
+
+  /* ---------- Imisanzu · the contribution record ---------- */
+  /* A tint stage, radius 24: twelve columns of square months 6 apart (4 on phones), sharing the width;
+     the key under it. The first employer in a strong tint, the next in pale violet, the employer now in
+     the indigo to violet line across the row; the hollow month a dashed indigo edge. */
+  .site-record {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+    margin: 0;
+    padding: var(--rssb-space-16) var(--rssb-space-12);
+  }
+  .site-record-draw {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+  }
+  .site-record-months,
+  .site-record-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--rssb-space-4);
+  }
+  .site-record-months {
+    text-align: center;
+  }
+  .site-record-cell {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    transition:
+      opacity 240ms var(--site-ease) calc(var(--n, 0) * 10ms),
+      transform 240ms var(--site-ease-rise) calc(var(--n, 0) * 10ms);
+  }
+  .site-record-cell[data-tone="first"] {
+    background-color: color-mix(in srgb, var(--rssb-primary-500) 22%, var(--rssb-white));
+  }
+  .site-record-cell[data-tone="next"] {
+    background-color: var(--site-story-violet);
+  }
+  .site-record-cell[data-tone="now"] {
+    background-image: linear-gradient(90deg, var(--site-story-indigo), var(--site-story-violet-ink) 60%, var(--site-story-violet));
+    background-size: 1200% 100%;
+    background-position: calc(var(--c, 0) / 11 * 100%) 0;
+  }
+  .site-record-cell[data-tone="gap"] {
+    border: 1.5px dashed var(--site-story-indigo);
+    background-color: var(--rssb-white);
+  }
+  .site-record-row-label {
+    margin-top: var(--rssb-space-4);
+  }
+  .site-record-last-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--rssb-space-4) var(--rssb-space-16);
+    margin-top: var(--rssb-space-8);
+  }
+  .site-record-window {
+    position: relative;
+  }
+  .site-record-outline {
+    position: absolute;
+    inset: -5px;
+    border: 2px solid var(--site-story-indigo);
+    border-radius: 10px;
+    pointer-events: none;
+    clip-path: inset(-4px -4px -4px -4px);
+    transition: clip-path 400ms var(--site-ease) 800ms;
+  }
+  .site-record-foot {
+    position: relative;
+    min-height: 44px;
+    margin-top: var(--rssb-space-8);
+  }
+  .site-record-tag {
+    position: absolute;
+    top: 12px;
+    left: var(--at);
+    width: max-content;
+    max-width: 60%;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .site-record-tag::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 1px;
+    height: 10px;
+    background-color: var(--site-story-indigo);
+  }
+  .site-record-now {
+    position: absolute;
+    top: 12px;
+    right: 0;
+  }
+  .site-record-tag,
+  .site-record-now,
+  .site-record-window-label {
+    transition: opacity 300ms var(--site-ease) 1200ms;
+  }
+  .site-record-key {
+    display: grid;
+    gap: var(--rssb-space-8) var(--rssb-space-24);
+  }
+  .site-record-key > li {
+    display: flex;
+    align-items: center;
+    gap: var(--rssb-space-12);
+  }
+  .site-record-swatch {
+    width: var(--rssb-space-16);
+    flex-shrink: 0;
+    border-radius: 4px;
+    transition: none;
+  }
+  .site-record-swatch[data-tone="now"] {
+    background-size: 100% 100%;
+    background-position: 0 0;
+  }
+  [data-armed]:not([data-play]) .site-record-grid .site-record-cell {
+    opacity: 0;
+    transform: scale(0.6);
+    transition: none;
+  }
+  [data-armed]:not([data-play]) .site-record-outline {
+    clip-path: inset(-4px 100% -4px -4px);
+    transition: none;
+  }
+  [data-armed]:not([data-play]) :is(.site-record-tag, .site-record-now, .site-record-window-label) {
+    opacity: 0;
+    transition: none;
+  }
+  @media (min-width: 640px) {
+    .site-record-key {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 768px) {
+    .site-record {
+      padding: var(--rssb-space-32);
+    }
+    .site-record-months,
+    .site-record-grid {
+      gap: 6px;
+    }
+    .site-record-cell {
+      border-radius: 8px;
+    }
+  }
+
+  /* ---------- Ishema · the untangle ---------- */
+  /* Two rows on white: the label (160) and the drawing from 1024, the label over it below. The knotted
+     line grey (secondary at 40%), 1.5; the loops numbered; the straight line the glowing line, 3. */
+  .site-untangle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-48);
+  }
+  .site-untangle-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-16);
+  }
+  .site-untangle-before {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-16);
+  }
+  .site-untangle-ends {
+    display: flex;
+    justify-content: space-between;
+  }
+  .site-untangle-draw {
+    position: relative;
+    width: 100%;
+  }
+  .site-untangle-draw svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .site-untangle-draw-wide {
+    display: none;
+  }
+  .site-untangle-knot {
+    fill: none;
+    stroke: color-mix(in srgb, var(--rssb-text-secondary) 40%, transparent);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1600ms linear;
+  }
+  .site-untangle-node {
+    fill: var(--rssb-text-secondary);
+  }
+  .site-untangle-num {
+    position: absolute;
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    margin: -10px 0 0 -10px;
+    border-radius: 50%;
+    background-color: var(--rssb-white);
+    box-shadow: inset 0 0 0 1px var(--rssb-border-strong);
+    color: var(--rssb-text-primary);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .site-untangle-num-static {
+    position: static;
+    margin: 0 var(--rssb-space-12) 0 0;
+    flex-shrink: 0;
+  }
+  .site-untangle-loop {
+    position: absolute;
+    width: max-content;
+    /* 264 at most, and never wider than the gap to the next label on its side (two loops apart; the
+       loops span 1040 of the drawing's 1200), so narrower drawings wrap their labels instead. */
+    max-width: min(calc(var(--rssb-space-48) * 5 + var(--rssb-space-24)), calc(173.33% / var(--n) - var(--rssb-space-16)));
+    transform: translate(-50%, calc(-100% - 20px));
+    text-align: center;
+  }
+  .site-untangle-loop[data-side="below"] {
+    transform: translate(-50%, 20px);
+  }
+  .site-untangle-num,
+  .site-untangle-loop {
+    transition: opacity 240ms var(--site-ease) calc((0.1 + 0.8 * (var(--i) + 0.5) / var(--n)) * 1600ms);
+  }
+  .site-untangle-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+  }
+  .site-untangle-list > li {
+    display: flex;
+    align-items: baseline;
+  }
+  .site-untangle-after {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-16);
+  }
+  .site-untangle-line {
+    position: relative;
+    height: calc(var(--rssb-space-48) * 2); /* 96: room for the object over the end */
+  }
+  .site-untangle-bar {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    left: 6px;
+    height: 3px;
+    border-radius: 2px;
+    background-image: var(--site-story-line);
+    transform-origin: left center;
+    transition: transform 400ms var(--site-ease) 1800ms;
+  }
+  .site-untangle-dot {
+    position: absolute;
+    bottom: 1px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background-color: var(--site-story-indigo);
+    box-shadow: 0 0 0 3px var(--rssb-white);
+  }
+  .site-untangle-dot[data-at="start"] {
+    left: 0;
+  }
+  .site-untangle-dot[data-at="end"] {
+    right: 0;
+    background-color: var(--site-story-cyan);
+  }
+  .site-untangle-on {
+    display: none;
+  }
+  .site-untangle-art {
+    position: absolute;
+    right: -14px;
+    bottom: 8px;
+    width: 80px;
+    height: 80px;
+    transition:
+      opacity 400ms var(--site-ease) 2200ms,
+      transform 500ms var(--site-ease-rise) 2200ms;
+  }
+  .site-untangle-stations {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+    counter-reset: station;
+  }
+  .site-untangle-stations > li,
+  .site-untangle-dot {
+    transition: opacity 300ms var(--site-ease) 2200ms;
+  }
+  [data-armed]:not([data-play]) .site-untangle-knot {
+    stroke-dashoffset: 1;
+    transition: none;
+  }
+  [data-armed]:not([data-play]) :is(.site-untangle-num, .site-untangle-loop, .site-untangle-list > li, .site-untangle-stations > li, .site-untangle-dot, .site-untangle-on) {
+    opacity: 0;
+    transition: none;
+  }
+  [data-armed]:not([data-play]) .site-untangle-bar {
+    transform: scaleX(0);
+    transition: none;
+  }
+  [data-armed]:not([data-play]) .site-untangle-art {
+    opacity: 0;
+    transform: translateY(var(--rssb-space-24));
+    transition: none;
+  }
+  .site-untangle-list > li {
+    transition: opacity 240ms var(--site-ease) calc((0.1 + 0.8 * (var(--i) + 0.5) / var(--n)) * 1600ms);
+  }
+  /* From 768 the start and the end are named under the line's two end dots. */
+  .site-untangle-end {
+    position: absolute;
+    display: none;
+    transform: translateY(var(--rssb-space-16));
+  }
+  .site-untangle-end[data-side="start"] {
+    left: 0;
+  }
+  .site-untangle-end[data-side="end"] {
+    right: 0;
+  }
+  @media (min-width: 768px) {
+    .site-untangle-ends {
+      display: none;
+    }
+    .site-untangle-end {
+      display: block;
+    }
+    .site-untangle-draw-narrow {
+      display: none;
+    }
+    .site-untangle-draw-wide {
+      display: block;
+    }
+    .site-untangle-list {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .site-untangle-on {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      display: block;
+      padding: var(--rssb-space-4) var(--rssb-space-16);
+      border-radius: 999px;
+      background-color: var(--rssb-white);
+      box-shadow: inset 0 0 0 1px var(--rssb-border-default);
+      transform: translateX(-50%);
+      white-space: nowrap;
+      transition: opacity 300ms var(--site-ease) 2200ms;
+    }
+    .site-untangle-stations {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+    .site-untangle-stations > li[data-at="middle"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .site-untangle-stations > li[data-at="end"] {
+      text-align: right;
+    }
+    .site-untangle-stations > li {
+      max-width: 40%;
+    }
+    .site-untangle-art {
+      right: -28px;
+      width: 120px;
+      height: 120px;
+    }
+    .site-untangle-line {
+      height: calc(var(--rssb-space-48) * 3); /* 144 */
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-untangle-row {
+      display: grid;
+      grid-template-columns: calc(var(--rssb-space-40) * 4) minmax(0, 1fr); /* 160 */
+      gap: var(--rssb-space-24);
+    }
+    .site-untangle-row:first-child .site-untangle-label {
+      padding-top: calc(var(--rssb-space-48) * 2);
+    }
+    .site-untangle-row:last-child .site-untangle-label {
+      align-self: start;
+      padding-top: calc(var(--rssb-space-48) * 3 - var(--rssb-space-16));
+    }
+  }
+
+  /* ---------- Kwivuza · the layer stack ---------- */
+  /* On the stage. Four plates 320 × 200 (224 × 140 below 1024), turned -45deg and laid back 60deg with
+     no perspective, 56 (44) apart, the first on top; the lighter navy with a white-20% edge, opaque, so
+     a plate hides the one under it. A role's word at 24 (23) runs along the plate's front edge, 30 (21)
+     in from it. Leaders (white 40%) from each plate's right corner to its label from 1024. */
+  .site-layers {
+    --plate-w: 224px;
+    --plate-h: 140px;
+    --plate-step: 44px;
+    --plate-word: 23px;
+    --plate-in: 21px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-40);
+  }
+  .site-layers-art {
+    position: relative;
+    height: calc(var(--plate-step) * (var(--layers) - 1) + (var(--plate-w) + var(--plate-h)) * 0.7071 + var(--rssb-space-24));
+  }
+  .site-layers-plates {
+    position: absolute;
+    inset: 0;
+  }
+  .site-layers-plate-wrap {
+    position: absolute;
+    top: calc(50% + (var(--i) - (var(--layers) - 1) / 2) * var(--plate-step));
+    left: 50%;
+    z-index: calc(var(--layers) - var(--i));
+    transition:
+      opacity 350ms var(--site-ease) calc(var(--i) * 150ms),
+      transform 350ms var(--site-ease-rise) calc(var(--i) * 150ms);
+  }
+  .site-layers-plate {
+    position: absolute;
+    width: var(--plate-w);
+    height: var(--plate-h);
+    margin: calc(var(--plate-h) / -2) 0 0 calc(var(--plate-w) / -2);
+    border-radius: var(--rssb-space-12);
+    background-color: color-mix(in srgb, var(--rssb-white) 9%, var(--site-ishema-navy));
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--rssb-white) 20%, transparent),
+      0 24px 32px rgb(0 0 0 / 0.25); /* RSSB-GAP: token · a plate's shadow on the stage · literal */
+    transform: rotateX(60deg) rotateZ(-45deg);
+  }
+  .site-layers-word {
+    position: absolute;
+    right: 0;
+    bottom: var(--plate-in);
+    left: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.4em;
+    transform: translateY(50%);
+    color: var(--rssb-white);
+    font-size: var(--plate-word);
+    font-weight: 600;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  /* The plate's number in a white disc, laid back with the plate like the word beside it. */
+  .site-layers-num {
+    display: inline-flex;
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--rssb-white);
+    color: var(--site-ishema-navy);
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  /* A soft glow lies under the stack (the band's second gradient after the stage's own); it swells
+     after the plates land. */
+  .site-layers-art::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--plate-w) * 1.6);
+    height: calc(var(--plate-h) * 1.6);
+    border-radius: 50%;
+    background-image: radial-gradient(closest-side, color-mix(in srgb, var(--site-story-indigo) 55%, transparent), color-mix(in srgb, var(--site-story-cyan) 18%, transparent) 60%, transparent);
+    filter: blur(24px);
+    transform: translate(-50%, -30%);
+    transition:
+      opacity 500ms var(--site-ease) calc(var(--layers) * 150ms + 200ms),
+      transform 700ms var(--site-ease-rise) calc(var(--layers) * 150ms + 200ms);
+  }
+  [data-armed]:not([data-play]) .site-layers-art::before {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.7);
+    transition: none;
+  }
+  .site-layers-leaders {
+    display: none;
+  }
+  .site-layers-words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-40);
+  }
+  .site-layers-labels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+  }
+  .site-layers-label {
+    display: flex;
+    gap: var(--rssb-space-16);
+    transition: opacity 250ms var(--site-ease) calc(var(--i) * 150ms + 300ms);
+  }
+  .site-layers-label-num {
+    display: inline-flex;
+    width: var(--rssb-space-24);
+    height: var(--rssb-space-24);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--rssb-white);
+    color: var(--site-ishema-navy);
+    font-weight: 600;
+  }
+  .site-layers-result {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-12);
+    transition:
+      opacity 400ms var(--site-ease) calc(var(--layers) * 150ms + 450ms),
+      transform 400ms var(--site-ease-rise) calc(var(--layers) * 150ms + 450ms);
+  }
+  [data-armed]:not([data-play]) .site-layers-plate-wrap {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--rssb-space-40)));
+    transition: none;
+  }
+  [data-armed]:not([data-play]) :is(.site-layers-label, .site-layers-leader) {
+    opacity: 0;
+    transition: none;
+  }
+  [data-armed]:not([data-play]) .site-layers-result {
+    opacity: 0;
+    transform: translateY(var(--rssb-space-16));
+    transition: none;
+  }
+  @media (min-width: 1024px) {
+    .site-layers {
+      --plate-w: 320px;
+      --plate-h: 200px;
+      --plate-step: 56px;
+      --plate-word: 24px;
+      --plate-in: 30px;
+      display: grid;
+      grid-template-columns: 520px minmax(0, 1fr);
+      column-gap: 48px;
+      align-items: start;
+    }
+    .site-layers-art {
+      height: calc(104px * var(--layers));
+    }
+    .site-layers-leaders {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      display: block;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .site-layers-leader path {
+      fill: none;
+      stroke: color-mix(in srgb, var(--rssb-white) 40%, transparent);
+      stroke-width: 1;
+    }
+    .site-layers-leader circle {
+      fill: var(--rssb-white);
+    }
+    .site-layers-leader {
+      transition: opacity 250ms var(--site-ease) calc(var(--i) * 150ms + 300ms);
+    }
+    .site-layers-labels {
+      display: grid;
+      grid-auto-rows: 104px;
+      gap: 0;
+    }
+    .site-layers-words {
+      gap: var(--rssb-space-24);
+    }
+  }
+
+  /* ---------- EjoHeza · the annotated phone ---------- */
+  /* A tint stage (radius 24, 480 tall from 1024), the phone 250 wide centred, its foot running off the
+     stage; the notes beside it, each with a 1px indigo leader to a 6px dot on the screen. Below 1024 the
+     phone is 220 wide, the dots numbered, the notes a list under the stage. */
+  .site-annotated {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+  }
+  .site-annotated-stage {
+    position: relative;
+    height: calc(var(--rssb-space-48) * 8); /* 384 */
+    overflow: hidden;
+  }
+  .site-annotated-phone {
+    position: absolute;
+    top: var(--rssb-space-40);
+    left: 50%;
+    width: 220px;
+    transform: translateX(-50%);
+    transition:
+      opacity 400ms var(--site-ease),
+      transform 500ms var(--site-ease-rise);
+  }
+  .site-annotated-frame {
+    aspect-ratio: 500 / 900;
+    filter: drop-shadow(0 24px 40px rgb(0 0 0 / 0.12)); /* RSSB-GAP: token · a phone's shadow on the tint · literal */
+  }
+  .site-annotated-screen {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--rssb-radius-lg);
+  }
+  .site-loop-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .site-annotated-dot {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    margin: -10px 0 0 -10px;
+    border-radius: 50%;
+    background-color: var(--site-story-indigo);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-story-indigo) 25%, transparent);
+    transition: opacity 200ms var(--site-ease) calc(600ms + var(--i) * 300ms + 300ms);
+  }
+  .site-annotated-dot-num {
+    color: var(--rssb-white);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .site-annotated-note {
+    display: none;
+  }
+  .site-annotated-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-12);
+  }
+  .site-annotated-list > li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--rssb-space-12);
+  }
+  .site-annotated-list-num {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--site-story-indigo);
+    color: var(--rssb-white);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    transform: translateY(3px);
+  }
+  [data-armed]:not([data-play]) .site-annotated-phone {
+    opacity: 0;
+    transform: translate(-50%, var(--rssb-space-40));
+    transition: none;
+  }
+  [data-armed]:not([data-play]) :is(.site-annotated-dot, .site-annotated-note-text) {
+    opacity: 0;
+    transition: none;
+  }
+  [data-armed]:not([data-play]) .site-annotated-leader {
+    transform: scaleX(0);
+    transition: none;
+  }
+  @media (min-width: 1024px) {
+    .site-annotated-stage {
+      height: calc(var(--rssb-space-48) * 10); /* 480 */
+    }
+    .site-annotated-phone {
+      top: var(--rssb-space-48);
+      width: 250px;
+    }
+    .site-annotated-dot {
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--site-story-indigo) 22%, transparent);
+    }
+    [data-play] .site-annotated-dot {
+      animation: site-annotated-pulse 600ms var(--site-ease) calc(600ms + var(--i) * 300ms + 300ms) 1 both;
+    }
+    .site-annotated-dot-num {
+      display: none;
+    }
+    .site-annotated-note {
+      position: absolute;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      margin: 0;
+      transform: translateY(-50%);
+    }
+    .site-annotated-note[data-side="left"] {
+      right: calc((1 - var(--x)) * 100% - 5px);
+      width: calc(var(--x) * 100% + 280px);
+    }
+    .site-annotated-note[data-side="right"] {
+      left: calc(var(--x) * 100% + 5px);
+      width: calc((1 - var(--x)) * 100% + 280px);
+      flex-direction: row-reverse;
+    }
+    .site-annotated-note-text {
+      width: calc(var(--rssb-space-48) * 4); /* 192 */
+      flex-shrink: 0;
+      transition: opacity 250ms var(--site-ease) calc(600ms + var(--i) * 300ms);
+    }
+    .site-annotated-note[data-side="left"] .site-annotated-note-text {
+      text-align: right;
+    }
+    .site-annotated-leader {
+      height: 1px;
+      flex: 1 1 auto;
+      margin-inline: var(--rssb-space-12) 0;
+      background-color: var(--site-story-indigo);
+      transform-origin: left center;
+      transition: transform 300ms var(--site-ease) calc(600ms + var(--i) * 300ms);
+    }
+    .site-annotated-note[data-side="right"] .site-annotated-leader {
+      margin-inline: 0 var(--rssb-space-12);
+      transform-origin: right center;
+    }
+    .site-annotated-list {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  @keyframes site-annotated-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--site-story-indigo) 45%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--site-story-indigo) 22%, transparent);
+    }
+  }
+
+  /* ---------- Phone and USSD · the pocket card ---------- */
+  /* An ink card with a violet field from its top right (smaller than a report card's, so the rows stay
+     on near-solid ink); a row per code with a white-16% hairline, the code in mono at 32 (24 on phones);
+     a perforation with two notches; the stub; the foot. Under it the tint sleeve's lip. */
+  .site-pocket {
+    position: relative;
+    padding-bottom: var(--rssb-space-40);
+  }
+  .site-pocket-slot {
+    position: relative;
+    z-index: 1;
+    clip-path: inset(-100vh -100vw 0 -100vw);
+  }
+  .site-pocket-card {
+    --site-field-size: 62% 34%;
+    /* The field kept to the deep indigo, so white text over its brightest part stays above 7:1. */
+    --site-field-core: var(--site-story-indigo-deep);
+    --site-field-halo: color-mix(in oklab, var(--site-story-indigo-deep) 70%, var(--site-ishema-navy));
+    display: flex;
+    flex-direction: column;
+    padding: var(--rssb-space-24) var(--rssb-space-24) var(--rssb-space-32);
+    transition: transform 700ms var(--site-ease-rise);
+  }
+  .site-pocket-rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  .site-pocket-row {
+    display: grid;
+    gap: var(--rssb-space-8);
+    padding-block: var(--rssb-space-16);
+    border-top: var(--rssb-border-width) solid color-mix(in srgb, var(--rssb-white) 16%, transparent);
+  }
+  .site-pocket-row:first-child {
+    border-top: 0;
+  }
+  .site-pocket-row dd {
+    margin: 0;
+  }
+  .site-pocket-code {
+    font-size: var(--rssb-space-24);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  a.site-pocket-code {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    text-decoration-color: color-mix(in srgb, var(--rssb-white) 40%, transparent);
+  }
+  .site-pocket-perf {
+    position: relative;
+    height: 1px;
+    margin: var(--rssb-space-16) calc(-1 * var(--rssb-space-24)) var(--rssb-space-24);
+    background-image: linear-gradient(to right, color-mix(in srgb, var(--rssb-white) 40%, transparent) 50%, transparent 50%);
+    background-size: 10px 1px;
+  }
+  .site-pocket-perf::before,
+  .site-pocket-perf::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--rssb-bg-page);
+  }
+  .site-pocket-perf::before {
+    left: -12px;
+  }
+  .site-pocket-perf::after {
+    right: -12px;
+  }
+  .site-pocket-stub {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-4);
+  }
+  .site-pocket-foot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+    margin-top: var(--rssb-space-24);
+    padding-top: var(--rssb-space-24);
+    border-top: var(--rssb-border-width) solid color-mix(in srgb, var(--rssb-white) 16%, transparent);
+  }
+  .site-pocket-sleeve {
+    position: absolute;
+    right: calc(-1 * var(--rssb-space-12));
+    bottom: 0;
+    left: calc(-1 * var(--rssb-space-12));
+    z-index: 2;
+    height: calc(var(--rssb-space-40) + var(--rssb-space-16));
+    border-radius: var(--rssb-space-8) var(--rssb-space-8) var(--rssb-space-24) var(--rssb-space-24);
+    background-color: var(--rssb-bg-muted);
+    box-shadow: inset 0 1px 0 var(--rssb-border-default);
+  }
+  .site-pocket-slot {
+    margin-bottom: calc(-1 * var(--rssb-space-16));
+  }
+  [data-armed]:not([data-play]) .site-pocket-card {
+    transform: translateY(100%);
+    transition: none;
+  }
+  @media (min-width: 768px) {
+    .site-pocket-card {
+      padding: var(--rssb-space-32) var(--rssb-space-40) var(--rssb-space-40);
+    }
+    .site-pocket-row {
+      grid-template-columns: calc(var(--rssb-space-48) * 4) minmax(0, 1fr); /* 192 */
+      align-items: baseline;
+      gap: var(--rssb-space-24);
+    }
+    .site-pocket-code {
+      font-size: var(--rssb-space-32);
+    }
+    .site-pocket-perf {
+      margin-inline: calc(-1 * var(--rssb-space-40));
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */
