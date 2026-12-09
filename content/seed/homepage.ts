@@ -18,10 +18,6 @@ export const homepage: Homepage = {
   // Owner's wording (7 Dec 2026), under the headline as Ishema has a line under its title. English only
   // (TRANSLATION.md): /rw shows the English line until a Kinyarwanda one is written.
   heroSubheading: { en: "Pensions, health cover, maternity leave and savings, for everyone in Rwanda" },
-  // "RSSB in numbers" (8 Dec 2026): Mutuelle coverage (F-10), benefits paid (F-05), years of social
-  // protection (F-24). F-13 (members) is undated, so it is no longer on the homepage; F-01 (assets)
-  // is the investment section's main figure.
-  proofFigureIds: ["F-10", "F-05", "F-24"],
   // docs/HERO.md › The tiles (owner's Figma frame, 7 Dec 2026). Files and alt text: public/hero/
   // manifest.json. Each caption figure names its figures.ts row (captionFigureId); tile 3's
   // "Rwf 200 a visit" is the Mutuelle outcome in content/seed/schemes.ts (schemes/mutuelle.md).
@@ -193,56 +189,32 @@ export const homepage: Homepage = {
       { title: { en: "Declare and pay" }, path: "/services/employers/declare-contributions", icon: "receipt-text" },
     ],
   },
-  proof: {
-    heading: { en: "RSSB in numbers" },
-    // The existing label for the key figures page (impact.ts, about.ts, news.ts).
-    link: { label: { en: "Key figures" }, path: "/impact/key-figures" },
-    // One photograph behind each figure, chosen by meaning (stand-ins: RSSB's own photographs from
-    // rssb.rw and credited free-licence photos, public/images/CREDITS.md).
-    photos: [
-      {
-        figureId: "F-10",
-        // rssb.rw's Mutuelle de Santé page photo.
-        image: { src: "/images/people/rssb-father-and-child.webp", width: 1920, height: 1280, alt: { en: "A father carrying his small child along a path" } },
-        position: "62% 30%",
-      },
-      {
-        figureId: "F-05",
-        // rssb.rw's pension page photo.
-        image: { src: "/images/people/rssb-pension-woman-on-phone.webp", width: 1600, height: 1067, alt: { en: "An older woman smiling as she talks on a phone" } },
-        position: "74% 40%",
-      },
-      {
-        figureId: "F-24",
-        image: {
-          src: "/images/people/elderly-woman-kigali.webp",
-          width: 1920,
-          height: 2560,
-          alt: { en: "An elderly woman walking with a stick in Kigali" },
-          credit: { en: "Photo: Adam Jones, CC BY-SA 2.0" },
-        },
-        position: "50% 12%",
-      },
-    ],
+  // 9 Dec 2026 (plan-A.md): the newest dated item of the news seed, under the hero as on the inner
+  // pages; the news section left the page, so this is its one route to the news.
+  latest: { kind: { en: "News" }, label: { en: "Latest news" }, read: { en: "Read the news" } },
+  // S75 (plan-A.md). about.md › Summary; about.md › Member-first culture: RSSB's line "Ni mwe
+  // tubereyeho!" ("We exist for you!"), posted by RSSB on LinkedIn (raw/social/linkedin-x-facebook-
+  // instagram.md). Shown as RSSB's own line in every language, not as a quote.
+  statement: {
+    heading: { en: "What RSSB is" },
+    body: {
+      en: "RSSB runs Rwanda’s social security. It was created in 2010, building on social protection that began in 1962. Today it serves the large majority of Rwandans and is the country’s largest institutional investor.",
+    },
+    line: { text: "Ni mwe tubereyeho!", lang: "rw" },
+    lineTranslation: { en: "We exist for you." },
+    stamp: { label: { en: "RSSB’s member-first line" }, source: { en: "RSSB on LinkedIn" } },
   },
-  audiences: {
-    heading: { en: "Start with who you are" },
-    tabsLabel: { en: "Who is it for" },
-    hubLabel: { en: "Everything for" },
-    signInLabel: { en: "Sign in to" },
-  },
-  schemes: {
-    heading: { en: "The six schemes RSSB runs" },
-    // about.md › Summary.
-    lead: { en: "Each scheme covers a different part of life, from a visit to the health centre to retirement." },
+  // S41: the six life-moment pages, each its hero photo. The link is the old schemes section's.
+  moments: {
+    heading: { en: "Start from what is happening now" },
     link: { label: { en: "Compare the schemes" }, path: "/schemes" },
   },
-  lifeline: {
-    heading: { en: "RSSB at every stage of life" },
-    // services/individuals.md › Life moments.
-    lead: { en: "What RSSB does for you, from your first job to the day your family needs it most." },
-    regionLabel: { en: "Six stages of life, scroll sideways for more" },
-    schemesLabel: { en: "What covers you" },
+  // S26 (the coordinator's change, 9 Dec 2026): the six schemes, in the schemes' order, and the three
+  // audience hubs, each its name and its own line icon (lib/story-art.ts › straight).
+  straight: {
+    heading: { en: "Go straight to" },
+    schemeIds: ["pension", "ejoheza", "medical", "mutuelle", "maternity-leave", "occupational-hazards"],
+    audienceIds: ["individuals", "employers", "health-facilities"],
   },
   portals: {
     heading: { en: "RSSB’s four online portals" },
@@ -251,21 +223,22 @@ export const homepage: Homepage = {
     aboutLabel: { en: "About" },
     signInLabel: { en: "Sign in to" },
     forLabel: { en: "For" },
-    // FRAMER-STUDY §6 row 5: Ishema's 23 manual steps to 2 (IMP-ISH), Kwivuza's 23 days (F-19),
-    // EjoHeza's 4.7 million registered savers (F-16). Imisanzu has no dated figure in the library.
-    panelFigureIds: [
-      { portalId: "ishema", figureId: "IMP-ISH" },
-      { portalId: "kwivuza", figureId: "F-19" },
-      { portalId: "ejoheza", figureId: "F-16" },
-    ],
+    // digital/ussd.md › Codes and lines: *506# and *909#, as portals.ts › offline words them.
+    phoneLineIds: ["506", "909"],
   },
-  stories: {
-    heading: { en: "Stories from members and companies" },
-    link: { label: { en: "All stories" }, path: "/impact/stories" },
-    // stories.md: S-10 and S-11 are RSSB-published; S-13 is a company fact.
-    featuredId: "S-11",
-    otherIds: ["S-10", "S-13"],
+  // S05's lower half (plan-A.md): Pierre Celestin's film (stories.md › S-11, an RSSB video), then four
+  // figures in sentences (fact-sheet.md › F-05, F-14, F-20, F-23; about.md › Governance and trust).
+  trust: {
+    heading: { en: "What RSSB pays, and who checks it" },
+    storyId: "S-11",
     playLabel: { en: "Play video" },
+    cells: [
+      { figureId: "F-05", rest: { en: "paid in benefits" } },
+      { figureId: "F-14", rest: { en: "members of the pension and occupational hazards schemes" } },
+      { figureId: "F-20", rest: { en: "partner health facilities, for RAMA and for Mutuelle de Santé" } },
+      { figureId: "F-23", rest: { en: "audit opinion, RSSB’s first. Its accounts are audited by the Office of the Auditor General." } },
+    ],
+    link: { label: { en: "Key figures" }, path: "/impact/key-figures" },
   },
   investment: {
     heading: { en: "Where members’ contributions are invested" },
@@ -275,59 +248,17 @@ export const homepage: Homepage = {
     },
     mainFigureId: "F-01",
     figureIds: ["F-02", "F-09"],
+    // The convention centre at night (9 Dec 2026): the hero's tiles already show its aerial and Kigali's.
     image: {
-      src: "/images/places/kigali-convention-centre-aerial.webp",
+      src: "/images/places/kigali-convention-centre-night.webp",
       width: 1920,
-      height: 1280,
-      alt: { en: "The domed Kigali Convention Centre and its gardens seen from the air, with the city behind" },
-      // CREDITS.md: Emmanuelkwizera, CC BY-SA 4.0. news-timeline.md: KCC is RSSB-owned (Jul 2016).
-      credit: { en: "Kigali Convention Centre, owned by RSSB. Photo: Emmanuelkwizera, CC BY-SA 4.0" },
-    },
-    // F-09 (share invested in Rwanda) sits on a photograph of Kigali.
-    sideImage: {
-      src: "/images/places/kigali-city-aerial.webp",
-      width: 1920,
-      height: 1322,
-      alt: { en: "A high view over a Kigali avenue and the city centre" },
-      credit: { en: "Photo: Emmanuelkwizera, CC BY-SA 4.0" },
+      height: 1282,
+      alt: { en: "The Kigali Convention Centre’s dome lit at night, behind fountains" },
+      // CREDITS.md: IGANZE, CC0. investment.md, news-timeline.md: KCC is RSSB-owned (Jul 2016).
+      credit: { en: "Kigali Convention Centre, owned by RSSB. Photo: IGANZE, CC0" },
     },
     portfolioHeading: { en: "Some of the companies in RSSB’s portfolio" },
     companyIds: ["inyange", "bank-of-kigali", "mtn-rwanda", "zipline", "katapult", "tdb"],
     link: { label: { en: "How RSSB invests" }, path: "/impact/investment" },
-  },
-  trust: {
-    heading: { en: "Who leads RSSB, and who checks its accounts" },
-    auditFigureId: "F-23",
-    // about.md › Governance and trust; fact-sheet F-23 (FY2024/25, RSSB's first unqualified opinion).
-    auditHeading: { en: "A clean audit opinion" },
-    auditLine: { en: "RSSB’s first unqualified audit opinion, for the 2024/25 financial year." },
-    // about.md › Governance and trust.
-    auditBody: { en: "RSSB’s accounts are audited by the Office of the Auditor General." },
-    link: { label: { en: "Governance and trust" }, path: "/about/governance-and-trust" },
-  },
-  news: {
-    heading: { en: "Latest from RSSB" },
-    link: { label: { en: "All news" }, path: "/news" },
-    count: 3,
-  },
-  // FRAMER-STUDY §6 row 10: the site's ten doors. The heading is new (English only, TRANSLATION.md).
-  // Every title and line is an existing string: menu and footer names and one-liners in
-  // site-settings.ts, and the lines of schemes.ts (compare section), services.ts (list heading and
-  // moments lead), portals.ts (overview title) and news.ts (explore links). Kinyarwanda where those
-  // strings have it.
-  doors: {
-    heading: { en: "Everything RSSB does" },
-    items: [
-      { id: "schemes", title: { en: "Schemes" }, line: { en: "Who each scheme covers, who pays, and where to start" }, path: "/schemes" },
-      { id: "services", title: { en: "Services" }, line: { en: "Every task, by who it’s for" }, path: "/services" },
-      { id: "portals", title: { en: "Portals" }, line: { en: "Do it online, with no paper and no trip" }, path: "/portals" },
-      { id: "life-moments", title: { en: "Life moments" }, line: { en: "What RSSB does for you, and what to do, in order" }, path: "/services#moments" },
-      { id: "impact", title: { en: "Impact" }, line: { en: "What members’ money builds" }, path: "/impact" },
-      { id: "investment", title: { en: "Investment", rw: "Ishoramari" }, line: { en: "How members' money grows Rwanda" }, path: "/impact/investment" },
-      { id: "stories", title: { en: "Stories" }, line: { en: "Members, employers, companies" }, path: "/impact/stories" },
-      { id: "news", title: { en: "News and updates" }, line: { en: "Dated news and milestones" }, path: "/news" },
-      { id: "publications", title: { en: "Publications", rw: "Inyandiko zatangajwe" }, line: { en: "Reports and financial statements" }, path: "/publications" },
-      { id: "help", title: { en: "Help centre" }, line: { en: "Answers by scheme" }, path: "/help" },
-    ],
   },
 };

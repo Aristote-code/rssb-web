@@ -6463,6 +6463,125 @@ h3,
     }
   }
 
+  /* ---------- The homepage (9 Dec 2026) ---------- */
+  /* S75 · What RSSB is: two paragraphs set large in an 840 column. Armed by its script below the fold,
+     each word waits in the muted grey (5:1 on white, so it reads at every point) and turns to the text
+     colour as the block rises, the edge in indigo; RSSB's own line stays indigo once lit. Without the
+     script every word is lit and the line is indigo. */
+  .site-lit {
+    display: flex;
+    max-width: calc(var(--rssb-space-40) * 21); /* 840 */
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+  }
+  .site-lit-text {
+    font-size: calc(var(--rssb-space-24) + var(--rssb-space-4)); /* 28 */
+    line-height: calc(var(--rssb-space-32) + var(--rssb-space-4)); /* 36 */
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--rssb-text-primary);
+  }
+  .site-lit-line {
+    color: var(--site-story-indigo);
+  }
+  .site-lit[data-armed] .site-lit-word {
+    color: var(--rssb-text-muted);
+    transition: color 240ms var(--site-ease);
+  }
+  .site-lit[data-armed] .site-lit-word[data-state="on"] {
+    color: var(--rssb-text-primary);
+  }
+  .site-lit[data-armed] .site-lit-word[data-state="edge"],
+  .site-lit[data-armed] .site-lit-line .site-lit-word[data-state="on"] {
+    color: var(--site-story-indigo);
+  }
+  @media (min-width: 1024px) {
+    .site-lit {
+      gap: var(--rssb-space-32);
+    }
+    .site-lit-text {
+      font-size: var(--rssb-space-40);
+      line-height: var(--rssb-space-48);
+    }
+  }
+
+  /* S41 · Fading covers: each photo 16:10, radius 24 at its top, dissolving into the page at its foot;
+     the tag, the title and one line under it. Three across from 1024, two from 640. */
+  .site-covers {
+    display: grid;
+    gap: var(--rssb-space-40) var(--rssb-space-8);
+  }
+  .site-cover {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: var(--rssb-space-16);
+    border-radius: var(--rssb-space-24);
+  }
+  .site-cover-photo {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--rssb-space-24) var(--rssb-space-24) 0 0;
+    -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 36%);
+    mask-image: linear-gradient(0deg, transparent 0%, #000 36%);
+    transition: opacity var(--site-duration-quick) var(--site-ease);
+  }
+  .site-cover:hover .site-cover-photo {
+    opacity: 0.84;
+  }
+  .site-cover-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-4);
+    margin-top: calc(-1 * var(--rssb-space-16));
+  }
+  @media (min-width: 640px) {
+    .site-covers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-covers {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* S26 · Go straight to: one ruled block, radius 16, hairlines between its cells (the owner's 9 Dec
+     allowance for S26), three a row from 768; each cell 64 tall, its icon and name, grey on hover. */
+  .site-link-list {
+    display: grid;
+    gap: var(--rssb-border-width);
+    overflow: hidden;
+    border: var(--rssb-border-width) solid var(--rssb-border-default);
+    border-radius: var(--rssb-radius-xl);
+    background-color: var(--rssb-border-default);
+  }
+  .site-link-list-cell {
+    display: flex;
+    width: 100%;
+    min-height: var(--rssb-space-64);
+    align-items: center;
+    gap: var(--rssb-space-12);
+    padding-inline: var(--rssb-space-24);
+    background-color: var(--rssb-bg-page);
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  .site-link-list-cell:hover {
+    background-color: var(--rssb-bg-muted);
+  }
+  @media (min-width: 768px) {
+    .site-link-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* The investment's two figure cards: plain navy, so their fading numerals are the only gradients. */
+  .site-ink.site-ink-plain {
+    background-image: none;
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */

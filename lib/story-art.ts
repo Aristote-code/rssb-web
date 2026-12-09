@@ -127,6 +127,16 @@ export const STORY_ICONS: Record<string, IconName> = {
   "ways:saye": "card",
   "ways:groups": "people",
   "ways:others": "user-add",
+  // Homepage › go straight to: the six schemes and the three audience hubs, each its own icon
+  "straight:pension": "calendar-tick",
+  "straight:ejoheza": "wallet-add",
+  "straight:medical": "health",
+  "straight:mutuelle": "home",
+  "straight:maternity-leave": "heart",
+  "straight:occupational-hazards": "shield-tick",
+  "straight:individuals": "user",
+  "straight:employers": "building",
+  "straight:health-facilities": "hospital",
 };
 
 /**

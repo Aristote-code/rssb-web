@@ -197,8 +197,6 @@ export type Homepage = {
     phoneTileIds: number[];
     tiles: HeroTile[];
   };
-  /** Figure ids for "RSSB in numbers", in order. */
-  proofFigureIds: string[];
   hero: {
     /** The dated notice: a quiet text link under the Popular line. */
     notice: LinkRef & { date: string };
@@ -209,47 +207,51 @@ export type Homepage = {
     tasksLabel: Localized;
     tasks: HomeTask[];
   };
-  proof: {
+  /** Under the hero (9 Dec 2026): the newest news item as a notice bar; its kind word and the bar's name. */
+  latest: { kind: Localized; label: Localized; read: Localized };
+  /**
+   * What RSSB is (Framer S75, 9 Dec 2026): a statement lit word by word as you scroll, then RSSB's
+   * member-first line, in Kinyarwanda in every language with its English, and a quiet stamp naming it.
+   */
+  statement: {
+    /** Visually hidden: the section's name. */
     heading: Localized;
-    /** The section's one quiet action. */
-    link?: LinkRef;
-    /** The photograph behind each figure; `position` is its CSS object-position (keeps faces clear of the caption). */
-    photos: { figureId: string; image: ImageRef; position?: string }[];
+    body: Localized;
+    line: { text: string; lang: "rw" };
+    lineTranslation: Localized;
+    stamp: { label: Localized; source: Localized };
   };
-  audiences: {
+  /** The six moments of life as photo covers (Framer S41). */
+  moments: { heading: Localized; link: LinkRef };
+  /** Straight to a scheme or an audience hub (Framer S26): a list of names, each with its line icon. */
+  straight: { heading: Localized; schemeIds: string[]; audienceIds: string[] };
+  /** What RSSB pays and who checks it (Framer S05's lower half): a member's film, then figures in sentences. */
+  trust: {
     heading: Localized;
-    tabsLabel: Localized;
-    hubLabel: Localized;
-    signInLabel: Localized;
+    storyId: string;
+    playLabel: Localized;
+    cells: { figureId: string; rest: Localized }[];
+    link: LinkRef;
   };
-  schemes: { heading: Localized; lead: Localized; link: LinkRef };
-  lifeline: { heading: Localized; lead: Localized; regionLabel: Localized; schemesLabel: Localized };
   portals: {
     heading: Localized;
     lead: Localized;
     aboutLabel: Localized;
     signInLabel: Localized;
     forLabel: Localized;
-    /** The one dated figure in each portal's side panel (FRAMER-STUDY §6 row 5). A portal with none shows none. */
-    panelFigureIds?: { portalId: string; figureId: string }[];
+    /** The short codes shown under the portals as two soft cells (portalsOverview.offline.lines ids). */
+    phoneLineIds: string[];
   };
-  stories: { heading: Localized; link: LinkRef; featuredId: string; otherIds: string[]; playLabel: Localized };
   investment: {
     heading: Localized;
     lead: Localized;
     mainFigureId: string;
     figureIds: string[];
     image: ImageRef;
-    /** The photograph behind the second figure card (F-09). */
-    sideImage: ImageRef;
     portfolioHeading: Localized;
     companyIds: string[];
     link: LinkRef;
   };
-  trust: { heading: Localized; auditFigureId: string; auditHeading: Localized; auditLine: Localized; auditBody: Localized; link: LinkRef };
-  news: { heading: Localized; link: LinkRef; count: number };
-  /** The cross-link grid near the foot of the page: the site's ten doors (FRAMER-STUDY §6 row 10). */
-  doors?: { heading: Localized; items: { id: string; title: Localized; line: Localized; path: string }[] };
 };
 
 /* ---------- Figures (filled in T1) ---------- */
