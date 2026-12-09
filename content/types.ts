@@ -532,9 +532,14 @@ export type SchemeStoryKind = "pension" | "medical" | "mutuelle" | "maternity" |
  * A scheme told as a story, keyed by `kind`: each kind has its own type here and its own composition in
  * components/site/schemes/<slug>-story.tsx, which the scheme page picks by `kind`. Figures, rates,
  * steps, proof, answers and documents come from the page; only the story's own copy is in `story`.
- * The EjoHeza kind joins the union as its page is built.
  */
-export type SchemeStory = PensionStoryContent | MedicalStoryContent | MutuelleStoryContent | MaternityStoryContent | HazardsStoryContent;
+export type SchemeStory =
+  | PensionStoryContent
+  | MedicalStoryContent
+  | MutuelleStoryContent
+  | MaternityStoryContent
+  | HazardsStoryContent
+  | EjohezaStoryContent;
 
 /** A short row of a story: its title, then what follows it ("Delivery complications: one extra fully paid month."). */
 export type StoryCase = Checked & { id: string; title: Localized; body: Localized };
@@ -617,6 +622,45 @@ export type HazardsStoryContent = {
   employer: SectionCopy & { value: Localized; label: StoryLine; line: StoryLine };
   /** The page's figures band keeps one figure (figures.ts id): the reserves set aside to pay the benefits. */
   reserves: { figureId: string };
+};
+
+/** EjoHeza told as a story: save from your phone, for life at 55. */
+export type EjohezaStoryContent = {
+  kind: "ejoheza";
+  /** The hero's phone, in place of its photograph: the short code typed on its screen ("*506#"). */
+  dial: { code: string };
+  /** Made for people without a payslip: three tall photographs, a one-word title under each, then one line. */
+  who: SectionCopy & { cards: { id: string; title: Localized; image: ImageRef; imagePosition?: string }[]; line: StoryLine };
+  /** The ways to save, a ruled bento: the first cell the larger, the short code as a numeral in it. */
+  ways: SectionCopy & { code: string; items: { id: string; text: Localized }[]; stamp: Stamp };
+  /**
+   * How it grows, the one dark band: the savings as an area curve through the series' points
+   * (`seriesId`, `pointIds`, their values, displays and stamps), only its two ends labelled; `measure`
+   * names what the curve counts. Beside it, figures (figures.ts ids) each with the label it is shown with.
+   */
+  growth: SectionCopy & {
+    seriesId: string;
+    pointIds: string[];
+    measure: Localized;
+    figures: { figureId: string; label: Localized }[];
+  };
+  /**
+   * What your savings can do, the goal picker: a tab per goal, its panel with the goal's 3D object, its
+   * share as a numeral (`value`) and the rules; or a heading, conditions to meet and a line after them.
+   */
+  goals: SectionCopy & {
+    items: (Checked & {
+      id: string;
+      tab: Localized;
+      pictogram: PictogramName;
+      value?: string;
+      heading?: Localized;
+      text?: Localized;
+      conditions?: { intro: Localized; items: { id: string; label: Localized }[] };
+      after?: Localized;
+    })[];
+    stamp: Stamp;
+  };
 };
 
 /** A line of a story with its own date and source (a quiet line under a visual). */

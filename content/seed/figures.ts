@@ -442,6 +442,15 @@ export const figures: Figure[] = [
     check: true,
     note: "ejoheza.md › Figures: press (BNR).",
   },
+  {
+    id: "EJO-03",
+    value: { en: "11×" },
+    label: { en: "Membership since 2020, eleven-fold" },
+    asAt: "2025",
+    source: { en: "KT Press" },
+    check: true,
+    note: "ejoheza.md › Figures: membership growth, eleven-fold since 2020 (press, ktp-2025-09-record-revenue).",
+  },
   /* ---------- Portal figures (digital/*.md › Figures and Timeline, news-timeline.md), shown on the portal pages (T4) ---------- */
   {
     id: "IMI-01",

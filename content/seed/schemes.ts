@@ -549,9 +549,9 @@ export const schemes: Scheme[] = [
         check: true,
         ref: "Q-62",
       },
-      numbers: { heading: { en: "EjoHeza by the numbers" }, figureIds: ["F-16", "F-17", "EJO-01", "EJO-02"],
-        photos: [{ figureId: "F-16", image: photo("/images/people/woman-tea-farmer.webp", 1920, 1280, "A woman farmer picking tea in a yellow apron", "Photo: GATETE Pacifique, CC0"), position: "50% 30%" }, { figureId: "EJO-01", image: photo("/images/people/market-stalls.webp", 1920, 1440, "Grain and flour stalls at Kimironko market", "Photo: Hanay, CC BY-SA 3.0") }],
-      },
+      // The story draws the members (F-16) beside the savings curve; the two number-card photos (the tea
+      // farmer, the market stalls) went on 9 Dec 2026, the market stalls to story.who.
+      numbers: { heading: { en: "EjoHeza by the numbers" }, figureIds: ["F-16", "F-17", "EJO-01", "EJO-02"] },
       audience: {
         heading: { en: "Who can save with EjoHeza" },
         lead: { en: "Made for people who work for themselves, and open to everyone" },
@@ -570,7 +570,7 @@ export const schemes: Scheme[] = [
             id: "pension",
             title: { en: "A pension from 55" },
             body: { en: "Save more than Rwf 4,000,000 and you get a 25% bonus straight away, then the rest every month for 20 years, kept in step with inflation" },
-            image: photo("/images/people/basket-weaving-colour.webp", 1920, 1280, "Hands holding a coloured woven basket in progress", "Photo: Rogerirakoze, CC BY-SA 4.0"),
+            // The benefit photos (the basket, the family planting) went on 9 Dec 2026: the story's goal picker tells these rows.
             link: { label: { en: "Open an EjoHeza account and save" }, path: "/services/individuals/save-with-ejoheza" },
             points: [
               { title: { en: "Under Rwf 4,000,000" }, body: { en: "You get your savings and interest as one payment" } },
@@ -582,7 +582,6 @@ export const schemes: Scheme[] = [
             id: "family",
             title: { en: "Cover for your family" },
             body: { en: "If a member dies, before or after 55, their heirs receive the benefits. Savers in social categories 1 and 2 also get life insurance and funeral cover." },
-            image: photo("/images/people/rssb-family-planting.webp", 1600, 1067, "A family planting a pepper plant together"),
             points: [
               { title: { en: "Life and funeral cover" }, body: { en: "For Rwandans with a permanent ID, aged 16 or over, in social category 1 or 2, who save Rwf 15,000 or more a year and have been members for a year" } },
               { title: { en: "Leaving Rwanda for good" }, body: { en: "Members who are not Rwandan get their whole balance as one payment" } },
@@ -685,6 +684,118 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * EjoHeza told as a story (9 Dec 2026, spec-scheme-stories.md, batch 3): save from your phone, for
+       * life at 55. Copy checked against ejoheza.md; the curve's years are the investment series' (the
+       * audited statements, fs-2023-24.md, give only the last two). The steps, the video, the answers
+       * and the laws above are reused as they are; the notice (the reform, Q-62) stays as it is.
+       */
+      story: {
+        kind: "ejoheza",
+        dial: { code: "*506#" },
+        who: {
+          heading: { en: "Made for people without a payslip" },
+          cards: [
+            {
+              id: "farmers",
+              title: { en: "Farmers" },
+              image: photo("/images/people/woman-working-hillside.webp", 1920, 1280, "A woman working a hillside field with a baby on her back", "Photo: Lramkin, CC BY-SA 4.0"),
+              imagePosition: "40% 50%",
+            },
+            {
+              id: "traders",
+              title: { en: "Traders" },
+              // Cropped 4:5 on the woman at the stalls (the photo's right edge).
+              image: photo("/images/people/market-stalls.webp", 1920, 1440, "A woman at the grain and flour stalls in Kimironko market", "Photo: Hanay, CC BY-SA 3.0"),
+              imagePosition: "95% 50%",
+            },
+            {
+              id: "moto-drivers",
+              title: { en: "Moto drivers" },
+              image: photo("/images/people/moto-taxi.webp", 1920, 1440, "A moto taxi rider passing pedestrians in Kigali", "Photo: Fanny Schertzer, CC BY-SA 3.0"),
+              imagePosition: "80% 50%",
+            },
+          ],
+          line: {
+            text: {
+              en: "Rwandans and foreign residents, roughly 18 to 55. Parents can open accounts for children under 16, and the diaspora can save from abroad. Salaried workers can also save.",
+            },
+            stamp: { asAt: "Dec 2026", source: { en: "ejoheza.rssb.rw" }, check: false },
+          },
+        },
+        ways: {
+          // The H1 already says "any amount, any time": the heading is the lead's own words.
+          heading: { en: "Save in the way that suits you" },
+          lead: { en: "There is no fixed rate and no minimum." },
+          code: "*506#",
+          items: [
+            { id: "ussd", text: { en: "*506# on MTN and Airtel." } },
+            { id: "momo", text: { en: "Mobile money or banks." } },
+            { id: "web", text: { en: "Online at ejoheza.rssb.rw." } },
+            { id: "standing", text: { en: "Standing orders." } },
+            { id: "saye", text: { en: "Save As You Spend." } },
+            { id: "groups", text: { en: "Saving groups." } },
+            { id: "others", text: { en: "Saving for others." } },
+          ],
+          stamp: { asAt: "Dec 2026", source: { en: "ejoheza.rssb.rw" }, check: false },
+        },
+        growth: {
+          heading: { en: "How it grows" },
+          seriesId: "ejoheza-savings",
+          pointIds: ["2019", "2020", "2021", "2022", "2023", "2024"],
+          measure: { en: "Member savings, audited" },
+          figures: [
+            { figureId: "F-16", label: { en: "Registered members" } },
+            { figureId: "EJO-03", label: { en: "Membership since 2020" } },
+          ],
+        },
+        goals: {
+          heading: { en: "What your savings can do" },
+          lead: { en: "A pension when you are older, help with a house or school fees now, and cover for your family" },
+          items: [
+            {
+              id: "pension",
+              tab: { en: "At 55" },
+              pictogram: "pension",
+              value: "25%",
+              text: {
+                en: "Savings over Rwf 4,000,000: an immediate 25% bonus, then the rest paid monthly over 20 years, indexed to inflation. Less than that: a lump sum with interest.",
+              },
+            },
+            { id: "house", tab: { en: "A house" }, pictogram: "house", value: "40%", text: { en: "Withdraw 40% of your savings and interest as a lump sum." } },
+            {
+              id: "school",
+              tab: { en: "School fees" },
+              pictogram: "book",
+              value: "40%",
+              text: { en: "For your own or your children’s education, as long as Rwf 4,000,000 stays in the account." },
+            },
+            {
+              id: "family",
+              tab: { en: "Your family" },
+              pictogram: "family",
+              heading: { en: "Life insurance and funeral cover" },
+              conditions: {
+                intro: { en: "If you meet all of these:" },
+                items: [
+                  { id: "id", label: { en: "You’re a Rwandan with a permanent ID, aged 16+" } },
+                  { id: "category", label: { en: "Your household is in social category 1 or 2" } },
+                  { id: "save", label: { en: "You save Rwf 15,000+ a year" } },
+                  { id: "member", label: { en: "You’ve been a member for at least a year" } },
+                ],
+              },
+              after: { en: "Heirs receive benefits if a member dies, before or after 55." },
+            },
+            {
+              id: "illness",
+              tab: { en: "If you fall ill or are disabled" },
+              pictogram: "shield",
+              text: { en: "Permanent illness or disability benefits, before and after 55." },
+            },
+          ],
+          stamp: { asAt: "Dec 2026", source: { en: "ejoheza.rssb.rw" }, sourceLong: { en: "ejoheza.rssb.rw › Benefits (current rules)" }, check: false },
+        },
+      },
     },
   },
 

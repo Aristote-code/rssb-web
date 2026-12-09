@@ -16,14 +16,27 @@ import { SectionBand, type Tone } from "@/components/site/sections/section-band"
 import { StepsCanvas } from "@/components/site/sections/steps-canvas";
 import { StoryFeature, type StoryFeatureData } from "@/components/site/sections/story-feature";
 import { TrendBars } from "@/components/site/sections/trend-bars";
+import { PhoneDial } from "@/components/site/story/phone-dial";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { EjohezaStory } from "@/components/site/schemes/ejoheza-story";
 import { HazardsStory } from "@/components/site/schemes/hazards-story";
 import { MaternityStory } from "@/components/site/schemes/maternity-story";
 import { MedicalStory } from "@/components/site/schemes/medical-story";
 import { MutuelleStory } from "@/components/site/schemes/mutuelle-story";
 import { PensionStory } from "@/components/site/schemes/pension-story";
 import { schemes as seedSchemes } from "@/content/seed";
-import { findPortalScreen, getFigure, getFigures, getImpactPageUi, getScheme, getSchemePageUi, getSchemes, getSiteSettings, getStories } from "@/lib/content";
+import {
+  findPortalScreen,
+  getFigure,
+  getFigures,
+  getImpactPageUi,
+  getInvestment,
+  getScheme,
+  getSchemePageUi,
+  getSchemes,
+  getSiteSettings,
+  getStories,
+} from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
 
@@ -332,6 +345,26 @@ export default async function SchemePage({ params }: Params) {
           />
         );
       }
+      case "ejoheza": {
+        // The curve is the audited savings series' points; the members beside it are figures.
+        const investment = await getInvestment(lang);
+        const series = investment.series.find((s) => s.id === story.growth.seriesId);
+        const picked = story.growth.pointIds
+          .map((id) => series?.points.find((p) => p.id === id))
+          .filter((p): p is NonNullable<typeof p> => Boolean(p));
+        const last = picked[picked.length - 1];
+        const told = await getFigures(lang, story.growth.figures.map((f) => f.figureId));
+        return (
+          <EjohezaStory
+            lang={lang}
+            story={story}
+            points={picked.map((p) => ({ id: p.id, value: p.value, display: p.display, asAt: p.asAt }))}
+            pointStamp={last ? { asAt: last.asAt, source: last.source, sourceLong: last.sourceLong, check: Boolean(last.check), ref: last.ref } : undefined}
+            figures={told}
+            closing={closing}
+          />
+        );
+      }
       default: {
         const unknown: never = story;
         return unknown;
@@ -366,7 +399,11 @@ export default async function SchemePage({ params }: Params) {
         title={page.hero.title}
         lead={page.hero.lead}
         actions={page.hero.actions}
-        image={page.hero.image}
+        // EjoHeza's hero shows the product (S02): a phone dialling its short code instead of the photo,
+        // which stays the page's Open Graph image.
+        image={story?.kind === "ejoheza" ? undefined : page.hero.image}
+        aside={story?.kind === "ejoheza" ? <PhoneDial code={story.dial.code} size="hero" typing /> : undefined}
+        asideFoot={story?.kind === "ejoheza"}
       />
       <NoticeBar lang={lang} notice={page.notice} label={ui.noticeLabel} />
       <RiseIn />

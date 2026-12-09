@@ -120,6 +120,13 @@ export const STORY_ICONS: Record<string, IconName> = {
   "covered:commute": "location",
   "covered:trip": "map",
   "covered:illness": "health",
+  // EjoHeza › the ways to save (the first cell, *506#, has the code as a numeral instead)
+  "ways:momo": "wallet-money",
+  "ways:web": "global",
+  "ways:standing": "calendar-tick",
+  "ways:saye": "card",
+  "ways:groups": "people",
+  "ways:others": "user-add",
 };
 
 /**
