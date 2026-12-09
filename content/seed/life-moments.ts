@@ -252,71 +252,51 @@ export const lifeMoments: LifeMoment[] = [
       hero: {
         title: { en: "Hurt at work: treatment, then your income" },
         lead: { en: "An injury at work, on the way there or back, or on a work trip, or an illness your job causes: RSSB pays for the care and replaces what you earn." },
-        image: photo("/images/people/builders-brick-wall.webp", 1920, 1280, "Two men building a brick wall for a community centre", "Photo: Masako Kato, CC BY-SA 4.0"),
+        // RSSB's own photo from its occupational-hazards page (9 Dec 2026): care comes first. The brick
+        // wall stays the hazards scheme's hero.
+        image: photo("/images/people/rssb-nurse-thumbs-up.webp", 1920, 1280, "A nurse in scrubs giving a thumbs up in a clinic room"),
       },
-      cover: {
-        heading: { en: "What RSSB does for you now" },
-        lead: { en: "All from one scheme, occupational hazards, paid for by your employer." },
-        items: [
-          {
-            id: "care",
-            schemeId: "occupational-hazards",
-            title: { en: "Your treatment" },
-            body: { en: "Medical care for the injury or the illness, and bills you already paid can be added to your claim." },
-            value: { en: "2%" },
-            valueLabel: { en: "of your salary pays for this cover, all of it paid by your employer" },
-            stamp: { asAt: "Nov 2026", source: { en: "RSSB notice" }, check: true, ref: "Q-36" },
-            link: { label: { en: "About work-injury cover" }, path: "/schemes/occupational-hazards" },
-          },
-          {
-            id: "recover",
-            schemeId: "occupational-hazards",
-            title: { en: "Income while you recover" },
-            body: { en: "Paid until you are well, or certified as permanently unable to work." },
-            value: { en: "75%" },
-            valueLabel: { en: "of your average daily earnings, for up to 180 days" },
-            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
-            link: { label: { en: "What you get" }, path: "/schemes/occupational-hazards" },
-          },
-          {
-            id: "permanent",
-            schemeId: "occupational-hazards",
-            title: { en: "If you can’t work again" },
-            body: { en: "A pension in proportion to the harm; under 15%, a lump sum worth 3 years of it." },
-            value: { en: "85%" },
-            valueLabel: { en: "of your monthly earnings, if you can never work again" },
-            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
-            link: { label: { en: "What you get" }, path: "/schemes/occupational-hazards" },
-          },
-        ],
-      },
-      steps: {
-        heading: { en: "What to do, in order" },
-        lead: { en: "You, your employer or your next of kin can start it." },
-        items: [
-          {
-            id: "declare",
-            title: { en: "Report and declare the incident" },
-            body: { en: "You in Imisanzu, your employer in Ishema, or your next of kin." },
+      // plan-A.md › Hurt at work (9 Dec 2026).
+      story: {
+        kind: "hurt-at-work",
+        // schemes/occupational-hazards.md › How to claim (who can declare; no branch visit, Q-55);
+        // services/individuals.md › Tasks.
+        fork: {
+          heading: { en: "Someone can declare it for you" },
+          question: { en: "Can you declare it yourself?" },
+          yes: {
+            label: { en: "Yes" },
+            title: { en: "Declare it in Imisanzu" },
             link: { label: { en: "Declare a work accident" }, path: "/services/individuals/declare-a-work-accident" },
           },
-          { id: "medical", title: { en: "Get a medical report" }, body: { en: "From the doctor who treats you; they can send it digitally." } },
-          { id: "employer", title: { en: "Get your employer’s acknowledgement" }, body: { en: "Then add your next of kin, and any medical bills you have paid." } },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          { id: "commute", title: { en: "The journey counts" }, body: { en: "An accident on your way to or from work is covered, like one at work." } },
-          { id: "free", title: { en: "Nothing comes from your salary" }, body: { en: "Your employer pays the whole 2% for this cover." } },
-          {
-            id: "online",
-            title: { en: "No branch visit needed" },
-            body: { en: "Employees declare in Imisanzu and employers in Ishema, from start to finish." },
-            check: true,
-            ref: "Q-55",
+          no: { label: { en: "Not right now" }, title: { en: "Your employer declares it in Ishema, or your next of kin can." } },
+          note: { text: { en: "No branch visit is needed." }, check: true, ref: "Q-55" },
+          action: { label: { en: "What the claim needs" }, path: "/schemes/occupational-hazards#how-to" },
+        },
+        // schemes/occupational-hazards.md › What you get; How to claim.
+        care: {
+          heading: { en: "Care first, then your income" },
+          treatment: {
+            id: "treatment",
+            title: { en: "Your treatment" },
+            body: { en: "Medical care for the injury or the illness. Bills you have already paid can be added to your claim." },
           },
-        ],
+          income: {
+            id: "income",
+            value: { en: "75%" },
+            label: { en: "of your average daily earnings over the last 3 months, while you recover, for up to 180 days" },
+            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
+          },
+          action: { label: { en: "What you get" }, path: "/schemes/occupational-hazards#benefits" },
+        },
+        // schemes/occupational-hazards.md › What’s covered; Contribution (Q-36).
+        goodToKnow: {
+          heading: { en: "Good to know" },
+          items: [
+            { id: "commute", title: { en: "The journey counts" }, body: { en: "An accident on your way to or from work is covered, like one at work." } },
+            { id: "free", title: { en: "Nothing comes from your salary" }, body: { en: "Your employer pays the whole 2% for this cover." }, check: true, ref: "Q-36" },
+          ],
+        },
       },
       sources: [
         "services/individuals.md › Life moments; Tasks",

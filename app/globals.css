@@ -6974,6 +6974,156 @@ h3,
     }
   }
 
+  /* ---------- Hurt at work (9 Dec 2026) ---------- */
+  /* The fork: the question in a tint cell, a glowing stem down from it that splits into two branches,
+     each ending at its answer's cell; a quiet line under both. As it enters the line is uncovered from
+     the top (the stem, then the branches, 800ms) and the cells rise 60ms apart. On phones the first
+     cell leaves a 40 lane at its right for the second branch, which runs down past it into the second. */
+  .site-fork {
+    display: flex;
+    flex-direction: column;
+  }
+  .site-fork-question {
+    margin: 0;
+    padding: var(--rssb-space-24);
+    border-radius: var(--rssb-space-24);
+    text-align: center;
+  }
+  .site-fork-line {
+    position: relative;
+    display: block;
+    height: var(--rssb-space-64);
+    clip-path: inset(-12px -12px -12px -12px);
+    transition: clip-path 800ms var(--site-ease);
+  }
+  [data-armed]:not([data-play]) .site-fork-line {
+    clip-path: inset(0 -12px 100% -12px);
+    transition: none;
+  }
+  .site-fork-line-wide {
+    display: none;
+  }
+  .site-fork-line-narrow {
+    width: calc(100% - var(--rssb-space-16));
+  }
+  .site-fork-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .site-fork-path {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .site-fork-glow {
+    opacity: 0.6;
+    filter: blur(var(--rssb-space-8));
+  }
+  .site-fork-glow .site-fork-path {
+    stroke-width: 10;
+  }
+  .site-fork-branches {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+  }
+  .site-fork-branch {
+    position: relative;
+    transition:
+      opacity 400ms var(--site-ease),
+      transform 400ms var(--site-ease-rise);
+    transition-delay: calc(800ms + var(--i) * 60ms);
+  }
+  [data-armed]:not([data-play]) .site-fork-branch,
+  [data-armed]:not([data-play]) .site-fork-note {
+    opacity: 0;
+    transform: translateY(var(--rssb-space-16));
+    transition: none;
+  }
+  /* Phones: the first cell stops 40 short of the edge; the second branch runs down that lane. */
+  .site-fork-branch[data-side="yes"] {
+    margin-right: var(--rssb-space-40);
+  }
+  .site-fork-branch[data-side="yes"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: calc(-1 * var(--rssb-space-24) - 1.5px);
+    bottom: calc(-1 * var(--rssb-space-8));
+    width: 3px;
+    background-color: var(--site-story-cyan);
+    box-shadow: 0 0 var(--rssb-space-12) color-mix(in oklab, var(--site-story-cyan) 70%, transparent);
+  }
+  .site-fork-cell {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+    margin: 0;
+    padding: var(--rssb-space-24);
+    border-radius: var(--rssb-space-24);
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  a.site-fork-cell:hover {
+    background-color: var(--rssb-bg-muted-hover);
+  }
+  .site-fork-note {
+    margin-top: var(--rssb-space-24);
+    transition:
+      opacity 400ms var(--site-ease) 1000ms,
+      transform 400ms var(--site-ease-rise) 1000ms;
+  }
+  @media (min-width: 1024px) {
+    .site-fork-question {
+      width: 50%;
+      align-self: center;
+      padding: var(--rssb-space-32);
+    }
+    .site-fork-line-narrow {
+      display: none;
+    }
+    .site-fork-line-wide {
+      display: block;
+      height: calc(var(--rssb-space-40) * 3); /* 120 */
+    }
+    .site-fork-branches {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .site-fork-branch[data-side="yes"] {
+      margin-right: 0;
+    }
+    .site-fork-branch[data-side="yes"]::after {
+      display: none;
+    }
+    .site-fork-cell {
+      min-height: calc(var(--rssb-space-40) * 4); /* 160 */
+      padding: var(--rssb-space-32);
+    }
+    .site-fork-note {
+      text-align: center;
+    }
+  }
+
+  /* Care first, then your income: the treatment cell and the income card side by side from 768. */
+  .site-care {
+    display: grid;
+    gap: var(--rssb-space-8);
+  }
+  @media (min-width: 768px) {
+    .site-care {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-care-cell {
+      min-height: calc(var(--rssb-space-40) * 8); /* 320 */
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */
