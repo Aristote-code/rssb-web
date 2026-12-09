@@ -6582,6 +6582,189 @@ h3,
     background-image: none;
   }
 
+  /* ---------- Starting work (9 Dec 2026) ---------- */
+  /* The swimlane: "Your employer" and "You" as two lanes with an 80 gutter, each row one moment, its
+     label at the left (160) from 1024. The line weaves across the gutter row by row (each row's own
+     stretched drawing, its colour continuing from the last), from the briefcase at its head. As it
+     enters it is uncovered row by row, 400ms each, and each cell rises as the line reaches it. Below
+     1024 the rows stack, each cell with its lane named over it, beside one line down the left. */
+  .site-lanes {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .site-lanes-head {
+    display: flex;
+    justify-content: flex-start;
+    padding-left: var(--rssb-space-4);
+  }
+  .site-lanes-heading {
+    display: none;
+  }
+  .site-lanes-art {
+    width: var(--rssb-space-64);
+    height: var(--rssb-space-64);
+  }
+  .site-lanes-rows {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+    padding-left: var(--rssb-space-32);
+  }
+  /* Phones: one line down the left, the same colours top to bottom. */
+  .site-lanes-rows::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--rssb-space-8);
+    width: 3px;
+    border-radius: var(--rssb-radius-full);
+    background: linear-gradient(180deg, var(--site-story-indigo) 0%, var(--site-story-violet) 55%, var(--site-story-cyan) 100%);
+    box-shadow: 0 0 var(--rssb-space-12) color-mix(in oklab, var(--site-story-violet) 60%, transparent);
+    clip-path: inset(0 -100% 0 -100%);
+    transition: clip-path 1600ms var(--site-ease);
+  }
+  [data-armed]:not([data-play]) .site-lanes-rows::before {
+    clip-path: inset(0 -100% 100% -100%);
+    transition: none;
+  }
+  .site-lanes-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+  }
+  .site-lanes-gutter {
+    display: none;
+  }
+  .site-lanes-cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-4);
+    margin: 0;
+    padding: var(--rssb-space-16) var(--rssb-space-24) var(--rssb-space-24);
+    border-radius: var(--rssb-radius-xl);
+    transition:
+      opacity 400ms var(--site-ease),
+      transform 400ms var(--site-ease-rise),
+      background-color var(--site-duration-quick) var(--site-ease);
+    transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms;
+  }
+  /* Phones: each lane keeps its side, the employer's cells to the left and yours to the right. */
+  .site-lanes-cell[data-lane="employer"] {
+    margin-right: var(--rssb-space-32);
+  }
+  .site-lanes-cell[data-lane="you"] {
+    margin-left: var(--rssb-space-32);
+  }
+  a.site-lanes-cell:hover {
+    background-color: var(--rssb-bg-muted-hover);
+  }
+  [data-armed]:not([data-play]) .site-lanes-cell {
+    opacity: 0;
+    transform: translateY(var(--rssb-space-16));
+    transition: none;
+  }
+  @media (min-width: 1024px) {
+    .site-lanes-head,
+    .site-lanes-row {
+      display: grid;
+      grid-template-columns: calc(var(--rssb-space-40) * 4) minmax(0, 1fr) calc(var(--rssb-space-40) * 2) minmax(0, 1fr); /* 160 · lane · 80 · lane */
+      column-gap: 0;
+      padding-left: 0;
+    }
+    .site-lanes-head {
+      align-items: end;
+    }
+    .site-lanes-heading {
+      display: block;
+      padding: 0 0 var(--rssb-space-16) var(--rssb-space-24);
+    }
+    .site-lanes-heading[data-lane="employer"] {
+      grid-column: 2;
+    }
+    .site-lanes-heading[data-lane="you"] {
+      grid-column: 4;
+    }
+    .site-lanes-origin {
+      display: flex;
+      grid-column: 3;
+      justify-content: center;
+    }
+    .site-lanes-art {
+      width: calc(var(--rssb-space-40) * 3); /* 120 */
+      height: calc(var(--rssb-space-40) * 3);
+      flex-shrink: 0;
+      margin-inline: calc(-1 * var(--rssb-space-24));
+    }
+    .site-lanes-rows {
+      gap: 0;
+      padding-left: 0;
+    }
+    .site-lanes-rows::before {
+      display: none;
+    }
+    .site-lanes-row > * {
+      grid-row: 1;
+    }
+    .site-lanes-label {
+      grid-column: 1;
+      padding: var(--rssb-space-24) var(--rssb-space-24) 0 0;
+    }
+    .site-lanes-gutter {
+      position: relative;
+      display: block;
+      grid-column: 3;
+    }
+    .site-lanes-cell,
+    .site-lanes-cell[data-lane] {
+      margin: var(--rssb-space-4) 0;
+      padding: var(--rssb-space-24);
+    }
+    .site-lanes-cell[data-lane="employer"] {
+      grid-column: 2;
+    }
+    .site-lanes-cell[data-lane="you"] {
+      grid-column: 4;
+    }
+    .site-lanes-tag {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    .site-lanes-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      /* Open past the row's top and foot so the glow runs on into the next row unbroken. */
+      clip-path: inset(calc(-1 * var(--rssb-space-24)) -50% calc(-1 * var(--rssb-space-24)) -50%);
+      transition: clip-path 400ms linear;
+      transition-delay: calc(var(--i) * 400ms);
+    }
+    [data-armed]:not([data-play]) .site-lanes-svg {
+      clip-path: inset(0 -50% 100% -50%);
+      transition: none;
+    }
+    .site-lanes-path {
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+    .site-lanes-glow {
+      opacity: 0.6;
+      filter: blur(var(--rssb-space-8));
+    }
+    .site-lanes-glow .site-lanes-path {
+      stroke-width: 10;
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */

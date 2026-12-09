@@ -30,91 +30,104 @@ export const lifeMoments: LifeMoment[] = [
       hero: {
         title: { en: "Your first job starts your pension" },
         lead: { en: "From your first payslip, you and your employer save for your pension together, and your employer covers you if you are hurt at work." },
-        image: photo("/images/people/builders-carrying-bricks.webp", 1920, 1280, "Young men carrying bricks across a building site", "Photo: Masako Kato, CC BY-SA 4.0"),
+        image: photo("/images/people/builders-carrying-bricks.webp", 1920, 1280, "Young men carrying bricks on a building site", "Photo: Masako Kato, CC BY-SA 4.0"),
       },
-      cover: {
-        heading: { en: "What RSSB does for you now" },
-        items: [
-          {
-            id: "pension",
-            schemeId: "pension",
-            title: { en: "Pension" },
-            body: { en: "A share of your salary is saved each month. After 15 years of contributions it becomes a pension for life from 60." },
-            value: { en: "6%" },
-            valueLabel: { en: "of your gross salary, and the same from your employer; 7% each from 2027" },
-            stamp: { asAt: "1 Jan 2025", source: { en: "Presidential Order 086/01" }, check: false },
-            link: { label: { en: "About the pension" }, path: "/schemes/pension" },
-          },
-          {
-            id: "rama",
-            schemeId: "medical",
-            title: { en: "Medical scheme (RAMA)" },
-            body: { en: "Health cover for you, your spouse and your children, if you work in the public sector or your employer enrols its staff." },
-            value: { en: "85%" },
-            valueLabel: { en: "of your medical bill paid by RSSB; you pay 15%" },
-            stamp: { asAt: "2001", source: { en: "Law 24/2001" }, check: false },
-            link: { label: { en: "About RAMA" }, path: "/schemes/medical" },
-          },
-          {
-            id: "oh",
-            schemeId: "occupational-hazards",
-            title: { en: "Occupational hazards" },
-            body: { en: "Treatment and income if you are hurt at work, on the way there or back, or on a work trip. Your employer pays for it." },
-            value: { en: "75%" },
-            valueLabel: { en: "of your daily earnings while you recover, for up to 180 days" },
-            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
-            link: { label: { en: "About work-injury cover" }, path: "/schemes/occupational-hazards" },
-          },
-        ],
-      },
-      steps: {
-        heading: { en: "What to do, in order" },
-        items: [
-          {
-            id: "number",
-            title: { en: "Get your RSSB number" },
-            body: { en: "Your employer creates it in Ishema from your national ID. It is yours for life." },
-            link: { label: { en: "Get an RSSB number" }, path: "/services/individuals/get-rssb-number" },
-          },
-          {
-            id: "check",
-            title: { en: "See your contributions arrive" },
-            body: { en: "Sign in to Imisanzu and check each month your employer has paid." },
-            link: { label: { en: "Check my contributions", rw: "Reba imisanzu yawe" }, path: "/services/individuals/check-contributions" },
-          },
-          {
-            id: "hurt",
-            title: { en: "Know what to do if you are hurt" },
-            body: { en: "You, your employer or your next of kin can declare an accident online." },
-            link: { label: { en: "Hurt at work" }, path: "/life/hurt-at-work" },
-          },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          {
-            id: "one-number",
-            title: { en: "Changing jobs changes nothing" },
-            body: { en: "Your contributions stay under the same RSSB number from one employer to the next." },
-          },
-          {
-            id: "alert",
-            title: { en: "You’ll hear about a missed payment" },
-            body: { en: "Imisanzu alerts you when an employer misses one, so it doesn’t wait until you retire." },
-          },
-          {
-            id: "base",
-            title: { en: "Your transport allowance counts" },
-            body: { en: "Pension is worked out on your total gross salary, transport included." },
-          },
-        ],
+      // plan-A.md › Starting work (9 Dec 2026).
+      story: {
+        kind: "starting-work",
+        // schemes/pension.md › Summary; Contribution rates (in force); schemes/occupational-hazards.md ›
+        // What’s covered; Contribution (Q-36); schemes/medical-rama.md › Who it’s for; Contribution.
+        gives: {
+          heading: { en: "What a job gives you" },
+          items: [
+            {
+              id: "pension",
+              title: { en: "A pension" },
+              body: {
+                en: "You pay 6% of your gross salary and your employer pays the same, 7% each from 2027. After 15 years of contributions, it becomes a monthly pension for life from 60.",
+              },
+              stamp: { asAt: "1 Jan 2025", source: { en: "Presidential Order 086/01" }, check: false },
+              link: { label: { en: "About the pension" }, path: "/schemes/pension" },
+            },
+            {
+              id: "oh",
+              title: { en: "Work-injury cover" },
+              body: {
+                en: "If you are hurt at work, on the way there or back, or on a work trip, RSSB pays for your care and replaces your income. Your employer pays all of it: 2% of your salary.",
+              },
+              stamp: { asAt: "Nov 2026", source: { en: "RSSB notice" }, check: true, ref: "Q-36" },
+              link: { label: { en: "About work-injury cover" }, path: "/schemes/occupational-hazards" },
+            },
+            {
+              id: "rama",
+              title: { en: "Medical cover (RAMA)" },
+              body: {
+                en: "If you work in the public sector, or your employer enrols its staff, you, your spouse and your children are covered. RSSB pays 85% of a covered bill.",
+              },
+              stamp: { asAt: "2001", source: { en: "Law 24/2001" }, check: false },
+              link: { label: { en: "About RAMA" }, path: "/schemes/medical" },
+            },
+          ],
+        },
+        // services/individuals.md › Tasks; digital/ishema.md; schemes/pension.md › Rules members often
+        // ask about; digital/imisanzu.md › The problem it solved; schemes/occupational-hazards.md › How to claim.
+        lanes: {
+          heading: { en: "You and your employer, from day one" },
+          employer: { en: "Your employer" },
+          you: { en: "You" },
+          rows: [
+            {
+              id: "first-days",
+              label: { en: "Your first days" },
+              first: "employer",
+              employer: { en: "Creates your RSSB number in Ishema, from your national ID." },
+              you: { en: "Keep it: it’s yours for life, at every job." },
+            },
+            {
+              id: "every-month",
+              label: { en: "Every month" },
+              first: "employer",
+              employer: { en: "Declares your salary and pays its share and yours." },
+              you: { en: "Check in Imisanzu that each payment arrived, employer by employer." },
+            },
+            {
+              id: "missed",
+              label: { en: "If a payment is missed" },
+              first: "you",
+              employer: { en: "RSSB can fine an employer that doesn’t pay." },
+              you: { en: "Imisanzu alerts you, so you don’t find out at retirement." },
+            },
+            {
+              id: "hurt",
+              label: { en: "If you’re hurt" },
+              first: "employer",
+              employer: { en: "Can declare it in Ishema." },
+              you: { en: "Declare it in Imisanzu, or your next of kin can." },
+              youLink: { label: { en: "Hurt at work" }, path: "/life/hurt-at-work" },
+            },
+          ],
+          action: { label: { en: "Check my contributions", rw: "Reba imisanzu yawe" }, path: "/services/individuals/check-contributions" },
+        },
+        // schemes/pension.md › Contribution rates (base); Voluntary pension.
+        goodToKnow: {
+          heading: { en: "Good to know" },
+          items: [
+            { id: "base", title: { en: "Your transport allowance counts" }, body: { en: "Your pension is worked out on your total gross salary, transport included." } },
+            {
+              id: "later",
+              title: { en: "Working on your own later? You can keep paying in" },
+              body: { en: "If you leave salaried work at 55 or under, you can join the voluntary pension." },
+              link: { label: { en: "Saving on your own" }, path: "/life/saving-on-your-own" },
+            },
+          ],
+        },
       },
       sources: [
         "services/individuals.md › Tasks; Life moments",
-        "schemes/pension.md › Summary; Contribution rates (in force); What you get; Rules members often ask about",
+        "schemes/pension.md › Summary; Contribution rates (in force); What you get; Voluntary pension; Rules members often ask about",
         "schemes/medical-rama.md › Who it’s for; Contribution and co-payment",
-        "schemes/occupational-hazards.md › Summary; What’s covered; What you get; How to claim",
+        "schemes/occupational-hazards.md › Summary; Contribution; What’s covered; How to claim",
+        "digital/ishema.md › Features",
         "digital/imisanzu.md › The problem it solved",
       ],
     },

@@ -1,3 +1,4 @@
+import { StartingWorkStoryView } from "@/components/site/life/starting-work-story";
 import type { LifeStory, Resolved, Story } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 
@@ -10,9 +11,10 @@ export type LifeStoryContext = { stories: Resolved<Story>[]; playLabel: string }
  * moment cards around it are the template's.
  */
 export function LifeStoryView({ lang, story, context }: { lang: Lang; story: Resolved<LifeStory>; context: LifeStoryContext }) {
-  void lang;
   void context;
   switch (story.kind) {
+    case "starting-work":
+      return <StartingWorkStoryView lang={lang} story={story} />;
     default:
       return null;
   }

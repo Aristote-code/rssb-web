@@ -127,6 +127,10 @@ export const STORY_ICONS: Record<string, IconName> = {
   "ways:saye": "card",
   "ways:groups": "people",
   "ways:others": "user-add",
+  // Starting work › what a job gives you
+  "starting-gives:pension": "calendar-tick",
+  "starting-gives:oh": "shield-tick",
+  "starting-gives:rama": "health",
   // Homepage › go straight to: the six schemes and the three audience hubs, each its own icon
   "straight:pension": "calendar-tick",
   "straight:ejoheza": "wallet-add",
