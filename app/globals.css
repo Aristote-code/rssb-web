@@ -7985,6 +7985,21 @@ h3,
     }
   }
 
+  /* Ishema · the stamp under both lines, and the film over its guides. */
+  .site-untangle-result {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+    margin-top: var(--rssb-space-40);
+    padding-top: var(--rssb-space-24);
+    border-top: 1px solid var(--rssb-border-default);
+  }
+  .site-watch {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-40);
+  }
+
   /* ---------- Ishema · the untangle ---------- */
   /* Two rows on white: the label (160) and the drawing from 1024, the label over it below. The knotted
      line grey (secondary at 40%), 1.5; the loops numbered; the straight line the glowing line, 3. */

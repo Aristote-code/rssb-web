@@ -455,7 +455,7 @@ export const portals: Portal[] = [
         // ishema.md › What it is (hero: "Upload your payroll once…").
         title: { en: "Upload your payroll once, file in a few clicks" },
         lead: {
-          en: "Ishema is where employers in Rwanda declare and pay PAYE and every RSSB contribution together. Built with the Rwanda Revenue Authority by RSSB’s own Digital Factory.",
+          en: "Ishema is where employers in Rwanda declare and pay PAYE and every RSSB contribution together, in Kinyarwanda, English or French. Built with the Rwanda Revenue Authority by RSSB’s own Digital Factory.",
         },
         featuresLabel: { en: "See what you can do" },
         screen: browser(
@@ -695,6 +695,133 @@ export const portals: Portal[] = [
       },
       applicationCategory: "BusinessApplication",
       languages: ["rw", "en", "fr"],
+      /*
+       * Batch B (9 Dec 2026, plan-B.md › Ishema). digital/ishema.md:6, 11, 14, 17–24, 29, 35–41, 48–60,
+       * 74–76; services/employers.md:12–23. The drawing does not say which two steps remain (the library
+       * doesn't), nor "one invoice" (pension and work-injury cover are paid separately from Nov 2026).
+       */
+      story: {
+        kind: "ishema",
+        hero: {
+          screen: browser(
+            "/screens/ishema-monthly-declaration.webp",
+            "Ishema’s monthly declaration on a computer: uploading the payroll file, in sample data",
+            "ishema.rssb.rw",
+            { x: 0.55, y: 0.35 },
+            undefined,
+            undefined,
+            { x: 0.62, y: 0.3 },
+          ),
+          layout: "wide",
+          second: { label: { en: "Register your business" }, path: "/services/employers/register-your-business" },
+        },
+        faqIds: ["etax", "payroll-taxes", "register", "records", "rates"],
+        untangle: {
+          heading: { en: "From 23 manual steps to 2" },
+          lead: { en: "Contributions used to go through RRA eTax, a filing for each scheme, worked out by hand." },
+          before: {
+            label: { en: "Before Ishema" },
+            start: { en: "Your payroll" },
+            end: { en: "Paid" },
+            loops: [
+              { en: "Filed through RRA eTax" },
+              { en: "A filing for each scheme" },
+              { en: "Deductions worked out by hand" },
+              { en: "Accounts created by hand" },
+              { en: "Payments without a declaration number" },
+              { en: "Amounts declared and paid didn’t match" },
+              { en: "Audits and paper reminder letters" },
+            ],
+          },
+          after: {
+            label: { en: "With Ishema" },
+            stations: [
+              { en: "Your payroll, uploaded once" },
+              { en: "Ishema works out what’s due for each scheme and PAYE" },
+              { en: "Paid, with confirmation in real time" },
+            ],
+          },
+          result: {
+            text: { en: "Manual steps in a monthly filing: 23 before Ishema, 2 with it" },
+            stamp: { asAt: "2025", source: { en: "The New Times" }, check: true },
+          },
+        },
+        figures: {
+          heading: { en: "Ishema in figures" },
+          lead: { en: "From its first year in service. Full migration of employers was targeted for February 2026." },
+          figureIds: ["F-18", "ISH-01", "ISH-02"],
+        },
+        bento: {
+          heading: { en: "What you do in Ishema" },
+          lead: { en: "Every month’s payroll work, from the first employee to the receipt." },
+          cells: [
+            {
+              id: "compliance",
+              title: { en: "Know where you stand" },
+              body: { en: "Your contribution history and whether you are compliant, a non-filer or partly paid. Request, view and print a clearance certificate." },
+              screen: browser(
+                "/screens/ishema-dashboard.webp",
+                "Ishema’s dashboard: contributions paid month by month and the status of recent declarations, in sample data",
+                "ishema.rssb.rw",
+                { x: 0.4, y: 0.21 },
+                { width: W, height: DASHBOARD_H },
+                undefined,
+                { x: 0.33, y: 0.15 },
+              ),
+              link: { label: { en: "Get a clearance certificate" }, path: "/services/employers/clearance-certificate" },
+            },
+            {
+              id: "pay",
+              title: { en: "Pay" },
+              body: {
+                en: "By bank, internet banking, MTN MoMo or Airtel Money, confirmed in real time. Pension and work-injury cover are paid separately from the November 2026 declaration.",
+              },
+              link: { label: { en: "Pay contributions" }, path: "/services/employers/pay-contributions" },
+            },
+            {
+              id: "maternity",
+              title: { en: "Maternity leave and work accidents" },
+              body: { en: "Claim maternity leave reimbursement, online since 10 January 2025, and declare work accidents." },
+              link: { label: { en: "Claim maternity leave" }, path: "/services/employers/claim-maternity-leave" },
+            },
+            {
+              id: "register",
+              title: { en: "Register your business" },
+              body: { en: "With your company’s matricule number. Your old records come with you." },
+              screen: browser(
+                "/screens/ishema-registration-hub.webp",
+                "Registering a company on Ishema: company details, address, bank account and employees, in sample data",
+                "ishema.rssb.rw",
+                { x: 0.4, y: 0.45 },
+                undefined,
+                undefined,
+                { x: 0.46, y: 0.5 },
+              ),
+              link: { label: { en: "Register your business" }, path: "/services/employers/register-your-business" },
+            },
+            {
+              id: "employees",
+              title: { en: "Add your employees" },
+              body: { en: "New staff without an RSSB number get one from their national ID." },
+              link: { label: { en: "Create RSSB numbers" }, path: "/services/employers/create-rssb-numbers" },
+            },
+            {
+              id: "works-with",
+              title: { en: "Works with" },
+              body: { en: "RRA for PAYE, IPPIS for public payroll, IFMIS for public payment approvals, BNR for disbursement and NIDA for identity." },
+            },
+          ],
+        },
+        watch: {
+          heading: { en: "Watch how it works" },
+          lead: { en: "RSSB’s own films. The step-by-step guides are in Kinyarwanda." },
+          topic: { en: "Launch film" },
+          source: { en: "RSSB on YouTube" },
+          rowsLabel: { en: "Step-by-step guides, in Kinyarwanda" },
+          feature: videos.introIshema,
+          rows: [videos.declare, videos.firstTime, videos.colleague],
+        },
+      },
     },
   },
   {
