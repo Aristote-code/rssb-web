@@ -65,7 +65,34 @@ The schemes overview and all six scheme pages now meet that bar (rollout F, comm
   - the area curve;
   - the goal picker.
 
-  Shared pieces (rise-in, numerals, photo cards, compact lists) may be reused.
+  Batch A (9 Dec 2026) took these too:
+  - the scroll-lit statement (homepage);
+  - the two-lane swimlane (starting work);
+  - the salary ring (having a baby);
+  - the question fork (hurt at work);
+  - the glass columns (saving on your own);
+  - the turn-over card (retiring).
+
+  Shared pieces (rise-in, numerals, photo cards, compact lists, outcome cells, spec rows, numbered steps, fading covers, link list) may be reused.
+
+## What the batch A review corrected (apply from the start)
+
+- **A device must make its point in its finished state.** It must also make it under reduced motion and without scripts, not only mid-animation. For example, the skipped month has to be a visible empty slice, not a label pointing at nothing.
+- **No device sits left-aligned with an empty half beside it.** Centre it, give it a companion, or put it on a tint stage.
+- **No photo appears twice on one page,** including a film poster that repeats a hero tile.
+- **No card line repeats the card's own name.**
+- **No two dark blocks run back to back** (for example a navy film card followed by a navy device).
+- **Contrast:** measure semi-transparent text colours too, composited over their real background. The batch A worker's first script skipped them.
+
+## Carried to a final sweep (do not fix inside a batch unless it is your page)
+
+These text items measure 6.3 to 6.98:1 in shared components:
+- the homepage portals-stage lead and card body;
+- the closing band's "Call 4044" line and Search button;
+- the stamp on the investment picture card;
+- the "Before this" labels on the life pages' Stages-of-life teasers.
+
+One shared fix after batch F.
 
 ## How each batch runs
 
