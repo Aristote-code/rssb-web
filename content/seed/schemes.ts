@@ -1434,7 +1434,8 @@ export const schemes: Scheme[] = [
           {
             id: "upload",
             title: { en: "Upload the documents" },
-            body: { en: "The payslip, the child’s birth certificate, a leave form signed by both of you, and a medical certificate if needed" },
+            // The documents are listed once, in the checklist card under the steps (review, 9 Dec 2026).
+            body: { en: "Upload the documents listed below." },
           },
           {
             id: "track",
@@ -1480,7 +1481,8 @@ export const schemes: Scheme[] = [
       story: {
         kind: "maternity",
         weeks: {
-          heading: { en: "14 weeks on full salary" },
+          // "Week by week", not "14 weeks on full salary": the hero's H1 already says it (review, 9 Dec 2026).
+          heading: { en: "Week by week" },
           lead: { en: "Your employer keeps paying your salary the whole time. RSSB then pays your employer back for the last 8 weeks." },
           stamp: { ...maternityLaw, source: { en: "Law 049/2024, Art. 11–12" }, sourceLong: { en: "Law n° 049/2024 of 04/06/2024, Art. 11–12" } },
           total: 14,
@@ -1676,7 +1678,6 @@ export const schemes: Scheme[] = [
           },
         ],
       },
-      // The road-repair photo moved into the story (9 Dec 2026), beside the steps after an accident.
       howTo: {
         heading: { en: "How to claim after an accident" },
         lead: { en: "You, your employer or your next of kin can declare. Everything is online: no branch visit needed." },
@@ -1778,7 +1779,11 @@ export const schemes: Scheme[] = [
           ],
           stamp: rssbSite(),
           // No quiet action here: "Declare a work accident" (the hero's) goes to a service page not built yet.
-          image: photo("/images/people/road-repair-kigali.webp", 1920, 1440, "Two men repairing a road in Kigali", "Photo: Adam Jones, CC BY-SA 3.0"),
+          // Young men carrying bricks (CREDITS.md), cropped on the first two. It replaced the road-repair
+          // photo, which shows a car repair (review, 9 Dec 2026); RSSB's site-workers photo (960 × 768) was
+          // tried first and is visibly soft at 2x in this 4:5 frame.
+          image: photo("/images/people/builders-carrying-bricks.webp", 1920, 1280, "Young men carrying bricks on a building site", "Photo: Masako Kato, CC BY-SA 4.0"),
+          imagePosition: "30% 50%",
         },
         // occupational-hazards.md › What you get (rssb.rw).
         scale: {

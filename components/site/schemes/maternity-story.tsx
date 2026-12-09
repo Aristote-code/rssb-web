@@ -33,7 +33,7 @@ function Stamped({ lang, stamp, onDark = false }: { lang: Lang; stamp: Resolved<
       source={stamp.source}
       sourceLong={stamp.sourceLong}
       check={stamp.check}
-      tone={onDark ? "onDark" : "light"}
+      tone={onDark ? "ink" : "light"}
     />
   );
 }

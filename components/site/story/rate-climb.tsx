@@ -69,7 +69,7 @@ export function RateClimb({
         </div>
         <div className="flex flex-col gap-16">
           <p className="site-measure text-site-lead site-on-dark-soft">{body}</p>
-          <QuietStamp lang={lang} asAt={stamp.asAt} source={stamp.source} sourceLong={stamp.sourceLong} check={stamp.check} />
+          <QuietStamp lang={lang} asAt={stamp.asAt} source={stamp.source} sourceLong={stamp.sourceLong} check={stamp.check} tone="ink" />
         </div>
       </div>
       <figure data-story-reveal>

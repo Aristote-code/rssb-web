@@ -10,9 +10,10 @@ type QuietStampProps = {
   source: string;
   sourceLong?: string;
   check?: boolean;
-  /** onDark: 62% white (on a photo, ink or the dark stage). light: the muted text role. auto: reads its
-   *  surface (muted on white and tint, 62% white inside a picture, ink, stage, hero or help band). */
-  tone?: "onDark" | "light" | "auto";
+  /** onDark: 62% white (on a photo, ink or the dark stage). ink: 70% white, so the 12px line holds 7:1
+   *  on ink and the dark stage (the scheme stories, 9 Dec 2026). light: the muted text role. auto: reads
+   *  its surface (muted on white and tint, 62% white inside a picture, ink, stage, hero or help band). */
+  tone?: "onDark" | "ink" | "light" | "auto";
   className?: string;
 };
 
@@ -25,7 +26,7 @@ export function QuietStamp({ lang, asAt, source, sourceLong, check = false, tone
   const stamp = (
     <p
       title={sourceLong && sourceLong !== source ? `${asAt} · ${sourceLong}` : undefined}
-      className={cn("flex flex-wrap items-center gap-8 text-site-stamp", tone === "onDark" ? "site-on-dark-faint" : tone === "light" ? "text-muted" : "site-stamp", className)}
+      className={cn("flex flex-wrap items-center gap-8 text-site-stamp", tone === "onDark" ? "site-on-dark-faint" : tone === "ink" ? "site-stamp-on-ink" : tone === "light" ? "text-muted" : "site-stamp", className)}
       {...(check || isInternalSource(source) ? { [REVIEW_ATTR]: "" } : {})}
     >
       <span>

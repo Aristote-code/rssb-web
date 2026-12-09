@@ -6,6 +6,10 @@ import { lineColour } from "@/lib/story-art";
 
 type TimelineStep = { id: string; title: string; note?: string; check?: boolean; ref?: string };
 
+/* The photo's frame at 1440 is 392 × 490 (4:5); a wider picture covers it at the frame's height. */
+const FRAME = { width: 392, height: 490 };
+const coverWidth = ({ width, height }: { width: number; height: number }) => Math.round(Math.max(FRAME.width, (FRAME.height * width) / height));
+
 /**
  * What to do, step by step, on a line down the left (Framer N07's line stood upright, 9 Dec 2026): a 2px
  * rail in a column of 760, a dot on it for each step with its number, its words and any note. As you
@@ -22,7 +26,7 @@ export function IncidentTimeline({
 }: {
   lang: Lang;
   steps: TimelineStep[];
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; width: number; height: number };
   imagePosition?: string;
   /** Under the steps: the stamp. */
   footer?: React.ReactNode;
@@ -72,7 +76,7 @@ export function IncidentTimeline({
               src={image.src}
               alt={image.alt}
               fill
-              sizes="(min-width: 1248px) 392px, 30vw"
+              sizes={`(min-width: 1248px) ${coverWidth(image)}px, 50vw`}
               className="object-cover"
               style={imagePosition ? { objectPosition: imagePosition } : undefined}
             />

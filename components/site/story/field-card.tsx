@@ -15,7 +15,7 @@ export function FieldCard({ lang, figure, field, className }: { lang: Lang; figu
     <div className={cn("site-report-card site-r-card h-full", fieldClasses(field), className)}>
       <Numeral value={figure.value} tone="ink" size={72} />
       <p className="site-report-label site-measure-narrow text-content-regular site-on-dark-soft">{figure.label}</p>
-      <QuietStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} />
+      <QuietStamp lang={lang} asAt={figure.asAt} source={figure.source} sourceLong={figure.sourceLong} check={figure.check} tone="ink" />
     </div>
   );
 }

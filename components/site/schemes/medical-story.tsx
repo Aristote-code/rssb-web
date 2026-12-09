@@ -113,7 +113,7 @@ export function MedicalStory({ lang, page, story, network, contributions, closin
                 </li>
               ))}
             </ul>
-            {network ? <QuietStamp lang={lang} asAt={network.asAt} source={network.source} sourceLong={network.sourceLong} check={network.check} /> : null}
+            {network ? <QuietStamp lang={lang} asAt={network.asAt} source={network.source} sourceLong={network.sourceLong} check={network.check} tone="ink" /> : null}
           </div>
           <DotField
             id="network"

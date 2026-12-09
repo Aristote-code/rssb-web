@@ -167,7 +167,7 @@ export function MutuelleStory({ lang, page, story, copay, closing }: MutuelleSto
             <LineTimeline id="coverage" points={points} span={[points[0].at, points[points.length - 1].at]} label={trend.note ?? coverage.heading} />
             <div className="flex flex-col gap-8">
               {trend.note ? <p className="text-content-regular site-on-dark-soft">{trend.note}</p> : null}
-              <QuietStamp lang={lang} asAt={trend.stamp.asAt} source={trend.stamp.source} sourceLong={trend.stamp.sourceLong} check={trend.stamp.check} />
+              <QuietStamp lang={lang} asAt={trend.stamp.asAt} source={trend.stamp.source} sourceLong={trend.stamp.sourceLong} check={trend.stamp.check} tone="ink" />
             </div>
           </div>
         ) : null}
@@ -182,6 +182,7 @@ export function MutuelleStory({ lang, page, story, copay, closing }: MutuelleSto
               source={coverage.quote.stamp.source}
               sourceLong={coverage.quote.stamp.sourceLong}
               check={coverage.quote.stamp.check}
+              tone="ink"
             />
           }
         />

@@ -34,7 +34,7 @@ function Stamped({ lang, stamp, onDark = false }: { lang: Lang; stamp: Resolved<
       source={stamp.source}
       sourceLong={stamp.sourceLong}
       check={stamp.check}
-      tone={onDark ? "onDark" : "light"}
+      tone={onDark ? "ink" : "light"}
     />
   );
 }
@@ -75,7 +75,7 @@ export function HazardsStory({ lang, page, story, reserves, heading, closing }: 
         <IncidentTimeline
           lang={lang}
           steps={incident.steps}
-          image={incident.image ? { src: incident.image.src, alt: incident.image.alt } : undefined}
+          image={incident.image ? { src: incident.image.src, alt: incident.image.alt, width: incident.image.width, height: incident.image.height } : undefined}
           imagePosition={incident.imagePosition}
           footer={<Stamped lang={lang} stamp={incident.stamp} />}
         />

@@ -2172,6 +2172,10 @@ h3,
   .site-help .site-stamp {
     color: color-mix(in srgb, var(--rssb-white) 62%, transparent);
   }
+  /* The stamp on ink in the scheme stories (9 Dec 2026): a step lighter, so the 12px line holds 7:1. */
+  .site-stamp-on-ink {
+    color: color-mix(in srgb, var(--rssb-white) 70%, transparent);
+  }
 
   /* Article images: radius 16, no border. */
   .site-prose a {
