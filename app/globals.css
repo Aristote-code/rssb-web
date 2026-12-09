@@ -8135,9 +8135,10 @@ h3,
   .site-untangle-on {
     display: none;
   }
+  /* The object and its glow stay inside the line's box (right 0), so nothing widens the page. */
   .site-untangle-art {
     position: absolute;
-    right: -14px;
+    right: 0;
     bottom: 8px;
     width: 80px;
     height: 80px;
@@ -8240,7 +8241,6 @@ h3,
       max-width: 40%;
     }
     .site-untangle-art {
-      right: -28px;
       width: 120px;
       height: 120px;
     }
