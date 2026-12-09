@@ -215,7 +215,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           <BlockHeader id="home-portals" heading={home.portals.heading} lead={home.portals.lead} onDark />
           <ul className="site-portal-grid">
             {portals.map((portal) => {
-              const screen = portal.screens?.[0];
+              const screen = portal.stage ?? portal.screens?.[0];
               return (
                 <li key={portal.id} className="flex">
                   <article aria-labelledby={`portal-${portal.id}`} className="site-soft site-r-card group flex w-full flex-col p-8">
@@ -224,7 +224,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                         <div className="site-vignette-fade">
                           {screen.frame === "phone" ? (
                             <div className="site-vignette-phone site-vignette-phone-alone">
-                              <PhoneFrame screen={screen} sizes="(min-width: 768px) 240px, 50vw" />
+                              <PhoneFrame screen={screen} sizes="(min-width: 768px) 280px, 50vw" fitImage />
                             </div>
                           ) : (
                             <div className="site-vignette">

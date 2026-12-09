@@ -819,6 +819,9 @@ export type Portal = {
   url?: string;
   /** First the main screen, then an optional second (a phone beside a browser). */
   screens?: ProductScreen[];
+  /** The homepage portals stage's screen, when it is not the first of `screens` (9 Dec 2026: each sharp
+   *  and consistent with the library; a phone screen keeps its own proportions there). */
+  stage?: ProductScreen;
   figureIds: string[];
   check: boolean;
   /** Three things you can do there, for the portals overview chooser. */

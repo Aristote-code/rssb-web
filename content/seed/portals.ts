@@ -124,6 +124,9 @@ export const portals: Portal[] = [
         },
       },
     ],
+    // The homepage stage (9 Dec 2026): the statement, sharp and as the library describes the portal; the
+    // life-certificate screen's face photo contradicts the library (certificates are checked through Irembo).
+    stage: phone("/screens/imisanzu-pension-statement-phone.webp", "Imisanzu on a phone: contributions listed month by month, with the employer and the amount paid, in sample data"),
     figureIds: [],
     check: false,
     // services/individuals.md › Tasks.
@@ -847,6 +850,15 @@ export const portals: Portal[] = [
         },
       },
     ],
+    // The homepage stage (9 Dec 2026): the live sign-in page, sharp at the stage's width (1440 source,
+    // drawn at most 870 wide), in place of the soft voucher crop.
+    stage: browser(
+      "/screens/kwivuza-live-landing.webp",
+      "Kwivuza’s sign-in page as it appears today, in Kinyarwanda: “Welcome to RSSB Kwivuza”, with the phone-number sign-in",
+      "kwivuza.rssb.rw",
+      { x: 0.2, y: 0.35 },
+      { width: 1440, height: 900 },
+    ),
     figureIds: ["F-19"],
     check: false,
     // services/health-facilities.md › Tasks.
@@ -1232,6 +1244,12 @@ export const portals: Portal[] = [
         },
       },
     ],
+    // The homepage stage (9 Dec 2026): the saving screen without the unconfirmed top-up card
+    // (public/hero/manifest.json tile 8), in its own 500 × 900 proportions.
+    stage: {
+      frame: "phone",
+      image: { src: "/hero/ejoheza.webp", width: 500, height: 900, alt: { en: "EjoHeza on a phone: an amount typed in to save by mobile money, in sample data" } },
+    },
     figureIds: ["F-16"],
     check: false,
     // services/individuals.md › Tasks; digital/ejoheza.md.
