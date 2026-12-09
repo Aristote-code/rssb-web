@@ -529,9 +529,9 @@ export type SchemeStoryKind = "pension" | "medical" | "mutuelle" | "maternity" |
  * A scheme told as a story, keyed by `kind`: each kind has its own type here and its own composition in
  * components/site/schemes/<slug>-story.tsx, which the scheme page picks by `kind`. Figures, rates,
  * steps, proof, answers and documents come from the page; only the story's own copy is in `story`.
- * The occupational hazards and EjoHeza kinds join the union as their pages are built.
+ * The EjoHeza kind joins the union as its page is built.
  */
-export type SchemeStory = PensionStoryContent | MedicalStoryContent | MutuelleStoryContent | MaternityStoryContent;
+export type SchemeStory = PensionStoryContent | MedicalStoryContent | MutuelleStoryContent | MaternityStoryContent | HazardsStoryContent;
 
 /** A short row of a story: its title, then what follows it ("Delivery complications: one extra fully paid month."). */
 export type StoryCase = Checked & { id: string; title: Localized; body: Localized };

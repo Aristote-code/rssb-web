@@ -1595,9 +1595,9 @@ export const schemes: Scheme[] = [
         text: { en: "Employers now declare and pay work-injury cover separately from pension, each with its own payment number" },
         link: { label: { en: "See what employers pay" }, path: "/schemes/occupational-hazards#contributions" },
       },
-      numbers: { heading: { en: "Work-injury cover by the numbers" }, figureIds: ["F-14", "OH-02", "OH-01"],
-        photos: [{ figureId: "F-14", image: photo("/images/people/builders-carrying-bricks.webp", 1920, 1280, "Young men carrying bricks on a building site", "Photo: Masako Kato, CC BY-SA 4.0") }, { figureId: "OH-02", image: photo("/images/people/tea-worker.webp", 1920, 1280, "A casual worker picking tea", "Photo: Wood Wildlife Photography, CC BY-SA 4.0"), position: "50% 30%" }],
-      },
+      // The story keeps the reserves (OH-01) and draws the 75% on its scale; the two number-card photos
+      // (the young men carrying bricks, the tea worker) went on 9 Dec 2026.
+      numbers: { heading: { en: "Work-injury cover by the numbers" }, figureIds: ["F-14", "OH-02", "OH-01"] },
       audience: {
         heading: { en: "Who is covered, and for what" },
         lead: { en: "Every employee whose employer is registered with RSSB" },
@@ -1615,7 +1615,7 @@ export const schemes: Scheme[] = [
             id: "recover",
             title: { en: "Care and income while you recover" },
             body: { en: "RSSB pays for the treatment of your injury or illness, and pays you 75% of your usual daily earnings until you recover" },
-            image: photo("/images/people/rssb-site-workers-helmets.webp", 960, 768, "Five site workers in helmets and high-visibility vests at a housing site"),
+            // The benefit photos (the site workers in helmets, the nurse) went on 9 Dec 2026: the story draws the benefits as a scale.
             points: [
               { title: { en: "Medical care" }, body: { en: "Treatment for the injury or illness" } },
               { title: { en: "75% of your earnings" }, body: { en: "Your average daily earnings over the last 3 months, for up to 180 days" } },
@@ -1625,7 +1625,6 @@ export const schemes: Scheme[] = [
             id: "permanent",
             title: { en: "If you can’t work as before" },
             body: { en: "When a doctor certifies a lasting injury, RSSB pays according to how much it affects your ability to work" },
-            image: photo("/images/people/rssb-nurse-thumbs-up.webp", 1920, 1280, "A nurse in scrubs giving a thumbs up"),
             points: [
               { title: { en: "Fully unable to work" }, body: { en: "A pension of 85% of your average monthly earnings over the last 3 months" } },
               { title: { en: "Partly unable, 15% or more" }, body: { en: "A pension in proportion to your degree of incapacity" } },
@@ -1677,8 +1676,8 @@ export const schemes: Scheme[] = [
           },
         ],
       },
+      // The road-repair photo moved into the story (9 Dec 2026), beside the steps after an accident.
       howTo: {
-        visual: { image: photo("/images/people/road-repair-kigali.webp", 1920, 1440, "Two men repairing a road in Kigali", "Photo: Adam Jones, CC BY-SA 3.0") },
         heading: { en: "How to claim after an accident" },
         lead: { en: "You, your employer or your next of kin can declare. Everything is online: no branch visit needed." },
         steps: [
@@ -1739,6 +1738,90 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * Occupational hazards told as a story (9 Dec 2026, spec-scheme-stories.md, batch 2): the day an
+       * accident happens, and after. Copy checked against occupational-hazards.md. The survivors' table,
+       * the contribution table, the answers and the laws above are reused as they are; the reserves
+       * (OH-01) are the one figure kept from the numbers band.
+       */
+      story: {
+        kind: "hazards",
+        // occupational-hazards.md › What's covered (rssb.rw; Imisanzu).
+        covered: {
+          heading: { en: "Covered on the job, on the way, and on the road" },
+          lead: { en: "Every employee whose employer is registered with RSSB" },
+          pictogram: "occupational-hazards",
+          items: [
+            { id: "job", title: { en: "While doing your job" } },
+            { id: "commute", title: { en: "On the way to or from work" } },
+            { id: "trip", title: { en: "On an authorised work trip" } },
+            { id: "illness", title: { en: "An illness your work causes" } },
+          ],
+        },
+        // occupational-hazards.md › How to claim (rssb.rw). Declaring online with no branch visit rests on
+        // Q-55 (rssb.rw still marks online claims "Coming soon", C-24).
+        incident: {
+          heading: { en: "If it happens" },
+          steps: [
+            { id: "report", title: { en: "Report the incident." } },
+            {
+              id: "declare",
+              title: { en: "Declare it." },
+              note: { en: "You, your employer or your next of kin can declare. Employees declare in Imisanzu; employers declare in Ishema. No branch visit is needed." },
+              check: true,
+              ref: "Q-55",
+            },
+            { id: "medical", title: { en: "Get a medical report from the treating doctor, who can submit it digitally." } },
+            { id: "employer", title: { en: "Get the employer’s acknowledgement." } },
+            { id: "kin", title: { en: "Add next-of-kin details." } },
+            { id: "bills", title: { en: "Add medical bills if you’ve already paid them." } },
+          ],
+          stamp: rssbSite(),
+          // No quiet action here: "Declare a work accident" (the hero's) goes to a service page not built yet.
+          image: photo("/images/people/road-repair-kigali.webp", 1920, 1440, "Two men repairing a road in Kigali", "Photo: Adam Jones, CC BY-SA 3.0"),
+        },
+        // occupational-hazards.md › What you get (rssb.rw).
+        scale: {
+          heading: { en: "What you get" },
+          lead: { en: "Your care, your income while you recover, and a pension if you can’t work again" },
+          from: { en: "You recover" },
+          to: { en: "You can’t work again" },
+          stops: [
+            { id: "recover", value: { en: "75%" }, text: { en: "of your average daily earnings over the last 3 months, while you recover, for up to 180 days" } },
+            { id: "lump-sum", value: { en: "Under 15%" }, qualifier: { en: "permanent incapacity" }, text: { en: "a lump sum equal to 3 years of that pension" } },
+            { id: "pension", value: { en: "15% or more" }, qualifier: { en: "permanent incapacity" }, text: { en: "a pension in proportion to your incapacity" } },
+            { id: "full", value: { en: "85%" }, text: { en: "of your average monthly earnings over the last 3 months, if you can never work again" } },
+          ],
+          care: { en: "Medical care for the injury or illness, throughout." },
+          stamp: rssbSite(),
+        },
+        // occupational-hazards.md › What you get › Survivors, in the library's words (the shares are the
+        // survivors' table's); the life certificate: press releases, 2018–2025.
+        family: {
+          heading: { en: "If the worst happens, your family" },
+          pictogram: "family",
+          tableId: "oh-survivors",
+          shares: [
+            { rowId: "spouse", text: { en: "to the widow or widower" } },
+            { rowId: "child-one", text: { en: "for each child if one parent survives" } },
+            { rowId: "child-both", text: { en: "for each child if both parents have died" } },
+            { rowId: "parent", text: { en: "for each dependent parent" } },
+          ],
+          note: { text: { en: "Annuitants send a life certificate every year." } },
+        },
+        // occupational-hazards.md › Contribution: 2% of gross salary, employer only (rssb.rw); the base,
+        // gross or basic, is Q-36. Declared and paid separately from the November 2026 declaration (Ishema).
+        employer: {
+          heading: { en: "Your employer pays for it" },
+          value: { en: "2%" },
+          label: { text: { en: "of gross salary, paid by your employer only. Nothing is taken from your salary." }, check: true, ref: "Q-36" },
+          line: {
+            text: { en: "From the November 2026 declaration, it is declared and paid separately from the pension." },
+            stamp: { asAt: "Nov 2026", source: { en: "Ishema" }, check: false },
+          },
+        },
+        reserves: { figureId: "OH-01" },
+      },
     },
   },
 ];

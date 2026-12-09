@@ -17,6 +17,7 @@ import { StepsCanvas } from "@/components/site/sections/steps-canvas";
 import { StoryFeature, type StoryFeatureData } from "@/components/site/sections/story-feature";
 import { TrendBars } from "@/components/site/sections/trend-bars";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { HazardsStory } from "@/components/site/schemes/hazards-story";
 import { MaternityStory } from "@/components/site/schemes/maternity-story";
 import { MedicalStory } from "@/components/site/schemes/medical-story";
 import { MutuelleStory } from "@/components/site/schemes/mutuelle-story";
@@ -316,6 +317,20 @@ export default async function SchemePage({ params }: Params) {
         const told = await getFigures(lang, [...story.paid.lines.map((line) => line.figureId), story.paid.members.figureId]);
         const steps = <StepsCanvas lang={lang} steps={page.howTo.steps} stepLabel={ui.stepLabel} screen={howScreen} image={howScreen ? undefined : howImage} />;
         return <MaternityStory lang={lang} page={page} story={story} figures={told} steps={steps} closing={["documents", "faq", "related"].map(templateBand)} />;
+      }
+      case "hazards": {
+        // The steps are the story's incident timeline; the proof is not used.
+        const reserves = await getFigure(lang, story.reserves.figureId);
+        return (
+          <HazardsStory
+            lang={lang}
+            page={page}
+            story={story}
+            reserves={reserves}
+            heading={page.numbers.heading}
+            closing={["documents", "faq", "related"].map(templateBand)}
+          />
+        );
       }
       default: {
         const unknown: never = story;
