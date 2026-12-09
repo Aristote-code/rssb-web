@@ -533,6 +533,89 @@ export type SchemeStoryKind = "pension" | "medical" | "mutuelle" | "maternity" |
  */
 export type SchemeStory = PensionStoryContent | MedicalStoryContent | MutuelleStoryContent;
 
+/** A short row of a story: its title, then what follows it ("Delivery complications: one extra fully paid month."). */
+export type StoryCase = Checked & { id: string; title: Localized; body: Localized };
+
+/** A part of an equation drawn in the page: a term in a chip (with an optional caption under it), or an operator or number set as a numeral. */
+export type EquationPart = { id: string; kind: "term"; text: Localized; caption?: Localized } | { id: string; kind: "op"; text: string };
+
+/** Maternity leave told as a story: 14 weeks, week by week. */
+export type MaternityStoryContent = {
+  kind: "maternity";
+  /**
+   * 14 weeks on full salary: one cell a week, in runs (`to` is a run's last week; `rssb` marks the run
+   * RSSB pays back), the line over all of them, the gold marker at the start of RSSB's run, and the
+   * special cases branching off under the track.
+   */
+  weeks: SectionCopy & {
+    stamp: Stamp;
+    total: number;
+    runs: { to: number; label: Localized; rssb: boolean }[];
+    line: Localized;
+    marker: Localized;
+    /** The track read in words, for screen readers. */
+    trackLabel: Localized;
+    branches: { heading: Localized; items: StoryCase[]; stamp: Stamp };
+  };
+  /** How the amount is worked out: the equation, read in words (`said`), and the cap under it. */
+  amount: SectionCopy & { parts: EquationPart[]; said: Localized; note: StoryLine };
+  /**
+   * Paid within 30 days, the one dark band: the time to pay then and now (the bars are drawn to scale
+   * in days), two lines each stamped by its figure (figures.ts ids), and the members covered.
+   */
+  paid: SectionCopy & {
+    from: { value: string; days: number };
+    to: { value: string; days: number };
+    lines: (Checked & { text: Localized; figureId: string })[];
+    members: { figureId: string; label: Localized };
+  };
+  /** How your employer claims: the page's steps, then the documents to upload as one checklist card. */
+  uploads: { heading: Localized; items: { id: string; label: Localized }[]; stamp: Stamp };
+  /** What it costs: the page's contribution table under this heading. */
+  costs: SectionCopy;
+};
+
+/** Occupational hazards told as a story: the day an accident happens, and after. */
+export type HazardsStoryContent = {
+  kind: "hazards";
+  /** Covered on the job, on the way and on the road: a ruled bento, the 3D object in the first, larger cell. */
+  covered: SectionCopy & { pictogram: PictogramName; items: { id: string; title: Localized }[] };
+  /**
+   * If it happens: the steps after an accident on a line that fills as you scroll, the page's
+   * photograph beside it from 1024 (`image`, when it is kept), the one quiet action over it.
+   */
+  incident: SectionCopy & {
+    steps: (Checked & { id: string; title: Localized; note?: Localized })[];
+    stamp: Stamp;
+    action?: LinkRef;
+    image?: ImageRef;
+    imagePosition?: string;
+  };
+  /** What you get, the one dark band: the incapacity scale from one end to the other, a stop per benefit. */
+  scale: SectionCopy & {
+    from: Localized;
+    to: Localized;
+    stops: { id: string; value: Localized; qualifier?: Localized; text: Localized }[];
+    /** The line under the scale: care throughout. */
+    care: Localized;
+    stamp: Stamp;
+  };
+  /**
+   * If the worst happens, your family: the 3D object at the centre, a branch to each share. The values
+   * and the stamp are the survivors' table's (`tableId`, its `share` column); the words are the library's.
+   */
+  family: SectionCopy & {
+    pictogram: PictogramName;
+    tableId: string;
+    shares: { rowId: string; text: Localized }[];
+    note: StoryLine;
+  };
+  /** Your employer pays for it: the rate as one numeral, what it means, one line, then the contribution table. */
+  employer: SectionCopy & { value: Localized; label: StoryLine; line: StoryLine };
+  /** The page's figures band keeps one figure (figures.ts id): the reserves set aside to pay the benefits. */
+  reserves: { figureId: string };
+};
+
 /** A line of a story with its own date and source (a quiet line under a visual). */
 export type StoryLine = Checked & { text: Localized; stamp?: Stamp };
 

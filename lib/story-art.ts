@@ -105,7 +105,33 @@ export const STORY_ICONS: Record<string, IconName> = {
   // Mutuelle de Santé › the household: one person per token, the check each one gets when paid
   "household:member": "user",
   "household:check": "tick-circle",
+  // Maternity leave › when a birth is difficult: the special cases branching off the weeks
+  "birth-cases:complications": "hospital",
+  "birth-cases:premature": "timer",
+  "birth-cases:stillbirth": "heart",
+  "birth-cases:mother": "profile-2user",
+  // Maternity leave › the documents your employer uploads
+  "uploads:payslip": "receipt-text",
+  "uploads:birth-certificate": "document-text",
+  "uploads:form": "edit",
+  "uploads:medical": "health",
+  // Occupational hazards › covered on the job, on the way and on the road
+  "covered:job": "briefcase",
+  "covered:commute": "location",
+  "covered:trip": "map",
+  "covered:illness": "health",
 };
+
+/**
+ * The glowing line's colour at `t` (0 at its start, 1 at its end): indigo, violet at 0.55, then cyan,
+ * as CSS. For drawings cut into pieces (a run of cells, a row of dots) that read as one line.
+ */
+export function lineColour(t: number): string {
+  const x = Math.min(1, Math.max(0, t));
+  const pct = (n: number) => `${Math.round(n * 1000) / 10}%`;
+  if (x <= 0.55) return `color-mix(in oklab, var(--site-story-violet) ${pct(x / 0.55)}, var(--site-story-indigo))`;
+  return `color-mix(in oklab, var(--site-story-cyan) ${pct((x - 0.55) / 0.45)}, var(--site-story-violet))`;
+}
 
 /** The icon for an item of a group: its own (`group:id`), else the group's one icon for every item (`group:*`). */
 export function storyIcon(group: string, id: string): IconName | undefined {
