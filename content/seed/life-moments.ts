@@ -410,71 +410,86 @@ export const lifeMoments: LifeMoment[] = [
         lead: { en: "At 60, 15 years of contributions become a monthly pension for life, paid on the first of each month. You can keep RAMA for yourself and your dependants." },
         image: photo("/images/people/elders-playing-igisoro.webp", 1920, 1282, "Older men playing igisoro on a bench while younger men watch", "Photo: Davyimage, CC BY-SA 4.0"),
       },
-      cover: {
-        heading: { en: "What RSSB does for you now" },
-        items: [
-          {
-            id: "pension",
-            schemeId: "pension",
-            title: { en: "Your pension" },
-            body: { en: "Worked out on your average gross salary, less transport allowance, over your last 5 years. Under 15 years of contributions, you get a lump sum." },
-            value: { en: "30%" },
-            valueLabel: { en: "of your average salary at 15 years, plus 2% for each year after" },
+      // plan-A.md › Retiring (9 Dec 2026), the card turning as the coordinator asked.
+      story: {
+        kind: "retiring",
+        // stories.md › S-10 (an RSSB video).
+        storyId: "S-10",
+        storyHeading: { en: "Kankindi, a retired teacher" },
+        // schemes/pension.md › Summary; What you get; Keep medical cover; Going back to work;
+        // schemes/medical-rama.md › Who it’s for.
+        card: {
+          heading: { en: "From your salary to your pension" },
+          front: {
+            title: { en: "While you work" },
+            rows: [
+              { id: "income", label: { en: "Income" }, text: { en: "Your salary, each month" } },
+              { id: "medical", label: { en: "Medical cover" }, text: { en: "RAMA through your employer, if you’re a member" } },
+              { id: "work", label: { en: "Work" }, text: { en: "You and your employer contribute every month" } },
+            ],
+          },
+          back: {
+            title: { en: "When you retire" },
+            rows: [
+              { id: "income", label: { en: "Income" }, text: { en: "A pension on the first day of each month, for life" } },
+              { id: "medical", label: { en: "Medical cover" }, text: { en: "Keep RAMA for 7.5% of your pension; your dependants stay covered" } },
+              { id: "work", label: { en: "Work" }, text: { en: "Going back to work stops the pension; it’s worked out again when you retire again" } },
+            ],
             stamp: { asAt: "2026", source: { en: "Imisanzu" }, check: false },
-            link: { label: { en: "About the pension" }, path: "/schemes/pension" },
           },
-          {
-            id: "rama",
-            schemeId: "medical",
-            title: { en: "RAMA, kept" },
-            body: { en: "Monthly pensioners can keep their medical cover, and their dependants stay covered too." },
-            value: { en: "7.5%" },
-            valueLabel: { en: "of your monthly pension" },
-            stamp: { asAt: "2026", source: { en: "Imisanzu" }, check: false },
-            link: { label: { en: "About RAMA" }, path: "/schemes/medical" },
-          },
-        ],
+        },
+        // schemes/pension.md › How to apply; services/individuals.md › Tasks.
+        steps: {
+          heading: { en: "What to do, and when" },
+          items: [
+            {
+              id: "estimate",
+              title: { en: "Estimate your pension" },
+              body: { en: "The calculator in Imisanzu is public: no sign-in needed." },
+              link: { label: { en: "Estimate my pension" }, path: "/services/individuals/estimate-pension" },
+            },
+            {
+              id: "apply",
+              title: { en: "Apply within 6 months of becoming eligible" },
+              body: { en: "Then you are paid from the month you became eligible. Later, you are paid only from the month after you apply." },
+              link: { label: { en: "Apply for an old-age pension" }, path: "/services/individuals/apply-old-age-pension" },
+            },
+            {
+              id: "rama",
+              title: { en: "Choose to keep RAMA" },
+              body: { en: "You do it in the same application." },
+              link: { label: { en: "Keep RAMA after retiring" }, path: "/services/individuals/keep-medical-cover-after-retiring" },
+            },
+            {
+              id: "life",
+              title: { en: "Each January, send your life certificate" },
+              body: { en: "Through Irembo; Imisanzu checks it for you." },
+              link: { label: { en: "Send your life certificate" }, path: "/services/individuals/life-certificate" },
+            },
+          ],
+        },
+        // schemes/pension.md › What you get (minimum pension; F-21, check kept; lump sum under 15 years).
+        goodToKnow: {
+          heading: { en: "Good to know" },
+          items: [
+            {
+              id: "minimum",
+              title: { en: "There is a minimum pension" },
+              body: { en: "About Rwf 33,000 a month in 2026, up from Rwf 13,000 in 2018." },
+              stamp: { asAt: "2026", source: { en: "BNR, in the press" }, check: true },
+              check: true,
+            },
+            { id: "lump-sum", title: { en: "Under 15 years of contributions, a lump sum instead" }, body: { en: "Your contributions are paid back to you in one payment." } },
+          ],
+        },
       },
-      steps: {
-        heading: { en: "What to do, in order" },
-        items: [
-          {
-            id: "estimate",
-            title: { en: "Estimate your pension" },
-            body: { en: "The calculator in Imisanzu is public: no sign-in needed." },
-            link: { label: { en: "Estimate my pension" }, path: "/services/individuals/estimate-pension" },
-          },
-          {
-            id: "apply",
-            title: { en: "Apply within 6 months of becoming eligible" },
-            body: { en: "Then you are paid from the month you became eligible." },
-            link: { label: { en: "Apply for an old-age pension" }, path: "/services/individuals/apply-old-age-pension" },
-          },
-          {
-            id: "rama",
-            title: { en: "Choose to keep RAMA" },
-            body: { en: "You do it in the same application" },
-            link: { label: { en: "Keep RAMA after retiring" }, path: "/services/individuals/keep-medical-cover-after-retiring" },
-          },
-          {
-            id: "life",
-            title: { en: "Each January, confirm you are alive" },
-            body: { en: "Through Irembo; Imisanzu checks it for you" },
-            link: { label: { en: "Send your life certificate" }, path: "/services/individuals/life-certificate" },
-          },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          { id: "late", title: { en: "Applying late costs months" }, body: { en: "After 6 months, you are paid only from the month after you apply." } },
-          { id: "work", title: { en: "Working again stops the pension" }, body: { en: "It is worked out again when you retire again." } },
-          { id: "minimum", title: { en: "There is a minimum pension" }, body: { en: "About Rwf 33,000 a month in 2026, up from Rwf 13,000 in 2018." }, check: true },
-        ],
-      },
-      storyId: "S-10",
-      storyHeading: { en: "Kankindi, a retired teacher" },
-      sources: ["services/individuals.md › Life moments; Tasks", "schemes/pension.md › What you get; How to apply; Documents", "fact-sheet.md › F-21", "stories.md › S-10"],
+      sources: [
+        "services/individuals.md › Life moments; Tasks",
+        "schemes/pension.md › Summary; What you get; How to apply; Documents",
+        "schemes/medical-rama.md › Who it’s for",
+        "fact-sheet.md › F-21",
+        "stories.md › S-10",
+      ],
     },
   },
   {

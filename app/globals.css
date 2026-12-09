@@ -7278,6 +7278,67 @@ h3,
     }
   }
 
+  /* ---------- Retiring (9 Dec 2026) ---------- */
+  /* The turn-over card. By default its two faces sit side by side from 768 (stacked on phones), the
+     front on plain navy, the back on its colour field. Armed (turn-motion.tsx: from 768, motion allowed)
+     they share one 720 card in perspective at the left, the back turned away, and the card turns over
+     (400ms) while its middle is above the viewport's. */
+  .site-turn {
+    display: grid;
+    gap: var(--rssb-space-8);
+  }
+  .site-turn-face {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+    padding: var(--rssb-space-24);
+  }
+  .site-turn-rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  .site-turn-row {
+    display: grid;
+    gap: var(--rssb-space-4);
+    padding-block: var(--rssb-space-16);
+    border-top: var(--rssb-border-width) solid color-mix(in oklab, var(--rssb-white) 14%, transparent);
+  }
+  .site-turn-row dd {
+    margin: 0;
+  }
+  @media (min-width: 768px) {
+    .site-turn {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .site-turn-face {
+      padding: var(--rssb-space-32);
+    }
+    .site-turn-wrap[data-armed] .site-turn {
+      max-width: calc(var(--rssb-space-40) * 18); /* 720 */
+      grid-template-columns: minmax(0, 1fr);
+      perspective: calc(var(--rssb-space-40) * 50);
+    }
+    .site-turn-wrap[data-armed] .site-turn-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      transition: transform 400ms var(--site-ease-rise);
+    }
+    .site-turn-wrap[data-armed] .site-turn-face[data-face="back"] {
+      transform: rotateY(180deg);
+    }
+    .site-turn-wrap[data-armed][data-turned] .site-turn-face[data-face="front"] {
+      transform: rotateY(-180deg);
+    }
+    .site-turn-wrap[data-armed][data-turned] .site-turn-face[data-face="back"] {
+      transform: rotateY(0deg);
+    }
+    .site-turn-wrap[data-armed] .site-turn-row {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--rssb-space-24);
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */

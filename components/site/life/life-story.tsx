@@ -1,5 +1,6 @@
 import { HavingABabyStoryView } from "@/components/site/life/having-a-baby-story";
 import { HurtAtWorkStoryView } from "@/components/site/life/hurt-at-work-story";
+import { RetiringStoryView } from "@/components/site/life/retiring-story";
 import { SavingStoryView } from "@/components/site/life/saving-story";
 import { StartingWorkStoryView } from "@/components/site/life/starting-work-story";
 import type { LifeStory, Resolved, Story } from "@/content/types";
@@ -14,7 +15,6 @@ export type LifeStoryContext = { stories: Resolved<Story>[]; playLabel: string }
  * moment cards around it are the template's.
  */
 export function LifeStoryView({ lang, story, context }: { lang: Lang; story: Resolved<LifeStory>; context: LifeStoryContext }) {
-  void context;
   switch (story.kind) {
     case "starting-work":
       return <StartingWorkStoryView lang={lang} story={story} />;
@@ -24,6 +24,8 @@ export function LifeStoryView({ lang, story, context }: { lang: Lang; story: Res
       return <HurtAtWorkStoryView lang={lang} story={story} />;
     case "saving-on-your-own":
       return <SavingStoryView lang={lang} story={story} />;
+    case "retiring":
+      return <RetiringStoryView lang={lang} story={story} context={context} />;
     default:
       return null;
   }
