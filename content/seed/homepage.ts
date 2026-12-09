@@ -226,11 +226,12 @@ export const homepage: Homepage = {
     // digital/ussd.md › Codes and lines: *506# and *909#, as portals.ts › offline words them.
     phoneLineIds: ["506", "909"],
   },
-  // S05's lower half (plan-A.md): Pierre Celestin's film (stories.md › S-11, an RSSB video), then four
-  // figures in sentences (fact-sheet.md › F-05, F-14, F-20, F-23; about.md › Governance and trust).
+  // S05's lower half (plan-A.md): Kankindi's film (stories.md › S-10, an RSSB video; 9 Dec 2026, so
+  // Pierre Celestin, the hero's first tile, is not shown twice), then four figures in sentences
+  // (fact-sheet.md › F-05, F-14, F-20, F-23; about.md › Governance and trust).
   trust: {
     heading: { en: "What RSSB pays, and who checks it" },
-    storyId: "S-11",
+    storyId: "S-10",
     playLabel: { en: "Play video" },
     cells: [
       { figureId: "F-05", rest: { en: "paid in benefits" } },
