@@ -285,13 +285,26 @@ export default async function SchemePage({ params }: Params) {
         ) : null,
     },
   ];
-  /* A scheme told as a story (8 Dec 2026; the pension) has its own sections, then closes with the
+  /* A scheme told as a story (8 Dec 2026) has its own sections, by its kind, then closes with the
      template's last five, unchanged. */
-  const minimum = page.story ? await getFigure(lang, page.story.tiers.figureId) : undefined;
+  const story = page.story;
   const closing = ["how-to", "proof", "documents", "faq", "related"].map((key) => {
     const band = bands.find((b) => b.key === key);
     return band ? <React.Fragment key={key}>{band.render("light")}</React.Fragment> : null;
   });
+  const told = await (async (): Promise<React.ReactNode> => {
+    if (!story) return null;
+    switch (story.kind) {
+      case "pension": {
+        const minimum = await getFigure(lang, story.tiers.figureId);
+        return <PensionStory lang={lang} page={page} figures={figures} minimum={minimum} closing={closing} />;
+      }
+      default: {
+        const unknown: never = story.kind;
+        return unknown;
+      }
+    }
+  })();
   const rendered = bands.map((band) => ({ key: band.key, node: band.render("light") })).filter((b) => b.node !== null);
   /* 8 Dec 2026: every section on white; the objects in them carry the surfaces (tint, ink, picture). */
   const tones: Tone[] = rendered.map(() => "light");
@@ -324,8 +337,8 @@ export default async function SchemePage({ params }: Params) {
       />
       <NoticeBar lang={lang} notice={page.notice} label={ui.noticeLabel} />
       <RiseIn />
-      {page.story ? (
-        <PensionStory lang={lang} page={page} figures={figures} minimum={minimum} closing={closing} />
+      {story ? (
+        told
       ) : (
         bands
           .filter((band) => rendered.some((r) => r.key === band.key))

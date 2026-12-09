@@ -355,6 +355,7 @@ export const schemes: Scheme[] = [
        * steps, proof, answers and documents above are reused as they are.
        */
       story: {
+        kind: "pension",
         chapters: {
           heading: { en: "How your pension builds up" },
           lead: { en: "From your first payslip to the family you leave behind" },

@@ -41,7 +41,7 @@ type PensionStoryProps = {
  */
 export function PensionStory({ lang, page, figures, minimum, closing }: PensionStoryProps) {
   const story = page.story;
-  if (!story) return null;
+  if (story?.kind !== "pension") return null;
   const rates = page.contributions.tables[0];
   const { voluntary } = story;
   return (

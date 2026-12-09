@@ -468,8 +468,8 @@ export type SchemePage = {
   faq: SectionCopy & { items: FaqItem[] };
   related: SectionCopy;
   /**
-   * The scheme told as a story (8 Dec 2026, the schemes showcase): when present, the page renders its
-   * own composition instead of the shared template. Only the pension has one so far.
+   * The scheme told as a story (8 Dec 2026, the schemes showcase): when present, the page renders the
+   * composition of its `kind` instead of the shared template.
    */
   story?: SchemeStory;
 };
@@ -522,8 +522,20 @@ export type StoryStatement = {
   change?: { from: string; to: string; toLead?: Localized };
 };
 
-/** The sections of a scheme told as a story. Figures, rates, steps, proof, answers and documents come from the page. */
-export type SchemeStory = {
+/** The kinds of scheme story, one per scheme page (spec-scheme-stories.md, 8 Dec 2026). */
+export type SchemeStoryKind = "pension" | "medical" | "mutuelle" | "maternity" | "hazards" | "ejoheza";
+
+/**
+ * A scheme told as a story, keyed by `kind`: each kind has its own type here and its own composition in
+ * components/site/schemes/<slug>-story.tsx, which the scheme page picks by `kind`. Figures, rates,
+ * steps, proof, answers and documents come from the page; only the story's own copy is in `story`.
+ * The maternity, occupational hazards and EjoHeza kinds join the union as their pages are built.
+ */
+export type SchemeStory = PensionStoryContent;
+
+/** The pension told as a story (the schemes showcase). */
+export type PensionStoryContent = {
+  kind: "pension";
   /** How it builds up: the chapters beside a sticky stage. */
   chapters: SectionCopy & { items: StoryChapter[] };
   /** How much you get: tiers that grow, the minimum as one figure, then what happens once you retire. */
