@@ -101,7 +101,7 @@ export function MedicalStory({ lang, page, story, network, contributions, closin
             />
             <ul className="flex flex-col gap-8">
               {where.kinds.map((kind) => (
-                <li key={kind} className="text-site-lead site-on-dark-faint">
+                <li key={kind} className="text-site-lead site-on-dark-soft">
                   {kind}
                 </li>
               ))}
