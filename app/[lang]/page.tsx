@@ -274,7 +274,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                         <div className="site-well-figure absolute left-16 top-16 flex w-1/2 flex-col gap-8 md:w-2/5 md:left-24 md:top-24">
                           <p className="site-well-value site-on-dark">{panel.value}</p>
                           <p className="text-caption-regular site-on-dark-faint">{panel.label}</p>
-                          <QuietStamp lang={lang} asAt={panel.asAt} source={panel.source} sourceLong={panel.sourceLong} check={panel.check} />
+                          <QuietStamp lang={lang} asAt={panel.asAt} source={panel.source} sourceLong={panel.sourceLong} check={panel.check} tone="ink" />
                         </div>
                       ) : null}
                       {screen ? (
@@ -405,7 +405,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                           <>
                             <span className="site-card-value site-on-dark">{f.value}</span>
                             <span className="site-measure-narrow text-content-regular site-on-dark-soft">{f.label}</span>
-                            <QuietStamp lang={lang} asAt={f.asAt} source={f.source} sourceLong={f.sourceLong} check={f.check} />
+                            <QuietStamp lang={lang} asAt={f.asAt} source={f.source} sourceLong={f.sourceLong} check={f.check} tone="ink" />
                           </>
                         ) : (
                           <span className="text-highlight-medium site-on-dark">{s.summary}</span>
@@ -464,7 +464,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                   <span className="text-content-regular site-on-dark-soft">
                     <CardName>{returnFigure.label}</CardName>
                   </span>
-                  <QuietStamp lang={lang} asAt={returnFigure.asAt} source={returnFigure.source} sourceLong={returnFigure.sourceLong} check={returnFigure.check} />
+                  <QuietStamp lang={lang} asAt={returnFigure.asAt} source={returnFigure.source} sourceLong={returnFigure.sourceLong} check={returnFigure.check} tone="ink" />
                 </SiteLink>
               ) : null}
               {rwandaFigure ? (
@@ -537,7 +537,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                       <span className="text-content-regular site-on-dark-soft">{audit.label}</span>
                       <span className="site-measure-narrow text-content-regular site-on-dark-faint">{home.trust.auditBody}</span>
                     </span>
-                    <QuietStamp lang={lang} asAt={audit.asAt} source={audit.source} sourceLong={audit.sourceLong} check={audit.check} />
+                    <QuietStamp lang={lang} asAt={audit.asAt} source={audit.source} sourceLong={audit.sourceLong} check={audit.check} tone="ink" />
                   </span>
                 ) : null}
                 <span className="text-caption-regular site-on-dark">

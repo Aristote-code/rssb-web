@@ -61,6 +61,7 @@ export function Bento({ lang, cells, label }: { lang: Lang; cells: BentoCell[]; 
               source={cell.stamp.source}
               sourceLong={cell.stamp.sourceLong}
               check={cell.stamp.check}
+              tone="ink"
               className="site-lift"
             />
           </div>
