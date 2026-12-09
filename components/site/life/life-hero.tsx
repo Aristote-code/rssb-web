@@ -13,6 +13,8 @@ type LifeHeroProps = {
   title: string;
   lead: string;
   image: Resolved<ImageRef>;
+  /** The photo's CSS object-position, where its subject is off-centre (the centre by default). */
+  position?: string;
   /** The lifeline (MomentNav, variant line). */
   line: React.ReactNode;
 };
@@ -22,7 +24,7 @@ type LifeHeroProps = {
  * lifeline carried on with this stage's node filled, the H1 and the lead under it, then the moment's
  * photograph as a radius-24 picture across the stage's foot.
  */
-export function LifeHero({ lang, breadcrumbs, eyebrow, title, lead, image, line }: LifeHeroProps) {
+export function LifeHero({ lang, breadcrumbs, eyebrow, title, lead, image, position, line }: LifeHeroProps) {
   return (
     <section data-theme="dark" aria-labelledby="page-title" className="site-hero site-page-hero pb-0 text-primary md:pb-0">
       <Container className="site-enter flex flex-col gap-24">
@@ -38,7 +40,15 @@ export function LifeHero({ lang, breadcrumbs, eyebrow, title, lead, image, line 
       <div className="site-hero-foot pt-48 md:pt-64">
         <Container>
           <div className="site-hero-photo site-r-card relative overflow-hidden bg-muted">
-            <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1248px) 1200px, 100vw" className="object-cover" />
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              priority
+              sizes="(min-width: 1248px) 1200px, 100vw"
+              className="object-cover"
+              style={position ? { objectPosition: position } : undefined}
+            />
           </div>
         </Container>
       </div>

@@ -1195,12 +1195,106 @@ export type MomentCover = Checked & {
   link: LinkRef;
 };
 
+/**
+ * A cell on a life-moment page (9 Dec 2026): a title and a sentence; when the sentence states a figure,
+ * its stamp; when it has a page, the whole cell is the link.
+ */
+export type LifeCell = Checked & { id: string; title: Localized; body: Localized; stamp?: Stamp; link?: LinkRef };
+
+/** An outcome cell (Framer S14): the key phrase in full strength, then the rest of the sentence. */
+export type OutcomeItem = Checked & { id: string; key: Localized; rest: Localized; stamp?: Stamp };
+
+/** Starting work: what a job gives you, then you and your employer side by side, lane by lane. */
+export type StartingWorkStory = {
+  kind: "starting-work";
+  gives: SectionCopy & { items: LifeCell[] };
+  lanes: SectionCopy & {
+    employer: Localized;
+    you: Localized;
+    /** In the order things happen; `first` says who acts first in the row. */
+    rows: { id: string; label: Localized; first: "employer" | "you"; employer: Localized; you: Localized; youLink?: LinkRef }[];
+    action: LinkRef;
+  };
+  goodToKnow: SectionCopy & { items: LifeCell[] };
+};
+
+/** Having a baby: what you get, who pays you, what to do, and your baby's cover. */
+export type HavingABabyStory = {
+  kind: "having-a-baby";
+  outcomes: SectionCopy & { items: OutcomeItem[] };
+  loop: SectionCopy & {
+    you: Localized;
+    employer: Localized;
+    rssb: Localized;
+    /** The three flows, each a whole sentence: employer to you, employer to RSSB, RSSB to employer. */
+    salary: Localized;
+    claim: Localized;
+    repay: Localized;
+    repayStamp: Stamp;
+    action: LinkRef;
+  };
+  steps: SectionCopy & { items: Step[] };
+  cover: SectionCopy & { items: LifeCell[]; action: LinkRef };
+};
+
+/** Hurt at work: who declares it, then your care and your income. */
+export type HurtAtWorkStory = {
+  kind: "hurt-at-work";
+  fork: SectionCopy & {
+    question: Localized;
+    yes: { label: Localized; title: Localized; link: LinkRef };
+    no: { label: Localized; title: Localized };
+    note: Checked & { text: Localized };
+    action: LinkRef;
+  };
+  care: SectionCopy & { treatment: LifeCell; income: { id: string; value: Localized; label: Localized; stamp: Stamp }; action: LinkRef };
+  goodToKnow: SectionCopy & { items: LifeCell[] };
+};
+
+/** Saving on your own: two ways to save, drawn as two glass columns filling. */
+export type SavingStory = {
+  kind: "saving-on-your-own";
+  columns: SectionCopy & {
+    items: { id: "ejoheza" | "voluntary"; name: Localized; lines: Localized[]; link: LinkRef }[];
+    /** The label at the voluntary pension's empty beat. */
+    skipped: Localized;
+  };
+  more: SectionCopy & { items: LifeCell[] };
+  steps: SectionCopy & { items: Step[] };
+};
+
+/** Retiring: Kankindi's film, then the card that turns from work to pension. */
+export type RetiringStory = {
+  kind: "retiring";
+  storyId: string;
+  storyHeading: Localized;
+  card: SectionCopy & {
+    front: { title: Localized; rows: { id: string; label: Localized; text: Localized }[] };
+    back: { title: Localized; rows: { id: string; label: Localized; text: Localized }[]; stamp: Stamp };
+  };
+  steps: SectionCopy & { items: Step[] };
+  goodToKnow: SectionCopy & { items: LifeCell[] };
+};
+
+/** Losing a loved one: who can claim and what, then where to start. Calm: no device. */
+export type LosingStory = {
+  kind: "losing-a-loved-one";
+  who: SectionCopy & { rows: (Checked & { id: string; label: Localized; text: Localized })[] };
+  steps: SectionCopy & { items: Step[] };
+};
+
+export type LifeStory = StartingWorkStory | HavingABabyStory | HurtAtWorkStory | SavingStory | RetiringStory | LosingStory;
+
 export type LifeMomentPage = {
   meta: { title: Localized; description: Localized };
-  hero: { title: Localized; lead: Localized; image: ImageRef };
-  cover: SectionCopy & { items: MomentCover[] };
-  steps: SectionCopy & { items: Step[] };
-  goodToKnow: SectionCopy & { items: FeatureItem[] };
+  /** `position`: the photo's CSS object-position, where its subject is off-centre. */
+  hero: { title: Localized; lead: Localized; image: ImageRef; position?: string };
+  /** The page told as its own story (9 Dec 2026), keyed by the moment. */
+  story?: LifeStory;
+  /* The shared template's sections, for a moment not yet told as a story. */
+  cover?: SectionCopy & { items: MomentCover[] };
+  steps?: SectionCopy & { items: Step[] };
+  goodToKnow?: SectionCopy & { items: FeatureItem[] };
   /** A public story for this moment, when the library has one. */
   storyId?: string;
   storyHeading?: Localized;

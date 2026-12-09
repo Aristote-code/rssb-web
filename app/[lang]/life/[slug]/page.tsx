@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CoverRows } from "@/components/site/life/cover-rows";
 import { LifeHero } from "@/components/site/life/life-hero";
+import { LifeStoryView } from "@/components/site/life/life-story";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
 import { MomentNav } from "@/components/site/sections/moment-nav";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { StepsCanvas } from "@/components/site/sections/steps-canvas";
 import { RiseIn } from "@/components/site/blocks/rise-in";
 import { StoryFeature } from "@/components/site/sections/story-feature";
+import { StoryMotion } from "@/components/site/story/story-motion";
 import { lifeMoments as seedMoments } from "@/content/seed";
 import { getAudiencePageUi, getLifeMoment, getLifeMoments, getSchemes, getServicePageUi, getSiteSettings, getStories } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
@@ -69,7 +71,7 @@ export default async function LifeMomentPage({ params }: Params) {
   const dictionary = getDictionary(lang);
   const navItems = moments.map((m) => ({ id: m.id, slug: m.slug, title: m.title, icon: m.icon, image: m.page?.hero.image ? { src: m.page.hero.image.src } : undefined }));
   const navLabels = { moments: ui.momentsLabel, previous: ui.previousLabel, next: ui.nextLabel, current: ui.currentLabel };
-  const cover = page.cover.items.map((item) => ({ ...item, pictogram: schemes.find((s) => s.id === item.schemeId)?.pictogram }));
+  const cover = (page.cover?.items ?? []).map((item) => ({ ...item, pictogram: schemes.find((s) => s.id === item.schemeId)?.pictogram }));
   const story = page.storyId ? stories.find((s) => s.id === page.storyId) : undefined;
 
   const jsonLd = {
@@ -77,7 +79,7 @@ export default async function LifeMomentPage({ params }: Params) {
     "@type": "WebPage",
     name: page.meta.title,
     description: page.meta.description,
-    about: page.cover.items.map((c) => ({ "@type": "GovernmentService", name: c.title })),
+    about: moment.schemes.map((name) => ({ "@type": "GovernmentService", name })),
     publisher: { "@type": "GovernmentOrganization", name: site.name, alternateName: site.shortName, url: "https://rssb.rw" },
   };
 
@@ -94,15 +96,26 @@ export default async function LifeMomentPage({ params }: Params) {
         title={page.hero.title}
         lead={page.hero.lead}
         image={page.hero.image}
+        position={page.hero.position}
         line={<MomentNav lang={lang} moments={navItems} currentId={moment.id} labels={navLabels} inverse />}
       />
       <RiseIn />
-      <SectionBand id="cover" tone="light" heading={page.cover.heading} lead={page.cover.lead}>
-        <CoverRows lang={lang} items={cover} />
-      </SectionBand>
-      <SectionBand id="what-to-do" tone="light" heading={page.steps.heading} lead={page.steps.lead}>
-        <StepsCanvas lang={lang} steps={page.steps.items} stepLabel={ui.stepLabel} />
-      </SectionBand>
+      {page.story ? (
+        <>
+          <StoryMotion />
+          <LifeStoryView lang={lang} story={page.story} context={{ stories, playLabel: dictionary.play }} />
+        </>
+      ) : null}
+      {page.cover ? (
+        <SectionBand id="cover" tone="light" heading={page.cover.heading} lead={page.cover.lead}>
+          <CoverRows lang={lang} items={cover} />
+        </SectionBand>
+      ) : null}
+      {page.steps ? (
+        <SectionBand id="what-to-do" tone="light" heading={page.steps.heading} lead={page.steps.lead}>
+          <StepsCanvas lang={lang} steps={page.steps.items} stepLabel={ui.stepLabel} />
+        </SectionBand>
+      ) : null}
       {story ? (
         <SectionBand id="story" tone="light" heading={page.storyHeading ?? ui.storyHeading}>
           <StoryFeature
@@ -125,9 +138,11 @@ export default async function LifeMomentPage({ params }: Params) {
           />
         </SectionBand>
       ) : null}
-      <SectionBand id="good-to-know" tone="light" heading={page.goodToKnow.heading} lead={page.goodToKnow.lead}>
-        <FeatureGrid lang={lang} items={page.goodToKnow.items} variant="paragraph" />
-      </SectionBand>
+      {page.goodToKnow ? (
+        <SectionBand id="good-to-know" tone="light" heading={page.goodToKnow.heading} lead={page.goodToKnow.lead}>
+          <FeatureGrid lang={lang} items={page.goodToKnow.items} variant="paragraph" />
+        </SectionBand>
+      ) : null}
       <SectionBand id="moments" tone="light" heading={ui.momentsLabel}>
         <MomentNav lang={lang} moments={navItems} currentId={moment.id} labels={navLabels} variant="cards" />
       </SectionBand>

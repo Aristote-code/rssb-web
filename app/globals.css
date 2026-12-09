@@ -6396,6 +6396,73 @@ h3,
     }
   }
 
+  /* ---------- Life moments and the homepage, each told as its own story (9 Dec 2026) ----------
+     .claude/orchestration/2026-12-09-site-stories/plan-A.md. The shared pieces first, then each page's
+     key device in its own block. Gradients stay inside the visuals; everything is drawn and still under
+     reduced motion and without scripts (the reveals arm only below the fold, story-motion.tsx). */
+
+  /* S70 · Numbered steps: one tint card, the steps as rows inside it with a hairline between them; a
+     row with a page is the whole link and steps one grey darker on hover. */
+  .site-steps {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .site-steps-row + .site-steps-row {
+    border-top: var(--rssb-border-width) solid var(--rssb-border-default);
+  }
+  .site-steps-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+    padding: var(--rssb-space-24);
+  }
+  a.site-steps-link {
+    transition: background-color var(--site-duration-quick) var(--site-ease);
+  }
+  a.site-steps-link:hover {
+    background-color: var(--rssb-bg-muted-hover);
+  }
+  @media (min-width: 1024px) {
+    .site-steps-item {
+      padding: var(--rssb-space-32);
+    }
+  }
+
+  /* S76 · Spec rows: plain rows on white, a hairline over each and under the last; the label at the left
+     (5 of 12) and its text at the right from 768, the label over its text on phones. */
+  .site-spec {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  .site-spec-row {
+    display: grid;
+    gap: var(--rssb-space-4);
+    padding-block: var(--rssb-space-24);
+    border-top: var(--rssb-border-width) solid var(--rssb-border-default);
+  }
+  .site-spec-row:last-child {
+    border-bottom: var(--rssb-border-width) solid var(--rssb-border-default);
+  }
+  .site-spec-row dd {
+    margin: 0;
+  }
+  @media (min-width: 768px) {
+    .site-spec-row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--rssb-space-24);
+    }
+  }
+
+  /* S27 / S28 · A life page's cells: 200 tall from 1024 so a row of them reads as one object; a use
+     cell's icon sits over its title. */
+  @media (min-width: 1024px) {
+    .site-life-cell {
+      min-height: calc(var(--rssb-space-40) * 5); /* 200 */
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */
