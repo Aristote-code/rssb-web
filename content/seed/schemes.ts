@@ -1342,12 +1342,13 @@ export const schemes: Scheme[] = [
         image: photo("/images/people/pregnant-woman-with-friends.webp", 1920, 1280, "A pregnant woman laughing with her friends among trees", "Photo: Muhirehussein12, CC BY-SA 4.0"),
         actions: [
           { label: { en: "Claim maternity leave" }, path: "/services/employers/claim-maternity-leave" },
-          { label: { en: "Check who is eligible" }, path: "/schemes/maternity-leave#who" },
+          // The story has no "who" band (9 Dec 2026): the answers open with "Am I eligible?".
+          { label: { en: "Check who is eligible" }, path: "/schemes/maternity-leave#faq" },
         ],
       },
-      numbers: { heading: { en: "Maternity leave by the numbers" }, figureIds: ["F-15", "MAT-03", "MAT-01", "MAT-02"],
-        photos: [{ figureId: "F-15", image: photo("/images/people/rssb-maternity-couple.webp", 1298, 1329, "A man and a woman standing in an office"), position: "50% 25%" }, { figureId: "MAT-02", image: photo("/images/people/women-winnowing-sorghum.webp", 1920, 1080, "Women winnowing sorghum together", "Photo: Joseph Lionceau, CC BY-SA 4.0") }],
-      },
+      // The figures are told in the story (the paid-within-30-days band); their two photos (the couple
+      // in an office, the women winnowing sorghum) went on 9 Dec 2026.
+      numbers: { heading: { en: "Maternity leave by the numbers" }, figureIds: ["F-15", "MAT-03", "MAT-01", "MAT-02"] },
       audience: {
         heading: { en: "Who gets maternity leave pay" },
         items: [
@@ -1390,7 +1391,7 @@ export const schemes: Scheme[] = [
             id: "difficult",
             title: { en: "When a birth is difficult" },
             body: { en: "The law gives more time, or pay, when a birth does not go as planned" },
-            image: photo("/images/people/rssb-maternity-ultrasound.webp", 960, 768, "A doctor giving a pregnant woman an ultrasound scan"),
+            // The ultrasound photo went on 9 Dec 2026: the story draws these cases as branches of the weeks.
             points: [
               { title: { en: "Complications" }, body: { en: "One more month, on full pay" } },
               { title: { en: "A premature baby" }, body: { en: "Extra leave while your baby is cared for, partly paid back, then your full 14 weeks" } },
@@ -1470,6 +1471,79 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * Maternity leave told as a story (9 Dec 2026, spec-scheme-stories.md, batch 2): 14 weeks, week by
+       * week. Copy checked against maternity-leave.md. The steps and their screen, the contribution table,
+       * the answers and the laws above are reused as they are; the figures (MAT-01, MAT-02, F-15) stamp
+       * the paid-within-30-days band. The pre-digital "10 papers" is not used: its year is unconfirmed.
+       */
+      story: {
+        kind: "maternity",
+        weeks: {
+          heading: { en: "14 weeks on full salary" },
+          lead: { en: "Your employer keeps paying your salary the whole time. RSSB then pays your employer back for the last 8 weeks." },
+          stamp: { ...maternityLaw, source: { en: "Law 049/2024, Art. 11–12" }, sourceLong: { en: "Law n° 049/2024 of 04/06/2024, Art. 11–12" } },
+          total: 14,
+          runs: [
+            { to: 6, label: { en: "Your employer pays" }, rssb: false },
+            { to: 14, label: { en: "RSSB pays your employer back" }, rssb: true },
+          ],
+          line: { en: "Full salary, every week" },
+          marker: { en: "From week 7" },
+          trackLabel: { en: "Weeks 1 to 6: your employer pays. Weeks 7 to 14: RSSB pays your employer back." },
+          // maternity-leave.md › What you get (rssb.rw; Law 049/2024, Art. 12).
+          branches: {
+            heading: { en: "When a birth is difficult" },
+            items: [
+              { id: "complications", title: { en: "Delivery complications" }, body: { en: "one extra fully paid month." } },
+              { id: "premature", title: { en: "Premature birth" }, body: { en: "extra leave while the baby is cared for, partly reimbursed, then the full 14 weeks." } },
+              { id: "stillbirth", title: { en: "Stillbirth from week 20" }, body: { en: "8 weeks’ salary, 2 of them reimbursed by RSSB." } },
+              { id: "mother", title: { en: "If the mother dies during leave" }, body: { en: "RSSB pays the rest to the father or legal guardian." } },
+            ],
+            stamp: { ...maternityLaw, source: { en: "Law 049/2024, Art. 12; rssb.rw" }, sourceLong: { en: "Law n° 049/2024 of 04/06/2024, Art. 12; rssb.rw, Maternity leave scheme" } },
+          },
+        },
+        // maternity-leave.md › What you get: the amount (Law 049/2024, Art. 11).
+        amount: {
+          heading: { en: "How the amount is worked out" },
+          parts: [
+            { id: "salary", kind: "term", text: { en: "Average monthly salary" }, caption: { en: "of the months before the leave ends" } },
+            { id: "divide", kind: "op", text: "÷" },
+            { id: "thirty", kind: "op", text: "30" },
+            { id: "times", kind: "op", text: "×" },
+            { id: "days", kind: "term", text: { en: "reimbursable days" }, caption: { en: "for each day RSSB covers" } },
+          ],
+          said: { en: "Your average monthly salary before the leave ends, divided by 30, for each day RSSB covers, up to your declared salary" },
+          note: {
+            text: { en: "Capped at the declared salary." },
+            stamp: { ...maternityLaw, source: { en: "Law 049/2024, Art. 11" }, sourceLong: { en: "Law n° 049/2024 of 04/06/2024, Art. 11" } },
+          },
+        },
+        // maternity-leave.md › What you get (30 days: rssb.rw; up to 63 days: press) and › Before and after
+        // going digital (+47%: press, FY2024/25); › Who it's for (838,000+: press, FY2024/25).
+        paid: {
+          heading: { en: "Paid within 30 days" },
+          from: { value: "63", days: 63 },
+          to: { value: "30 days", days: 30 },
+          lines: [
+            { text: { en: "A complete claim is paid within 30 days. It used to take up to 63." }, figureId: "MAT-01" },
+            { text: { en: "Maternity payouts rose 47% in FY2024/25 with digital claims." }, figureId: "MAT-02" },
+          ],
+          members: { figureId: "F-15", label: { en: "members covered" } },
+        },
+        // maternity-leave.md › How employers claim (Ishema, since 10 Jan 2025).
+        uploads: {
+          heading: { en: "Upload the documents" },
+          items: [
+            { id: "payslip", label: { en: "The payslip" } },
+            { id: "birth-certificate", label: { en: "The child’s birth certificate" } },
+            { id: "form", label: { en: "A leave or consent form signed by employer and employee" } },
+            { id: "medical", label: { en: "A medical certificate if needed" } },
+          ],
+          stamp: { asAt: "Since 10 Jan 2025", source: { en: "Ishema" }, check: false },
+        },
+        costs: { heading: { en: "What it costs" } },
+      },
     },
   },
 

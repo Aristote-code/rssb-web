@@ -17,6 +17,7 @@ import { StepsCanvas } from "@/components/site/sections/steps-canvas";
 import { StoryFeature, type StoryFeatureData } from "@/components/site/sections/story-feature";
 import { TrendBars } from "@/components/site/sections/trend-bars";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { MaternityStory } from "@/components/site/schemes/maternity-story";
 import { MedicalStory } from "@/components/site/schemes/medical-story";
 import { MutuelleStory } from "@/components/site/schemes/mutuelle-story";
 import { PensionStory } from "@/components/site/schemes/pension-story";
@@ -309,6 +310,12 @@ export default async function SchemePage({ params }: Params) {
       case "mutuelle": {
         const copay = await getFigures(lang, story.copay.figureIds);
         return <MutuelleStory lang={lang} page={page} story={story} copay={copay} closing={closing} />;
+      }
+      case "maternity": {
+        // The steps are drawn in the story's own claims band, with the documents to upload; the proof is not used.
+        const told = await getFigures(lang, [...story.paid.lines.map((line) => line.figureId), story.paid.members.figureId]);
+        const steps = <StepsCanvas lang={lang} steps={page.howTo.steps} stepLabel={ui.stepLabel} screen={howScreen} image={howScreen ? undefined : howImage} />;
+        return <MaternityStory lang={lang} page={page} story={story} figures={told} steps={steps} closing={["documents", "faq", "related"].map(templateBand)} />;
       }
       default: {
         const unknown: never = story;
