@@ -346,6 +346,74 @@ export const portals: Portal[] = [
       },
       applicationCategory: "FinanceApplication",
       languages: ["en", "rw"],
+      /*
+       * Batch B (9 Dec 2026, plan-B.md › Imisanzu). digital/imisanzu.md:6, 13, 14, 18–30, 35, 39, 51;
+       * services/individuals.md:13–25. The record is drawn, not data: no amounts, names or other numbers.
+       */
+      story: {
+        kind: "imisanzu",
+        hero: {
+          screen: phone("/screens/imisanzu-pension-statement-phone.webp", "Imisanzu on a phone: contributions listed month by month, with the employer and the amount paid, in sample data"),
+          layout: "split",
+          second: { label: { en: "See what you can do" }, path: "#more" },
+        },
+        faqIds: ["missing", "numbers", "phones", "birth", "calculator"],
+        record: {
+          heading: { en: "Every month, and who paid it" },
+          lead: {
+            en: "Some employers took pension from salaries and never paid it to RSSB, sometimes for up to ten years. Members found out only when they retired. Imisanzu shows every month as it is paid, and flags the one that wasn’t.",
+          },
+          months: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].map((m) => ({ en: m })),
+          firstRow: { en: "5 years ago" },
+          lastRow: { en: "This year" },
+          key: {
+            first: { en: "Your first employer" },
+            next: { en: "Your next employer" },
+            now: { en: "Your employer now" },
+            gap: { en: "Taken from your pay, not paid" },
+          },
+          gapTag: { en: "Not paid. Imisanzu flags it." },
+          window: { en: "Contribution health: your last 12 months" },
+          nowLabel: { en: "Now" },
+          action: { label: { en: "Report a missing contribution" }, path: "/services/individuals/check-contributions" },
+        },
+        more: {
+          heading: { en: "What else you do in Imisanzu" },
+          cell: {
+            title: { en: "Reminders, in English or Kinyarwanda" },
+            body: { en: "Payment reminders for the voluntary pension, and the status of a pension application as it moves." },
+            screen: browser(
+              "/screens/imisanzu-settings.webp",
+              "Imisanzu’s profile settings on a computer: contact details, messages and consents, in sample data",
+              "imisanzu.rssb.rw",
+              { x: 0.45, y: 0.22 },
+              undefined,
+              undefined,
+              { x: 0.42, y: 0.22 },
+            ),
+          },
+          listLabel: { en: "Also in Imisanzu" },
+          items: [
+            { id: "calculator", title: { en: "The public pension calculator, no sign-in" } },
+            { id: "reports", title: { en: "Contribution reports and pension certificates" } },
+            { id: "voluntary", title: { en: "Join the voluntary pension" } },
+            { id: "accidents", title: { en: "Declare a work accident or illness" } },
+            { id: "corrections", title: { en: "Correct your details, or merge RSSB numbers" } },
+            { id: "bank", title: { en: "Share your record with your bank, for one month" } },
+            { id: "rama", title: { en: "Keep RAMA when you retire" } },
+          ],
+        },
+        pilot: {
+          heading: { en: "The pilot, and why" },
+          quote: {
+            // digital/imisanzu.md:51. The library does not name the speaker there.
+            text: { en: "The platform really puts the power of information in the hands of our members." },
+            who: { en: "RSSB’s chief executive, at the launch" },
+            stamp: { asAt: "Feb 2023", source: { en: "The New Times" }, check: false },
+          },
+          figureIds: ["IMI-02", "IMI-03", "IMI-01"],
+        },
+      },
     },
   },
   {

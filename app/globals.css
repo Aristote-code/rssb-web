@@ -7791,6 +7791,46 @@ h3,
     }
   }
 
+  /* Imisanzu · what else: the screen cell (7 of 12) beside the compact list, one column, from 1024. */
+  .site-more {
+    display: grid;
+    gap: var(--rssb-space-40);
+  }
+  .site-more > .site-screen-cell {
+    min-height: calc(var(--rssb-space-48) * 9); /* 432 */
+  }
+  @media (min-width: 1024px) {
+    .site-more {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: stretch;
+      gap: var(--rssb-space-24);
+    }
+    .site-more .site-compact-list {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+    .site-more .site-compact-item {
+      padding-block: var(--rssb-space-16);
+    }
+  }
+
+  /* Imisanzu · the pilot's three figures in one row from 1024; on tablets the third takes the row. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .site-pilot .site-figure-cell:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-pilot .site-figure-cells {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /* Numerals on one line across the row, whatever their label's length; the stamps at the foot. */
+    .site-pilot .site-figure-cell {
+      min-height: 0;
+      justify-content: space-between;
+    }
+  }
+
   /* ---------- Imisanzu · the contribution record ---------- */
   /* A tint stage, radius 24: twelve columns of square months 6 apart (4 on phones), sharing the width;
      the key under it. The first employer in a strong tint, the next in pale violet, the employer now in
@@ -7825,7 +7865,7 @@ h3,
       transform 240ms var(--site-ease-rise) calc(var(--n, 0) * 10ms);
   }
   .site-record-cell[data-tone="first"] {
-    background-color: color-mix(in srgb, var(--rssb-primary-500) 22%, var(--rssb-white));
+    background-color: var(--rssb-neutral-300);
   }
   .site-record-cell[data-tone="next"] {
     background-color: var(--site-story-violet);

@@ -1,4 +1,6 @@
+import { ImisanzuStory } from "@/components/site/portals/imisanzu-story";
 import type { Portal, PortalStory, Resolved } from "@/content/types";
+import { getFigures } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 
 type PortalStoryViewProps = {
@@ -13,9 +15,11 @@ type PortalStoryViewProps = {
  * keeps the hero, the questions with the help lines beside them, and the other portals and schemes.
  */
 export async function PortalStoryView({ lang, portal, story }: PortalStoryViewProps) {
-  void lang;
-  void portal;
+  const page = portal.page;
+  if (!page) return null;
   switch (story.kind) {
+    case "imisanzu":
+      return <ImisanzuStory lang={lang} story={story} page={page} figures={await getFigures(lang, story.pilot.figureIds)} />;
     default:
       return null;
   }
