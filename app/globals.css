@@ -7127,7 +7127,8 @@ h3,
   /* ---------- Saving on your own (9 Dec 2026) ---------- */
   /* Two glass columns: a tall clear tube, a faint indigo cast, a 1.5 edge and one solid highlight bar,
      filling with indigo slice by slice as drops land; the fill's gradient runs whole through the slices.
-     The voluntary pension's skipped beat is a hollow drop, its label beside the gap. 120 × 280 on
+     The voluntary pension's skipped beat is a hollow drop that leaves an empty slice (a 1px dashed indigo
+     edge, no fill) in its place, its label level with the empty slice's middle. 120 × 280 on
      phones, 160 × 360 from 1024; the columns sit side by side from 768. */
   .site-glass-pair {
     display: grid;
@@ -7173,6 +7174,10 @@ h3,
   }
   .site-glass-slice:first-child {
     border-radius: var(--rssb-radius-sm) var(--rssb-radius-sm) 18px 18px;
+  }
+  .site-glass-slice[data-empty] {
+    border: var(--rssb-border-width) dashed var(--site-story-indigo);
+    background-image: none;
   }
   [data-armed]:not([data-play]) .site-glass-slice {
     transform: scaleY(0);
@@ -7229,7 +7234,7 @@ h3,
   }
   .site-glass-skip {
     position: absolute;
-    bottom: calc(6px + var(--lb) * var(--col-h));
+    bottom: calc(6px + (var(--lb) + var(--h) / 2) * var(--col-h) - 1px);
     left: calc(100% + var(--rssb-space-16));
     display: flex;
     width: max-content;

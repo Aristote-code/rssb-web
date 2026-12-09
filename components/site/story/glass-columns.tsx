@@ -9,9 +9,10 @@ export type GlassColumn = { id: Way; name: string; lines: string[]; link: { labe
 
 /* Each column's rhythm, as fractions of the glass's height: when each drop lands (ms after the column
    enters) and how much it adds. EjoHeza: five drops of three sizes at uneven moments, any amount any
-   time. The voluntary pension: an even beat every 400ms, the fourth beat empty (a skipped month). Both
-   end at the same level: the columns compare rhythms, not amounts. */
-type Drop = { at: number; add: number; size: "s" | "m" | "l" } | { at: number; skip: true };
+   time. The voluntary pension: an even beat every 400ms, six beats, the fourth one empty (a skipped
+   month), which still takes its place in the column as a hollow slice. Both end at the same level, the
+   empty slice counted in: the columns compare rhythms, not amounts. */
+type Drop = { at: number; add: number; size: "s" | "m" | "l" } | { at: number; add: number; skip: true };
 const RHYTHM: Record<Way, Drop[]> = {
   ejoheza: [
     { at: 400, add: 0.1, size: "m" },
@@ -21,12 +22,12 @@ const RHYTHM: Record<Way, Drop[]> = {
     { at: 2200, add: 0.14, size: "m" },
   ],
   voluntary: [
-    { at: 400, add: 0.144, size: "m" },
-    { at: 800, add: 0.144, size: "m" },
-    { at: 1200, add: 0.144, size: "m" },
-    { at: 1600, skip: true },
-    { at: 2000, add: 0.144, size: "m" },
-    { at: 2400, add: 0.144, size: "m" },
+    { at: 400, add: 0.12, size: "m" },
+    { at: 800, add: 0.12, size: "m" },
+    { at: 1200, add: 0.12, size: "m" },
+    { at: 1600, add: 0.12, skip: true },
+    { at: 2000, add: 0.12, size: "m" },
+    { at: 2400, add: 0.12, size: "m" },
   ],
 };
 const FULL = 0.72;
@@ -35,10 +36,10 @@ const FULL = 0.72;
  * Two ways to save on your own (9 Dec 2026, plan-A.md › Saving on your own, drawn as the coordinator
  * asked): two tall glass columns side by side, each filling with the brand's indigo as drops land.
  * EjoHeza's drops come at uneven moments in three sizes; the voluntary pension's on an even monthly
- * beat, with one beat empty and its label beside the gap ("A month skipped is allowed; it lowers your
- * pension"). Each landing adds a slice, so the finished columns still show their rhythm. No amounts,
- * no axis. Under each column its name and three lines; the whole block links to its scheme. Without
- * scripts and under reduced motion both stand filled, the label shown, no drops.
+ * beat, with one beat empty: a hollow slice with a dashed indigo edge between the third and fourth, its
+ * label level with it ("A month skipped is allowed; it lowers your pension"). Each landing adds a slice, so the finished columns still show their rhythm. No
+ * amounts, no axis. Under each column its name and three lines; the whole block links to its scheme.
+ * Without scripts and under reduced motion both stand filled, the empty slice and its label shown.
  */
 export function GlassColumns({ lang, items, skipped, label }: { lang: Lang; items: GlassColumn[]; skipped: string; label: string }) {
   return (
@@ -47,7 +48,7 @@ export function GlassColumns({ lang, items, skipped, label }: { lang: Lang; item
         let level = 0;
         const drops = RHYTHM[item.id].map((drop, i) => {
           const before = level;
-          if (!("skip" in drop)) level += drop.add;
+          level += drop.add;
           return { ...drop, i, before };
         });
         const skip = drops.find((d) => "skip" in d);
@@ -55,15 +56,14 @@ export function GlassColumns({ lang, items, skipped, label }: { lang: Lang; item
           <li key={item.id} className="site-glass-item">
             <div className="site-glass" aria-hidden="true">
               <span className="site-glass-inner">
-                {drops.map((d) =>
-                  "skip" in d ? null : (
-                    <span
-                      key={`slice-${d.i}`}
-                      className="site-glass-slice"
-                      style={{ "--b": d.before, "--h": d.add, "--full": FULL, "--land": `${d.at}ms` } as React.CSSProperties}
-                    />
-                  ),
-                )}
+                {drops.map((d) => (
+                  <span
+                    key={`slice-${d.i}`}
+                    className="site-glass-slice"
+                    data-empty={"skip" in d ? "" : undefined}
+                    style={{ "--b": d.before, "--h": d.add, "--full": FULL, "--land": `${d.at}ms` } as React.CSSProperties}
+                  />
+                ))}
                 {drops.map((d) => (
                   <span
                     key={`drop-${d.i}`}
@@ -76,7 +76,7 @@ export function GlassColumns({ lang, items, skipped, label }: { lang: Lang; item
               </span>
               <span className="site-glass-shine" />
               {skip ? (
-                <span className="site-glass-skip" style={{ "--lb": skip.before, "--land": `${skip.at}ms` } as React.CSSProperties}>
+                <span className="site-glass-skip" style={{ "--lb": skip.before, "--h": skip.add, "--land": `${skip.at}ms` } as React.CSSProperties}>
                   <span className="site-glass-skip-mark" />
                   <span className="text-content-regular text-secondary">{skipped}</span>
                 </span>
