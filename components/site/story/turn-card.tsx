@@ -9,27 +9,33 @@ type Face = { title: string; rows: { id: string; label: string; text: string }[]
 
 /**
  * The turn-over card (9 Dec 2026, plan-A.md › Retiring, with the coordinator's change): one card with
- * two faces, "While you work" on plain navy and "When you retire" on its colour field, the same three
- * rows on each. From 768 with motion allowed it is one card that turns over as you scroll past its
- * middle, and back as you scroll up (turn-motion.tsx). Under reduced motion, without scripts and on
+ * two faces, "While you work" on the light tint and "When you retire" on its colour field, the same
+ * three rows on each: the turn runs from an ordinary working life to the pension's colour. From 768
+ * with motion allowed it is one centred card that turns over as you scroll past its middle, and back as
+ * you scroll up (turn-motion.tsx). Under reduced motion, without scripts and on
  * phones the two faces sit side by side, or stacked. Both faces are always in the page, read as one
  * list of two: nothing is reached only by the turn.
  */
 export function TurnCard({ lang, front, back, label }: { lang: Lang; front: Face; back: Face; label: string }) {
-  const face = (f: Face, side: "front" | "back") => (
-    <li className={cn("site-turn-face site-r-card", side === "front" ? "site-ink site-ink-plain" : fieldClasses({ hue: "indigo", from: "top-right" }))} data-face={side}>
-      <h3 className="site-title-lg site-on-dark">{f.title}</h3>
-      <dl className="site-turn-rows">
-        {f.rows.map((row) => (
-          <div key={row.id} className="site-turn-row">
-            <dt className="text-content-regular site-on-dark-soft">{row.label}</dt>
-            <dd className="text-site-lead site-on-dark">{row.text}</dd>
-          </div>
-        ))}
-      </dl>
-      {f.stamp ? <QuietStamp lang={lang} asAt={f.stamp.asAt} source={f.stamp.source} sourceLong={f.stamp.sourceLong} check={f.stamp.check} tone="ink" className="mt-auto" /> : null}
-    </li>
-  );
+  const face = (f: Face, side: "front" | "back") => {
+    const light = side === "front";
+    return (
+      <li className={cn("site-turn-face site-r-card", light ? "site-tint" : fieldClasses({ hue: "indigo", from: "top-right" }))} data-face={side}>
+        <h3 className={cn("site-title-lg", light ? "text-primary" : "site-on-dark")}>{f.title}</h3>
+        <dl className="site-turn-rows">
+          {f.rows.map((row) => (
+            <div key={row.id} className="site-turn-row">
+              <dt className={cn("text-content-regular", light ? "text-secondary" : "site-on-dark-soft")}>{row.label}</dt>
+              <dd className={cn("text-site-lead", light ? "text-primary" : "site-on-dark")}>{row.text}</dd>
+            </div>
+          ))}
+        </dl>
+        {f.stamp ? (
+          <QuietStamp lang={lang} asAt={f.stamp.asAt} source={f.stamp.source} sourceLong={f.stamp.sourceLong} check={f.stamp.check} tone={light ? "light" : "ink"} className="mt-auto" />
+        ) : null}
+      </li>
+    );
+  };
   return (
     <TurnMotion className="site-turn-wrap">
       <ul aria-label={label} className="site-turn">

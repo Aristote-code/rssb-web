@@ -7297,9 +7297,9 @@ h3,
 
   /* ---------- Retiring (9 Dec 2026) ---------- */
   /* The turn-over card. By default its two faces sit side by side from 768 (stacked on phones), the
-     front on plain navy, the back on its colour field. Armed (turn-motion.tsx: from 768, motion allowed)
-     they share one 720 card in perspective at the left, the back turned away, and the card turns over
-     (400ms) while its middle is above the viewport's. */
+     front on the light tint, the back on its colour field. Armed (turn-motion.tsx: from 768, motion
+     allowed) they share one centred 800 card (about 8 of 12 columns) in perspective, the back turned
+     away, and the card turns over (400ms) while its middle is above the viewport's. */
   .site-turn {
     display: grid;
     gap: var(--rssb-space-8);
@@ -7321,6 +7321,9 @@ h3,
     padding-block: var(--rssb-space-16);
     border-top: var(--rssb-border-width) solid color-mix(in oklab, var(--rssb-white) 14%, transparent);
   }
+  .site-turn-face[data-face="front"] .site-turn-row {
+    border-top-color: var(--rssb-border-default);
+  }
   .site-turn-row dd {
     margin: 0;
   }
@@ -7332,7 +7335,8 @@ h3,
       padding: var(--rssb-space-32);
     }
     .site-turn-wrap[data-armed] .site-turn {
-      max-width: calc(var(--rssb-space-40) * 18); /* 720 */
+      max-width: calc(var(--rssb-space-40) * 20); /* 800 */
+      margin-inline: auto;
       grid-template-columns: minmax(0, 1fr);
       perspective: calc(var(--rssb-space-40) * 50);
     }
