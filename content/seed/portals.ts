@@ -788,6 +788,12 @@ export const portals: Portal[] = [
               link: { label: { en: "Claim maternity leave" }, path: "/services/employers/claim-maternity-leave" },
             },
             {
+              id: "employees",
+              title: { en: "Add your employees" },
+              body: { en: "New staff without an RSSB number get one from their national ID." },
+              link: { label: { en: "Create RSSB numbers" }, path: "/services/employers/create-rssb-numbers" },
+            },
+            {
               id: "register",
               title: { en: "Register your business" },
               body: { en: "With your company’s matricule number. Your old records come with you." },
@@ -803,15 +809,16 @@ export const portals: Portal[] = [
               link: { label: { en: "Register your business" }, path: "/services/employers/register-your-business" },
             },
             {
-              id: "employees",
-              title: { en: "Add your employees" },
-              body: { en: "New staff without an RSSB number get one from their national ID." },
-              link: { label: { en: "Create RSSB numbers" }, path: "/services/employers/create-rssb-numbers" },
-            },
-            {
               id: "works-with",
               title: { en: "Works with" },
               body: { en: "RRA for PAYE, IPPIS for public payroll, IFMIS for public payment approvals, BNR for disbursement and NIDA for identity." },
+              names: [
+                { name: "RRA", role: { en: "PAYE" } },
+                { name: "IPPIS", role: { en: "Public payroll" } },
+                { name: "IFMIS", role: { en: "Public payment approvals" } },
+                { name: "BNR", role: { en: "Disbursement" } },
+                { name: "NIDA", role: { en: "Identity" } },
+              ],
             },
           ],
         },

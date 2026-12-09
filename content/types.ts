@@ -999,7 +999,17 @@ export type IshemaPortalStory = PortalStoryFrame & {
     result: { text: Localized; stamp: Stamp };
   };
   figures: SectionCopy & { figureIds: string[] };
-  bento: SectionCopy & { cells: (Checked & { id: string; title: Localized; body: Localized; screen?: ProductScreen; link?: LinkRef })[] };
+  bento: SectionCopy & {
+    cells: (Checked & {
+      id: string;
+      title: Localized;
+      body: Localized;
+      screen?: ProductScreen;
+      link?: LinkRef;
+      /** Instead of the body, the body's names set large, each with what it does (the systems Ishema works with). */
+      names?: { name: string; role: Localized }[];
+    })[];
+  };
   watch: PortalStoryWatch;
 };
 

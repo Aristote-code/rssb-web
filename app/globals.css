@@ -7408,9 +7408,42 @@ h3,
   .site-screen-cell .site-stretch {
     position: static;
   }
+  /* A words-only cell is as tall as its words, the title at the top, so a row of them has no blank
+     tops; the bento keeps words-only cells in rows of their own (9 Dec 2026). */
+  .site-screen-cell:not(.site-screen-cell-media) {
+    min-height: 0;
+    justify-content: flex-start;
+  }
+  /* Names set large in place of a body (the systems Ishema works with): two a row on phones, five from 768. */
+  .site-screen-cell-names {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--rssb-space-24) var(--rssb-space-16);
+    padding-top: var(--rssb-space-16);
+  }
+  .site-screen-cell-name {
+    font-size: var(--rssb-space-32);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  @media (min-width: 768px) {
+    .site-screen-cell-names {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-screen-cell-name {
+      font-size: var(--rssb-space-40);
+    }
+  }
   @media (min-width: 1024px) {
     .site-screen-cells {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /* A screen across the whole row is drawn at most 1200 wide, so a 1920 source keeps 0.8 of its pixels at 2x. */
+    .site-screen-cells > [data-span="full"] .site-vignette {
+      width: min(150%, calc(var(--rssb-space-48) * 25)); /* 1200 */
     }
     .site-screen-cells > [data-span="wide"] {
       grid-column: span 2;

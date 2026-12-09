@@ -23,7 +23,9 @@ type IshemaStoryProps = {
  * steps; now the payroll goes up once, Ishema works out every scheme and PAYE, and you pay. After the
  * hero (the payroll upload, wide): the untangle, the old knotted path over the straight one (the key
  * device); Ishema in figures, three plain ink report cards (S57; the page's gradients are spent on the
- * untangle); what you do there, a staggered ruled bento of six, each screen in a two-column cell so it stays legible (S22; the empty employee list is left out: in a vignette only its blank top-left shows); the launch film with the three Kinyarwanda
+ * untangle); what you do there, a ruled bento of six where the two screens each take a whole row and the
+ * words-only cells share rows with each other, so no cell is taller than its content (S22; the empty
+ * employee list is left out: in a vignette only its blank top-left shows); the launch film with the three Kinyarwanda
  * guides as rows (S13, S54); how to start (S70). The route closes with the questions and the other
  * portals.
  */
@@ -44,7 +46,7 @@ export function IshemaStory({ lang, story, page, figures, playLabel, newTabLabel
       </SectionBand>
 
       <SectionBand id="features" heading={bento.heading} lead={bento.lead}>
-        <ScreenCells lang={lang} cells={bento.cells} wide={["compliance", "register", "works-with"]} label={bento.heading} />
+        <ScreenCells lang={lang} cells={bento.cells} full={["compliance", "register", "works-with"]} label={bento.heading} />
       </SectionBand>
 
       <SectionBand id="watch" heading={watch.heading} lead={watch.lead}>
