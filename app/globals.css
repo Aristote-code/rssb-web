@@ -6765,6 +6765,215 @@ h3,
     }
   }
 
+  /* ---------- Having a baby (9 Dec 2026) ---------- */
+  /* The salary loop: three discs (RSSB, your employer, you), a ring between your employer and RSSB and
+     a straight line from your employer to you, the maternity object in the ring. Each flow carries its
+     sentence from 1024 (a list under the drawing below it). As it enters the flows draw in order, 400ms
+     each, "You" lights after the first, and one dot rides them back to your employer. */
+  .site-loop {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-32);
+    margin: 0;
+  }
+  .site-loop-stage {
+    position: relative;
+    width: 100%;
+  }
+  .site-loop-wide {
+    display: none;
+  }
+  .site-loop-narrow {
+    max-width: calc(var(--rssb-space-40) * 10 + var(--rssb-space-24)); /* 424 */
+    margin-inline: auto;
+  }
+  .site-loop-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .site-loop-glow {
+    opacity: 0.6;
+    filter: blur(var(--rssb-space-8));
+  }
+  .site-loop-path,
+  .site-loop-arrow {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .site-loop-glow .site-loop-path {
+    stroke-width: 10;
+  }
+  .site-loop-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 400ms var(--site-ease-rise);
+    transition-delay: calc(var(--k) * 400ms);
+  }
+  .site-loop-arrow {
+    transition: opacity 200ms var(--site-ease);
+    transition-delay: calc(var(--k) * 400ms + 200ms);
+  }
+  [data-armed]:not([data-play]) .site-loop-path {
+    stroke-dashoffset: 100;
+    transition: none;
+  }
+  [data-armed]:not([data-play]) .site-loop-arrow {
+    opacity: 0;
+    transition: none;
+  }
+  /* The dot: a dash a hair long with a round cap, sent along each flow in turn; it shows only while it
+     plays, so it is never there without scripts or under reduced motion. */
+  .site-loop-dot {
+    fill: none;
+    stroke: var(--rssb-white);
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 0.01 200;
+    opacity: 0;
+    filter: drop-shadow(0 0 6px var(--site-story-violet));
+  }
+  [data-play] .site-loop-dot {
+    animation: site-loop-dot 400ms var(--site-ease) calc(var(--k) * 400ms) both;
+  }
+  [data-play] .site-loop-dot[data-last] {
+    animation-name: site-loop-dot-end;
+  }
+  @keyframes site-loop-dot {
+    0% {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+    96% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      stroke-dashoffset: -99.99;
+    }
+  }
+  @keyframes site-loop-dot-end {
+    0% {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+    100% {
+      opacity: 1;
+      stroke-dashoffset: -99.99;
+    }
+  }
+  .site-loop-art {
+    position: absolute;
+    translate: -50% -50%;
+  }
+  .site-loop-object {
+    width: calc(var(--rssb-space-48) * 2); /* 96 */
+    height: calc(var(--rssb-space-48) * 2);
+  }
+  .site-loop-node {
+    position: absolute;
+    display: flex;
+    width: 24%;
+    aspect-ratio: 1;
+    align-items: center;
+    justify-content: center;
+    padding: var(--rssb-space-8);
+    border-radius: var(--rssb-radius-full);
+    background-color: var(--rssb-bg-muted);
+    color: var(--rssb-text-primary);
+    font-size: var(--rssb-type-caption-medium-size);
+    font-weight: 600;
+    line-height: var(--rssb-type-caption-medium-line-height);
+    text-align: center;
+    translate: -50% -50%;
+    transition:
+      background-color 300ms var(--site-ease),
+      color 300ms var(--site-ease);
+  }
+  .site-loop-node[data-node="you"] {
+    background-color: var(--site-story-indigo);
+    color: var(--rssb-white);
+    transition-delay: 400ms;
+  }
+  [data-armed]:not([data-play]) .site-loop-node[data-node="you"] {
+    background-color: var(--rssb-bg-muted);
+    color: var(--rssb-text-primary);
+    transition: none;
+  }
+  .site-loop-label {
+    display: none;
+  }
+  .site-loop-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+  }
+  .site-loop-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--rssb-space-16);
+  }
+  .site-loop-swatch {
+    flex-shrink: 0;
+    width: var(--rssb-space-24);
+    height: 3px;
+    margin-top: 13px; /* on the first line's middle (18/28) */
+    border-radius: var(--rssb-radius-full);
+    background: linear-gradient(90deg, var(--from), var(--to));
+  }
+  @media (min-width: 1024px) {
+    .site-loop-wide {
+      display: block;
+    }
+    .site-loop-narrow {
+      display: none;
+    }
+    .site-loop-object {
+      width: calc(var(--rssb-space-40) * 4); /* 160 */
+      height: calc(var(--rssb-space-40) * 4);
+    }
+    .site-loop-node {
+      width: 11.2%;
+      font-size: var(--rssb-type-content-accent-size);
+      line-height: var(--rssb-type-content-accent-line-height);
+    }
+    .site-loop-label {
+      position: absolute;
+      display: block;
+      width: 28%;
+      margin: 0;
+      text-align: center;
+      transition:
+        opacity 400ms var(--site-ease),
+        transform 400ms var(--site-ease-rise);
+      transition-delay: calc(var(--k) * 400ms + 200ms);
+    }
+    .site-loop-label[data-place="above"] {
+      translate: -50% -100%;
+    }
+    .site-loop-label[data-place="below"] {
+      display: flex;
+      translate: -50% 0;
+    }
+    [data-armed]:not([data-play]) .site-loop-label {
+      opacity: 0;
+      transform: translateY(var(--rssb-space-8));
+      transition: none;
+    }
+    .site-loop-list {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */

@@ -11,7 +11,14 @@ import type { ImageRef, LifeMoment } from "@/content/types";
  * (TRANSLATION.md), except the step name RSSB publishes on rssb.rw/rw.
  */
 
-const photo = (src: string, width: number, height: number, alt: string, credit: string): ImageRef => ({ src, width, height, alt: { en: alt }, credit: { en: credit } });
+/** A photo; RSSB's own photos (from rssb.rw) carry no credit line (public/images/CREDITS.md). */
+const photo = (src: string, width: number, height: number, alt: string, credit?: string): ImageRef => ({
+  src,
+  width,
+  height,
+  alt: { en: alt },
+  ...(credit ? { credit: { en: credit } } : {}),
+});
 
 export const lifeMoments: LifeMoment[] = [
   {
@@ -148,77 +155,77 @@ export const lifeMoments: LifeMoment[] = [
       hero: {
         title: { en: "A new baby, and your salary stays" },
         lead: { en: "If you are employed, you get 14 weeks of leave on full salary, and your employer keeps your job and pays you throughout. Your newborn can be covered too." },
-        image: photo("/images/people/pregnant-woman-with-friends.webp", 1920, 1280, "A pregnant woman laughing with her friends among trees", "Photo: Muhirehussein12, CC BY-SA 4.0"),
+        // RSSB's own photo from its maternity page (9 Dec 2026): the maternity scheme keeps the friends photo.
+        image: photo("/images/people/rssb-maternity-ultrasound.webp", 960, 768, "A doctor giving a smiling pregnant woman an ultrasound scan"),
       },
-      cover: {
-        heading: { en: "What RSSB does for you now" },
-        items: [
-          {
-            id: "maternity",
-            schemeId: "maternity-leave",
-            title: { en: "Maternity leave" },
-            body: { en: "Fourteen weeks of leave on full salary. Your employer pays you the whole time; RSSB pays your employer back." },
-            value: { en: "8 of 14" },
-            valueLabel: { en: "weeks of your leave that RSSB pays back to your employer" },
-            stamp: { asAt: "Jun 2024", source: { en: "Law 049/2024" }, check: false },
-            link: { label: { en: "About maternity leave" }, path: "/schemes/maternity-leave" },
-          },
-          {
-            id: "rama",
-            schemeId: "medical",
-            title: { en: "RAMA for your child" },
-            body: { en: "If you are a RAMA member, your children are covered as part of your family." },
-            value: { en: "85%" },
-            valueLabel: { en: "of a covered bill paid by RSSB" },
-            stamp: { asAt: "2001", source: { en: "Law 24/2001" }, check: false },
-            link: { label: { en: "About RAMA" }, path: "/schemes/medical" },
-          },
-          {
-            id: "mutuelle",
-            schemeId: "mutuelle",
-            title: { en: "Mutuelle de Santé for your household" },
-            body: { en: "Without other insurance, the household joins Mutuelle together. Cover starts when every member has paid." },
-            value: { en: "Rwf 200" },
-            valueLabel: { en: "a visit to a public health centre" },
-            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
-            link: { label: { en: "About Mutuelle de Santé" }, path: "/schemes/mutuelle" },
-          },
-        ],
-      },
-      steps: {
-        heading: { en: "What to do, in order" },
-        items: [
-          {
-            id: "form",
-            title: { en: "Sign the leave form with your employer" },
-            body: { en: "A leave or consent form signed by you both is part of your employer’s claim." },
-          },
-          {
-            id: "birth",
-            title: { en: "Get your child’s birth certificate" },
-            body: { en: "From Irembo. Your employer needs it to claim from RSSB." },
-          },
-          {
-            id: "claim",
-            title: { en: "Your employer claims in Ishema" },
-            body: { en: "You keep your full salary; RSSB pays your employer within 30 days of a complete claim." },
-            link: { label: { en: "Claim maternity leave", rw: "Saba kwishyurwa ikiruhuko cyo kubyara" }, path: "/services/employers/claim-maternity-leave" },
-          },
-          {
-            id: "cover",
-            title: { en: "Make sure your baby is covered" },
-            body: { en: "By RAMA as your child, or by your household’s Mutuelle de Santé." },
-            link: { label: { en: "Join and pay for Mutuelle" }, path: "/services/individuals/join-and-pay-mutuelle" },
-          },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          { id: "complications", title: { en: "Complications add a month" }, body: { en: "After a difficult delivery you get one extra month, fully paid." } },
-          { id: "premature", title: { en: "A premature baby means more leave" }, body: { en: "Extra leave while the baby is cared for, then the full 14 weeks." } },
-          { id: "full", title: { en: "Fourteen weeks is the law" }, body: { en: "RSSB warns employers against paying for fewer weeks than the law requires." } },
-        ],
+      // plan-A.md › Having a baby (9 Dec 2026).
+      story: {
+        kind: "having-a-baby",
+        // schemes/maternity-leave.md › What you get.
+        outcomes: {
+          heading: { en: "What you get" },
+          lead: { en: "RSSB warns employers against paying for fewer weeks than the law requires." },
+          items: [
+            { id: "weeks", key: { en: "14 weeks" }, rest: { en: "of leave on full salary" }, stamp: { asAt: "Jun 2024", source: { en: "Law 049/2024" }, check: false } },
+            { id: "complications", key: { en: "One extra month," }, rest: { en: "fully paid, after a difficult delivery" } },
+            { id: "premature", key: { en: "More leave" }, rest: { en: "for a premature baby, then the full 14 weeks" } },
+          ],
+        },
+        // schemes/maternity-leave.md › Summary; What you get; How employers claim.
+        loop: {
+          heading: { en: "Your salary keeps coming" },
+          lead: { en: "Having a baby doesn’t cost you your income or your job." },
+          you: { en: "You" },
+          employer: { en: "Your employer" },
+          rssb: { en: "RSSB" },
+          salary: { en: "Your employer pays your full salary, every month of your leave." },
+          claim: { en: "Your employer claims it back from RSSB in Ishema." },
+          repay: { en: "RSSB repays 8 of the 14 weeks, within 30 days of a complete claim." },
+          repayStamp: { asAt: "Jun 2024", source: { en: "Law 049/2024" }, check: false },
+          action: { label: { en: "How maternity leave works" }, path: "/schemes/maternity-leave" },
+        },
+        // schemes/maternity-leave.md › How employers claim (Ishema, since 10 Jan 2025).
+        steps: {
+          heading: { en: "What you and your employer do" },
+          items: [
+            { id: "form", title: { en: "Sign the leave form together" }, body: { en: "A leave or consent form signed by you both is part of your employer’s claim." } },
+            { id: "birth", title: { en: "Get your child’s birth certificate" }, body: { en: "From Irembo. Your employer needs it to claim from RSSB." } },
+            {
+              id: "claim",
+              title: { en: "Your employer claims in Ishema" },
+              body: { en: "With your payslip, the birth certificate and the signed form. You keep your full salary." },
+              link: { label: { en: "Claim maternity leave", rw: "Saba kwishyurwa ikiruhuko cyo kubyara" }, path: "/services/employers/claim-maternity-leave" },
+            },
+            {
+              id: "cover",
+              title: { en: "Make sure your baby is covered" },
+              body: { en: "By RAMA as your child, or by your household’s Mutuelle de Santé." },
+              link: { label: { en: "Your baby’s health cover" }, path: "#baby-cover" },
+            },
+          ],
+        },
+        // schemes/medical-rama.md › Who it’s for; Contribution and co-payment; schemes/cbhi-mutuelle.md ›
+        // Who it’s for; What you get.
+        cover: {
+          heading: { en: "Your baby’s health cover" },
+          items: [
+            {
+              id: "rama",
+              title: { en: "If you’re a RAMA member" },
+              body: { en: "Your children are covered as part of your family, and RSSB pays 85% of a covered bill." },
+              stamp: { asAt: "2001", source: { en: "Law 24/2001" }, check: false },
+              link: { label: { en: "About RAMA" }, path: "/schemes/medical" },
+            },
+            {
+              id: "mutuelle",
+              title: { en: "If not, Mutuelle de Santé" },
+              body: { en: "Your household joins together, and cover starts when every member has paid. A visit to a public health centre costs Rwf 200." },
+              stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
+              link: { label: { en: "About Mutuelle de Santé" }, path: "/schemes/mutuelle" },
+            },
+          ],
+          action: { label: { en: "Join and pay for Mutuelle" }, path: "/services/individuals/join-and-pay-mutuelle" },
+        },
       },
       sources: [
         "services/individuals.md › Life moments",

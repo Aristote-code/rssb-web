@@ -1,3 +1,4 @@
+import { HavingABabyStoryView } from "@/components/site/life/having-a-baby-story";
 import { StartingWorkStoryView } from "@/components/site/life/starting-work-story";
 import type { LifeStory, Resolved, Story } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -15,6 +16,8 @@ export function LifeStoryView({ lang, story, context }: { lang: Lang; story: Res
   switch (story.kind) {
     case "starting-work":
       return <StartingWorkStoryView lang={lang} story={story} />;
+    case "having-a-baby":
+      return <HavingABabyStoryView lang={lang} story={story} />;
     default:
       return null;
   }
