@@ -320,66 +320,74 @@ export const lifeMoments: LifeMoment[] = [
       hero: {
         title: { en: "No employer? Save for later anyway" },
         lead: { en: "Farmers, traders, moto drivers and anyone self-employed can save any amount by phone, or pay into a pension on a salary they choose." },
-        image: photo("/images/people/moto-taxi.webp", 1920, 1280, "A moto taxi rider passing pedestrians in Kigali", "Photo: Fanny Schertzer, CC BY-SA 3.0"),
+        // 9 Dec 2026: self-employed work; the moto taxi stays the EjoHeza page's "Moto drivers" card. The
+        // photo is held at its foot (the hands and the basket): its top cuts the weaver's face.
+        image: photo("/images/people/basket-weaving-window.webp", 1920, 1280, "A woman weaving a basket by a window", "Photo: Masako Kato, CC BY-SA 4.0"),
+        position: "50% 100%",
       },
-      cover: {
-        heading: { en: "What RSSB does for you now" },
-        items: [
-          {
-            id: "ejoheza",
-            schemeId: "ejoheza",
-            title: { en: "EjoHeza" },
-            body: { en: "Save any amount, any time, by phone. Interest and government incentives are added, and it pays out from 55." },
-            value: { en: "25%" },
-            valueLabel: { en: "bonus at 55 when you have saved over Rwf 4,000,000" },
-            stamp: { asAt: "2026", source: { en: "ejoheza.rssb.rw" }, check: false },
-            link: { label: { en: "About EjoHeza" }, path: "/schemes/ejoheza" },
-          },
-          {
-            id: "voluntary",
-            schemeId: "pension",
-            title: { en: "Voluntary pension" },
-            body: { en: "The RSSB pension, on a salary you choose. Open to former members up to 55, and to the self-employed up to 50." },
-            value: { en: "12%" },
-            valueLabel: { en: "of the salary you choose, paid each month" },
-            stamp: { asAt: "2026", source: { en: "Imisanzu" }, check: false },
-            link: { label: { en: "About the pension" }, path: "/schemes/pension" },
-          },
-        ],
-      },
-      steps: {
-        heading: { en: "What to do, in order" },
-        items: [
-          {
-            id: "open",
-            title: { en: "Open an EjoHeza account" },
-            body: { en: "Dial *506# on MTN or Airtel, or go to ejoheza.rssb.rw." },
-            link: { label: { en: "Open an account and save" }, path: "/services/individuals/save-with-ejoheza" },
-          },
-          {
-            id: "habit",
-            title: { en: "Make saving a habit" },
-            body: { en: "A standing order, Save As You Spend, or a saving group keeps it going." },
-          },
-          {
-            id: "pension",
-            title: { en: "Want a pension too? Join the voluntary pension" },
-            body: { en: "In Imisanzu, or at a branch if you need an RSSB number." },
-            link: { label: { en: "Join the voluntary pension", rw: "Gutanga pansiyo ku bushake" }, path: "/services/individuals/join-voluntary-pension" },
-          },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          { id: "child", title: { en: "Save for a child" }, body: { en: "Parents can open an EjoHeza account for a child under 16." } },
-          {
-            id: "insurance",
-            title: { en: "Life and funeral cover" },
-            body: { en: "For Rwandans 16 and over whose household is in category 1 or 2, who save Rwf 15,000 a year and have been members for a year." },
-          },
-          { id: "skip", title: { en: "You can skip a month" }, body: { en: "On the voluntary pension a missed month is allowed; it lowers your pension." } },
-        ],
+      // plan-A.md › Saving on your own (9 Dec 2026), the jars drawn as glass columns.
+      story: {
+        kind: "saving-on-your-own",
+        // schemes/ejoheza.md › Summary; Who it’s for; How it works; What you get; schemes/pension.md ›
+        // Summary; Voluntary pension (who; how much; skipping months).
+        columns: {
+          heading: { en: "Two ways to save on your own" },
+          items: [
+            {
+              id: "ejoheza",
+              name: { en: "EjoHeza" },
+              lines: [
+                { en: "Any amount, whenever you like, by phone" },
+                { en: "For Rwandans and residents, roughly 18 to 55" },
+                { en: "From 55: a pension or a lump sum" },
+              ],
+              link: { label: { en: "About EjoHeza" }, path: "/schemes/ejoheza" },
+            },
+            {
+              id: "voluntary",
+              name: { en: "Voluntary pension" },
+              lines: [
+                { en: "12% of a salary you choose, each month" },
+                { en: "Former members up to 55; self-employed up to 50" },
+                { en: "A pension for life from 60, after 15 years" },
+              ],
+              link: { label: { en: "About the voluntary pension" }, path: "/schemes/pension#voluntary" },
+            },
+          ],
+          skipped: { en: "A month skipped is allowed; it lowers your pension." },
+        },
+        // schemes/ejoheza.md › Who it’s for; What you get (life insurance and funeral cover).
+        more: {
+          heading: { en: "More from EjoHeza" },
+          items: [
+            { id: "child", title: { en: "Save for a child" }, body: { en: "Parents can open an EjoHeza account for a child under 16." } },
+            {
+              id: "insurance",
+              title: { en: "Life and funeral cover" },
+              body: { en: "For Rwandans 16 and over whose household is in category 1 or 2, who save Rwf 15,000 a year and have been members for a year." },
+            },
+          ],
+        },
+        // schemes/ejoheza.md › How it works; schemes/pension.md › Voluntary pension (where);
+        // digital/ussd.md › Codes and lines.
+        steps: {
+          heading: { en: "How to start" },
+          items: [
+            {
+              id: "open",
+              title: { en: "Open an EjoHeza account" },
+              body: { en: "Dial *506# on MTN or Airtel, or go to ejoheza.rssb.rw." },
+              link: { label: { en: "Open an account and save" }, path: "/services/individuals/save-with-ejoheza" },
+            },
+            { id: "habit", title: { en: "Make it a habit" }, body: { en: "A standing order, Save As You Spend, or a saving group keeps it going." } },
+            {
+              id: "pension",
+              title: { en: "Want a pension too?" },
+              body: { en: "Join the voluntary pension in Imisanzu, or at a branch if you need a new RSSB number." },
+              link: { label: { en: "Join the voluntary pension", rw: "Gutanga pansiyo ku bushake" }, path: "/services/individuals/join-voluntary-pension" },
+            },
+          ],
+        },
       },
       sources: ["services/individuals.md › Life moments", "schemes/ejoheza.md › Who it’s for; How it works; What you get (current rules)", "schemes/pension.md › Voluntary pension", "digital/ussd.md › Codes and lines"],
     },

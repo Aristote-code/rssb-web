@@ -1,5 +1,6 @@
 import { HavingABabyStoryView } from "@/components/site/life/having-a-baby-story";
 import { HurtAtWorkStoryView } from "@/components/site/life/hurt-at-work-story";
+import { SavingStoryView } from "@/components/site/life/saving-story";
 import { StartingWorkStoryView } from "@/components/site/life/starting-work-story";
 import type { LifeStory, Resolved, Story } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
@@ -21,6 +22,8 @@ export function LifeStoryView({ lang, story, context }: { lang: Lang; story: Res
       return <HavingABabyStoryView lang={lang} story={story} />;
     case "hurt-at-work":
       return <HurtAtWorkStoryView lang={lang} story={story} />;
+    case "saving-on-your-own":
+      return <SavingStoryView lang={lang} story={story} />;
     default:
       return null;
   }

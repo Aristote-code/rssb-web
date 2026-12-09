@@ -7124,6 +7124,160 @@ h3,
     }
   }
 
+  /* ---------- Saving on your own (9 Dec 2026) ---------- */
+  /* Two glass columns: a tall clear tube, a faint indigo cast, a 1.5 edge and one solid highlight bar,
+     filling with indigo slice by slice as drops land; the fill's gradient runs whole through the slices.
+     The voluntary pension's skipped beat is a hollow drop, its label beside the gap. 120 × 280 on
+     phones, 160 × 360 from 1024; the columns sit side by side from 768. */
+  .site-glass-pair {
+    display: grid;
+    gap: var(--rssb-space-48);
+  }
+  .site-glass-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+  }
+  .site-glass {
+    --col-h: calc(var(--rssb-space-40) * 7); /* 280 */
+    position: relative;
+    width: calc(var(--rssb-space-40) * 3); /* 120 */
+    height: calc(var(--col-h) + var(--rssb-space-12));
+    margin-top: var(--rssb-space-40);
+    padding: 6px;
+    border-radius: var(--rssb-space-24);
+    background-color: color-mix(in oklab, var(--site-story-indigo) 4%, var(--rssb-white));
+    box-shadow:
+      inset 0 0 0 1.5px color-mix(in oklab, var(--site-story-indigo) 22%, transparent),
+      inset 0 2px 0 color-mix(in oklab, var(--rssb-white) 90%, transparent),
+      0 var(--rssb-space-24) var(--rssb-space-48) calc(-1 * var(--rssb-space-32)) color-mix(in oklab, var(--site-story-indigo) 50%, transparent);
+  }
+  .site-glass-inner {
+    position: relative;
+    display: block;
+    height: var(--col-h);
+  }
+  .site-glass-slice {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--b) * var(--col-h));
+    left: 0;
+    height: calc(var(--h) * var(--col-h) - 2px);
+    border-radius: var(--rssb-radius-sm);
+    background-image: linear-gradient(0deg, var(--site-story-indigo-deep) 0%, var(--site-story-indigo) 45%, var(--site-story-violet) 100%);
+    background-position: 0 calc((var(--b) + var(--h) - var(--full)) * var(--col-h) - 2px);
+    background-repeat: no-repeat;
+    background-size: 100% calc(var(--full) * var(--col-h));
+    transform-origin: 50% 100%;
+    transition: transform 240ms var(--site-ease-rise) var(--land);
+  }
+  .site-glass-slice:first-child {
+    border-radius: var(--rssb-radius-sm) var(--rssb-radius-sm) 18px 18px;
+  }
+  [data-armed]:not([data-play]) .site-glass-slice {
+    transform: scaleY(0);
+    transition: none;
+  }
+  .site-glass-shine {
+    position: absolute;
+    top: var(--rssb-space-16);
+    bottom: var(--rssb-space-24);
+    left: var(--rssb-space-16);
+    width: 6px;
+    border-radius: var(--rssb-radius-full);
+    background-color: color-mix(in oklab, var(--rssb-white) 60%, transparent);
+  }
+  .site-glass-drop {
+    --s: var(--rssb-space-12);
+    position: absolute;
+    top: calc(-1 * var(--rssb-space-40));
+    left: 50%;
+    width: var(--s);
+    height: var(--s);
+    margin-left: calc(var(--s) / -2);
+    border-radius: 50% 0 50% 50%;
+    background-color: var(--site-story-indigo);
+    opacity: 0;
+    rotate: -45deg;
+  }
+  .site-glass-drop[data-size="s"] {
+    --s: var(--rssb-space-8);
+  }
+  .site-glass-drop[data-size="l"] {
+    --s: var(--rssb-space-16);
+  }
+  .site-glass-drop[data-hollow] {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--site-story-indigo);
+  }
+  [data-play] .site-glass-drop {
+    animation: site-glass-drop 400ms cubic-bezier(0.55, 0, 1, 0.45) var(--t) both;
+  }
+  @keyframes site-glass-drop {
+    0% {
+      opacity: 0;
+      translate: 0 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      translate: 0 calc(var(--rssb-space-40) + (1 - var(--lb)) * var(--col-h) - var(--s));
+    }
+  }
+  .site-glass-skip {
+    position: absolute;
+    bottom: calc(6px + var(--lb) * var(--col-h));
+    left: calc(100% + var(--rssb-space-16));
+    display: flex;
+    width: max-content;
+    max-width: calc(var(--rssb-space-40) * 5); /* 200 */
+    align-items: center;
+    gap: var(--rssb-space-12);
+    translate: 0 50%;
+    transition: opacity 400ms var(--site-ease) var(--land);
+  }
+  [data-armed]:not([data-play]) .site-glass-skip {
+    opacity: 0;
+    transition: none;
+  }
+  .site-glass-skip-mark {
+    flex-shrink: 0;
+    width: var(--rssb-space-12);
+    height: var(--rssb-space-12);
+    border-radius: 50% 0 50% 50%;
+    box-shadow: inset 0 0 0 1.5px var(--site-story-indigo);
+    rotate: -45deg;
+  }
+  .site-glass-text {
+    display: flex;
+    max-width: var(--site-measure);
+    flex-direction: column;
+    gap: var(--rssb-space-4);
+    border-radius: var(--rssb-radius-lg);
+  }
+  .site-glass-text > :first-child {
+    margin-bottom: var(--rssb-space-4);
+  }
+  @media (min-width: 768px) {
+    .site-glass-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--rssb-space-24);
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-glass {
+      --col-h: calc(var(--rssb-space-40) * 9); /* 360 */
+      width: calc(var(--rssb-space-40) * 4); /* 160 */
+    }
+    .site-glass-skip {
+      max-width: calc(var(--rssb-space-40) * 7); /* 280 */
+      left: calc(100% + var(--rssb-space-24));
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */
