@@ -7128,19 +7128,25 @@ h3,
   /* Two glass columns: a tall clear tube, a faint indigo cast, a 1.5 edge and one solid highlight bar,
      filling with indigo slice by slice as drops land; the fill's gradient runs whole through the slices.
      The voluntary pension's skipped beat is a hollow drop that leaves an empty slice (a 1px dashed indigo
-     edge, no fill) in its place, its label level with the empty slice's middle. 120 × 280 on
-     phones, 160 × 360 from 1024; the columns sit side by side from 768. */
+     edge, no fill) in its place, its label level with the empty slice's middle. Both stand on one tint
+     stage (site-tint, card radius, cell padding). 120 × 280 on phones, each glass at the left with its
+     label beside it and its words under it; 160 × 360 from 1024, side by side, each glass centred in its
+     half with its words centred under it and the label in the space to its right. */
   .site-glass-pair {
     display: grid;
     gap: var(--rssb-space-48);
   }
   .site-glass-item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--rssb-space-24);
+    --col-h: calc(var(--rssb-space-40) * 7); /* 280 */
+    display: grid;
+    grid-template-areas:
+      "glass skip"
+      "text text";
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--rssb-space-24) var(--rssb-space-16);
   }
   .site-glass {
-    --col-h: calc(var(--rssb-space-40) * 7); /* 280 */
+    grid-area: glass;
     position: relative;
     width: calc(var(--rssb-space-40) * 3); /* 120 */
     height: calc(var(--col-h) + var(--rssb-space-12));
@@ -7232,15 +7238,14 @@ h3,
       translate: 0 calc(var(--rssb-space-40) + (1 - var(--lb)) * var(--col-h) - var(--s));
     }
   }
+  /* Level with the empty slice's middle: the glass's 6 inset plus the slice's centre above the floor. */
   .site-glass-skip {
-    position: absolute;
-    bottom: calc(6px + (var(--lb) + var(--h) / 2) * var(--col-h) - 1px);
-    left: calc(100% + var(--rssb-space-16));
+    grid-area: skip;
     display: flex;
-    width: max-content;
-    max-width: calc(var(--rssb-space-40) * 5); /* 200 */
     align-items: center;
+    align-self: end;
     gap: var(--rssb-space-12);
+    margin-bottom: calc(6px + (var(--lb) + var(--h) / 2) * var(--col-h) - 1px);
     translate: 0 50%;
     transition: opacity 400ms var(--site-ease) var(--land);
   }
@@ -7257,6 +7262,7 @@ h3,
     rotate: -45deg;
   }
   .site-glass-text {
+    grid-area: text;
     display: flex;
     max-width: var(--site-measure);
     flex-direction: column;
@@ -7266,20 +7272,26 @@ h3,
   .site-glass-text > :first-child {
     margin-bottom: var(--rssb-space-4);
   }
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .site-glass-pair {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--rssb-space-24);
     }
-  }
-  @media (min-width: 1024px) {
-    .site-glass {
+    .site-glass-item {
       --col-h: calc(var(--rssb-space-40) * 9); /* 360 */
+      grid-template-areas:
+        ". glass skip"
+        "text text text";
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      column-gap: var(--rssb-space-24);
+    }
+    .site-glass {
       width: calc(var(--rssb-space-40) * 4); /* 160 */
     }
-    .site-glass-skip {
-      max-width: calc(var(--rssb-space-40) * 7); /* 280 */
-      left: calc(100% + var(--rssb-space-24));
+    .site-glass-text {
+      align-items: center;
+      justify-self: center;
+      text-align: center;
     }
   }
 

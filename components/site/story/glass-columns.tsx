@@ -34,69 +34,72 @@ const FULL = 0.72;
 
 /**
  * Two ways to save on your own (9 Dec 2026, plan-A.md › Saving on your own, drawn as the coordinator
- * asked): two tall glass columns side by side, each filling with the brand's indigo as drops land.
- * EjoHeza's drops come at uneven moments in three sizes; the voluntary pension's on an even monthly
- * beat, with one beat empty: a hollow slice with a dashed indigo edge between the third and fourth, its
- * label level with it ("A month skipped is allowed; it lowers your pension"). Each landing adds a slice, so the finished columns still show their rhythm. No
+ * asked): two tall glass columns on one tint stage, each centred in its half from 1024 and filling with
+ * the brand's indigo as drops land. EjoHeza's drops come at uneven moments in three sizes; the
+ * voluntary pension's on an even monthly beat, with one beat empty: a hollow slice with a dashed indigo
+ * edge between the third and fourth, its label level with it ("A month skipped is allowed; it lowers
+ * your pension"). Each landing adds a slice, so the finished columns still show their rhythm. No
  * amounts, no axis. Under each column its name and three lines; the whole block links to its scheme.
  * Without scripts and under reduced motion both stand filled, the empty slice and its label shown.
  */
 export function GlassColumns({ lang, items, skipped, label }: { lang: Lang; items: GlassColumn[]; skipped: string; label: string }) {
   return (
-    <ul data-story-reveal aria-label={label} className="site-glass-pair">
-      {items.map((item) => {
-        let level = 0;
-        const drops = RHYTHM[item.id].map((drop, i) => {
-          const before = level;
-          level += drop.add;
-          return { ...drop, i, before };
-        });
-        const skip = drops.find((d) => "skip" in d);
-        return (
-          <li key={item.id} className="site-glass-item">
-            <div className="site-glass" aria-hidden="true">
-              <span className="site-glass-inner">
-                {drops.map((d) => (
-                  <span
-                    key={`slice-${d.i}`}
-                    className="site-glass-slice"
-                    data-empty={"skip" in d ? "" : undefined}
-                    style={{ "--b": d.before, "--h": d.add, "--full": FULL, "--land": `${d.at}ms` } as React.CSSProperties}
-                  />
-                ))}
-                {drops.map((d) => (
-                  <span
-                    key={`drop-${d.i}`}
-                    className="site-glass-drop"
-                    data-size={"skip" in d ? "m" : d.size}
-                    data-hollow={"skip" in d ? "" : undefined}
-                    style={{ "--lb": d.before, "--t": `${d.at - 400}ms` } as React.CSSProperties}
-                  />
-                ))}
-              </span>
-              <span className="site-glass-shine" />
+    <div className="site-tint site-r-card site-cell">
+      <ul data-story-reveal aria-label={label} className="site-glass-pair">
+        {items.map((item) => {
+          let level = 0;
+          const drops = RHYTHM[item.id].map((drop, i) => {
+            const before = level;
+            level += drop.add;
+            return { ...drop, i, before };
+          });
+          const skip = drops.find((d) => "skip" in d);
+          return (
+            <li key={item.id} className="site-glass-item">
+              <div className="site-glass" aria-hidden="true">
+                <span className="site-glass-inner">
+                  {drops.map((d) => (
+                    <span
+                      key={`slice-${d.i}`}
+                      className="site-glass-slice"
+                      data-empty={"skip" in d ? "" : undefined}
+                      style={{ "--b": d.before, "--h": d.add, "--full": FULL, "--land": `${d.at}ms` } as React.CSSProperties}
+                    />
+                  ))}
+                  {drops.map((d) => (
+                    <span
+                      key={`drop-${d.i}`}
+                      className="site-glass-drop"
+                      data-size={"skip" in d ? "m" : d.size}
+                      data-hollow={"skip" in d ? "" : undefined}
+                      style={{ "--lb": d.before, "--t": `${d.at - 400}ms` } as React.CSSProperties}
+                    />
+                  ))}
+                </span>
+                <span className="site-glass-shine" />
+              </div>
               {skip ? (
-                <span className="site-glass-skip" style={{ "--lb": skip.before, "--h": skip.add, "--land": `${skip.at}ms` } as React.CSSProperties}>
+                <span aria-hidden="true" className="site-glass-skip" style={{ "--lb": skip.before, "--h": skip.add, "--land": `${skip.at}ms` } as React.CSSProperties}>
                   <span className="site-glass-skip-mark" />
                   <span className="text-content-regular text-secondary">{skipped}</span>
                 </span>
               ) : null}
-            </div>
-            <SiteLink lang={lang} path={item.link.path} className="site-glass-text site-focus-inset group">
-              <span className="site-title-sm text-primary">
-                <CardName>{item.name}</CardName>
-              </span>
-              {item.lines.map((line) => (
-                <span key={line} className="text-site-lead text-secondary">
-                  {line}
+              <SiteLink lang={lang} path={item.link.path} className="site-glass-text site-focus-inset group">
+                <span className="site-title-sm text-primary">
+                  <CardName>{item.name}</CardName>
                 </span>
-              ))}
-              <span className="sr-only">{item.link.label}</span>
-            </SiteLink>
-            {skip ? <p className="sr-only">{skipped}</p> : null}
-          </li>
-        );
-      })}
-    </ul>
+                {item.lines.map((line) => (
+                  <span key={line} className="text-site-lead text-secondary">
+                    {line}
+                  </span>
+                ))}
+                <span className="sr-only">{item.link.label}</span>
+              </SiteLink>
+              {skip ? <p className="sr-only">{skipped}</p> : null}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
