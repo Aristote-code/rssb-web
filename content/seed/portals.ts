@@ -1078,6 +1078,18 @@ export const portals: Portal[] = [
             question: { en: "What does Kwivuza mean?" },
             answer: { en: "“To get treatment” in Kinyarwanda. IHBS stands for Intelligent Health Benefits System." },
           },
+          // digital/kwivuza.md:13.
+          {
+            id: "languages",
+            question: { en: "Which languages does Kwivuza speak?" },
+            answer: { en: "Kinyarwanda, its default, and English." },
+          },
+          // schemes/medical-rama.md:40.
+          {
+            id: "verify",
+            question: { en: "What if a patient’s cover can’t be verified?" },
+            answer: { en: "The patient can contact RSSB free on 4044, or visit a branch." },
+          },
         ],
       },
       explore: {
@@ -1088,6 +1100,115 @@ export const portals: Portal[] = [
       },
       applicationCategory: "HealthApplication",
       languages: ["rw", "en"],
+      /*
+       * Batch B (9 Dec 2026, plan-B.md › Kwivuza). digital/kwivuza.md:6, 13, 16–21, 24–28, 38, 47;
+       * services/health-facilities.md:6, 10–30, 39, 40; schemes/medical-rama.md:35–43. The cashier's
+       * plate says what the library gives the cashier (visits, vouchers, discharge); the eligibility check
+       * is named in the lead, with no role, as the library has it.
+       */
+      story: {
+        kind: "kwivuza",
+        hero: {
+          screen: browser(
+            "/screens/kwivuza-live-landing.webp",
+            "Kwivuza’s sign-in page as it appears today, in Kinyarwanda: “Welcome to RSSB Kwivuza”, with the phone-number sign-in",
+            "kwivuza.rssb.rw",
+            { x: 0.2, y: 0.35 },
+            { width: 1440, height: 900 },
+            undefined,
+            { x: 0.12, y: 0.42 },
+          ),
+          layout: "split",
+          second: { label: { en: "Become a partner facility" }, path: "#partner" },
+        },
+        faqIds: ["name", "languages", "verify"],
+        outcomes: {
+          heading: { en: "How far Kwivuza reaches" },
+          items: [
+            {
+              id: "partners",
+              key: { en: "1,152 RAMA and 1,182 Mutuelle" },
+              rest: { en: "partner facilities" },
+              stamp: { asAt: "2025", source: { en: "press, FY2024/25 results" }, check: true },
+            },
+            {
+              id: "live",
+              key: { en: "Live since 1 April 2023," },
+              rest: { en: "after a three-month pilot in 30 health posts and centres" },
+              stamp: { asAt: "Apr 2023", source: { en: "The New Times" }, check: true },
+            },
+            {
+              id: "kasha",
+              key: { en: "Medicines at home" },
+              rest: { en: "for RAMA members with KASHA, since 11 March 2026, in all 30 districts" },
+              stamp: { asAt: "Mar 2026", source: { en: "The New Times" }, check: false },
+            },
+          ],
+        },
+        stack: {
+          heading: { en: "One visit, recorded once" },
+          lead: {
+            en: "Every facility treating Mutuelle or RAMA patients works in Kwivuza. Patients are found by national ID or RSSB number, and everyone who sees them adds to the same record, so no paper travels.",
+          },
+          layers: [
+            {
+              id: "cashier",
+              role: { en: "Cashier" },
+              body: { en: "Records the patient’s visit and its voucher, then the discharge." },
+              link: { label: { en: "Visits and vouchers" }, path: "/services/health-facilities/visits-and-vouchers" },
+            },
+            {
+              id: "doctor",
+              role: { en: "Doctor" },
+              body: { en: "Writes the prescription in Kwivuza. For RAMA, no paper prescription since October 2025." },
+              link: { label: { en: "Write ePrescriptions" }, path: "/services/health-facilities/eprescription" },
+            },
+            {
+              id: "pharmacist",
+              role: { en: "Pharmacist" },
+              body: { en: "Dispenses it. Two pharmacies can’t dispense the same product." },
+              link: { label: { en: "Dispense medicines" }, path: "/services/health-facilities/dispense-medicines" },
+            },
+            {
+              id: "accountant",
+              role: { en: "Accountant" },
+              body: { en: "Sends RSSB the month’s invoice, with its delivery notes." },
+              link: { label: { en: "Invoice RSSB" }, path: "/services/health-facilities/invoice-rssb" },
+            },
+          ],
+          result: { figureId: "F-19", text: { en: "for RSSB to pay a facility, where it used to take up to six months" } },
+        },
+        also: {
+          heading: { en: "Also in Kwivuza" },
+          items: [
+            { id: "capitation", title: { en: "Capitation vouchers each month, for health centres" } },
+            { id: "external", title: { en: "Consultations with external partners" } },
+            { id: "approvals", title: { en: "Medical-advisor approvals and early refills" } },
+            { id: "invoices", title: { en: "Invoices by period, and their revisions" } },
+            { id: "practitioners", title: { en: "The admin adds practitioners" } },
+          ],
+        },
+        partner: {
+          heading: { en: "Become a partner facility" },
+          lead: { en: "Open all year, online only, for every facility type and district, since 8 July 2025." },
+          steps: [
+            { id: "apply", title: { en: "Apply online on Kwivuza" }, body: { en: "For RAMA, Mutuelle de Santé or both." } },
+            {
+              id: "details",
+              title: { en: "Send the facility’s details" },
+              body: { en: "Its information, services, operating licence and supporting documents, the representative’s ID and bank details." },
+            },
+            { id: "review", title: { en: "RSSB reviews the application" }, body: { en: "With a field visit for RAMA clinics and pharmacies." } },
+            {
+              id: "result",
+              title: { en: "The result" },
+              body: { en: "Eligible or ineligible, with reasons. Contracts are signed digitally. The target is about five working days on average." },
+              check: true,
+            },
+          ],
+          action: { label: { en: "Apply on Kwivuza" }, path: "https://kwivuza.rssb.rw/rw/partner-application" },
+        },
+      },
     },
   },
   {
