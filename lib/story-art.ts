@@ -86,8 +86,27 @@ export const STORY_ICONS: Record<string, IconName> = {
   "evidence:spouse": "heart",
   "evidence:children": "people",
   "evidence:parents": "profile-2user",
+  // Medical scheme › the bill's header
+  "bill:title": "receipt-text",
+  // Medical scheme › who it covers
+  "medical-who:public": "bank",
+  "medical-who:private": "briefcase",
+  "medical-who:families": "people",
+  "medical-who:pensioners": "wallet-money",
+  // Medical scheme › what it covers: each group's icon, and one tick for every item it covers (the
+  // line set has no honest picture for most treatments, so the rows read as a list of what is paid for)
+  "care:care": "hospital",
+  "care:treatment": "health",
+  "care:devices": "eye",
+  "care-item:*": "tick-circle",
+  // Medical scheme › medicines, now without paper
+  "medicines:eprescription": "document-text",
+  "medicines:home": "home",
+  "medicines:order": "call",
+  "medicines:delivery": "location",
 };
 
+/** The icon for an item of a group: its own (`group:id`), else the group's one icon for every item (`group:*`). */
 export function storyIcon(group: string, id: string): IconName | undefined {
-  return STORY_ICONS[`${group}:${id}`];
+  return STORY_ICONS[`${group}:${id}`] ?? STORY_ICONS[`${group}:*`];
 }

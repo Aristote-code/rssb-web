@@ -4234,6 +4234,321 @@ h3,
     }
   }
 
+  /* ---------- Scheme stories (9 Dec 2026) ----------
+     The pieces the other scheme pages share (components/site/story/*, spec-scheme-stories.md), under
+     the showcase's rules above: gradients only inside visuals, at most two in a viewport, and every
+     visual still and visible under reduced motion and without scripts. */
+
+  /* S23 + UI04 · One bill, two payers: a bill tilted on a tint well at the left, the payers' figures at
+     the right. As it enters, the total splits into its payers' pieces and they slide apart (700ms). */
+  .site-bill-split {
+    display: grid;
+    gap: var(--rssb-space-40);
+  }
+  .site-bill-payers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-32);
+  }
+  @media (min-width: 1024px) {
+    .site-bill-split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: var(--rssb-space-64);
+    }
+    .site-bill-payers {
+      gap: var(--rssb-space-40);
+    }
+  }
+  .site-bill-well {
+    display: grid;
+    place-items: center;
+    padding: var(--rssb-space-48) var(--rssb-space-24);
+  }
+  @media (min-width: 1024px) {
+    .site-bill-well {
+      padding: var(--rssb-space-64) var(--rssb-space-48);
+    }
+  }
+  .site-bill {
+    display: flex;
+    width: 100%;
+    max-width: calc(var(--rssb-space-48) * 9); /* 432 */
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+    padding: var(--rssb-space-24);
+    border: 1px solid var(--rssb-border-default);
+    border-radius: var(--rssb-space-24);
+    background-color: var(--rssb-white);
+    box-shadow: 0 var(--rssb-space-24) var(--rssb-space-48) calc(-1 * var(--rssb-space-24)) color-mix(in srgb, var(--site-ishema-navy) 22%, transparent);
+    rotate: -2deg;
+  }
+  @media (min-width: 1024px) {
+    .site-bill {
+      padding: var(--rssb-space-32);
+    }
+  }
+  .site-bill-head {
+    display: flex;
+    align-items: center;
+    gap: var(--rssb-space-8);
+  }
+  .site-bill-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rssb-space-24);
+    padding-block: var(--rssb-space-12);
+    border-bottom: 1px dashed var(--rssb-border-default);
+  }
+  .site-bill-line:first-child {
+    padding-top: 0;
+  }
+  /* An amount, drawn as a grey bar (no digits): --w is its share of 96. */
+  .site-bill-amount {
+    flex-shrink: 0;
+    width: calc(var(--rssb-space-48) * 2 * var(--w, 0.5));
+    height: var(--rssb-space-8);
+    border-radius: var(--rssb-radius-full);
+    background-color: var(--rssb-neutral-200);
+  }
+  .site-bill-total {
+    display: flex;
+    gap: var(--rssb-space-12);
+    transition: gap 700ms var(--site-ease-rise);
+  }
+  /* A payer's piece: its fill (its share of the bar) and its name under it. */
+  .site-bill-piece {
+    display: flex;
+    min-width: 0;
+    flex-basis: 0;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+  }
+  .site-bill-fill {
+    position: relative;
+    height: var(--rssb-space-40);
+    overflow: hidden;
+    border-radius: var(--rssb-radius-lg);
+    background-color: color-mix(in oklab, var(--site-story-violet) 42%, var(--rssb-white));
+    transition:
+      border-radius 700ms var(--site-ease-rise),
+      box-shadow 700ms var(--site-ease-rise);
+  }
+  .site-bill-piece[data-first] .site-bill-fill {
+    background-image: linear-gradient(90deg, var(--site-story-indigo-deep) 0%, var(--site-story-indigo) 64%, color-mix(in oklab, var(--site-story-indigo) 64%, var(--site-story-violet)) 100%);
+    box-shadow: 0 var(--rssb-space-8) var(--rssb-space-24) calc(-1 * var(--rssb-space-8)) color-mix(in oklab, var(--site-story-indigo) 55%, transparent);
+  }
+  /* The bill's grey before it splits, over each fill. */
+  .site-bill-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--rssb-neutral-200);
+    opacity: 0;
+    transition: opacity 700ms var(--site-ease-rise);
+  }
+  .site-bill-key {
+    color: var(--rssb-text-secondary);
+    white-space: nowrap;
+    transition: opacity 400ms var(--site-ease) 300ms;
+  }
+  .site-bill-piece[data-first] .site-bill-key {
+    color: var(--site-story-indigo);
+  }
+  [data-armed]:not([data-play]) .site-bill-total {
+    gap: 0;
+    transition: none;
+  }
+  [data-armed]:not([data-play]) .site-bill-fill {
+    border-radius: 0;
+    box-shadow: none;
+    transition: none;
+  }
+  [data-armed]:not([data-play]) .site-bill-piece:first-child .site-bill-fill {
+    border-radius: var(--rssb-radius-lg) 0 0 var(--rssb-radius-lg);
+  }
+  [data-armed]:not([data-play]) .site-bill-piece:last-child .site-bill-fill {
+    border-radius: 0 var(--rssb-radius-lg) var(--rssb-radius-lg) 0;
+  }
+  [data-armed]:not([data-play]) .site-bill-fill::after {
+    opacity: 1;
+    transition: none;
+  }
+  [data-armed]:not([data-play]) .site-bill-key {
+    opacity: 0;
+    transition: none;
+  }
+
+  /* S27 · Who it covers: the scheme's 3D object at 160 over its paragraph cells. */
+  .site-who {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--rssb-space-24);
+  }
+  .site-who > ul {
+    align-self: stretch;
+  }
+  .site-who-art {
+    width: calc(var(--rssb-space-40) * 3); /* 120 */
+    aspect-ratio: 1;
+  }
+  @media (min-width: 1024px) {
+    .site-who-art {
+      width: calc(var(--rssb-space-40) * 4); /* 160 */
+    }
+  }
+
+  /* S22 · A map of groups: one clipped tint object, a group per column from 1024 (the first spanning
+     two rows from 768); each group's items as white rows with the indigo line icon. */
+  .site-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+  }
+  .site-group-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-4);
+  }
+  .site-group-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--rssb-space-12);
+    padding: var(--rssb-space-12) var(--rssb-space-16);
+    border-radius: var(--rssb-space-12);
+    background-color: var(--rssb-white);
+    color: var(--rssb-text-primary);
+  }
+  .site-group-item > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--site-story-indigo);
+  }
+  @media (min-width: 768px) {
+    .site-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .site-groups[data-count="3"] > :first-child {
+      grid-row: span 2;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-groups[data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .site-groups[data-count="3"] > :first-child {
+      grid-row: auto;
+    }
+  }
+
+  /* S59 / N06 · A figure then and now: two numerals and the arrow, in a row or stacked (the arrow then
+     points down), each with its year beside it. */
+  .site-change {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--rssb-space-16);
+    row-gap: var(--rssb-space-8);
+  }
+  .site-change-side {
+    display: flex;
+    align-items: baseline;
+    gap: var(--rssb-space-12);
+  }
+  .site-change-stack {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .site-change-stack .site-climb-arrow {
+    width: var(--rssb-space-48);
+    align-self: flex-start;
+    margin-block: var(--rssb-space-8);
+    rotate: 90deg;
+  }
+
+  /* N06 · The partner network, the dark band: the statement at the left, the field of dots at the right
+     (576 wide from 1024: 48 across, about 6px dots). */
+  .site-network {
+    display: grid;
+    gap: var(--rssb-space-48);
+  }
+  @media (min-width: 1024px) {
+    .site-network {
+      grid-template-columns: minmax(0, 1fr) calc(var(--rssb-space-48) * 12);
+      align-items: center;
+      gap: var(--rssb-space-64);
+    }
+  }
+
+  /* A field of dots: an SVG dot pattern seen through the regions it lights; the new dots, in the
+     glowing line, are revealed by one soft wave from left to right as the field enters (1.2s). */
+  .site-dots-grid {
+    position: relative;
+    width: 100%;
+  }
+  .site-dots-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .site-dots-unlit {
+    fill: color-mix(in srgb, var(--rssb-white) 14%, transparent);
+  }
+  .site-dots-then {
+    fill: color-mix(in srgb, var(--rssb-white) 50%, transparent);
+  }
+  .site-dots-now {
+    filter: drop-shadow(0 0 var(--rssb-space-4) color-mix(in oklab, var(--site-story-indigo) 80%, transparent));
+    -webkit-mask-image: linear-gradient(90deg, var(--rssb-white) 40%, transparent 60%);
+    mask-image: linear-gradient(90deg, var(--rssb-white) 40%, transparent 60%);
+    -webkit-mask-size: 250% 100%;
+    mask-size: 250% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
+    transition:
+      -webkit-mask-position 1200ms var(--site-ease),
+      mask-position 1200ms var(--site-ease);
+  }
+  [data-armed]:not([data-play]) .site-dots-now {
+    -webkit-mask-position: 100% 0%;
+    mask-position: 100% 0%;
+    transition: none;
+  }
+  .site-dots-narrow {
+    max-width: calc(var(--rssb-space-48) * 5); /* 240: 24 across, 48 down */
+    margin-inline: auto;
+  }
+  .site-dots-wide {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .site-dots-wide {
+      display: block;
+    }
+    .site-dots-narrow {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-bill-total,
+    .site-bill-fill,
+    .site-bill-fill::after,
+    .site-bill-key,
+    .site-dots-now {
+      transition: none !important;
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */

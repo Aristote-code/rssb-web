@@ -6,7 +6,7 @@ import type { BarDatum } from "@/components/site/sections/bars";
 import type { Lang } from "@/lib/i18n";
 
 /** The arrow between "then" and "now": one solid pale-violet stroke (the bars carry this band's gradient). */
-function ChangeArrow() {
+export function ChangeArrow() {
   return (
     <svg className="site-climb-arrow" viewBox="0 0 96 32" fill="none" aria-hidden="true" focusable="false">
       <path

@@ -725,9 +725,9 @@ export const schemes: Scheme[] = [
         text: { en: "RAMA members can now have their medicines delivered at home, in all 30 districts" },
         link: { label: { en: "How it works" }, path: "/impact/projects/eprescription-and-home-delivery" },
       },
-      numbers: { heading: { en: "RAMA by the numbers" }, figureIds: ["MED-01", "MED-02", "MED-03", "MED-04"],
-        photos: [{ figureId: "MED-01", image: photo("/images/places/butaro-hospital.webp", 1920, 1280, "Butaro District Hospital buildings and grounds", "Photo: François Terrier, CC BY 2.0") }, { figureId: "MED-02", image: photo("/images/people/rssb-medical-couple-laptop.webp", 1920, 1282, "A man and a woman at a laptop"), position: "50% 30%" }],
-      },
+      // 9 Dec 2026: the story draws the partner network (MED-01) as its dark band; the number cards and
+      // their two photos (Butaro hospital, the couple at a laptop) went.
+      numbers: { heading: { en: "RAMA by the numbers" }, figureIds: ["MED-01", "MED-02", "MED-03", "MED-04"] },
       audience: {
         heading: { en: "Who the medical scheme covers" },
         items: [
@@ -743,6 +743,8 @@ export const schemes: Scheme[] = [
           { id: "pensioners", title: { en: "Pensioners" }, body: { en: "On a monthly pension, keep your cover for 7.5% of your pension, if you contributed while you worked" } },
         ],
       },
+      // The story tells these rows as the bill, the care map, the network and the medicines rows; the
+      // scanner photo went on 9 Dec 2026 and the pharmacist photo moved to story.medicines.
       benefits: {
         heading: { en: "What RAMA pays for" },
         lead: { en: "Most of the care you and your family need, at most facilities in Rwanda" },
@@ -772,7 +774,6 @@ export const schemes: Scheme[] = [
             id: "where",
             title: { en: "Where you can be treated" },
             body: { en: "Show your national ID or RSSB number. The facility checks your cover in Kwivuza and you are seen." },
-            image: photo("/images/people/rssb-medical-scanner.webp", 959, 768, "Two radiographers with a patient at a scanner"),
             points: [
               { title: { en: "Public facilities" }, body: { en: "Health centres, and district, provincial, referral and specialised hospitals" } },
               { title: { en: "Pharmacies" }, body: { en: "Across the country" } },
@@ -783,7 +784,6 @@ export const schemes: Scheme[] = [
             id: "digital",
             title: { en: "Prescriptions and medicines, without paper" },
             body: { en: "Since October 2025 your doctor sends prescriptions digitally. Since March 2026 you can have medicines delivered at home." },
-            image: photo("/images/people/pharmacist-kigali.webp", 1920, 1440, "A pharmacist in a white coat in a Kigali pharmacy", "Photo: President’s Malaria Initiative, public domain"),
             points: [
               { title: { en: "Order your medicines" }, body: { en: "By the KASHA app, WhatsApp, *911# or the free line 9111" } },
               { title: { en: "Delivery fee" }, body: { en: "Rwf 590 to 1,770, paid by you, in all 30 districts" } },
@@ -909,6 +909,100 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * RAMA told as a story (9 Dec 2026, spec-scheme-stories.md, batch 1): one bill, two payers. Copy
+       * checked against medical-rama.md. The audience cells, the rates, the steps, the video, the
+       * answers and the laws above are reused as they are.
+       */
+      story: {
+        kind: "medical",
+        bill: {
+          heading: { en: "One bill, two payers" },
+          lead: { en: "When you get care, RSSB pays 85% of the bill and you pay 15%." },
+          title: { en: "Bill" },
+          // The library's covered services, drawn without amounts.
+          items: [
+            { id: "consultation", label: { en: "Consultation" } },
+            { id: "laboratory", label: { en: "Laboratory tests" } },
+            { id: "imaging", label: { en: "Imaging" } },
+            { id: "medicines", label: { en: "Medicines" } },
+          ],
+          total: { en: "Total" },
+          payers: [
+            { id: "rssb", percent: 85, value: { en: "85%" }, label: { en: "paid by RSSB" }, key: { en: "RSSB" } },
+            { id: "you", percent: 15, value: { en: "15%" }, label: { en: "paid by you" }, key: { en: "You" } },
+          ],
+          note: { en: "Eligible services and prescribed medicines." },
+          stamp: ramaLaw,
+        },
+        who: { heading: { en: "Who it covers" }, pictogram: "family" },
+        // medical-rama.md › What's covered (rssb.rw; 2014–15 report).
+        care: {
+          heading: { en: "What it covers" },
+          lead: { en: "Most of the care you and your family need, at most facilities in Rwanda" },
+          groups: [
+            {
+              id: "care",
+              title: { en: "Care" },
+              items: [
+                { id: "consultations", label: { en: "Consultations" } },
+                { id: "imaging", label: { en: "Imaging, including CT and MRI" } },
+                { id: "dental", label: { en: "Dental care and prostheses" } },
+                { id: "surgery", label: { en: "Surgery" } },
+                { id: "hospitalisation", label: { en: "Hospitalisation" } },
+                { id: "check-ups", label: { en: "Comprehensive check-ups" } },
+              ],
+            },
+            {
+              id: "treatment",
+              title: { en: "Medicines and treatment" },
+              items: [
+                { id: "medicines", label: { en: "Medicines, including chemotherapy" } },
+                { id: "dialysis", label: { en: "Dialysis" } },
+                { id: "physiotherapy", label: { en: "Physiotherapy" } },
+                { id: "laboratory", label: { en: "Laboratory tests" } },
+              ],
+            },
+            {
+              id: "devices",
+              title: { en: "Devices" },
+              items: [
+                { id: "eye-care", label: { en: "Eye care, including lenses and frames" } },
+                { id: "limbs", label: { en: "Limb prostheses and orthoses" } },
+              ],
+            },
+          ],
+        },
+        // medical-rama.md › Where: 810 (2020) → 1,152 (2025), press, FY2024/25 results. rssb.rw's undated
+        // "785+" is not used (Q-40).
+        network: {
+          heading: { en: "Where you can use it" },
+          lead: { en: "Show your national ID or RSSB number. The facility checks your cover in Kwivuza and you are seen." },
+          label: { en: "Partner facilities" },
+          from: { value: { en: "810" }, count: 810, year: "2020" },
+          to: { figureId: "MED-01", count: 1152, year: "2025" },
+          kinds: [
+            { en: "Public health centres, and district, provincial, referral and specialised hospitals" },
+            { en: "Pharmacies nationwide" },
+            { en: "Private polyclinics, clinics and hospitals under contract" },
+          ],
+          fieldLabel: { en: "810 partner facilities in 2020, 1,152 in 2025." },
+        },
+        // medical-rama.md › Digital services (The New Times, 13 Mar 2026).
+        medicines: {
+          heading: { en: "Medicines, now without paper" },
+          items: [
+            { id: "eprescription", text: { en: "ePrescription since October 2025: no paper prescription needed." } },
+            { id: "home", text: { en: "Medicines at home since 11 March 2026, with KASHA." } },
+            { id: "order", text: { en: "Order by app, WhatsApp, *911# or the toll-free line 9111." } },
+            { id: "delivery", text: { en: "Delivery in all 30 districts, for a fee of Rwf 590–1,770 paid by the patient." } },
+          ],
+          stamp: { asAt: "Mar 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 13 Mar 2026" }, check: true },
+          action: { label: { en: "How it works" }, path: "/impact/projects/eprescription-and-home-delivery" },
+          image: photo("/images/people/pharmacist-kigali.webp", 1920, 1440, "A pharmacist in a white coat in a Kigali pharmacy", "Photo: President’s Malaria Initiative, public domain"),
+          imagePosition: "92% 50%",
+        },
+      },
     },
   },
 

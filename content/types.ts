@@ -531,7 +531,50 @@ export type SchemeStoryKind = "pension" | "medical" | "mutuelle" | "maternity" |
  * steps, proof, answers and documents come from the page; only the story's own copy is in `story`.
  * The maternity, occupational hazards and EjoHeza kinds join the union as their pages are built.
  */
-export type SchemeStory = PensionStoryContent;
+export type SchemeStory = PensionStoryContent | MedicalStoryContent;
+
+/** A labelled list: a group of a map (the care a scheme pays for), its items in rows. */
+export type StoryGroup = { id: string; title: Localized; items: { id: string; label: Localized }[] };
+
+/** The medical scheme (RAMA) told as a story: one bill, two payers. */
+export type MedicalStoryContent = {
+  kind: "medical";
+  /** One bill, two payers: a bill drawn in the page whose total splits between the payers (S23 + UI04). */
+  bill: SectionCopy & {
+    /** The bill's header ("Bill"), its lines (no amounts) and its foot ("Total"). */
+    title: Localized;
+    items: { id: string; label: Localized }[];
+    total: Localized;
+    /** In the order the total splits; `percent` sizes each piece and must add up to 100. */
+    payers: { id: string; percent: number; value: Localized; label: Localized; key: Localized }[];
+    note: Localized;
+    stamp: Stamp;
+  };
+  /** Who it covers: the page's audience cells under one 3D object. */
+  who: SectionCopy & { pictogram: PictogramName };
+  /** What it covers: the care map, one group per cell. */
+  care: SectionCopy & { groups: StoryGroup[] };
+  /**
+   * Where you can use it: the partner network then and now. `to` is a figure (figures.ts id) that
+   * gives the value and the stamp; the counts draw one dot per facility.
+   */
+  network: SectionCopy & {
+    label: Localized;
+    from: { value: Localized; count: number; year: string };
+    to: { figureId: string; count: number; year: string };
+    kinds: Localized[];
+    /** The dot field's accessible text. */
+    fieldLabel: Localized;
+  };
+  /** Medicines, now without paper: rows beside a photograph (S25). */
+  medicines: SectionCopy & {
+    items: (Checked & { id: string; text: Localized })[];
+    stamp: Stamp;
+    action?: LinkRef;
+    image: ImageRef;
+    imagePosition?: string;
+  };
+};
 
 /** The pension told as a story (the schemes showcase). */
 export type PensionStoryContent = {

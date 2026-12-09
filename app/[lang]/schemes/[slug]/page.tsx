@@ -17,6 +17,7 @@ import { StepsCanvas } from "@/components/site/sections/steps-canvas";
 import { StoryFeature, type StoryFeatureData } from "@/components/site/sections/story-feature";
 import { TrendBars } from "@/components/site/sections/trend-bars";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { MedicalStory } from "@/components/site/schemes/medical-story";
 import { PensionStory } from "@/components/site/schemes/pension-story";
 import { schemes as seedSchemes } from "@/content/seed";
 import { findPortalScreen, getFigure, getFigures, getImpactPageUi, getScheme, getSchemePageUi, getSchemes, getSiteSettings, getStories } from "@/lib/content";
@@ -288,10 +289,11 @@ export default async function SchemePage({ params }: Params) {
   /* A scheme told as a story (8 Dec 2026) has its own sections, by its kind, then closes with the
      template's last five, unchanged. */
   const story = page.story;
-  const closing = ["how-to", "proof", "documents", "faq", "related"].map((key) => {
+  const templateBand = (key: string) => {
     const band = bands.find((b) => b.key === key);
     return band ? <React.Fragment key={key}>{band.render("light")}</React.Fragment> : null;
-  });
+  };
+  const closing = ["how-to", "proof", "documents", "faq", "related"].map(templateBand);
   const told = await (async (): Promise<React.ReactNode> => {
     if (!story) return null;
     switch (story.kind) {
@@ -299,8 +301,12 @@ export default async function SchemePage({ params }: Params) {
         const minimum = await getFigure(lang, story.tiers.figureId);
         return <PensionStory lang={lang} page={page} figures={figures} minimum={minimum} closing={closing} />;
       }
+      case "medical": {
+        const network = await getFigure(lang, story.network.to.figureId);
+        return <MedicalStory lang={lang} page={page} story={story} network={network} contributions={templateBand("contributions")} closing={closing} />;
+      }
       default: {
-        const unknown: never = story.kind;
+        const unknown: never = story;
         return unknown;
       }
     }
