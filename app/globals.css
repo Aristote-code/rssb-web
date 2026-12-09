@@ -7915,8 +7915,9 @@ h3,
 
   /* ---------- Imisanzu · the contribution record ---------- */
   /* A tint stage, radius 24: twelve columns of square months 6 apart (4 on phones), sharing the width;
-     the key under it. The first employer in a strong tint, the next in pale violet, the employer now in
-     the indigo to violet line across the row; the hollow month a dashed indigo edge. */
+     the key under it. One flat colour per employer, so the hollow month is the only month that looks
+     different: the first employer in a strong tint, the next in pale violet, the employer now in indigo;
+     the hollow month a dashed indigo edge. The key's swatches are the same colours. */
   .site-record {
     display: flex;
     flex-direction: column;
@@ -7953,9 +7954,7 @@ h3,
     background-color: var(--site-story-violet);
   }
   .site-record-cell[data-tone="now"] {
-    background-image: linear-gradient(90deg, var(--site-story-indigo), var(--site-story-violet-ink) 60%, var(--site-story-violet));
-    background-size: 1200% 100%;
-    background-position: calc(var(--c, 0) / 11 * 100%) 0;
+    background-color: var(--site-story-indigo);
   }
   .site-record-cell[data-tone="gap"] {
     border: 1.5px dashed var(--site-story-indigo);
@@ -8031,10 +8030,6 @@ h3,
     flex-shrink: 0;
     border-radius: 4px;
     transition: none;
-  }
-  .site-record-swatch[data-tone="now"] {
-    background-size: 100% 100%;
-    background-position: 0 0;
   }
   [data-armed]:not([data-play]) .site-record-grid .site-record-cell {
     opacity: 0;
