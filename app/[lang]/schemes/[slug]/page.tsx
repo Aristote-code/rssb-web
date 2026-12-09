@@ -18,6 +18,7 @@ import { StoryFeature, type StoryFeatureData } from "@/components/site/sections/
 import { TrendBars } from "@/components/site/sections/trend-bars";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { MedicalStory } from "@/components/site/schemes/medical-story";
+import { MutuelleStory } from "@/components/site/schemes/mutuelle-story";
 import { PensionStory } from "@/components/site/schemes/pension-story";
 import { schemes as seedSchemes } from "@/content/seed";
 import { findPortalScreen, getFigure, getFigures, getImpactPageUi, getScheme, getSchemePageUi, getSchemes, getSiteSettings, getStories } from "@/lib/content";
@@ -304,6 +305,10 @@ export default async function SchemePage({ params }: Params) {
       case "medical": {
         const network = await getFigure(lang, story.network.to.figureId);
         return <MedicalStory lang={lang} page={page} story={story} network={network} contributions={templateBand("contributions")} closing={closing} />;
+      }
+      case "mutuelle": {
+        const copay = await getFigures(lang, story.copay.figureIds);
+        return <MutuelleStory lang={lang} page={page} story={story} copay={copay} closing={closing} />;
       }
       default: {
         const unknown: never = story;

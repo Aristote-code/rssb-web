@@ -1040,7 +1040,9 @@ export const schemes: Scheme[] = [
           en: "Mutuelle de Santé is Rwanda’s solidarity health insurance. Each household pays a yearly premium per person, set by its income; the poorest pay nothing. In 2026 it turned 25 and added cancer care and dialysis.",
           rw: "Buri wese akwiye kubona ubuvuzi bufite ireme. Ni yo mpamvu gahunda y’ubwisungane mu kwivuza itanga ubwishingizi bw’indwara buhendutse ariko bwuzuye ku banyarwanda bose.",
         },
-        image: photo("/images/places/health-post-rugobagoba.webp", 1920, 1440, "The health post at Rugobagoba, among green hedges", "Photo: Patricia Debinta, CC BY-SA 4.0"),
+        // 9 Dec 2026: a household is the story, so the hero is RSSB's own photo of a family planting
+        // together (no licence credit); the health post moved to story.copay.
+        image: photo("/images/people/rssb-family-planting.webp", 1600, 1067, "A family planting a pepper plant together"),
         actions: [
           { label: { en: "Join and pay for Mutuelle" }, path: "/services/individuals/join-and-pay-mutuelle" },
           { label: { en: "See what you pay" }, path: "/schemes/mutuelle#contributions" },
@@ -1054,9 +1056,9 @@ export const schemes: Scheme[] = [
         check: true,
         ref: "Q-45",
       },
-      numbers: { heading: { en: "Mutuelle by the numbers" }, figureIds: ["F-10", "F-12", "MUT-01", "F-11"],
-        photos: [{ figureId: "F-10", image: photo("/images/people/women-tea-farmers.webp", 1920, 1280, "Three women farmers in a tea field", "Photo: GATETE Pacifique, CC0"), position: "50% 30%" }, { figureId: "F-12", image: photo("/images/places/kigali-hillside-homes.webp", 1920, 1440, "Homes on a Kigali hillside below Mount Kigali", "Photo: Rytc, CC BY 3.0") }],
-      },
+      // 9 Dec 2026: the story draws the coverage (F-10) as its dark band; the number cards and their two
+      // photos (the tea farmers, the hillside homes) went.
+      numbers: { heading: { en: "Mutuelle by the numbers" }, figureIds: ["F-10", "F-12", "MUT-01", "F-11"] },
       audience: {
         heading: { en: "Who Mutuelle de Santé covers" },
         lead: { en: "Cover is for the whole household: it starts when every member has paid" },
@@ -1066,6 +1068,8 @@ export const schemes: Scheme[] = [
           { id: "foreigners", title: { en: "Some foreign residents" }, body: { en: "Some foreign residents can join. Call 4044 to check whether you can." }, check: true, ref: "Q-49" },
         ],
       },
+      // The story tells these rows as the Rwf 200 cells and the services added in 2026; their stand-in
+      // photos (the father and child, the surgical team) went on 9 Dec 2026.
       benefits: {
         heading: { en: "What Mutuelle pays for" },
         lead: { en: "Care at every public facility, for a small share of the cost" },
@@ -1074,7 +1078,6 @@ export const schemes: Scheme[] = [
             id: "copay",
             title: { en: "Rwf 200 a visit to the health centre" },
             body: { en: "You pay Rwf 200 for each health-centre visit and 10% of a hospital bill. Mutuelle pays the rest, at every public health facility." },
-            image: photo("/images/people/rssb-father-and-child.webp", 1920, 1280, "A father carrying his small child along a path"),
             link: { label: { en: "Join and pay for Mutuelle de Santé" }, path: "/services/individuals/join-and-pay-mutuelle" },
             points: [
               { title: { en: "Public facilities" }, body: { en: "Every public health facility, from health centres to hospitals" } },
@@ -1086,7 +1089,6 @@ export const schemes: Scheme[] = [
             id: "added-2026",
             title: { en: "More care since 2026" },
             body: { en: "In its 25th year, Mutuelle started paying for treatments it did not cover before" },
-            image: photo("/images/people/rssb-surgical-team.webp", 1152, 768, "A surgical team at work in theatre"),
             points: [
               { title: { en: "Cancer" }, body: { en: "Diagnosis and treatment" } },
               { title: { en: "Kidneys and heart" }, body: { en: "Haemodialysis, kidney transplants and interventional cardiology" } },
@@ -1132,8 +1134,8 @@ export const schemes: Scheme[] = [
           { id: "funding", title: { en: "Who funds Mutuelle" }, body: { en: "Members pay about 48% and the government about 52%. Banks and insurers now contribute too." }, check: true },
         ],
       },
+      // The market-hall photo over the steps went on 9 Dec 2026: it did not show joining or paying.
       howTo: {
-        visual: { image: photo("/images/people/market-hall.webp", 1920, 1440, "Inside the Kimironko market hall", "Photo: Hanay, CC BY-SA 3.0"), position: "50% 45%" },
         heading: { en: "How to join and pay" },
         steps: [
           { id: "category", title: { en: "Know your category" }, body: { en: "Your village or cell registers your household in the social registry and confirms its category" } },
@@ -1148,6 +1150,7 @@ export const schemes: Scheme[] = [
           },
         ],
       },
+      proof: { heading: { en: "Mutuelle de Santé at 25" }, storyId: "I-01" },
       trend: {
         heading: { en: "From 7% to almost 9 in 10 Rwandans" },
         lead: { en: "Mutuelle de Santé marked 25 years in February 2026. In 2019 Rwanda received ISSA’s Outstanding Achievement Award for it." },
@@ -1211,6 +1214,82 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * Mutuelle de Santé told as a story (9 Dec 2026, spec-scheme-stories.md, batch 1): a household,
+       * not a person. Copy checked against cbhi-mutuelle.md. The premium table, the trend, the steps,
+       * the answers and the laws above are reused as they are.
+       */
+      story: {
+        kind: "mutuelle",
+        household: {
+          heading: { en: "Cover starts when the whole household has paid" },
+          body: { en: "Membership is per household: cover starts when every member of the household has paid." },
+          stamp: { asAt: "In force, Dec 2026", source: { en: "Law 03/2015" }, sourceLong: { en: "Law n° 03/2015 of 02/03/2015" }, check: false },
+          members: 5,
+          note: {
+            text: { en: "Instalments allowed, with care available before the full amount is paid." },
+            stamp: { asAt: "Feb 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 26 Feb 2026" }, check: true },
+          },
+        },
+        // The bars split each premium between the member and the government, as the table's "Who pays".
+        premiums: {
+          heading: { en: "What each person pays a year" },
+          lead: {
+            en: "Your household’s category follows its income in the national social registry, confirmed by local authorities. For the year starting July 2026.",
+          },
+          tableId: "mutuelle-premiums",
+          shares: [
+            { rowId: "1", member: 0, government: 4000 },
+            { rowId: "2", member: 3000, government: 1000 },
+            { rowId: "3", member: 5000, government: 0 },
+            { rowId: "4", member: 8000, government: 0 },
+            { rowId: "5", member: 20000, government: 0 },
+          ],
+          keys: { member: { en: "You pay" }, government: { en: "Government pays" } },
+          note: {
+            text: { en: "Over 90% of members are in the Rwf 4,000–8,000 categories." },
+            stamp: { asAt: "Feb 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 24 Feb 2026" }, check: true },
+          },
+        },
+        copay: {
+          heading: { en: "Then care from Rwf 200 a visit" },
+          figureIds: ["MUT-02", "MUT-03"],
+          image: photo("/images/places/health-post-rugobagoba.webp", 1920, 1440, "The health post at Rugobagoba, among green hedges", "Photo: Patricia Debinta, CC BY-SA 4.0"),
+          imagePosition: "50% 55%",
+          caption: { en: "Care at all public health facilities." },
+        },
+        // cbhi-mutuelle.md › What you get (The New Times, 24 Feb 2026; the March 2024 notice).
+        added: {
+          heading: { en: "Added in 2026" },
+          lead: { en: "In its 25th year, Mutuelle started paying for treatments it did not cover before" },
+          items: [
+            { id: "cancer", title: { en: "Cancer diagnosis and treatment" } },
+            { id: "haemodialysis", title: { en: "Haemodialysis" } },
+            { id: "kidney-transplants", title: { en: "Kidney transplants" } },
+            { id: "cardiology", title: { en: "Interventional cardiology" } },
+            { id: "neurosurgery", title: { en: "Neurosurgery" } },
+            { id: "orthopaedics", title: { en: "Advanced orthopaedics" } },
+            { id: "blood", title: { en: "Blood products" } },
+            { id: "nutrition", title: { en: "Nutrition support" } },
+            { id: "medicines", title: { en: "More medicines" } },
+          ],
+          stamp: { asAt: "Feb 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 24 Feb 2026" }, check: true },
+          note: { text: { en: "CT scan and MRI at more facilities." }, stamp: { asAt: "Mar 2024", source: { en: "RSSB notice" }, check: false } },
+        },
+        // The points are the trend's (above). Each financial year sits at its middle (2018/19 at 2019).
+        // cbhi-mutuelle.md › Recognition: the award went to the country, not to RSSB (C-46).
+        coverage: {
+          heading: { en: "25 years, from 7% to about 9 in 10" },
+          lead: { en: "Mutuelle de Santé marked 25 years in February 2026." },
+          years: { "2003": 2003, "2018": 2019, "2020": 2020, "2025": 2025 },
+          quote: {
+            lead: { en: "ISSA called coverage of more than 90%" },
+            text: { en: "“in such a short time frame… exceptional from a global perspective”" },
+            attribution: { en: "ISSA Outstanding Achievement Award, awarded to Rwanda for its CBHI, Brussels, 18 Oct 2019." },
+            stamp: { asAt: "18 Oct 2019", source: { en: "RSSB press release" }, check: false },
+          },
+        },
+      },
     },
   },
 

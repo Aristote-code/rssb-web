@@ -531,7 +531,10 @@ export type SchemeStoryKind = "pension" | "medical" | "mutuelle" | "maternity" |
  * steps, proof, answers and documents come from the page; only the story's own copy is in `story`.
  * The maternity, occupational hazards and EjoHeza kinds join the union as their pages are built.
  */
-export type SchemeStory = PensionStoryContent | MedicalStoryContent;
+export type SchemeStory = PensionStoryContent | MedicalStoryContent | MutuelleStoryContent;
+
+/** A line of a story with its own date and source (a quiet line under a visual). */
+export type StoryLine = Checked & { text: Localized; stamp?: Stamp };
 
 /** A labelled list: a group of a map (the care a scheme pays for), its items in rows. */
 export type StoryGroup = { id: string; title: Localized; items: { id: string; label: Localized }[] };
@@ -573,6 +576,36 @@ export type MedicalStoryContent = {
     action?: LinkRef;
     image: ImageRef;
     imagePosition?: string;
+  };
+};
+
+/** Mutuelle de Santé told as a story: a household, not a person. */
+export type MutuelleStoryContent = {
+  kind: "mutuelle";
+  /** Cover starts when the whole household has paid: one token per member, each with its check. */
+  household: SectionCopy & { body: Localized; stamp: Stamp; members: number; note: StoryLine };
+  /**
+   * What each person pays a year: the categories as a staircase of stacked bars. The words are the
+   * contribution table's (`tableId`); `shares` splits each row's premium between the member and the
+   * government (Rwf a person a year) and sizes the bars.
+   */
+  premiums: SectionCopy & {
+    tableId: string;
+    shares: { rowId: string; member: number; government: number }[];
+    keys: { member: Localized; government: Localized };
+    note: StoryLine;
+  };
+  /** Then care from Rwf 200 a visit: two figures (figures.ts ids) in big-number cells, then a photograph. */
+  copay: SectionCopy & { figureIds: string[]; image: ImageRef; imagePosition?: string; caption: Localized };
+  /** Added in 2026: a cell per service, and one line under them. */
+  added: SectionCopy & { items: { id: string; title: Localized }[]; stamp: Stamp; note: StoryLine };
+  /**
+   * 25 years: the coverage line through the page's trend points (its values, labels and stamp), and
+   * the award's words under it. `years` places each point in time (trend bar id → year).
+   */
+  coverage: SectionCopy & {
+    years: Record<string, number>;
+    quote: { lead: Localized; text: Localized; attribution: Localized; stamp: Stamp };
   };
 };
 

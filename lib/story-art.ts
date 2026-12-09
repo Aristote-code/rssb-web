@@ -104,6 +104,12 @@ export const STORY_ICONS: Record<string, IconName> = {
   "medicines:home": "home",
   "medicines:order": "call",
   "medicines:delivery": "location",
+  // Mutuelle de Santé › the household: one person per token, the check each one gets when paid
+  "household:member": "user",
+  "household:check": "tick-circle",
+  // Mutuelle de Santé › added in 2026: one "added" sign for every service (the line set has no honest
+  // picture for haemodialysis, neurosurgery or blood products, so every cell reads as one more service)
+  "added:*": "add-circle",
 };
 
 /** The icon for an item of a group: its own (`group:id`), else the group's one icon for every item (`group:*`). */
