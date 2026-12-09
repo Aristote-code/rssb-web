@@ -1,6 +1,7 @@
 # RSSB pictogram family: one shared scene (materials, lights, camera, render) and one function per object.
 # Run: Blender -b --factory-startup --python build_all.py -- <name> <size> <samples> <out.png> [save.blend]
 # Names: pension medical mutuelle maternity-leave occupational-hazards ejoheza individuals employers health-facilities
+#        salary calendar family shield briefcase house book
 import bpy, bmesh, math, sys
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
@@ -376,14 +377,53 @@ def briefcase():
     ball("Light", 0.06, (0, -0.49, -0.08), GLOW)
     box("Base", (2.5, 1.4, 0.15), (0, 0, -1.16), PALE)
 
+def house():
+    # a plain house (EjoHeza's housing goal, 9 Dec 2026): an indigo body under a frosted glass roof, a pale
+    # door and one lit window on its front, a pale base. No heart: that is the Mutuelle object.
+    box("Body", (1.7, 1.25, 1.25), (0, 0, -0.45), INDIGO, bevel=0.09)
+    roof, tip, span, c_r = fold("Roof", GLASS, alpha_deg=52, R=0.18, arm=1.32, W=0.78, RC=0.2, flip=True, thickness=0.08)
+    roof.location.z = 0.2 + c_r + 0.72
+    box("Door", (0.42, 0.1, 0.72), (-0.34, -0.62, -0.72), PALE, bevel=0.05)
+    box("Window", (0.38, 0.08, 0.34), (0.38, -0.63, -0.42), GLOW, bevel=0.05)
+    box("Base", (2.4, 1.6, 0.15), (0, 0, -1.16), PALE)
+
+
+def book_at(name, size, loc, yaw_deg, cover, pages):
+    """A closed book lying flat: two cover boards and a spine at the back (+Y), the page block between them
+    showing at the front and the sides."""
+    from mathutils import Matrix
+    w, d, t = size; c = 0.07
+    parts = [
+        box(name + "Lower", (w, d, c), (0, 0, -t / 2 + c / 2), cover, bevel=0.03, seg=4),
+        box(name + "Upper", (w, d, c), (0, 0, t / 2 - c / 2), cover, bevel=0.03, seg=4),
+        box(name + "Spine", (w, c * 1.6, t), (0, d / 2 - c * 0.8, 0), cover, bevel=0.035, seg=6),
+        box(name + "Pages", (w - 0.12, d - 0.12, t - 2 * c + 0.01), (0, -0.02, 0), pages, bevel=0.02, seg=3),
+    ]
+    rot = Matrix.Rotation(math.radians(yaw_deg), 4, "Z")
+    for ob in parts:
+        ob.matrix_world = Matrix.Translation(Vector(loc)) @ rot @ ob.matrix_world
+    return parts
+
+
+def book():
+    # a stack of three closed books (EjoHeza's education goal, 9 Dec 2026), each turned a little: an indigo
+    # one, a frosted glass one, an indigo one on top with a lit ribbon over its front edge, on a pale base
+    book_at("BookA", (2.0, 1.35, 0.46), (0, 0, -0.855), 0, INDIGO, PALE)
+    book_at("BookB", (1.8, 1.22, 0.42), (0.06, -0.02, -0.41), -12, GLASS, PALE)
+    book_at("BookC", (1.7, 1.15, 0.4), (-0.04, 0.0, 0.0), 7, INDIGO, PALE)
+    box("Ribbon", (0.13, 0.05, 0.42), (0.36, -0.6, -0.12), GLOW, bevel=0.02)
+    box("Base", (2.5, 1.6, 0.15), (0, 0, -1.16), PALE)
+
+
 BUILDERS = {
     "pension": pension, "medical": medical, "mutuelle": mutuelle, "maternity-leave": maternity_leave,
     "occupational-hazards": occupational_hazards, "ejoheza": ejoheza, "individuals": individuals,
     "employers": employers, "health-facilities": health_facilities,
     "salary": salary, "calendar": calendar, "family": family, "shield": shield, "briefcase": briefcase,
+    "house": house, "book": book,
 }
 # yaw of the three-quarter view per object (pension's 38 is the default)
-YAW = {"shield": 24, "calendar": 30, "salary": 30, "maternity-leave": 22, "occupational-hazards": 30, "medical": 26, "health-facilities": 32, "mutuelle": 34, "individuals": 28}
+YAW = {"shield": 24, "calendar": 30, "salary": 30, "maternity-leave": 22, "occupational-hazards": 30, "medical": 26, "health-facilities": 32, "mutuelle": 34, "individuals": 28, "house": 34, "book": 30}
 
 BUILDERS[NAME]()
 

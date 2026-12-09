@@ -293,7 +293,10 @@ export type PictogramName =
   | "calendar"
   | "family"
   | "shield"
-  | "briefcase";
+  | "briefcase"
+  /* EjoHeza's goals (9 Dec 2026): a plain house (the Mutuelle object has a heart) and a stack of books. */
+  | "house"
+  | "book";
 
 /** A scheme's one headline number (the schemes overview bento): the value large, what it means under it, its stamp. */
 export type SchemeHeadline = { value: Localized; label: Localized; stamp: Stamp };

@@ -24,4 +24,7 @@ export const pictograms: Record<PictogramName, PictogramArt> = {
   family: { kind: "image", src: "/pictograms/family.webp", width: 800, height: 800 },
   shield: { kind: "image", src: "/pictograms/shield.webp", width: 800, height: 800 },
   briefcase: { kind: "image", src: "/pictograms/briefcase.webp", width: 800, height: 800 },
+  // EjoHeza's goals (9 Dec 2026): a house with no heart (the heart makes it Mutuelle's), a stack of books.
+  house: { kind: "image", src: "/pictograms/house.webp", width: 800, height: 800 },
+  book: { kind: "image", src: "/pictograms/book.webp", width: 800, height: 800 },
 };

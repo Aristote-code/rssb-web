@@ -52,6 +52,8 @@ type PageHeroProps = {
   visual?: React.ReactNode;
   /** A visual beside the words from 1024 (the schemes overview's cluster of objects), under them below 1024. */
   aside?: React.ReactNode;
+  /** The aside runs down to the stage's foot and is cut by it (Framer S02: EjoHeza's phone). */
+  asideFoot?: boolean;
 };
 
 /**
@@ -88,6 +90,7 @@ export function PageHero({
   visual: ownVisual,
   titleMark,
   aside,
+  asideFoot = false,
 }: PageHeroProps) {
   const story = layout === "story";
   const [main, second] = actions ?? [];
@@ -175,6 +178,7 @@ export function PageHero({
         dark ? (underNav ? "site-hero" : "site-section") : "site-section",
         dark ? "site-page-hero" : "bg-page",
         visual && "pb-0 md:pb-0",
+        Boolean(aside) && asideFoot && "site-hero-aside-foot",
         "text-primary",
       )}
     >
@@ -182,7 +186,7 @@ export function PageHero({
         {aside ? (
           <div className="site-hero-split">
             {words}
-            <div>{aside}</div>
+            <div className={asideFoot ? "site-hero-aside" : undefined}>{aside}</div>
           </div>
         ) : (
           words

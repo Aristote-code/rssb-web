@@ -5891,6 +5891,511 @@ h3,
     }
   }
 
+  /* ---------- Scheme stories, batch 3 (9 Dec 2026): EjoHeza ---------- */
+
+  /* S02 · A hero with the product: the aside runs down to the stage's foot, which cuts it (EjoHeza's
+     phone). The words keep the stage's space under them; the aside's last 48 to 96 are cut. */
+  .site-hero-aside-foot {
+    padding-bottom: 0;
+    overflow: clip;
+  }
+  .site-hero-aside {
+    padding-top: var(--rssb-space-24);
+  }
+  @media (min-width: 1024px) {
+    .site-hero-aside-foot .site-hero-split {
+      align-items: end;
+    }
+    .site-hero-aside-foot .site-hero-split > :first-child {
+      align-self: start;
+      padding-bottom: var(--site-section-space);
+    }
+    .site-hero-aside {
+      padding-top: 0;
+    }
+  }
+
+  /* The phone in a hero: 256 wide on phones and tablets, 320 × 640 from 1024, offset right, its foot cut
+     by the stage's (96 below 1024, 48 from it, so the call button shows). Its keys and call button sit
+     at the foot of the screen, the number at its head. */
+  .site-dial.site-dial-hero {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: calc(var(--rssb-space-64) * 4); /* 256 */
+    margin: 0 var(--rssb-space-24) calc(-1 * var(--rssb-space-48) * 2) auto;
+  }
+  .site-dial-hero .site-dial-screen {
+    min-height: calc(var(--rssb-space-48) * 10); /* 480 */
+    padding: var(--rssb-space-64) var(--rssb-space-24) var(--rssb-space-48);
+  }
+  .site-dial-hero .site-dial-keys {
+    margin-top: auto;
+  }
+  @media (min-width: 1024px) {
+    .site-dial.site-dial-hero {
+      width: calc(var(--rssb-space-40) * 8); /* 320 */
+      margin: 0 calc(var(--rssb-space-48) * 2) calc(-1 * var(--rssb-space-48)) auto;
+      border-radius: var(--rssb-space-48);
+    }
+    .site-dial-hero .site-dial-screen {
+      min-height: calc(var(--rssb-space-48) * 13); /* 624: 640 with the frame */
+      gap: var(--rssb-space-32);
+      padding: calc(var(--rssb-space-40) * 2) var(--rssb-space-32) var(--rssb-space-48);
+      border-radius: var(--rssb-space-40);
+    }
+    .site-dial-hero .site-dial-number {
+      font-size: var(--rssb-space-48);
+    }
+    .site-dial-hero .site-dial-keys {
+      grid-template-columns: repeat(3, var(--rssb-space-64));
+      gap: var(--rssb-space-12) var(--rssb-space-24);
+    }
+    .site-dial-hero .site-dial-key,
+    .site-dial-hero .site-dial-call {
+      width: var(--rssb-space-64);
+      height: var(--rssb-space-64);
+    }
+    .site-dial-hero .site-dial-key {
+      font-size: var(--rssb-space-24);
+    }
+  }
+  /* The signature motion: once the hero has entered, the code types in, a character every 120ms, each
+     key lighting as it is pressed. In CSS, so it plays without scripts; reduced motion shows it typed. */
+  .site-dial-typing {
+    --site-dial-start: 600ms;
+  }
+  @keyframes site-dial-type {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes site-dial-press {
+    30% {
+      background-color: color-mix(in oklab, var(--rssb-white) 34%, transparent);
+      transform: scale(0.92);
+    }
+  }
+  .site-dial-typing .site-dial-char {
+    animation: site-dial-type 80ms linear both;
+    animation-delay: calc(var(--site-dial-start) + var(--i) * 120ms);
+  }
+  .site-dial-typing .site-dial-key[data-pressed] {
+    animation: site-dial-press 360ms var(--site-ease);
+    animation-delay: calc(var(--site-dial-start) + var(--i) * 120ms);
+  }
+
+  /* S29 · Story cards with an image: tall 4:5 photographs, the title under each. Three in a row from
+     768; below it the first runs the full width and the next two share a row. */
+  .site-photo-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--rssb-space-32) var(--rssb-space-16);
+  }
+  .site-photo-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-16);
+  }
+  .site-photo-card:first-child {
+    grid-column: span 2;
+  }
+  .site-photo-card-image {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .site-photo-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--rssb-space-24);
+    }
+    .site-photo-card:first-child {
+      grid-column: auto;
+    }
+  }
+
+  /* S24 · A ruled "Name." bento on white: one object, a hairline round it and between its cells (the
+     hairline colour showing through 1px gaps), each cell a short sentence at its foot under its icon.
+     Phones: one column of compact rows, the icon beside the words. From 640 cells, two columns, the
+     first two wide; from 1024 four columns. */
+  .site-name-bento {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: var(--rssb-border-width) solid var(--rssb-border-default);
+    background-color: var(--rssb-border-default);
+  }
+  .site-name-cell {
+    display: grid;
+    grid-template-columns: calc(var(--rssb-space-16) + var(--rssb-space-4)) minmax(0, 1fr); /* the 20 icon */
+    align-items: center;
+    gap: var(--rssb-space-16);
+    padding: var(--rssb-space-16) var(--rssb-space-24);
+    background-color: var(--rssb-bg-page);
+  }
+  .site-name-cell[data-lead] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--rssb-space-12);
+    padding-block: var(--rssb-space-24);
+  }
+  @media (min-width: 640px) {
+    .site-name-bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .site-name-cell {
+      display: flex;
+      min-height: calc(var(--rssb-space-40) * 4); /* 160 */
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--rssb-space-24);
+      padding: var(--rssb-space-24);
+    }
+    .site-name-cell[data-lead] {
+      grid-column: span 2;
+      justify-content: flex-end;
+      gap: var(--rssb-space-16);
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-name-bento {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .site-name-cell {
+      min-height: calc(var(--rssb-space-40) * 5); /* 200 */
+      padding: var(--rssb-space-32);
+    }
+  }
+
+  /* How it grows, the dark band: the curve, and from 1024 the figures beside it at its right (4 of 12),
+     ruled apart by hairlines and standing on its baseline. */
+  .site-growth {
+    display: grid;
+    gap: var(--rssb-space-48);
+  }
+  .site-growth-figures {
+    display: flex;
+    flex-direction: column;
+  }
+  .site-growth-figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-12);
+    padding-block: var(--rssb-space-32);
+    border-top: var(--rssb-border-width) solid color-mix(in oklab, var(--rssb-white) 16%, transparent);
+  }
+  .site-growth-figure:last-child {
+    padding-bottom: 0;
+  }
+  @media (min-width: 1024px) {
+    .site-growth {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      align-items: end;
+      gap: var(--rssb-space-64);
+    }
+  }
+
+  /* A glowing area curve: the line's gradient stroke over violet fading to nothing at a hairline
+     baseline; the last value over the plot's top left from 1024 (the curve is low there), above it on
+     phones; the first value small at the foot. As it enters, the drawing is uncovered from the left
+     (1.6s), the fill rises in under it, then the last value and its dot appear. */
+  .site-curve {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+    margin: 0;
+  }
+  .site-curve-end {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--rssb-space-8);
+    transition:
+      opacity 500ms var(--site-ease),
+      transform 500ms var(--site-ease-rise);
+    transition-delay: 1200ms;
+  }
+  [data-armed]:not([data-play]) .site-curve-end {
+    opacity: 0;
+    transform: translateY(var(--rssb-space-16));
+    transition: none;
+  }
+  .site-curve-chart {
+    position: relative;
+    height: calc(var(--rssb-space-40) * 7); /* 280 */
+  }
+  .site-curve-plot {
+    position: absolute;
+    inset: var(--rssb-space-16) var(--rssb-space-8) var(--rssb-space-40);
+    border-bottom: var(--rssb-border-width) solid color-mix(in oklab, var(--rssb-white) 20%, transparent);
+  }
+  .site-curve-draw {
+    position: absolute;
+    inset: calc(-1 * var(--rssb-space-24));
+    padding: var(--rssb-space-24);
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1600ms var(--site-ease);
+  }
+  [data-armed]:not([data-play]) .site-curve-draw {
+    clip-path: inset(0 100% 0 0);
+    transition: none;
+  }
+  .site-curve-svg {
+    position: absolute;
+    inset: var(--rssb-space-24);
+    width: calc(100% - var(--rssb-space-48));
+    height: calc(100% - var(--rssb-space-48));
+    overflow: visible;
+  }
+  .site-curve-line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .site-curve-glow {
+    opacity: 0.6;
+    filter: blur(var(--rssb-space-8));
+  }
+  .site-curve-glow .site-curve-line {
+    stroke-width: 12;
+  }
+  .site-curve-area {
+    transition: opacity 900ms var(--site-ease) 500ms;
+  }
+  [data-armed]:not([data-play]) .site-curve-area {
+    opacity: 0;
+    transition: none;
+  }
+  .site-curve-dot {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    width: var(--rssb-space-12);
+    height: var(--rssb-space-12);
+    margin: calc(-1 * var(--rssb-space-12) / 2) 0 0 calc(-1 * var(--rssb-space-12) / 2);
+    border-radius: var(--rssb-radius-full);
+    background-color: var(--rssb-white);
+    box-shadow: 0 0 0 var(--rssb-space-4) color-mix(in oklab, var(--rssb-white) 16%, transparent);
+  }
+  .site-curve-dot[data-end] {
+    width: var(--rssb-space-16);
+    height: var(--rssb-space-16);
+    margin: calc(-1 * var(--rssb-space-8)) 0 0 calc(-1 * var(--rssb-space-8));
+    box-shadow:
+      0 0 0 var(--rssb-space-4) color-mix(in oklab, var(--site-story-cyan) 30%, transparent),
+      0 0 var(--rssb-space-24) color-mix(in oklab, var(--site-story-cyan) 70%, transparent);
+    transition:
+      opacity 300ms var(--site-ease),
+      transform 300ms var(--site-ease-rise);
+    transition-delay: 1500ms;
+  }
+  [data-armed]:not([data-play]) .site-curve-dot[data-end] {
+    opacity: 0;
+    transform: scale(0.4);
+    transition: none;
+  }
+  .site-curve-start {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
+  @media (min-width: 1024px) {
+    .site-curve-end {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+    }
+    .site-curve-chart {
+      height: calc(var(--rssb-space-40) * 14); /* 560 */
+    }
+    .site-curve-plot {
+      inset: var(--rssb-space-24) var(--rssb-space-8) var(--rssb-space-48);
+    }
+  }
+
+  /* S31 · The goal picker: one ruled object. Below 1024 the tabs are one row over the panel (it
+     scrolls sideways when it must; the chosen tab underlined in indigo) and the panel shows in full;
+     from 1024 the tabs fill the left third, one row each, the chosen one on the tint with an indigo
+     edge, and the panel takes the rest. The panels share one cell and the chosen one fades in. Without
+     scripts the tabs are not drawn and every panel shows with its own title. */
+  .site-goals {
+    display: grid;
+    overflow: hidden;
+    border: var(--rssb-border-width) solid var(--rssb-border-default);
+  }
+  .site-goals:not([data-live]) .site-goals-tabs {
+    display: none;
+  }
+  .site-goals-tabs {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: var(--rssb-border-width) solid var(--rssb-border-default);
+    scrollbar-width: none;
+  }
+  .site-goals-tab {
+    flex: none;
+    padding: var(--rssb-space-16);
+    color: var(--rssb-text-secondary);
+    text-align: left;
+    white-space: nowrap;
+    box-shadow: inset 0 calc(-1 * var(--rssb-space-2)) 0 transparent;
+    transition:
+      color var(--site-duration-quick) var(--site-ease),
+      background-color var(--site-duration-quick) var(--site-ease),
+      box-shadow var(--site-duration-quick) var(--site-ease);
+  }
+  .site-goals-tab:hover,
+  .site-goals-tab[aria-selected="true"] {
+    color: var(--rssb-text-primary);
+  }
+  .site-goals-tab[aria-selected="true"] {
+    box-shadow: inset 0 calc(-1 * var(--rssb-space-2)) 0 var(--site-story-indigo);
+  }
+  .site-goals-tab:focus-visible {
+    outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+    outline-offset: calc(-1 * var(--rssb-focus-ring-width) - var(--rssb-focus-ring-offset));
+  }
+  .site-goals-panels {
+    display: grid;
+    gap: var(--rssb-space-48);
+    padding: var(--rssb-space-24);
+  }
+  /* The goal left goes at once; the chosen one fades in over it. */
+  .site-goals[data-live] .site-goals-panel {
+    grid-area: 1 / 1;
+  }
+  .site-goals[data-live] .site-goals-panel[data-active] {
+    transition: opacity 320ms var(--site-ease);
+  }
+  /* The chosen goal's object rises 16 into place as its panel fades in. */
+  @keyframes site-goal-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rssb-space-16));
+    }
+  }
+  .site-goals[data-live] .site-goals-panel[data-active] .site-goal-art {
+    animation: site-goal-rise 480ms var(--site-ease-rise) both;
+  }
+  /* Below 1024 only the chosen panel is laid out, so a short one leaves no empty space under it. */
+  .site-goals[data-live] .site-goals-panel:not([data-active]) {
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+  }
+  @media (min-width: 1024px) {
+    .site-goals[data-live] .site-goals-panel:not([data-active]) {
+      display: block;
+    }
+  }
+  .site-goals-panel:focus-visible {
+    outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
+    outline-offset: var(--rssb-focus-ring-offset);
+  }
+  .site-goals-panel-title {
+    margin-bottom: var(--rssb-space-24);
+  }
+  .site-goals[data-live] .site-goals-panel-title {
+    display: none;
+  }
+  .site-goal {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--rssb-space-24);
+  }
+  .site-goal-art {
+    width: calc(var(--rssb-space-40) * 3); /* 120 */
+    aspect-ratio: 1;
+  }
+  .site-goal-words {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--rssb-space-16);
+  }
+  .site-goal-conditions {
+    border-bottom: var(--rssb-border-width) solid var(--rssb-border-default);
+  }
+  .site-goal-condition {
+    padding-block: var(--rssb-space-12);
+    border-top: var(--rssb-border-width) solid var(--rssb-border-default);
+  }
+  @media (min-width: 640px) {
+    .site-goals-tab {
+      padding-inline: var(--rssb-space-24);
+    }
+    .site-goal {
+      display: grid;
+      grid-template-columns: calc(var(--rssb-space-40) * 4) minmax(0, 1fr); /* 160 */
+      gap: var(--rssb-space-32);
+    }
+    .site-goal-art {
+      width: 100%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-goals {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .site-goals-tabs {
+      flex-direction: column;
+      overflow: visible;
+      border-right: var(--rssb-border-width) solid var(--rssb-border-default);
+      border-bottom: 0;
+    }
+    .site-goals-tab {
+      display: flex;
+      min-height: calc(var(--rssb-space-48) + var(--rssb-space-24)); /* 72 */
+      flex: 1 1 auto;
+      align-items: center;
+      padding: var(--rssb-space-24) var(--rssb-space-32);
+      white-space: normal;
+      border-bottom: var(--rssb-border-width) solid var(--rssb-border-default);
+      box-shadow: inset var(--rssb-space-2) 0 0 transparent;
+    }
+    .site-goals-tab:last-child {
+      border-bottom: 0;
+    }
+    .site-goals-tab:hover {
+      background-color: var(--rssb-bg-muted);
+    }
+    .site-goals-tab[aria-selected="true"] {
+      background-color: var(--rssb-bg-muted);
+      box-shadow: inset var(--rssb-space-2) 0 0 var(--site-story-indigo);
+    }
+    .site-goals-panels {
+      padding: var(--rssb-space-48);
+    }
+    .site-goal {
+      grid-template-columns: calc(var(--rssb-space-40) * 5) minmax(0, 1fr); /* 200 */
+      gap: var(--rssb-space-48);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-dial-char,
+    .site-dial-key,
+    .site-goals-panel,
+    .site-goal-art {
+      animation: none !important;
+      transition: none !important;
+    }
+    .site-curve-end,
+    .site-curve-draw,
+    .site-curve-area,
+    .site-curve-dot {
+      transition: none !important;
+    }
+  }
+
   /* ---------- Entrance motion ---------- */
   /* The one entrance on the site: the hero's copy and art fade and rise 8 once at load, in CSS, so
      nothing waits for scripts. Reduced motion sets the duration and rise to 0. Nothing else enters. */
