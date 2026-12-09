@@ -3073,6 +3073,8 @@ h3,
     --site-story-indigo: #4023ff;
     --site-story-indigo-deep: #3520ee;
     --site-story-violet: #a59cee;
+    /* The violet that still holds 4.5:1 on white (5.6:1): the foot of a numeral on white (9 Dec 2026). */
+    --site-story-violet-ink: #5b4bf2;
     --site-story-cyan: #7fc4ff;
     --site-story-gold: var(--rssb-warning-400);
     /* Film grain: fractal noise as an alpha mask (a third of the pixels nearly clear, a third nearly
@@ -3282,8 +3284,9 @@ h3,
     background-image: none;
     color: var(--rssb-white);
   }
+  /* Navy through indigo to the violet that holds 4.5:1 on white, so the faintest glyph pixels still read. */
   .site-numeral-on-white .site-numeral-figure {
-    background-image: linear-gradient(180deg, var(--site-ishema-navy) 22%, var(--site-story-indigo) 66%, var(--site-story-violet) 104%);
+    background-image: linear-gradient(180deg, var(--site-ishema-navy) 22%, var(--site-story-indigo) 66%, var(--site-story-violet-ink) 104%);
   }
   /* A unit or lead word beside the figure, from the site's title sizes: 18, then 24 and 32 from 1024 (below). */
   .site-numeral-word {
@@ -3307,9 +3310,12 @@ h3,
       color: CanvasText;
     }
   }
-  /* Sizes by role, at 1440 (and on phones): 40 (32), 72 (56), 96 (64), 128 (72), 160 (80). */
+  /* Sizes by role, at 1440 (and on phones): 40 (32), 48 (40), 72 (56), 96 (64), 128 (72), 160 (80). */
   .site-numeral-40 {
     font-size: var(--rssb-space-32);
+  }
+  .site-numeral-48 {
+    font-size: var(--rssb-space-40);
   }
   .site-numeral-72 {
     font-size: calc(var(--rssb-space-48) + var(--rssb-space-8));
@@ -3326,6 +3332,9 @@ h3,
   @media (min-width: 1024px) {
     .site-numeral-40 {
       font-size: var(--rssb-space-40);
+    }
+    .site-numeral-48 {
+      font-size: var(--rssb-space-48);
     }
     .site-numeral-72 {
       font-size: calc(var(--rssb-space-24) * 3);
@@ -4381,28 +4390,45 @@ h3,
   }
 
   /* S27 · Who it covers: the scheme's 3D object at 160 over its paragraph cells. */
+  /* Who it covers: the family object in the heading row at the right, 180, standing on the cells' top
+     edge (the head's 40 gap taken back); on phones centred over the cells at 120. */
   .site-who {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: var(--rssb-space-40);
+  }
+  .site-who-head {
+    display: flex;
+    flex-direction: column;
     gap: var(--rssb-space-24);
   }
-  .site-who > ul {
-    align-self: stretch;
-  }
   .site-who-art {
+    position: relative;
+    z-index: 1;
     width: calc(var(--rssb-space-40) * 3); /* 120 */
     aspect-ratio: 1;
+    align-self: center;
+    margin-bottom: calc(-1 * var(--rssb-space-40));
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
+    .site-who-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--rssb-space-40);
+    }
     .site-who-art {
-      width: calc(var(--rssb-space-40) * 4); /* 160 */
+      width: calc(var(--rssb-space-48) * 3 + var(--rssb-space-32)); /* 176 */
+      align-self: auto;
     }
   }
 
-  /* S22 · A map of groups: one clipped tint object, a group per column from 1024 (the first spanning
-     two rows from 768); each group's items as white rows with the indigo line icon. */
+  /* S22 · A map of groups: one clipped tint object, a cell per group; its items plain rows with a
+     hairline over each. From 640 the items run in two columns; from 1024 the map has three columns,
+     each group spanning as many as its items need (--span, set by the component), its items in as
+     many columns. */
   .site-groups {
+    --site-rule-on-tint: color-mix(in oklab, var(--rssb-border-strong) 32%, transparent);
     grid-template-columns: minmax(0, 1fr);
   }
   .site-group {
@@ -4411,38 +4437,28 @@ h3,
     gap: var(--rssb-space-24);
   }
   .site-group-items {
-    display: flex;
-    flex-direction: column;
-    gap: var(--rssb-space-4);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--rssb-space-32);
   }
   .site-group-item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--rssb-space-12);
-    padding: var(--rssb-space-12) var(--rssb-space-16);
-    border-radius: var(--rssb-space-12);
-    background-color: var(--rssb-white);
-    color: var(--rssb-text-primary);
+    padding-block: var(--rssb-space-12);
+    border-top: 1px solid var(--site-rule-on-tint);
   }
-  .site-group-item > svg {
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: var(--site-story-indigo);
-  }
-  @media (min-width: 768px) {
-    .site-groups {
+  @media (min-width: 640px) {
+    .site-group-items {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .site-groups[data-count="3"] > :first-child {
-      grid-row: span 2;
     }
   }
   @media (min-width: 1024px) {
-    .site-groups[data-count="3"] {
+    .site-groups {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .site-groups[data-count="3"] > :first-child {
-      grid-row: auto;
+    .site-group {
+      grid-column: span var(--span, 1);
+    }
+    .site-group-items {
+      grid-template-columns: repeat(var(--span, 1), minmax(0, 1fr));
     }
   }
 
@@ -4539,9 +4555,10 @@ h3,
     }
   }
 
-  /* The household (Mutuelle): the people of one household as a row of tokens (a line icon in a tint
-     circle, its check at the corner) over a bracket that joins them. Each token rises in turn; the
-     last one's check arrives after the others, and then the bracket turns indigo. */
+  /* The household (Mutuelle): the words at the left, the people of one household at the right (6/12
+     from 1024), spread across the column as tokens (a line icon in a tint circle, its check at the
+     corner) over a bracket that joins them, its label at the bracket's end. Each token rises in turn;
+     the last one's check arrives after the others, and then the bracket and its label turn indigo. */
   .site-household {
     display: grid;
     gap: var(--rssb-space-40);
@@ -4553,36 +4570,52 @@ h3,
   }
   @media (min-width: 1024px) {
     .site-household {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: center;
       gap: var(--rssb-space-64);
     }
   }
   .site-tokens {
     --site-token: calc(var(--rssb-space-48) + var(--rssb-space-8)); /* 56 */
-    position: relative;
     display: flex;
-    width: max-content;
+    flex-direction: column;
     gap: var(--rssb-space-12);
-    padding-bottom: var(--rssb-space-24);
   }
-  .site-tokens::after {
+  .site-tokens-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--rssb-space-8);
+  }
+  .site-tokens-bracket {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--rssb-space-8);
+    margin-inline: calc(var(--site-token) / 2);
+    color: var(--site-story-indigo);
+    transition: color 400ms var(--site-ease) 1000ms;
+  }
+  .site-tokens-bracket::before {
     content: "";
-    position: absolute;
-    left: calc(var(--site-token) / 2);
-    right: calc(var(--site-token) / 2);
-    bottom: 0;
+    align-self: stretch;
     height: var(--rssb-space-12);
-    border: 2px solid var(--site-story-indigo);
+    border: 2px solid currentColor;
     border-top: 0;
     border-radius: 0 0 var(--rssb-space-12) var(--rssb-space-12);
-    transition: border-color 400ms var(--site-ease) 1000ms;
+  }
+  .site-tokens-label {
+    margin-right: calc(-1 * var(--site-token) / 2);
+  }
+  [data-armed]:not([data-play]) .site-tokens-bracket {
+    color: var(--rssb-border-default);
+    transition: none;
   }
   .site-token {
     position: relative;
     display: grid;
     width: var(--site-token);
     height: var(--site-token);
+    flex-shrink: 0;
     place-items: center;
     border-radius: var(--rssb-radius-full);
     background-color: var(--rssb-bg-muted);
@@ -4611,22 +4644,19 @@ h3,
     transform: scale(0.2);
     transition: none;
   }
-  [data-armed]:not([data-play]).site-tokens::after {
-    border-color: var(--rssb-border-default);
-    transition: none;
-  }
-  @media (min-width: 1024px) {
+  @media (min-width: 640px) {
     .site-tokens {
-      --site-token: calc(var(--rssb-space-40) * 2); /* 80 */
-      gap: var(--rssb-space-24);
+      --site-token: var(--rssb-space-64);
     }
   }
 
-  /* S37 × N07 · Steps like stairs (Mutuelle's premiums): one tint card of columns, a white slot in
-     each holding its bar (the main part the indigo gradient, the pale part violet on top), its figure
-     riding the bar, its name under the slot. The bars grow once as they enter, left to right, 60ms
-     apart (600ms). Phones keep the five columns and scroll them inside the card, fading at the right. */
+  /* S37 × N07 · Steps like stairs (Mutuelle's premiums): one tint card. From 640 a column per step,
+     each bar standing on one shared hairline (the main part the indigo gradient, the pale part violet
+     on top), its figure over it, its name under the line; the bars grow once as they enter, left to
+     right, 60ms apart (600ms), and their figures follow. Below 640 the steps lie on their side: a row each, the name over a bar
+     as long as its value with the figure at its end, growing from the left. */
   .site-stairs-card {
+    --site-rule-on-tint: color-mix(in oklab, var(--rssb-border-strong) 32%, transparent);
     display: flex;
     flex-direction: column;
     gap: var(--rssb-space-24);
@@ -4657,81 +4687,134 @@ h3,
   }
   .site-stairs-swatch[data-part="main"],
   .site-stair-part[data-part="main"] {
-    background-image: linear-gradient(180deg, color-mix(in oklab, var(--site-story-indigo) 64%, var(--site-story-violet)) 0%, var(--site-story-indigo) 36%, var(--site-story-indigo-deep) 100%);
-  }
-  .site-stairs-scroll {
-    margin-inline: calc(-1 * var(--rssb-space-24));
-    padding-inline: var(--rssb-space-24);
-    overflow-x: auto;
-    border-radius: var(--rssb-space-8);
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - var(--rssb-space-48)), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - var(--rssb-space-48)), transparent);
-  }
-  .site-stairs-scroll:focus-visible {
-    outline: var(--rssb-focus-ring-width) solid var(--rssb-border-focus);
-    outline-offset: calc(-1 * var(--rssb-focus-ring-width));
-  }
-  .site-stairs {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(calc(var(--rssb-space-64) * 2), 1fr)); /* 128 */
-    gap: var(--rssb-space-8);
-    padding-right: var(--rssb-space-48); /* the last column clear of the fade */
-  }
-  .site-stair {
-    display: flex;
-    flex-direction: column;
-    gap: var(--rssb-space-16);
-  }
-  .site-stair-slot {
-    --site-stair-max: calc(var(--rssb-space-48) * 5); /* 240 */
-    display: flex;
-    height: calc(var(--site-stair-max) + calc(var(--rssb-space-40) * 2));
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: var(--rssb-space-8);
-    padding: var(--rssb-space-8);
-    border-radius: var(--rssb-space-16);
-    background-color: var(--rssb-bg-surface);
-  }
-  .site-stair-slot > .site-numeral {
-    padding-inline: var(--rssb-space-8);
-  }
-  .site-stair-bar {
-    display: flex;
-    height: calc(var(--v) * var(--site-stair-max));
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: var(--rssb-radius-lg);
-    transition: height 600ms var(--site-ease-rise);
-    transition-delay: calc(var(--i, 0) * 60ms);
+    background-image: linear-gradient(90deg, var(--site-story-indigo-deep) 0%, var(--site-story-indigo) 64%, color-mix(in oklab, var(--site-story-indigo) 64%, var(--site-story-violet)) 100%);
   }
   .site-stair-part {
     flex-basis: 0;
     background-color: color-mix(in oklab, var(--site-story-violet) 42%, var(--rssb-white));
   }
+  .site-stairs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-24);
+  }
+  .site-stair {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rssb-space-8);
+  }
+  .site-stair-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--rssb-space-4) var(--rssb-space-8);
+    order: -1;
+  }
+  .site-stair-plot {
+    display: flex;
+    align-items: center;
+    gap: var(--rssb-space-8);
+  }
+  /* The bars grow by scale from their foot (the left on phones), as a one-off animation, so a resize
+     never replays it; the figures fade in once the bar is up. */
+  @keyframes site-stair-grow {
+    from {
+      scale: var(--site-stair-from);
+    }
+  }
+  .site-stair-bar {
+    --site-stair-from: 0 1;
+    display: flex;
+    width: calc(var(--v) * (100% - var(--rssb-space-64) * 2)); /* the figure keeps 128 at the end */
+    height: var(--rssb-space-24);
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 0 var(--rssb-space-8) var(--rssb-space-8) 0;
+    transform-origin: left center;
+  }
+  [data-play] .site-stair-bar {
+    animation: site-stair-grow 600ms var(--site-ease-rise) calc(var(--i, 0) * 60ms) backwards;
+  }
   [data-armed]:not([data-play]) .site-stair-bar {
-    height: 0;
+    scale: var(--site-stair-from);
+  }
+  .site-stair-value {
+    transition: opacity 300ms var(--site-ease) calc(var(--i, 0) * 60ms + 450ms);
+  }
+  [data-armed]:not([data-play]) .site-stair-value {
+    opacity: 0;
     transition: none;
+  }
+  .site-stair-value.site-numeral-40 {
+    font-size: var(--rssb-space-24);
+  }
+  .site-stair-value .site-numeral-lead {
+    flex-basis: auto;
+    padding-bottom: 0;
+  }
+  @media (min-width: 640px) {
+    .site-stairs {
+      --site-stair-max: calc(var(--rssb-space-48) * 5); /* 240 */
+      --site-stair-plot: calc(var(--site-stair-max) + var(--rssb-space-64) + var(--rssb-space-8)); /* the bar and its figure */
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--rssb-space-8);
+    }
+    .site-stairs::after {
+      content: "";
+      position: absolute;
+      top: var(--site-stair-plot);
+      right: 0;
+      left: 0;
+      height: 1px;
+      background-color: var(--site-rule-on-tint);
+    }
+    .site-stair {
+      gap: var(--rssb-space-16);
+    }
+    .site-stair-name {
+      flex-direction: column;
+      align-items: flex-start;
+      order: 0;
+    }
+    .site-stair-plot {
+      height: var(--site-stair-plot);
+      flex-direction: column-reverse;
+      align-items: stretch;
+      justify-content: flex-start;
+    }
+    .site-stair-bar {
+      --site-stair-from: 1 0;
+      width: auto;
+      height: calc(var(--v) * var(--site-stair-max));
+      flex-direction: column-reverse;
+      border-radius: var(--rssb-space-12) var(--rssb-space-12) 0 0;
+      transform-origin: center bottom;
+    }
+    .site-stairs-swatch[data-part="main"],
+    .site-stair-part[data-part="main"] {
+      background-image: linear-gradient(0deg, var(--site-story-indigo-deep) 0%, var(--site-story-indigo) 64%, color-mix(in oklab, var(--site-story-indigo) 64%, var(--site-story-violet)) 100%);
+    }
+    .site-stair-value.site-numeral-40 {
+      font-size: var(--rssb-space-32);
+    }
+    .site-stair-value .site-numeral-lead {
+      flex-basis: 100%;
+      padding-bottom: 0.1em;
+    }
   }
   @media (min-width: 1024px) {
     .site-stairs-card {
       gap: var(--rssb-space-32);
       padding: var(--rssb-space-40);
     }
-    .site-stairs-scroll {
-      margin-inline: 0;
-      padding-inline: 0;
-      overflow: visible;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
     .site-stairs {
-      gap: var(--rssb-space-16);
-      padding-right: 0;
-    }
-    .site-stair-slot {
       --site-stair-max: calc(var(--rssb-space-40) * 9); /* 360 */
-      padding: var(--rssb-space-12);
+      gap: var(--rssb-space-16);
+    }
+    .site-stair-value.site-numeral-40 {
+      font-size: var(--rssb-space-40);
     }
   }
 
@@ -4769,38 +4852,36 @@ h3,
     }
   }
 
-  /* S28 · A use-case grid: short tint cells, the line pictogram at the top and the title at the foot;
-     two across (an odd last cell spans both), three from 1024. */
-  .site-title-cells {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* S26 · A compact list: the names on white, no shell, a hairline over each row and under the last;
+     two columns from 640, three from 1024. */
+  .site-compact-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--rssb-space-32);
+    border-bottom: 1px solid var(--rssb-border-default);
   }
-  .site-title-cell:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .site-compact-item {
+    padding-block: var(--rssb-space-16);
+    border-top: 1px solid var(--rssb-border-default);
   }
-  .site-title-cell {
-    display: flex;
-    min-height: calc(var(--rssb-space-64) * 2); /* 128 */
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--rssb-space-24);
+  @media (min-width: 640px) {
+    .site-compact-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-compact-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .site-compact-item {
+      padding-block: var(--rssb-space-24);
+    }
   }
   .site-added-foot {
     display: flex;
     flex-direction: column;
     gap: var(--rssb-space-24);
   }
-  @media (min-width: 1024px) {
-    .site-title-cells {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .site-title-cell:last-child:nth-child(odd) {
-      grid-column: auto;
-    }
-    .site-title-cell {
-      min-height: calc(var(--rssb-space-40) * 4); /* 160 */
-    }
-  }
-
   /* S33 / N06 · A line through time on the stage: the glowing line drawn to scale over a plot, a dot
      on each point (the latest gold, "now"), each point's period and value beside it from 1024. As it
      enters the line is uncovered from the left (1.4s) and each point and label appears as it is
@@ -4946,8 +5027,19 @@ h3,
     padding-top: var(--rssb-space-64);
     text-align: center;
   }
+  /* The quote at the site's H1 size (56 from 768), capped at 32 on phones so it runs about four lines. */
   .site-giant-quote-text {
+    font-size: var(--rssb-space-32);
+    font-weight: 600;
+    line-height: var(--rssb-space-40);
+    letter-spacing: -0.01em;
     text-wrap: balance;
+  }
+  @media (min-width: 768px) {
+    .site-giant-quote-text {
+      font-size: calc(var(--rssb-space-48) + var(--rssb-space-8)); /* 56 */
+      line-height: calc(var(--rssb-space-48) + var(--rssb-space-12)); /* 60 */
+    }
   }
   .site-ellipsis {
     font-family: system-ui, sans-serif;
@@ -4964,13 +5056,16 @@ h3,
     .site-bill-fill::after,
     .site-bill-key,
     .site-dots-now,
-    .site-tokens::after,
+    .site-tokens-bracket,
     .site-token-check,
-    .site-stair-bar,
+    .site-stair-value,
     .site-line-draw,
     .site-line-dot,
     .site-line-label {
       transition: none !important;
+    }
+    .site-stair-bar {
+      animation: none !important;
     }
   }
 

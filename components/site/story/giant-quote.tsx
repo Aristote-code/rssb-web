@@ -18,7 +18,7 @@ function withEllipsis(text: string): React.ReactNode {
 export function GiantQuote({ lead, text, attribution, stamp }: { lead?: string; text: string; attribution: string; stamp?: React.ReactNode }) {
   return (
     <figure className="site-giant-quote">
-      <p className="site-giant-quote-text text-site-h1">
+      <p className="site-giant-quote-text">
         {lead ? <span className="site-on-dark-soft">{lead} </span> : null}
         <span className="site-on-dark">{withEllipsis(text)}</span>
       </p>

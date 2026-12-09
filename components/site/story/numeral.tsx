@@ -1,11 +1,12 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
 
-export type NumeralSize = 40 | 72 | 96 | 128 | 160;
+export type NumeralSize = 40 | 48 | 72 | 96 | 128 | 160;
 
 /* Whole class names (Tailwind keeps a components-layer class only when it finds it written out). */
 const SIZE: Record<NumeralSize, string> = {
   40: "site-numeral-40",
+  48: "site-numeral-48",
   72: "site-numeral-72",
   96: "site-numeral-96",
   128: "site-numeral-128",

@@ -2,6 +2,9 @@ import type * as React from "react";
 import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
 import { CheckMark } from "@/components/site/check-mark";
+import { Container } from "@/components/site/container";
+import { Section } from "@/components/site/section";
+import { SectionHeader } from "@/components/site/section-header";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { BillSplit } from "@/components/site/story/bill-split";
 import { DotField } from "@/components/site/story/dot-field";
@@ -37,8 +40,8 @@ const NARROW_COLUMNS = 24;
 /**
  * The medical scheme (RAMA) told as a story (9 Dec 2026): you get care, RSSB pays most of it, and it
  * works almost everywhere. After the hero and the dated change: one bill, two payers, the bill that
- * splits (S23 + UI04, the page's signature motion); who it covers, under the family object (S27); what
- * it covers as a care map (S22); where you can use it, the one dark band, the partner network as a
+ * splits (S23 + UI04, the page's signature motion); who it covers, the family object standing on the
+ * cells (S27); what it covers as a care map (S22); where you can use it, the one dark band, the partner network as a
  * field of dots (S59 / N06); medicines without paper (S25); what you and your employer pay; then the
  * shared closing sections. Every word and fact comes from the content layer
  * (content/seed/schemes.ts › medical › story).
@@ -74,15 +77,19 @@ export function MedicalStory({ lang, page, story, network, contributions, closin
         </div>
       </SectionBand>
 
-      <SectionBand id="who" heading={who.heading} lead={who.lead}>
-        <div className="site-who">
-          <GlowPictogram name={who.pictogram} sizes="160px" surface="white" className="site-who-art" />
+      {/* The family object in the heading row, at the right, standing on the cells' top edge. */}
+      <Section id="who" aria-labelledby="who-heading">
+        <Container className="site-who">
+          <div className="site-who-head">
+            <SectionHeader id="who-heading" heading={who.heading} lead={who.lead} />
+            <GlowPictogram name={who.pictogram} sizes="180px" surface="white" className="site-who-art" />
+          </div>
           <IconCells lang={lang} group="medical-who" items={page.audience.items} className="lg:grid-cols-4" />
-        </div>
-      </SectionBand>
+        </Container>
+      </Section>
 
       <SectionBand id="covers" heading={care.heading} lead={care.lead}>
-        <GroupMap groups={care.groups} group="care" itemGroup="care-item" label={care.heading} />
+        <GroupMap groups={care.groups} group="care" label={care.heading} />
       </SectionBand>
 
       <SectionBand id="where" tone="dark" heading={where.heading} lead={where.lead}>

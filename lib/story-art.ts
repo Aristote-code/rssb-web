@@ -93,12 +93,10 @@ export const STORY_ICONS: Record<string, IconName> = {
   "medical-who:private": "briefcase",
   "medical-who:families": "people",
   "medical-who:pensioners": "wallet-money",
-  // Medical scheme › what it covers: each group's icon, and one tick for every item it covers (the
-  // line set has no honest picture for most treatments, so the rows read as a list of what is paid for)
+  // Medical scheme › what it covers: each group's icon (its items are plain rows)
   "care:care": "hospital",
   "care:treatment": "health",
   "care:devices": "eye",
-  "care-item:*": "tick-circle",
   // Medical scheme › medicines, now without paper
   "medicines:eprescription": "document-text",
   "medicines:home": "home",
@@ -107,9 +105,6 @@ export const STORY_ICONS: Record<string, IconName> = {
   // Mutuelle de Santé › the household: one person per token, the check each one gets when paid
   "household:member": "user",
   "household:check": "tick-circle",
-  // Mutuelle de Santé › added in 2026: one "added" sign for every service (the line set has no honest
-  // picture for haemodialysis, neurosurgery or blood products, so every cell reads as one more service)
-  "added:*": "add-circle",
 };
 
 /** The icon for an item of a group: its own (`group:id`), else the group's one icon for every item (`group:*`). */

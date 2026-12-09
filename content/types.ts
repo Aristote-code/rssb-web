@@ -582,8 +582,8 @@ export type MedicalStoryContent = {
 /** Mutuelle de Santé told as a story: a household, not a person. */
 export type MutuelleStoryContent = {
   kind: "mutuelle";
-  /** Cover starts when the whole household has paid: one token per member, each with its check. */
-  household: SectionCopy & { body: Localized; stamp: Stamp; members: number; note: StoryLine };
+  /** Cover starts when the whole household has paid: one token per member, each with its check, over a bracket labelled `bracket`. */
+  household: SectionCopy & { body: Localized; stamp: Stamp; members: number; bracket: Localized; note: StoryLine };
   /**
    * What each person pays a year: the categories as a staircase of stacked bars. The words are the
    * contribution table's (`tableId`); `shares` splits each row's premium between the member and the
@@ -593,7 +593,8 @@ export type MutuelleStoryContent = {
     tableId: string;
     shares: { rowId: string; member: number; government: number }[];
     keys: { member: Localized; government: Localized };
-    note: StoryLine;
+    /** Quiet lines under the chart, each with its stamp. */
+    notes: StoryLine[];
   };
   /** Then care from Rwf 200 a visit: two figures (figures.ts ids) in big-number cells, then a photograph. */
   copay: SectionCopy & { figureIds: string[]; image: ImageRef; imagePosition?: string; caption: Localized };
@@ -601,10 +602,11 @@ export type MutuelleStoryContent = {
   added: SectionCopy & { items: { id: string; title: Localized }[]; stamp: Stamp; note: StoryLine };
   /**
    * 25 years: the coverage line through the page's trend points (its values, labels and stamp), and
-   * the award's words under it. `years` places each point in time (trend bar id → year).
+   * the award's words under it. Each point names a trend bar, places it in time (`at`, a year) and may
+   * step it down: "medium" a smaller numeral, "minor" a dot with a small label.
    */
   coverage: SectionCopy & {
-    years: Record<string, number>;
+    points: { barId: string; at: number; weight?: "medium" | "minor" }[];
     quote: { lead: Localized; text: Localized; attribution: Localized; stamp: Stamp };
   };
 };

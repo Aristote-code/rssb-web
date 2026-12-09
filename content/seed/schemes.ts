@@ -1226,6 +1226,7 @@ export const schemes: Scheme[] = [
           body: { en: "Membership is per household: cover starts when every member of the household has paid." },
           stamp: { asAt: "In force, Dec 2026", source: { en: "Law 03/2015" }, sourceLong: { en: "Law n° 03/2015 of 02/03/2015" }, check: false },
           members: 5,
+          bracket: { en: "Cover starts" },
           note: {
             text: { en: "Instalments allowed, with care available before the full amount is paid." },
             stamp: { asAt: "Feb 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 26 Feb 2026" }, check: true },
@@ -1246,10 +1247,17 @@ export const schemes: Scheme[] = [
             { rowId: "5", member: 20000, government: 0 },
           ],
           keys: { member: { en: "You pay" }, government: { en: "Government pays" } },
-          note: {
-            text: { en: "Over 90% of members are in the Rwf 4,000–8,000 categories." },
-            stamp: { asAt: "Feb 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 24 Feb 2026" }, check: true },
-          },
+          notes: [
+            {
+              text: { en: "Over 90% of members are in the Rwf 4,000–8,000 categories." },
+              stamp: { asAt: "Feb 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 24 Feb 2026" }, check: true },
+            },
+            // cbhi-mutuelle.md › Funding (press-cbhi-reform-2026.md); as the funding point above, to check.
+            {
+              text: { en: "Members fund about 48% of Mutuelle, the government about 52%." },
+              stamp: { asAt: "Feb 2026", source: { en: "KT Press; The New Times" }, sourceLong: { en: "KT Press and The New Times, Feb 2026" }, check: true },
+            },
+          ],
         },
         copay: {
           heading: { en: "Then care from Rwf 200 a visit" },
@@ -1276,15 +1284,22 @@ export const schemes: Scheme[] = [
           stamp: { asAt: "Feb 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 24 Feb 2026" }, check: true },
           note: { text: { en: "CT scan and MRI at more facilities." }, stamp: { asAt: "Mar 2024", source: { en: "RSSB notice" }, check: false } },
         },
-        // The points are the trend's (above). Each financial year sits at its middle (2018/19 at 2019).
-        // cbhi-mutuelle.md › Recognition: the award went to the country, not to RSSB (C-46).
+        // The points are the trend's (above). Each financial year sits at its middle (2018/19 at 2019);
+        // 2018/19 steps down to a smaller numeral and ~2020 to a dot, so the two do not crowd.
+        // cbhi-mutuelle.md › Recognition: the award went to the country, not to RSSB (C-46). The quote's
+        // lead-in leaves out ISSA's "more than 90%" (2019), which would sit beside 77.9% for 2018/19.
         coverage: {
           heading: { en: "25 years, from 7% to about 9 in 10" },
           lead: { en: "Mutuelle de Santé marked 25 years in February 2026." },
-          years: { "2003": 2003, "2018": 2019, "2020": 2020, "2025": 2025 },
+          points: [
+            { barId: "2003", at: 2003 },
+            { barId: "2018", at: 2019, weight: "medium" },
+            { barId: "2020", at: 2020, weight: "minor" },
+            { barId: "2025", at: 2025 },
+          ],
           quote: {
-            lead: { en: "ISSA called coverage of more than 90%" },
-            text: { en: "“in such a short time frame… exceptional from a global perspective”" },
+            lead: { en: "ISSA, on Rwanda’s coverage:" },
+            text: { en: "“…in such a short time frame… exceptional from a global perspective”" },
             attribution: { en: "ISSA Outstanding Achievement Award, awarded to Rwanda for its CBHI, Brussels, 18 Oct 2019." },
             stamp: { asAt: "18 Oct 2019", source: { en: "RSSB press release" }, check: false },
           },

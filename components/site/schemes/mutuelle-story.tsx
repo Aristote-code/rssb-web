@@ -6,13 +6,13 @@ import { Container } from "@/components/site/container";
 import { Section } from "@/components/site/section";
 import { SectionHeader } from "@/components/site/section-header";
 import { SectionBand } from "@/components/site/sections/section-band";
+import { CompactList } from "@/components/site/story/compact-list";
 import { GiantQuote } from "@/components/site/story/giant-quote";
 import { LineTimeline } from "@/components/site/story/line-timeline";
 import { MemberTokens } from "@/components/site/story/member-tokens";
 import { NumberCells } from "@/components/site/story/number-cells";
 import { StackedSteps } from "@/components/site/story/stacked-steps";
 import { StoryMotion } from "@/components/site/story/story-motion";
-import { TitleCells } from "@/components/site/story/title-cells";
 import type { Figure, MutuelleStoryContent, Resolved, SchemePage, StoryLine } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { storyIcon } from "@/lib/story-art";
@@ -46,7 +46,7 @@ function Line({ lang, line }: { lang: Lang; line: Resolved<StoryLine> }) {
  * family planting) and the dated change: cover starts when the whole household has paid, five people
  * and their checks; what each person pays a year, the categories as a staircase (S37 × N07, the
  * page's signature motion); then care from Rwf 200 a visit (S23) under the health post; the services
- * added in 2026 (S28); 25 years from 7% to about 9 in 10, the one dark band, a line drawn through the
+ * added in 2026 (S26); 25 years from 7% to about 9 in 10, the one dark band, a line drawn through the
  * coverage and the award's words under it (S33 / N06 + S59); then the shared closing sections. Every
  * word and fact comes from the content layer (content/seed/schemes.ts › mutuelle).
  */
@@ -73,9 +73,9 @@ export function MutuelleStory({ lang, page, story, copay, closing }: MutuelleSto
       })
     : [];
   const trend = page.trend;
-  const points = (trend?.bars ?? []).flatMap((bar) => {
-    const at = coverage.years[bar.id];
-    return at === undefined ? [] : [{ id: bar.id, at, value: bar.value, display: bar.display, label: bar.label, current: bar.current }];
+  const points = coverage.points.flatMap((point) => {
+    const bar = trend?.bars.find((b) => b.id === point.barId);
+    return bar ? [{ id: bar.id, at: point.at, value: bar.value, display: bar.display, label: bar.label, current: bar.current, weight: point.weight }] : [];
   });
   const member = storyIcon("household", "member");
   const check = storyIcon("household", "check");
@@ -97,7 +97,7 @@ export function MutuelleStory({ lang, page, story, copay, closing }: MutuelleSto
             />
           </div>
           <div className="site-household-art">
-            {member && check ? <MemberTokens count={household.members} icon={member} check={check} /> : null}
+            {member && check ? <MemberTokens count={household.members} icon={member} check={check} label={household.bracket} /> : null}
             <Line lang={lang} line={household.note} />
           </div>
         </Container>
@@ -122,7 +122,11 @@ export function MutuelleStory({ lang, page, story, copay, closing }: MutuelleSto
             }
           />
         ) : null}
-        <Line lang={lang} line={premiums.note} />
+        <div className="flex flex-col gap-24">
+          {premiums.notes.map((note) => (
+            <Line key={note.text} lang={lang} line={note} />
+          ))}
+        </div>
       </SectionBand>
 
       <SectionBand id="care" heading={care.heading} lead={care.lead}>
@@ -143,7 +147,7 @@ export function MutuelleStory({ lang, page, story, copay, closing }: MutuelleSto
       </SectionBand>
 
       <SectionBand id="added" heading={added.heading} lead={added.lead}>
-        <TitleCells group="added" items={added.items} label={added.heading} />
+        <CompactList items={added.items} label={added.heading} />
         <div className="site-added-foot">
           <QuietStamp
             lang={lang}
