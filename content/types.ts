@@ -1292,14 +1292,7 @@ export type LifeMomentPage = {
   /** `position`: the photo's CSS object-position, where its subject is off-centre. */
   hero: { title: Localized; lead: Localized; image: ImageRef; position?: string };
   /** The page told as its own story (9 Dec 2026), keyed by the moment. */
-  story?: LifeStory;
-  /* The shared template's sections, for a moment not yet told as a story. */
-  cover?: SectionCopy & { items: MomentCover[] };
-  steps?: SectionCopy & { items: Step[] };
-  goodToKnow?: SectionCopy & { items: FeatureItem[] };
-  /** A public story for this moment, when the library has one. */
-  storyId?: string;
-  storyHeading?: Localized;
+  story: LifeStory;
   sources: SourceRef[];
 };
 

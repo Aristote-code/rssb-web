@@ -510,71 +510,54 @@ export const lifeMoments: LifeMoment[] = [
         lead: { en: "If the person who died was an RSSB member, their husband or wife, children or parents may receive a pension and other benefits. You can start without an account." },
         image: photo("/images/places/kinigi-misty-hills.webp", 1920, 1285, "Misty green hills near Kinigi, in northern Rwanda", "Photo: Nina R, CC BY 2.0"),
       },
-      cover: {
-        heading: { en: "What RSSB does for your family" },
-        items: [
-          {
-            id: "survivors",
-            schemeId: "pension",
-            title: { en: "Survivors’ pension" },
-            body: { en: "Children are paid until adulthood, or to 25 while in school. The claim can be started in Imisanzu without signing in." },
-            value: { en: "For life" },
-            valueLabel: { en: "for a husband or wife, unless they remarry" },
-            stamp: { asAt: "2026", source: { en: "Imisanzu" }, check: false },
-            link: { label: { en: "Apply for a survivors’ pension" }, path: "/services/individuals/apply-survivors-pension" },
-          },
-          {
-            id: "ejoheza",
-            schemeId: "ejoheza",
-            title: { en: "EjoHeza savings and insurance" },
-            body: { en: "Heirs receive a saver’s benefits. Some savers also had life insurance and funeral cover." },
-            value: { en: "Any age" },
-            valueLabel: { en: "whether the saver dies before or after 55, the heirs receive the benefits" },
-            stamp: { asAt: "2026", source: { en: "ejoheza.rssb.rw" }, check: false },
-            link: { label: { en: "About EjoHeza" }, path: "/schemes/ejoheza" },
-          },
-          {
-            id: "oh",
-            schemeId: "occupational-hazards",
-            title: { en: "When work caused the death" },
-            body: { en: "The work-injury scheme pays the widow or widower, each child and each dependent parent." },
-            value: { en: "30%" },
-            valueLabel: { en: "to the widow or widower, and 15% or 20% for each child" },
-            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
-            link: { label: { en: "About work-injury cover" }, path: "/schemes/occupational-hazards" },
-          },
-        ],
-      },
-      steps: {
-        heading: { en: "Where to start" },
-        lead: { en: "When you are ready. RSSB’s free line, 4044, can help." },
-        items: [
-          {
-            id: "certificates",
-            title: { en: "Get the certificates from Irembo" },
-            body: { en: "Death, birth, marriage and succession certificates, and certificates of being alive." },
-          },
-          {
-            id: "pension",
-            title: { en: "Start a survivors’ pension claim" },
-            body: { en: "In Imisanzu, without signing in, or at a branch." },
-            link: { label: { en: "Apply for a survivors’ pension" }, path: "/services/individuals/apply-survivors-pension" },
-          },
-          {
-            id: "ejoheza",
-            title: { en: "Claim EjoHeza benefits" },
-            body: { en: "Heirs claim on the EjoHeza portal, which also takes life insurance claims." },
-            link: { label: { en: "Claim EjoHeza benefits" }, path: "/services/individuals/claim-ejoheza-benefits" },
-          },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          { id: "parents", title: { en: "Parents come after spouse and children" }, body: { en: "Dependent parents receive a pension only when there is no spouse or child." } },
-          { id: "school", title: { en: "Children in school, up to 25" }, body: { en: "Bring proof of school for children aged 18 to 25." } },
-          { id: "maternity", title: { en: "If a mother dies on maternity leave" }, body: { en: "RSSB pays the rest of her leave to the father or the child’s guardian." } },
-        ],
+      // plan-A.md › Losing a loved one (9 Dec 2026): calm, no device.
+      story: {
+        kind: "losing-a-loved-one",
+        // schemes/pension.md › What you get (survivors); schemes/ejoheza.md › What you get;
+        // schemes/occupational-hazards.md › What you get (survivors); schemes/maternity-leave.md › What you get.
+        who: {
+          heading: { en: "Who can claim, and what" },
+          rows: [
+            { id: "spouse", label: { en: "A husband or wife" }, text: { en: "A survivors’ pension for life, unless they remarry." } },
+            { id: "children", label: { en: "Children" }, text: { en: "A survivors’ pension until adulthood, or to 25 while in school." } },
+            { id: "parents", label: { en: "Dependent parents" }, text: { en: "A survivors’ pension when there is no husband, wife or child." } },
+            {
+              id: "ejoheza",
+              label: { en: "Heirs of an EjoHeza saver" },
+              text: { en: "The saver’s benefits, whether they died before or after 55. Some savers also had life insurance and funeral cover." },
+            },
+            {
+              id: "work",
+              label: { en: "When work caused the death" },
+              text: { en: "The work-injury scheme also pays the widow or widower, each child and each dependent parent." },
+            },
+            { id: "maternity", label: { en: "If a mother dies on maternity leave" }, text: { en: "RSSB pays the rest of her leave to the father or the child’s guardian." } },
+          ],
+        },
+        // schemes/pension.md › Documents; services/individuals.md › Tasks; digital/ejoheza.md › Facts; contact.md.
+        steps: {
+          heading: { en: "Where to start" },
+          lead: { en: "When you are ready. RSSB’s free line, 4044, can help." },
+          items: [
+            {
+              id: "certificates",
+              title: { en: "Get the certificates from Irembo" },
+              body: { en: "Death, birth, marriage and succession certificates, and certificates of being alive. Bring proof of school for children aged 18 to 25." },
+            },
+            {
+              id: "pension",
+              title: { en: "Start a survivors’ pension claim" },
+              body: { en: "In Imisanzu, without signing in, or at a branch." },
+              link: { label: { en: "Apply for a survivors’ pension" }, path: "/services/individuals/apply-survivors-pension" },
+            },
+            {
+              id: "ejoheza",
+              title: { en: "Claim EjoHeza benefits, or life insurance" },
+              body: { en: "Heirs claim on the EjoHeza portal, which also takes life insurance claims." },
+              link: { label: { en: "Claim EjoHeza benefits" }, path: "/services/individuals/claim-ejoheza-benefits" },
+            },
+          ],
+        },
       },
       sources: [
         "services/individuals.md › Life moments; Tasks",
@@ -584,6 +567,7 @@ export const lifeMoments: LifeMoment[] = [
         "schemes/occupational-hazards.md › What you get",
         "schemes/maternity-leave.md › What you get",
         "digital/ussd.md › Codes and lines",
+        "contact.md",
       ],
     },
   },

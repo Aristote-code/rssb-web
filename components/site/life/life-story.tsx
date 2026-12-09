@@ -1,5 +1,6 @@
 import { HavingABabyStoryView } from "@/components/site/life/having-a-baby-story";
 import { HurtAtWorkStoryView } from "@/components/site/life/hurt-at-work-story";
+import { LosingStoryView } from "@/components/site/life/losing-story";
 import { RetiringStoryView } from "@/components/site/life/retiring-story";
 import { SavingStoryView } from "@/components/site/life/saving-story";
 import { StartingWorkStoryView } from "@/components/site/life/starting-work-story";
@@ -26,6 +27,8 @@ export function LifeStoryView({ lang, story, context }: { lang: Lang; story: Res
       return <SavingStoryView lang={lang} story={story} />;
     case "retiring":
       return <RetiringStoryView lang={lang} story={story} context={context} />;
+    case "losing-a-loved-one":
+      return <LosingStoryView lang={lang} story={story} />;
     default:
       return null;
   }
