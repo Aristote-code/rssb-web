@@ -14,11 +14,11 @@ export type FadingCover = { id: string; path: string; image: { src: string }; po
 export function FadingCovers({ lang, items, label, priority = false }: { lang: Lang; items: FadingCover[]; label: string; priority?: boolean }) {
   if (items.length === 0) return null;
   return (
-    <ul data-rise aria-label={label} className="site-covers">
+    <ul data-rise aria-label={label} className="site-fading-covers">
       {items.map((item, i) => (
         <li key={item.id} className="flex">
-          <SiteLink lang={lang} path={item.path} className="site-cover group focus-visible:focus-ring">
-            <span className="site-cover-photo" aria-hidden="true">
+          <SiteLink lang={lang} path={item.path} className="site-fading-cover group focus-visible:focus-ring">
+            <span className="site-fading-cover-photo" aria-hidden="true">
               <Image
                 src={item.image.src}
                 alt=""
@@ -29,7 +29,7 @@ export function FadingCovers({ lang, items, label, priority = false }: { lang: L
                 style={item.position ? { objectPosition: item.position } : undefined}
               />
             </span>
-            <span className="site-cover-text">
+            <span className="site-fading-cover-text">
               <span className="text-caption-regular text-secondary">{item.tag}</span>
               <span className="site-title-sm text-primary">
                 <CardName>{item.title}</CardName>

@@ -6507,18 +6507,18 @@ h3,
 
   /* S41 · Fading covers: each photo 16:10, radius 24 at its top, dissolving into the page at its foot;
      the tag, the title and one line under it. Three across from 1024, two from 640. */
-  .site-covers {
+  .site-fading-covers {
     display: grid;
     gap: var(--rssb-space-40) var(--rssb-space-8);
   }
-  .site-cover {
+  .site-fading-cover {
     display: flex;
     width: 100%;
     flex-direction: column;
     gap: var(--rssb-space-16);
     border-radius: var(--rssb-space-24);
   }
-  .site-cover-photo {
+  .site-fading-cover-photo {
     position: relative;
     display: block;
     aspect-ratio: 16 / 10;
@@ -6528,22 +6528,22 @@ h3,
     mask-image: linear-gradient(0deg, transparent 0%, #000 36%);
     transition: opacity var(--site-duration-quick) var(--site-ease);
   }
-  .site-cover:hover .site-cover-photo {
+  .site-fading-cover:hover .site-fading-cover-photo {
     opacity: 0.84;
   }
-  .site-cover-text {
+  .site-fading-cover-text {
     display: flex;
     flex-direction: column;
     gap: var(--rssb-space-4);
     margin-top: calc(-1 * var(--rssb-space-16));
   }
   @media (min-width: 640px) {
-    .site-covers {
+    .site-fading-covers {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (min-width: 1024px) {
-    .site-covers {
+    .site-fading-covers {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
