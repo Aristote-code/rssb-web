@@ -1887,6 +1887,54 @@ export const phoneAndUssd: PhoneAndUssdPage = {
   explore: {
     heading: { en: "Prefer the web? Use a portal" },
   },
+  /*
+   * Batch B (9 Dec 2026, plan-B.md › Phone and USSD): the codes and free lines as one pocket card.
+   * digital/ussd.md:6, 11–18, 22; schemes/cbhi-mutuelle.md:48–50; schemes/medical-rama.md:38;
+   * contact.md:6, 15, 16, 21; digital/mobile-apps.md:6–11. *125# names no runner: the library doesn't.
+   */
+  card: {
+    heading: { en: "Keep these numbers" },
+    lead: { en: "They work on any phone, with no internet and no app. Dial a code and follow the menu on the screen, or call a free line." },
+    rows: [
+      { id: "506", code: { en: "*506#" }, text: { en: "EjoHeza: open an account, save for yourself or a child, check your savings" }, by: { en: "MTN and Airtel" } },
+      { id: "909", code: { en: "*909#" }, text: { en: "Mutuelle de Santé: check your household’s members and contributions, and pay" }, by: { en: "Irembo" } },
+      { id: "876", code: { en: "*876#" }, text: { en: "Pay Mutuelle de Santé, including in instalments" }, by: { en: "MTN" }, check: true, ref: "Q-50" },
+      { id: "125", code: { en: "*125#" }, text: { en: "Remove phone numbers registered in your name that aren’t yours" } },
+      { id: "911", code: { en: "*911#" }, text: { en: "KASHA: prescribed medicines delivered at home, for RAMA members" }, by: { en: "KASHA" }, check: true },
+      { id: "9111", code: { en: "9111" }, href: "tel:9111", text: { en: "The same, by calling KASHA" }, by: { en: "KASHA" }, check: true },
+    ],
+    stub: {
+      label: { en: "Call free" },
+      lines: [
+        { id: "4044", code: { en: "4044" }, href: "tel:4044", text: { en: "RSSB, for every scheme" } },
+        { id: "5006", code: { en: "5006" }, href: "tel:5006", text: { en: "EjoHeza" } },
+      ],
+    },
+    foot: { text: { en: "Imisanzu has no published code yet. Open imisanzu.rssb.rw in a phone’s browser, or call 4044." }, check: true, ref: "Q-76" },
+    stamp: { asAt: "2 Dec 2026", source: { en: "RSSB, Irembo and the press" }, check: true },
+  },
+  inPerson: {
+    heading: { en: "In person" },
+    cells: [
+      { id: "agents", title: { en: "Pay Mutuelle with an agent" }, body: { en: "Irembo agents, banks, Umurenge SACCOs or Mobicash agents." } },
+      { id: "head-office", title: { en: "RSSB head office" }, body: { en: "Kiyovu, Kigali." } },
+      { id: "gasabo", title: { en: "Gasabo service centre" }, body: { en: "Opened on 9 October 2025, with a digital self-service corner." } },
+    ],
+    link: { label: { en: "All contact details" }, path: "/contact" },
+  },
+  apps: {
+    heading: { en: "Certificates and apps" },
+    rows: [
+      {
+        id: "irembo",
+        label: { en: "Certificates for a claim, on Irembo" },
+        text: { en: "Being alive, death, succession, birth and marriage, at irembo.gov.rw or in IremboApp." },
+      },
+      { id: "iremboapp", label: { en: "IremboApp" }, text: { en: "Mutuelle de Santé payments, under “Make payments → Mutuelle de santé”." } },
+      { id: "kasha", label: { en: "KASHA app" }, text: { en: "RAMA medicines delivered at home." } },
+      { id: "rssb-app", label: { en: "An RSSB app" }, text: { en: "None is published." }, check: true, ref: "Q-73" },
+    ],
+  },
 };
 
 /* ---------- Words around the content ---------- */
