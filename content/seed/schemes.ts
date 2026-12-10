@@ -34,6 +34,12 @@ const maternityLaw: Stamp = {
 
 const rssbSite = (asAt = "Dec 2026"): Stamp => ({ asAt, source: { en: "rssb.rw" }, check: false });
 
+/* The pension rules as the member portal states them (pension.md › What you get: Imisanzu text catalogue). */
+const pensionRules: Stamp = { asAt: "Dec 2026", source: { en: "Imisanzu" }, check: false };
+
+/* Why the rate rises (pension.md › Contribution rates: Pension reform FAQs, 2024). */
+const reformFaqs: Stamp = { asAt: "2024", source: { en: "Pension reform FAQs" }, check: false };
+
 /* ---------- Photos (public/images/CREDITS.md) ---------- */
 
 const photo = (src: string, width: number, height: number, alt: string, credit?: string): ImageRef => ({
@@ -94,6 +100,7 @@ export const schemes: Scheme[] = [
     covers: { en: "Every salaried worker in Rwanda, public or private" },
     contribution: { text: { en: "12% of gross salary, shared equally; 14% from 1 Jan 2027" }, ...pensionOrder },
     pictogram: "pension",
+    headline: { value: { en: "60" }, label: { en: "the age your monthly pension starts" }, stamp: pensionRules },
     figureIds: ["F-14", "F-21"],
     check: false,
     page: {
@@ -121,7 +128,9 @@ export const schemes: Scheme[] = [
         text: { en: "The contribution rises from 12% to 14%: 7% from you and 7% from your employer" },
         link: { label: { en: "See the rates to 2030" }, path: "/schemes/pension#contributions" },
       },
-      numbers: { heading: { en: "Pension by the numbers" }, figureIds: ["F-14", "F-21", "PEN-01", "PEN-02"] },
+      // 8 Dec 2026: the story shows these figures as ink report cards; the two photos behind them went (they did not tell the pension story).
+      // The minimum pension (F-21) is told in the story's "How much you get" (review, 8 Dec 2026).
+      numbers: { heading: { en: "Pension by the numbers" }, figureIds: ["F-14", "PEN-01", "PEN-02"] },
       audience: {
         heading: { en: "Who the pension covers" },
         lead: { en: "Membership comes with your job. If you work on your own, you can join by choice." },
@@ -143,6 +152,8 @@ export const schemes: Scheme[] = [
           },
         ],
       },
+      // The benefit rows' stand-in photos went on 8 Dec 2026: the story tells these benefits as chapters
+      // (story.chapters) and the voluntary pension beside its own photo (story.voluntary).
       benefits: {
         heading: { en: "What the pension pays" },
         lead: { en: "Four kinds of pension, for retirement, for illness or disability, for the family you leave, and for saving on your own" },
@@ -153,7 +164,7 @@ export const schemes: Scheme[] = [
             body: {
               en: "From 60, after 15 years of contributions, you get a monthly pension for life, paid on the first day of every month. With fewer years, you get your contributions back as one payment.",
             },
-            image: photo("/images/people/elders-playing-igisoro.webp", 1920, 1282, "Older men playing igisoro on a bench while younger men watch", "Photo: Davyimage, CC BY-SA 4.0"),
+            link: { label: { en: "Apply for an old-age pension" }, path: "/services/individuals/apply-old-age-pension" },
             points: [
               { title: { en: "15 years: 30% of your salary" }, body: { en: "Your average gross salary over your last 5 years, not counting transport allowance" } },
               { title: { en: "Each extra year: 2% more" }, body: { en: "16 years gives 32%, 17 years 34%, and so on" } },
@@ -181,6 +192,7 @@ export const schemes: Scheme[] = [
             id: "survivors",
             title: { en: "Survivors’ pension", rw: "Pansiyo y’abasizwe n’uwiteganyirije" },
             body: { en: "If a member dies, their pension passes to the family they leave behind. A claim can be started on Imisanzu without signing in." },
+            link: { label: { en: "Apply for a survivors’ pension" }, path: "/services/individuals/apply-survivors-pension" },
             points: [
               { title: { en: "Husband or wife" }, body: { en: "For life, or until they remarry" } },
               { title: { en: "Children" }, body: { en: "Until adulthood, or up to 25 while still in school, and longer if disabled" } },
@@ -191,7 +203,6 @@ export const schemes: Scheme[] = [
             id: "voluntary",
             title: { en: "Voluntary pension" },
             body: { en: "Keep saving for a pension when you work on your own. You choose a monthly “voluntary salary” and pay 12% of it. Join online in Imisanzu or at a branch." },
-            image: photo("/images/people/moto-taxi.webp", 1920, 1280, "A moto taxi rider passing pedestrians in Kigali", "Photo: Fanny Schertzer, CC BY-SA 3.0"),
             points: [
               { title: { en: "Who can join" }, body: { en: "Former members aged 55 or under, and self-employed people aged 50 or under who were never members" } },
               { title: { en: "Skipping a month" }, body: { en: "Allowed, but it lowers your pension" } },
@@ -211,6 +222,7 @@ export const schemes: Scheme[] = [
         ],
       },
       howTo: {
+        visual: { portalId: "imisanzu", screenSrc: "/screens/imisanzu-life-certificate.webp" },
         heading: { en: "How to apply for your pension" },
         lead: { en: "Online in Imisanzu, or at a branch. You can follow your application as it moves." },
         steps: [
@@ -292,6 +304,12 @@ export const schemes: Scheme[] = [
             answer: { en: "At 60. You get a monthly pension for life if you have contributed for 15 years or more; with fewer years, your contributions are paid back as one sum." },
           },
           {
+            // Moved here from the "Who the pension covers" cells, which the pension story replaced (8 Dec 2026).
+            id: "seconded",
+            question: { en: "Seconded to Rwanda by a foreign company?" },
+            answer: { en: "If a foreign company sends you to work in Rwanda for 12 months or less, you stay on your home country’s scheme." },
+          },
+          {
             id: "change-jobs",
             question: { en: "What happens when I change jobs?" },
             answer: { en: "Nothing is lost. Your contributions stay under one RSSB number for life. If you have more than one RSSB number, ask to merge them with the claim button in Imisanzu." },
@@ -331,6 +349,164 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * The pension told as a story (8 Dec 2026, the schemes showcase spec). Copy checked against
+       * pension.md; each chapter's stamp is the source in brackets in the spec. The rates, figures,
+       * steps, proof, answers and documents above are reused as they are.
+       */
+      story: {
+        kind: "pension",
+        chapters: {
+          heading: { en: "How your pension builds up" },
+          lead: { en: "From your first payslip to the family you leave behind" },
+          items: [
+            {
+              id: "payslip",
+              pictogram: "salary",
+              numeral: { value: { en: "12%" }, label: { en: "of your gross salary" } },
+              title: { en: "It starts with your first payslip" },
+              body: {
+                en: "Every salaried worker in Rwanda is a member, public or private, whatever their nationality. Each month 12% of your gross salary goes to your pension: 6% from you, 6% from your employer. From 1 January 2027 it is 14%.",
+              },
+              stamp: pensionOrder,
+              evidence: {
+                kind: "share",
+                whole: { en: "Gross salary" },
+                share: { label: { en: "12%" }, percent: 12 },
+                parts: [{ en: "6% you" }, { en: "6% your employer" }],
+                next: { label: { en: "14% from 1 Jan 2027" }, percent: 14 },
+              },
+            },
+            {
+              id: "one-number",
+              pictogram: "individuals",
+              numeral: { value: { en: "1" }, label: { en: "RSSB number for life" } },
+              title: { en: "It follows you from job to job" },
+              body: { en: "Your contributions stay under one RSSB number when you change jobs. If you have more than one number, merge them with the claim button in Imisanzu." },
+              stamp: rssbSite(),
+              evidence: { kind: "merge", rows: [{ en: "Job 1" }, { en: "Job 2" }, { en: "Job 3" }], into: { en: "One RSSB number" } },
+            },
+            {
+              id: "fifteen-years",
+              pictogram: "calendar",
+              numeral: { value: { en: "15 years" }, label: { en: "of contributions" } },
+              title: { en: "Fifteen years make it a pension for life" },
+              body: { en: "Once you have contributed for 15 years, your savings become a monthly pension for life. With fewer years, you get your contributions back as one payment." },
+              stamp: pensionRules,
+              evidence: {
+                kind: "count",
+                cells: 15,
+                before: { en: "Under 15 years: contributions back as one payment" },
+                at: { en: "A pension for life" },
+              },
+            },
+            {
+              id: "sixty",
+              pictogram: "pension",
+              numeral: { value: { en: "60" }, label: { en: "the age it starts" } },
+              title: { en: "From 60, it pays every month" },
+              body: {
+                en: "Your pension is paid on the first day of every month. Apply within 6 months of becoming eligible and it is paid from that month; apply later and it starts the month after you apply.",
+              },
+              stamp: pensionRules,
+              evidence: {
+                kind: "calendar",
+                days: 30,
+                day: { number: 1, label: { en: "Paid on the 1st" } },
+                months: 8,
+                window: { months: 6, label: { en: "Apply within 6 months: paid from that month" } },
+              },
+            },
+            {
+              id: "invalidity",
+              pictogram: "shield",
+              numeral: { value: { en: "Before 60" }, label: { en: "if illness stops you working" } },
+              title: { en: "If illness or disability stops you working" },
+              body: {
+                en: "If an illness or disability that is not caused by your work stops you working, you get an invalidity pension based on the years you contributed. You need a certificate from a legal medical commission.",
+              },
+              stamp: pensionRules,
+              evidence: { kind: "rows", items: [{ id: "certificate", title: { en: "Certificate from a legal medical commission" } }] },
+            },
+            {
+              id: "family",
+              pictogram: "family",
+              numeral: { value: { en: "3" }, label: { en: "kinds of family member protected" } },
+              title: { en: "And it protects the family you leave" },
+              body: {
+                en: "If a member dies, the pension passes to their husband or wife, for life or until they remarry; to their children until adulthood, up to 25 if still in school and longer if disabled; and to dependent parents when there is no spouse or child. The claim can start in Imisanzu without signing in.",
+              },
+              stamp: pensionRules,
+              evidence: {
+                kind: "rows",
+                items: [
+                  { id: "spouse", title: { en: "Husband or wife" }, body: { en: "for life, or until they remarry" } },
+                  { id: "children", title: { en: "Children" }, body: { en: "until adulthood, up to 25 in school, longer if disabled" } },
+                  { id: "parents", title: { en: "Parents" }, body: { en: "if there is no spouse or child" } },
+                ],
+              },
+            },
+          ],
+        },
+        tiers: {
+          heading: { en: "How much you get" },
+          lead: {
+            en: "30% of your average gross salary over your last 5 years, not counting transport allowance, for 15 years of contributions. Each extra year adds 2%.",
+          },
+          pictogram: "pension",
+          items: [
+            { id: "15", label: { en: "15 years" }, value: { en: "30%" } },
+            { id: "20", label: { en: "20 years" }, value: { en: "40%" } },
+            { id: "25", label: { en: "25 years" }, value: { en: "50%" } },
+            { id: "30", label: { en: "30 years" }, value: { en: "60%" } },
+          ],
+          note: { text: { en: "Worked out from the rule: 30% at 15 years, plus 2% for each extra year. Imisanzu." }, check: false },
+          figureId: "F-21",
+          after: {
+            heading: { en: "Once you retire" },
+            items: [
+              { id: "medical", title: { en: "Keep RAMA" }, body: { en: "Monthly pensioners can keep their RAMA medical cover, and their dependants’, for 7.5% of the pension." } },
+              {
+                id: "life-certificate",
+                title: { en: "Send a life certificate every year" },
+                body: { en: "Pensioners, and children over 18 still in school, send a certificate of being alive each year. It comes from Irembo." },
+              },
+              {
+                id: "back-to-work",
+                title: { en: "Going back to work" },
+                body: { en: "Your monthly pension stops and is worked out again when you retire again. A lump sum already received is repaid first." },
+              },
+            ],
+          },
+        },
+        climb: {
+          heading: { en: "Why the rate is rising" },
+          statements: [
+            { id: "reviewed", label: { en: "Not reviewed since" }, value: { en: "1962" } },
+            { id: "life", label: { en: "Life expectancy" }, value: { en: "43 → almost 70" }, change: { from: "43", to: "70", toLead: { en: "almost" } } },
+          ],
+          body: {
+            en: "The rate had not been reviewed since 1962, while life expectancy rose from 43 years then to almost 70 years now. It now rises step by step to 2030.",
+          },
+          stamp: reformFaqs,
+        },
+        voluntary: {
+          heading: { en: "Working on your own?" },
+          lead: { en: "Keep saving for a pension when you work on your own. You choose a monthly “voluntary salary” and pay 12% of it." },
+          items: [
+            { id: "who", title: { en: "Who can join" }, body: { en: "Former members aged 55 or under, and self-employed people aged 50 or under who were never members" } },
+            { id: "skip", title: { en: "Skipping a month" }, body: { en: "Allowed, but it lowers your pension" } },
+            { id: "salary", title: { en: "Changing your salary" }, body: { en: "It can’t rise more than 30% in 3 years. Former members can choose up to 130% of their last salary." } },
+            { id: "where", title: { en: "Where to join" }, body: { en: "Join online in Imisanzu or at a branch." } },
+          ],
+          // The service page (/services/individuals/join-voluntary-pension) is not built yet (docs/UNBUILT.md), so
+          // the action goes to Imisanzu, where members join online.
+          action: { label: { en: "Join in Imisanzu" }, path: "/portals/imisanzu" },
+          // Hands weaving a basket: working on your own (review, 8 Dec 2026). Cropped 4:5 on the basket.
+          image: photo("/images/people/basket-weaving-colour.webp", 1920, 1280, "Hands holding a coloured woven basket in progress", "Photo: Rogerirakoze, CC BY-SA 4.0"),
+          imagePosition: "45% 50%",
+        },
+      },
     },
   },
 
@@ -345,6 +521,7 @@ export const schemes: Scheme[] = [
     covers: { en: "Anyone in Rwanda or abroad, roughly 18 to 55, by choice" },
     contribution: { text: { en: "Any amount, any time, by phone with *506#" }, asAt: "Dec 2026", source: { en: "ejoheza.rssb.rw" }, check: false },
     pictogram: "ejoheza",
+    headline: { value: { en: "*506#" }, label: { en: "save any amount, any time, by phone" }, stamp: { asAt: "Dec 2026", source: { en: "ejoheza.rssb.rw" }, check: false } },
     figureIds: ["F-16", "F-17"],
     check: false,
     page: {
@@ -372,6 +549,8 @@ export const schemes: Scheme[] = [
         check: true,
         ref: "Q-62",
       },
+      // The story draws the members (F-16) beside the savings curve; the two number-card photos (the tea
+      // farmer, the market stalls) went on 9 Dec 2026, the market stalls to story.who.
       numbers: { heading: { en: "EjoHeza by the numbers" }, figureIds: ["F-16", "F-17", "EJO-01", "EJO-02"] },
       audience: {
         heading: { en: "Who can save with EjoHeza" },
@@ -391,7 +570,8 @@ export const schemes: Scheme[] = [
             id: "pension",
             title: { en: "A pension from 55" },
             body: { en: "Save more than Rwf 4,000,000 and you get a 25% bonus straight away, then the rest every month for 20 years, kept in step with inflation" },
-            image: photo("/images/people/basket-weaving-colour.webp", 1920, 1280, "Hands holding a coloured woven basket in progress", "Photo: Rogerirakoze, CC BY-SA 4.0"),
+            // The benefit photos (the basket, the family planting) went on 9 Dec 2026: the story's goal picker tells these rows.
+            link: { label: { en: "Open an EjoHeza account and save" }, path: "/services/individuals/save-with-ejoheza" },
             points: [
               { title: { en: "Under Rwf 4,000,000" }, body: { en: "You get your savings and interest as one payment" } },
               { title: { en: "Interest and incentives" }, body: { en: "Your savings earn interest, about 12% a year as cited in December 2025, and government incentives are added" }, check: true, ref: "Q-64" },
@@ -441,6 +621,7 @@ export const schemes: Scheme[] = [
         ],
       },
       howTo: {
+        visual: { portalId: "ejoheza", screenSrc: "/screens/ejoheza-live-landing.webp" },
         heading: { en: "How to start saving" },
         steps: [
           {
@@ -503,6 +684,118 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * EjoHeza told as a story (9 Dec 2026, spec-scheme-stories.md, batch 3): save from your phone, for
+       * life at 55. Copy checked against ejoheza.md; the curve's years are the investment series' (the
+       * audited statements, fs-2023-24.md, give only the last two). The steps, the video, the answers
+       * and the laws above are reused as they are; the notice (the reform, Q-62) stays as it is.
+       */
+      story: {
+        kind: "ejoheza",
+        dial: { code: "*506#" },
+        who: {
+          heading: { en: "Made for people without a payslip" },
+          cards: [
+            {
+              id: "farmers",
+              title: { en: "Farmers" },
+              image: photo("/images/people/woman-working-hillside.webp", 1920, 1280, "A woman working a hillside field with a baby on her back", "Photo: Lramkin, CC BY-SA 4.0"),
+              imagePosition: "40% 50%",
+            },
+            {
+              id: "traders",
+              title: { en: "Traders" },
+              // Cropped 4:5 on the woman at the stalls (the photo's right edge).
+              image: photo("/images/people/market-stalls.webp", 1920, 1440, "A woman at the grain and flour stalls in Kimironko market", "Photo: Hanay, CC BY-SA 3.0"),
+              imagePosition: "95% 50%",
+            },
+            {
+              id: "moto-drivers",
+              title: { en: "Moto drivers" },
+              image: photo("/images/people/moto-taxi.webp", 1920, 1440, "A moto taxi rider passing pedestrians in Kigali", "Photo: Fanny Schertzer, CC BY-SA 3.0"),
+              imagePosition: "80% 50%",
+            },
+          ],
+          line: {
+            text: {
+              en: "Rwandans and foreign residents, roughly 18 to 55. Parents can open accounts for children under 16, and the diaspora can save from abroad. Salaried workers can also save.",
+            },
+            stamp: { asAt: "Dec 2026", source: { en: "ejoheza.rssb.rw" }, check: false },
+          },
+        },
+        ways: {
+          // The H1 already says "any amount, any time": the heading is the lead's own words.
+          heading: { en: "Save in the way that suits you" },
+          lead: { en: "There is no fixed rate and no minimum." },
+          code: "*506#",
+          items: [
+            { id: "ussd", text: { en: "*506# on MTN and Airtel." } },
+            { id: "momo", text: { en: "Mobile money or banks." } },
+            { id: "web", text: { en: "Online at ejoheza.rssb.rw." } },
+            { id: "standing", text: { en: "Standing orders." } },
+            { id: "saye", text: { en: "Save As You Spend." } },
+            { id: "groups", text: { en: "Saving groups." } },
+            { id: "others", text: { en: "Saving for others." } },
+          ],
+          stamp: { asAt: "Dec 2026", source: { en: "ejoheza.rssb.rw" }, check: false },
+        },
+        growth: {
+          heading: { en: "How it grows" },
+          seriesId: "ejoheza-savings",
+          pointIds: ["2019", "2020", "2021", "2022", "2023", "2024"],
+          measure: { en: "Member savings, audited" },
+          figures: [
+            { figureId: "F-16", label: { en: "Registered members" } },
+            { figureId: "EJO-03", label: { en: "Membership since 2020" } },
+          ],
+        },
+        goals: {
+          heading: { en: "What your savings can do" },
+          lead: { en: "A pension when you are older, help with a house or school fees now, and cover for your family" },
+          items: [
+            {
+              id: "pension",
+              tab: { en: "At 55" },
+              pictogram: "pension",
+              value: "25%",
+              text: {
+                en: "Savings over Rwf 4,000,000: an immediate 25% bonus, then the rest paid monthly over 20 years, indexed to inflation. Less than that: a lump sum with interest.",
+              },
+            },
+            { id: "house", tab: { en: "A house" }, pictogram: "house", value: "40%", text: { en: "Withdraw 40% of your savings and interest as a lump sum." } },
+            {
+              id: "school",
+              tab: { en: "School fees" },
+              pictogram: "book",
+              value: "40%",
+              text: { en: "For your own or your children’s education, as long as Rwf 4,000,000 stays in the account." },
+            },
+            {
+              id: "family",
+              tab: { en: "Your family" },
+              pictogram: "family",
+              heading: { en: "Life insurance and funeral cover" },
+              conditions: {
+                intro: { en: "If you meet all of these:" },
+                items: [
+                  { id: "id", label: { en: "You’re a Rwandan with a permanent ID, aged 16+" } },
+                  { id: "category", label: { en: "Your household is in social category 1 or 2" } },
+                  { id: "save", label: { en: "You save Rwf 15,000+ a year" } },
+                  { id: "member", label: { en: "You’ve been a member for at least a year" } },
+                ],
+              },
+              after: { en: "Heirs receive benefits if a member dies, before or after 55." },
+            },
+            {
+              id: "illness",
+              tab: { en: "If you fall ill or are disabled" },
+              pictogram: "shield",
+              text: { en: "Permanent illness or disability benefits, before and after 55." },
+            },
+          ],
+          stamp: { asAt: "Dec 2026", source: { en: "ejoheza.rssb.rw" }, sourceLong: { en: "ejoheza.rssb.rw › Benefits (current rules)" }, check: false },
+        },
+      },
     },
   },
 
@@ -517,6 +810,7 @@ export const schemes: Scheme[] = [
     covers: { en: "Public servants and staff of enrolled employers, with their families" },
     contribution: { text: { en: "15% of basic salary: 7.5% from you, 7.5% from your employer" }, ...ramaLaw },
     pictogram: "medical",
+    headline: { value: { en: "85%" }, label: { en: "of your care and medicines, paid by RSSB" }, stamp: ramaLaw },
     figureIds: ["F-20"],
     check: false,
     page: {
@@ -542,6 +836,8 @@ export const schemes: Scheme[] = [
         text: { en: "RAMA members can now have their medicines delivered at home, in all 30 districts" },
         link: { label: { en: "How it works" }, path: "/impact/projects/eprescription-and-home-delivery" },
       },
+      // 9 Dec 2026: the story draws the partner network (MED-01) as its dark band; the number cards and
+      // their two photos (Butaro hospital, the couple at a laptop) went.
       numbers: { heading: { en: "RAMA by the numbers" }, figureIds: ["MED-01", "MED-02", "MED-03", "MED-04"] },
       audience: {
         heading: { en: "Who the medical scheme covers" },
@@ -558,6 +854,8 @@ export const schemes: Scheme[] = [
           { id: "pensioners", title: { en: "Pensioners" }, body: { en: "On a monthly pension, keep your cover for 7.5% of your pension, if you contributed while you worked" } },
         ],
       },
+      // The story tells these rows as the bill, the care map, the network and the medicines rows; the
+      // scanner photo went on 9 Dec 2026 and the pharmacist photo moved to story.medicines.
       benefits: {
         heading: { en: "What RAMA pays for" },
         lead: { en: "Most of the care you and your family need, at most facilities in Rwanda" },
@@ -587,7 +885,6 @@ export const schemes: Scheme[] = [
             id: "where",
             title: { en: "Where you can be treated" },
             body: { en: "Show your national ID or RSSB number. The facility checks your cover in Kwivuza and you are seen." },
-            image: photo("/images/people/rssb-medical-scanner.webp", 959, 768, "Two radiographers with a patient at a scanner"),
             points: [
               { title: { en: "Public facilities" }, body: { en: "Health centres, and district, provincial, referral and specialised hospitals" } },
               { title: { en: "Pharmacies" }, body: { en: "Across the country" } },
@@ -629,6 +926,7 @@ export const schemes: Scheme[] = [
         ],
       },
       howTo: {
+        visual: { portalId: "kwivuza", screenSrc: "/screens/kwivuza-voucher.webp" },
         heading: { en: "How to get and use RAMA" },
         steps: [
           {
@@ -722,6 +1020,100 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * RAMA told as a story (9 Dec 2026, spec-scheme-stories.md, batch 1): one bill, two payers. Copy
+       * checked against medical-rama.md. The audience cells, the rates, the steps, the video, the
+       * answers and the laws above are reused as they are.
+       */
+      story: {
+        kind: "medical",
+        bill: {
+          heading: { en: "One bill, two payers" },
+          lead: { en: "When you get care, RSSB pays 85% of the bill and you pay 15%." },
+          title: { en: "Bill" },
+          // The library's covered services, drawn without amounts.
+          items: [
+            { id: "consultation", label: { en: "Consultation" } },
+            { id: "laboratory", label: { en: "Laboratory tests" } },
+            { id: "imaging", label: { en: "Imaging" } },
+            { id: "medicines", label: { en: "Medicines" } },
+          ],
+          total: { en: "Total" },
+          payers: [
+            { id: "rssb", percent: 85, value: { en: "85%" }, label: { en: "paid by RSSB" }, key: { en: "RSSB" } },
+            { id: "you", percent: 15, value: { en: "15%" }, label: { en: "paid by you" }, key: { en: "You" } },
+          ],
+          note: { en: "Eligible services and prescribed medicines." },
+          stamp: ramaLaw,
+        },
+        who: { heading: { en: "Who it covers" }, pictogram: "family" },
+        // medical-rama.md › What's covered (rssb.rw; 2014–15 report).
+        care: {
+          heading: { en: "What it covers" },
+          lead: { en: "Most of the care you and your family need, at most facilities in Rwanda" },
+          groups: [
+            {
+              id: "care",
+              title: { en: "Care" },
+              items: [
+                { id: "consultations", label: { en: "Consultations" } },
+                { id: "imaging", label: { en: "Imaging, including CT and MRI" } },
+                { id: "dental", label: { en: "Dental care and prostheses" } },
+                { id: "surgery", label: { en: "Surgery" } },
+                { id: "hospitalisation", label: { en: "Hospitalisation" } },
+                { id: "check-ups", label: { en: "Comprehensive check-ups" } },
+              ],
+            },
+            {
+              id: "treatment",
+              title: { en: "Medicines and treatment" },
+              items: [
+                { id: "medicines", label: { en: "Medicines, including chemotherapy" } },
+                { id: "dialysis", label: { en: "Dialysis" } },
+                { id: "physiotherapy", label: { en: "Physiotherapy" } },
+                { id: "laboratory", label: { en: "Laboratory tests" } },
+              ],
+            },
+            {
+              id: "devices",
+              title: { en: "Devices" },
+              items: [
+                { id: "eye-care", label: { en: "Eye care, including lenses and frames" } },
+                { id: "limbs", label: { en: "Limb prostheses and orthoses" } },
+              ],
+            },
+          ],
+        },
+        // medical-rama.md › Where: 810 (2020) → 1,152 (2025), press, FY2024/25 results. rssb.rw's undated
+        // "785+" is not used (Q-40).
+        network: {
+          heading: { en: "Where you can use it" },
+          lead: { en: "Show your national ID or RSSB number. The facility checks your cover in Kwivuza and you are seen." },
+          label: { en: "Partner facilities" },
+          from: { value: { en: "810" }, count: 810, year: "2020" },
+          to: { figureId: "MED-01", count: 1152, year: "2025" },
+          kinds: [
+            { en: "Public health centres, and district, provincial, referral and specialised hospitals" },
+            { en: "Pharmacies nationwide" },
+            { en: "Private polyclinics, clinics and hospitals under contract" },
+          ],
+          fieldLabel: { en: "810 partner facilities in 2020, 1,152 in 2025." },
+        },
+        // medical-rama.md › Digital services (The New Times, 13 Mar 2026).
+        medicines: {
+          heading: { en: "Medicines, now without paper" },
+          items: [
+            { id: "eprescription", text: { en: "ePrescription since October 2025: no paper prescription needed." } },
+            { id: "home", text: { en: "Medicines at home since 11 March 2026, with KASHA." } },
+            { id: "order", text: { en: "Order by app, WhatsApp, *911# or the toll-free line 9111." } },
+            { id: "delivery", text: { en: "Delivery in all 30 districts, for a fee of Rwf 590–1,770 paid by the patient." } },
+          ],
+          stamp: { asAt: "Mar 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 13 Mar 2026" }, check: true },
+          action: { label: { en: "How it works" }, path: "/impact/projects/eprescription-and-home-delivery" },
+          image: photo("/images/people/pharmacist-kigali.webp", 1920, 1440, "A pharmacist in a white coat in a Kigali pharmacy", "Photo: President’s Malaria Initiative, public domain"),
+          imagePosition: "92% 50%",
+        },
+      },
     },
   },
 
@@ -745,6 +1137,7 @@ export const schemes: Scheme[] = [
       ref: "Q-45",
     },
     pictogram: "mutuelle",
+    headline: { value: { en: "Rwf 200" }, label: { en: "a visit at a public health centre" }, stamp: rssbSite() },
     figureIds: ["F-10", "F-12"],
     check: false,
     page: {
@@ -758,7 +1151,9 @@ export const schemes: Scheme[] = [
           en: "Mutuelle de Santé is Rwanda’s solidarity health insurance. Each household pays a yearly premium per person, set by its income; the poorest pay nothing. In 2026 it turned 25 and added cancer care and dialysis.",
           rw: "Buri wese akwiye kubona ubuvuzi bufite ireme. Ni yo mpamvu gahunda y’ubwisungane mu kwivuza itanga ubwishingizi bw’indwara buhendutse ariko bwuzuye ku banyarwanda bose.",
         },
-        image: photo("/images/places/health-post-rugobagoba.webp", 1920, 1440, "The health post at Rugobagoba, among green hedges", "Photo: Patricia Debinta, CC BY-SA 4.0"),
+        // 9 Dec 2026: a household is the story, so the hero is RSSB's own photo of a family planting
+        // together (no licence credit); the health post moved to story.copay.
+        image: photo("/images/people/rssb-family-planting.webp", 1600, 1067, "A family planting a pepper plant together"),
         actions: [
           { label: { en: "Join and pay for Mutuelle" }, path: "/services/individuals/join-and-pay-mutuelle" },
           { label: { en: "See what you pay" }, path: "/schemes/mutuelle#contributions" },
@@ -772,6 +1167,8 @@ export const schemes: Scheme[] = [
         check: true,
         ref: "Q-45",
       },
+      // 9 Dec 2026: the story draws the coverage (F-10) as its dark band; the number cards and their two
+      // photos (the tea farmers, the hillside homes) went.
       numbers: { heading: { en: "Mutuelle by the numbers" }, figureIds: ["F-10", "F-12", "MUT-01", "F-11"] },
       audience: {
         heading: { en: "Who Mutuelle de Santé covers" },
@@ -782,6 +1179,8 @@ export const schemes: Scheme[] = [
           { id: "foreigners", title: { en: "Some foreign residents" }, body: { en: "Some foreign residents can join. Call 4044 to check whether you can." }, check: true, ref: "Q-49" },
         ],
       },
+      // The story tells these rows as the Rwf 200 cells and the services added in 2026; their stand-in
+      // photos (the father and child, the surgical team) went on 9 Dec 2026.
       benefits: {
         heading: { en: "What Mutuelle pays for" },
         lead: { en: "Care at every public facility, for a small share of the cost" },
@@ -790,7 +1189,7 @@ export const schemes: Scheme[] = [
             id: "copay",
             title: { en: "Rwf 200 a visit to the health centre" },
             body: { en: "You pay Rwf 200 for each health-centre visit and 10% of a hospital bill. Mutuelle pays the rest, at every public health facility." },
-            image: photo("/images/people/rssb-father-and-child.webp", 1920, 1280, "A father carrying his small child along a path"),
+            link: { label: { en: "Join and pay for Mutuelle de Santé" }, path: "/services/individuals/join-and-pay-mutuelle" },
             points: [
               { title: { en: "Public facilities" }, body: { en: "Every public health facility, from health centres to hospitals" } },
               { title: { en: "Scans" }, body: { en: "CT and MRI scans at more facilities since March 2024" } },
@@ -846,6 +1245,7 @@ export const schemes: Scheme[] = [
           { id: "funding", title: { en: "Who funds Mutuelle" }, body: { en: "Members pay about 48% and the government about 52%. Banks and insurers now contribute too." }, check: true },
         ],
       },
+      // The market-hall photo over the steps went on 9 Dec 2026: it did not show joining or paying.
       howTo: {
         heading: { en: "How to join and pay" },
         steps: [
@@ -861,6 +1261,7 @@ export const schemes: Scheme[] = [
           },
         ],
       },
+      proof: { heading: { en: "Mutuelle de Santé at 25" }, storyId: "I-01" },
       trend: {
         heading: { en: "From 7% to almost 9 in 10 Rwandans" },
         lead: { en: "Mutuelle de Santé marked 25 years in February 2026. In 2019 Rwanda received ISSA’s Outstanding Achievement Award for it." },
@@ -924,6 +1325,97 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * Mutuelle de Santé told as a story (9 Dec 2026, spec-scheme-stories.md, batch 1): a household,
+       * not a person. Copy checked against cbhi-mutuelle.md. The premium table, the trend, the steps,
+       * the answers and the laws above are reused as they are.
+       */
+      story: {
+        kind: "mutuelle",
+        household: {
+          heading: { en: "Cover starts when the whole household has paid" },
+          body: { en: "Membership is per household: cover starts when every member of the household has paid." },
+          stamp: { asAt: "In force, Dec 2026", source: { en: "Law 03/2015" }, sourceLong: { en: "Law n° 03/2015 of 02/03/2015" }, check: false },
+          members: 5,
+          bracket: { en: "Cover starts" },
+          note: {
+            text: { en: "Instalments allowed, with care available before the full amount is paid." },
+            stamp: { asAt: "Feb 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 26 Feb 2026" }, check: true },
+          },
+        },
+        // The bars split each premium between the member and the government, as the table's "Who pays".
+        premiums: {
+          heading: { en: "What each person pays a year" },
+          lead: {
+            en: "Your household’s category follows its income in the national social registry, confirmed by local authorities. For the year starting July 2026.",
+          },
+          tableId: "mutuelle-premiums",
+          shares: [
+            { rowId: "1", member: 0, government: 4000 },
+            { rowId: "2", member: 3000, government: 1000 },
+            { rowId: "3", member: 5000, government: 0 },
+            { rowId: "4", member: 8000, government: 0 },
+            { rowId: "5", member: 20000, government: 0 },
+          ],
+          keys: { member: { en: "You pay" }, government: { en: "Government pays" } },
+          notes: [
+            {
+              text: { en: "Over 90% of members are in the Rwf 4,000–8,000 categories." },
+              stamp: { asAt: "Feb 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 24 Feb 2026" }, check: true },
+            },
+            // cbhi-mutuelle.md › Funding (press-cbhi-reform-2026.md); as the funding point above, to check.
+            {
+              text: { en: "Members fund about 48% of Mutuelle, the government about 52%." },
+              stamp: { asAt: "Feb 2026", source: { en: "KT Press; The New Times" }, sourceLong: { en: "KT Press and The New Times, Feb 2026" }, check: true },
+            },
+          ],
+        },
+        copay: {
+          heading: { en: "Then care from Rwf 200 a visit" },
+          figureIds: ["MUT-02", "MUT-03"],
+          image: photo("/images/places/health-post-rugobagoba.webp", 1920, 1440, "The health post at Rugobagoba, among green hedges", "Photo: Patricia Debinta, CC BY-SA 4.0"),
+          imagePosition: "50% 55%",
+          caption: { en: "Care at all public health facilities." },
+        },
+        // cbhi-mutuelle.md › What you get (The New Times, 24 Feb 2026; the March 2024 notice).
+        added: {
+          heading: { en: "Added in 2026" },
+          lead: { en: "In its 25th year, Mutuelle started paying for treatments it did not cover before" },
+          items: [
+            { id: "cancer", title: { en: "Cancer diagnosis and treatment" } },
+            { id: "haemodialysis", title: { en: "Haemodialysis" } },
+            { id: "kidney-transplants", title: { en: "Kidney transplants" } },
+            { id: "cardiology", title: { en: "Interventional cardiology" } },
+            { id: "neurosurgery", title: { en: "Neurosurgery" } },
+            { id: "orthopaedics", title: { en: "Advanced orthopaedics" } },
+            { id: "blood", title: { en: "Blood products" } },
+            { id: "nutrition", title: { en: "Nutrition support" } },
+            { id: "medicines", title: { en: "More medicines" } },
+          ],
+          stamp: { asAt: "Feb 2026", source: { en: "The New Times" }, sourceLong: { en: "The New Times, 24 Feb 2026" }, check: true },
+          note: { text: { en: "CT scan and MRI at more facilities." }, stamp: { asAt: "Mar 2024", source: { en: "RSSB notice" }, check: false } },
+        },
+        // The points are the trend's (above). Each financial year sits at its middle (2018/19 at 2019);
+        // 2018/19 steps down to a smaller numeral and ~2020 to a dot, so the two do not crowd.
+        // cbhi-mutuelle.md › Recognition: the award went to the country, not to RSSB (C-46). The quote's
+        // lead-in leaves out ISSA's "more than 90%" (2019), which would sit beside 77.9% for 2018/19.
+        coverage: {
+          heading: { en: "25 years, from 7% to about 9 in 10" },
+          lead: { en: "Mutuelle de Santé marked 25 years in February 2026." },
+          points: [
+            { barId: "2003", at: 2003 },
+            { barId: "2018", at: 2019, weight: "medium" },
+            { barId: "2020", at: 2020, weight: "minor" },
+            { barId: "2025", at: 2025 },
+          ],
+          quote: {
+            lead: { en: "ISSA, on Rwanda’s coverage:" },
+            text: { en: "“…in such a short time frame… exceptional from a global perspective”" },
+            attribution: { en: "ISSA Outstanding Achievement Award, awarded to Rwanda for its CBHI, Brussels, 18 Oct 2019." },
+            stamp: { asAt: "18 Oct 2019", source: { en: "RSSB press release" }, check: false },
+          },
+        },
+      },
     },
   },
 
@@ -944,6 +1436,7 @@ export const schemes: Scheme[] = [
       ref: "Q-52",
     },
     pictogram: "maternity-leave",
+    headline: { value: { en: "14 weeks" }, label: { en: "of leave on full salary" }, stamp: maternityLaw },
     figureIds: ["F-15"],
     check: false,
     page: {
@@ -960,9 +1453,12 @@ export const schemes: Scheme[] = [
         image: photo("/images/people/pregnant-woman-with-friends.webp", 1920, 1280, "A pregnant woman laughing with her friends among trees", "Photo: Muhirehussein12, CC BY-SA 4.0"),
         actions: [
           { label: { en: "Claim maternity leave" }, path: "/services/employers/claim-maternity-leave" },
-          { label: { en: "Check who is eligible" }, path: "/schemes/maternity-leave#who" },
+          // The story has no "who" band (9 Dec 2026): the answers open with "Am I eligible?".
+          { label: { en: "Check who is eligible" }, path: "/schemes/maternity-leave#faq" },
         ],
       },
+      // The figures are told in the story (the paid-within-30-days band); their two photos (the couple
+      // in an office, the women winnowing sorghum) went on 9 Dec 2026.
       numbers: { heading: { en: "Maternity leave by the numbers" }, figureIds: ["F-15", "MAT-03", "MAT-01", "MAT-02"] },
       audience: {
         heading: { en: "Who gets maternity leave pay" },
@@ -993,6 +1489,7 @@ export const schemes: Scheme[] = [
               ],
               stamp: maternityLaw,
             },
+            link: { label: { en: "Claim maternity leave" }, path: "/services/employers/claim-maternity-leave" },
             points: [
               {
                 title: { en: "How much" },
@@ -1005,7 +1502,7 @@ export const schemes: Scheme[] = [
             id: "difficult",
             title: { en: "When a birth is difficult" },
             body: { en: "The law gives more time, or pay, when a birth does not go as planned" },
-            image: photo("/images/people/rssb-maternity-ultrasound.webp", 960, 768, "A doctor giving a pregnant woman an ultrasound scan"),
+            // The ultrasound photo went on 9 Dec 2026: the story draws these cases as branches of the weeks.
             points: [
               { title: { en: "Complications" }, body: { en: "One more month, on full pay" } },
               { title: { en: "A premature baby" }, body: { en: "Extra leave while your baby is cared for, partly paid back, then your full 14 weeks" } },
@@ -1040,6 +1537,7 @@ export const schemes: Scheme[] = [
         ],
       },
       howTo: {
+        visual: { portalId: "ishema", screenSrc: "/screens/ishema-dashboard.webp" },
         heading: { en: "How your employer claims" },
         lead: { en: "Online in Ishema since 10 January 2025: no paper, no trip to a branch" },
         steps: [
@@ -1047,7 +1545,8 @@ export const schemes: Scheme[] = [
           {
             id: "upload",
             title: { en: "Upload the documents" },
-            body: { en: "The payslip, the child’s birth certificate, a leave form signed by both of you, and a medical certificate if needed" },
+            // The documents are listed once, in the checklist card under the steps (review, 9 Dec 2026).
+            body: { en: "Upload the documents listed below." },
           },
           {
             id: "track",
@@ -1084,6 +1583,80 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * Maternity leave told as a story (9 Dec 2026, spec-scheme-stories.md, batch 2): 14 weeks, week by
+       * week. Copy checked against maternity-leave.md. The steps and their screen, the contribution table,
+       * the answers and the laws above are reused as they are; the figures (MAT-01, MAT-02, F-15) stamp
+       * the paid-within-30-days band. The pre-digital "10 papers" is not used: its year is unconfirmed.
+       */
+      story: {
+        kind: "maternity",
+        weeks: {
+          // "Week by week", not "14 weeks on full salary": the hero's H1 already says it (review, 9 Dec 2026).
+          heading: { en: "Week by week" },
+          lead: { en: "Your employer keeps paying your salary the whole time. RSSB then pays your employer back for the last 8 weeks." },
+          stamp: { ...maternityLaw, source: { en: "Law 049/2024, Art. 11–12" }, sourceLong: { en: "Law n° 049/2024 of 04/06/2024, Art. 11–12" } },
+          total: 14,
+          runs: [
+            { to: 6, label: { en: "Your employer pays" }, rssb: false },
+            { to: 14, label: { en: "RSSB pays your employer back" }, rssb: true },
+          ],
+          line: { en: "Full salary, every week" },
+          marker: { en: "From week 7" },
+          trackLabel: { en: "Weeks 1 to 6: your employer pays. Weeks 7 to 14: RSSB pays your employer back." },
+          // maternity-leave.md › What you get (rssb.rw; Law 049/2024, Art. 12).
+          branches: {
+            heading: { en: "When a birth is difficult" },
+            items: [
+              { id: "complications", title: { en: "Delivery complications" }, body: { en: "one extra fully paid month." } },
+              { id: "premature", title: { en: "Premature birth" }, body: { en: "extra leave while the baby is cared for, partly reimbursed, then the full 14 weeks." } },
+              { id: "stillbirth", title: { en: "Stillbirth from week 20" }, body: { en: "8 weeks’ salary, 2 of them reimbursed by RSSB." } },
+              { id: "mother", title: { en: "If the mother dies during leave" }, body: { en: "RSSB pays the rest to the father or legal guardian." } },
+            ],
+            stamp: { ...maternityLaw, source: { en: "Law 049/2024, Art. 12; rssb.rw" }, sourceLong: { en: "Law n° 049/2024 of 04/06/2024, Art. 12; rssb.rw, Maternity leave scheme" } },
+          },
+        },
+        // maternity-leave.md › What you get: the amount (Law 049/2024, Art. 11).
+        amount: {
+          heading: { en: "How the amount is worked out" },
+          parts: [
+            { id: "salary", kind: "term", text: { en: "Average monthly salary" }, caption: { en: "of the months before the leave ends" } },
+            { id: "divide", kind: "op", text: "÷" },
+            { id: "thirty", kind: "op", text: "30" },
+            { id: "times", kind: "op", text: "×" },
+            { id: "days", kind: "term", text: { en: "reimbursable days" }, caption: { en: "for each day RSSB covers" } },
+          ],
+          said: { en: "Your average monthly salary before the leave ends, divided by 30, for each day RSSB covers, up to your declared salary" },
+          note: {
+            text: { en: "Capped at the declared salary." },
+            stamp: { ...maternityLaw, source: { en: "Law 049/2024, Art. 11" }, sourceLong: { en: "Law n° 049/2024 of 04/06/2024, Art. 11" } },
+          },
+        },
+        // maternity-leave.md › What you get (30 days: rssb.rw; up to 63 days: press) and › Before and after
+        // going digital (+47%: press, FY2024/25); › Who it's for (838,000+: press, FY2024/25).
+        paid: {
+          heading: { en: "Paid within 30 days" },
+          from: { value: "63", days: 63 },
+          to: { value: "30 days", days: 30 },
+          lines: [
+            { text: { en: "A complete claim is paid within 30 days. It used to take up to 63." }, figureId: "MAT-01" },
+            { text: { en: "Maternity payouts rose 47% in FY2024/25 with digital claims." }, figureId: "MAT-02" },
+          ],
+          members: { figureId: "F-15", label: { en: "members covered" } },
+        },
+        // maternity-leave.md › How employers claim (Ishema, since 10 Jan 2025).
+        uploads: {
+          heading: { en: "Upload the documents" },
+          items: [
+            { id: "payslip", label: { en: "The payslip" } },
+            { id: "birth-certificate", label: { en: "The child’s birth certificate" } },
+            { id: "form", label: { en: "A leave or consent form signed by employer and employee" } },
+            { id: "medical", label: { en: "A medical certificate if needed" } },
+          ],
+          stamp: { asAt: "Since 10 Jan 2025", source: { en: "Ishema" }, check: false },
+        },
+        costs: { heading: { en: "What it costs" } },
+      },
     },
   },
 
@@ -1105,6 +1678,12 @@ export const schemes: Scheme[] = [
       ref: "Q-36",
     },
     pictogram: "occupational-hazards",
+    // The rate's own stamp (rssb.rw), which keeps the open question on the salary base (Q-36).
+    headline: {
+      value: { en: "2%" },
+      label: { en: "of salary, paid by your employer only" },
+      stamp: { asAt: "Dec 2026", source: { en: "rssb.rw" }, sourceLong: { en: "rssb.rw publications, Nov 2026 notice; the salary base is being confirmed" }, check: true, ref: "Q-36" },
+    },
     figureIds: ["F-14"],
     check: false,
     page: {
@@ -1129,6 +1708,8 @@ export const schemes: Scheme[] = [
         text: { en: "Employers now declare and pay work-injury cover separately from pension, each with its own payment number" },
         link: { label: { en: "See what employers pay" }, path: "/schemes/occupational-hazards#contributions" },
       },
+      // The story keeps the reserves (OH-01) and draws the 75% on its scale; the two number-card photos
+      // (the young men carrying bricks, the tea worker) went on 9 Dec 2026.
       numbers: { heading: { en: "Work-injury cover by the numbers" }, figureIds: ["F-14", "OH-02", "OH-01"] },
       audience: {
         heading: { en: "Who is covered, and for what" },
@@ -1147,7 +1728,7 @@ export const schemes: Scheme[] = [
             id: "recover",
             title: { en: "Care and income while you recover" },
             body: { en: "RSSB pays for the treatment of your injury or illness, and pays you 75% of your usual daily earnings until you recover" },
-            image: photo("/images/people/rssb-site-workers-helmets.webp", 960, 768, "Five site workers in helmets and high-visibility vests at a housing site"),
+            // The benefit photos (the site workers in helmets, the nurse) went on 9 Dec 2026: the story draws the benefits as a scale.
             points: [
               { title: { en: "Medical care" }, body: { en: "Treatment for the injury or illness" } },
               { title: { en: "75% of your earnings" }, body: { en: "Your average daily earnings over the last 3 months, for up to 180 days" } },
@@ -1269,6 +1850,94 @@ export const schemes: Scheme[] = [
         ],
       },
       related: { heading: { en: "Other schemes that may cover you" } },
+      /*
+       * Occupational hazards told as a story (9 Dec 2026, spec-scheme-stories.md, batch 2): the day an
+       * accident happens, and after. Copy checked against occupational-hazards.md. The survivors' table,
+       * the contribution table, the answers and the laws above are reused as they are; the reserves
+       * (OH-01) are the one figure kept from the numbers band.
+       */
+      story: {
+        kind: "hazards",
+        // occupational-hazards.md › What's covered (rssb.rw; Imisanzu).
+        covered: {
+          heading: { en: "Covered on the job, on the way, and on the road" },
+          lead: { en: "Every employee whose employer is registered with RSSB" },
+          pictogram: "occupational-hazards",
+          items: [
+            { id: "job", title: { en: "While doing your job" } },
+            { id: "commute", title: { en: "On the way to or from work" } },
+            { id: "trip", title: { en: "On an authorised work trip" } },
+            { id: "illness", title: { en: "An illness your work causes" } },
+          ],
+        },
+        // occupational-hazards.md › How to claim (rssb.rw). Declaring online with no branch visit rests on
+        // Q-55 (rssb.rw still marks online claims "Coming soon", C-24).
+        incident: {
+          heading: { en: "If it happens" },
+          steps: [
+            { id: "report", title: { en: "Report the incident." } },
+            {
+              id: "declare",
+              title: { en: "Declare it." },
+              note: { en: "You, your employer or your next of kin can declare. Employees declare in Imisanzu; employers declare in Ishema. No branch visit is needed." },
+              check: true,
+              ref: "Q-55",
+            },
+            { id: "medical", title: { en: "Get a medical report from the treating doctor, who can submit it digitally." } },
+            { id: "employer", title: { en: "Get the employer’s acknowledgement." } },
+            { id: "kin", title: { en: "Add next-of-kin details." } },
+            { id: "bills", title: { en: "Add medical bills if you’ve already paid them." } },
+          ],
+          stamp: rssbSite(),
+          // No quiet action here: "Declare a work accident" (the hero's) goes to a service page not built yet.
+          // Young men carrying bricks (CREDITS.md), cropped on the first two. It replaced the road-repair
+          // photo, which shows a car repair (review, 9 Dec 2026); RSSB's site-workers photo (960 × 768) was
+          // tried first and is visibly soft at 2x in this 4:5 frame.
+          image: photo("/images/people/builders-carrying-bricks.webp", 1920, 1280, "Young men carrying bricks on a building site", "Photo: Masako Kato, CC BY-SA 4.0"),
+          imagePosition: "30% 50%",
+        },
+        // occupational-hazards.md › What you get (rssb.rw).
+        scale: {
+          heading: { en: "What you get" },
+          lead: { en: "Your care, your income while you recover, and a pension if you can’t work again" },
+          from: { en: "You recover" },
+          to: { en: "You can’t work again" },
+          stops: [
+            { id: "recover", value: { en: "75%" }, text: { en: "of your average daily earnings over the last 3 months, while you recover, for up to 180 days" } },
+            { id: "lump-sum", value: { en: "Under 15%" }, qualifier: { en: "permanent incapacity" }, text: { en: "a lump sum equal to 3 years of that pension" } },
+            { id: "pension", value: { en: "15% or more" }, qualifier: { en: "permanent incapacity" }, text: { en: "a pension in proportion to your incapacity" } },
+            { id: "full", value: { en: "85%" }, text: { en: "of your average monthly earnings over the last 3 months, if you can never work again" } },
+          ],
+          care: { en: "Medical care for the injury or illness, throughout." },
+          stamp: rssbSite(),
+        },
+        // occupational-hazards.md › What you get › Survivors, in the library's words (the shares are the
+        // survivors' table's); the life certificate: press releases, 2018–2025.
+        family: {
+          heading: { en: "If the worst happens, your family" },
+          pictogram: "family",
+          tableId: "oh-survivors",
+          shares: [
+            { rowId: "spouse", text: { en: "to the widow or widower" } },
+            { rowId: "child-one", text: { en: "for each child if one parent survives" } },
+            { rowId: "child-both", text: { en: "for each child if both parents have died" } },
+            { rowId: "parent", text: { en: "for each dependent parent" } },
+          ],
+          note: { text: { en: "Annuitants send a life certificate every year." } },
+        },
+        // occupational-hazards.md › Contribution: 2% of gross salary, employer only (rssb.rw); the base,
+        // gross or basic, is Q-36. Declared and paid separately from the November 2026 declaration (Ishema).
+        employer: {
+          heading: { en: "Your employer pays for it" },
+          value: { en: "2%" },
+          label: { text: { en: "of gross salary, paid by your employer only. Nothing is taken from your salary." }, check: true, ref: "Q-36" },
+          line: {
+            text: { en: "From the November 2026 declaration, it is declared and paid separately from the pension." },
+            stamp: { asAt: "Nov 2026", source: { en: "Ishema" }, check: false },
+          },
+        },
+        reserves: { figureId: "OH-01" },
+      },
     },
   },
 ];
@@ -1295,6 +1964,15 @@ export const schemesOverview: SchemesOverview = {
     getLabel: { en: "What you get" },
     payLabel: { en: "What it costs" },
     linkLabel: { en: "About" },
+  },
+  journey: {
+    heading: { en: "Where the schemes meet your life" },
+    lead: { en: "Six moments, and the schemes that help in each" },
+  },
+  bento: {
+    heading: { en: "The six schemes" },
+    lead: { en: "What each one gives you, at a glance" },
+    schemeIds: ["pension", "medical", "mutuelle", "maternity-leave", "occupational-hazards", "ejoheza"],
   },
   compare: {
     heading: { en: "The six schemes side by side" },

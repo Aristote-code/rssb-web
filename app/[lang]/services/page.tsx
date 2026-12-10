@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { MomentsStrip } from "@/components/site/services/moments-strip";
 import { ServicesHero } from "@/components/site/services/services-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
@@ -83,7 +84,9 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
         title={overview.hero.title}
         lead={overview.hero.lead}
         search={{ label: overview.hero.searchLabel, placeholder: overview.hero.searchPlaceholder, submit: overview.hero.searchSubmit }}
+        pictograms={AUDIENCES.map((id) => audiences.find((a) => a.id === id)?.pictogram).filter((p): p is NonNullable<typeof p> => Boolean(p))}
       />
+      <RiseIn />
       <SectionBand id="tasks" tone="light" heading={list.heading} lead={list.lead}>
         <TaskFilter
           lang={lang}
@@ -98,10 +101,11 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
             clearAll: list.clearLabel,
             empty: list.emptyLabel,
             coming: list.comingLabel,
+            pending: list.pendingLabel,
           }}
         />
       </SectionBand>
-      <SectionBand id="moments" tone="subtle" heading={overview.moments.heading} lead={overview.moments.lead}>
+      <SectionBand id="moments" tone="light" heading={overview.moments.heading} lead={overview.moments.lead}>
         <MomentsStrip lang={lang} moments={moments} label={audienceUi.lifeMomentsLabel} />
       </SectionBand>
     </main>

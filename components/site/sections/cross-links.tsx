@@ -1,34 +1,60 @@
+import Image from "next/image";
+import { CardName } from "@/components/site/blocks/arrow";
 import { SiteLink } from "@/components/site/site-link";
-import { Icon } from "@/components/ui/icon";
+import type { PictogramName } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
+import { pictograms } from "@/lib/pictograms";
 
-export type CrossLink = { id: string; title: string; line: string; path: string };
+export type CrossLink = { id: string; title: string; line: string; path: string; /** A scheme's bare pictogram, at the cell's top left. */ pictogram?: PictogramName };
 
 type CrossLinksProps = { lang: Lang; links: CrossLink[] };
 
+function columns(count: number) {
+  if (count === 5) return "md:grid-cols-2 lg:grid-cols-6";
+  if (count >= 6) return "md:grid-cols-2 lg:grid-cols-3";
+  if (count === 4) return "md:grid-cols-2 lg:grid-cols-4";
+  if (count === 3) return "md:grid-cols-3";
+  if (count === 2) return "md:grid-cols-2";
+  return "";
+}
+
+/** Five links: three then two across the six columns from 1024, so the object stays whole; an odd last cell spans the row on tablets. */
+function span(i: number, count: number) {
+  return cn(count === 5 && (i < 3 ? "lg:col-span-2" : "lg:col-span-3"), (count === 5 || (count > 6 && count % 2 === 1)) && i === count - 1 && "md:col-span-2");
+}
+
 /**
- * Framer's cross-links ("Keep exploring"): plain columns under one hairline, a title and one line per
- * sibling page (no box, no pictogram). A ruled list on phones and tablets, one row from 1024.
+ * Cross-links to sibling pages ("Keep exploring", "Other schemes"), 8 Dec 2026: tint cells in one
+ * clipped radius-24 object, 2px apart, each one link: its title "Name →" at 18, one line at 16 in the
+ * secondary colour, and for a scheme its pictogram bare at the top left (as on the homepage).
  */
 export function CrossLinks({ lang, links }: CrossLinksProps) {
   if (links.length === 0) return null;
   return (
-    <ul className="flex flex-col divide-y divide-default border-t border-default lg:flex-row lg:gap-24 lg:divide-y-0">
-      {links.map((link) => (
-        <li key={link.id} className="flex min-w-0 flex-1">
-          <SiteLink
-            lang={lang}
-            path={link.path}
-            className="group flex w-full flex-row items-start gap-16 py-16 focus-visible:focus-ring lg:pt-16"
-          >
-            <span className="flex min-w-0 flex-1 flex-col gap-4">
-              <span className="text-content-accent text-primary transition-colors duration-site-quick ease-site group-hover:text-link">{link.title}</span>
-              <span className="text-caption-regular text-secondary">{link.line}</span>
-            </span>
-            <Icon name="arrow-right" size={20} className="shrink-0 text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-strong lg:hidden" />
-          </SiteLink>
-        </li>
-      ))}
+    <ul className={cn("site-tint-grid site-r-card", columns(links.length))}>
+      {links.map((link, i) => {
+        const art = link.pictogram ? pictograms[link.pictogram] : undefined;
+        return (
+          <li key={link.id} className={cn("flex min-w-0", span(i, links.length))}>
+            <SiteLink
+              lang={lang}
+              path={link.path}
+              className={cn("site-tint site-cell site-focus-inset group flex w-full flex-col gap-8", art && "site-scheme-cell justify-between gap-24")}
+            >
+              {art?.kind === "image" ? (
+                <Image src={art.src} alt="" width={art.width} height={art.height} sizes="88px" quality={90} className="site-scheme-art -ml-4 -mt-4 object-contain" />
+              ) : null}
+              <span className="flex flex-col gap-8">
+                <span className="text-highlight-medium text-primary">
+                  <CardName>{link.title}</CardName>
+                </span>
+                {link.line ? <span className="text-content-regular text-secondary">{link.line}</span> : null}
+              </span>
+            </SiteLink>
+          </li>
+        );
+      })}
     </ul>
   );
 }

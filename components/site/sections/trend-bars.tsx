@@ -13,11 +13,11 @@ type TrendBarsProps = {
   max?: number;
 };
 
-/** A dated trend as bars (a scheme's coverage since it began), with what it measures and its stamp. */
+/** A dated trend as bars (a scheme's coverage since it began) in one tint card, with what it measures and its stamp. */
 export function TrendBars({ lang, bars, stamp, note, max = 100 }: TrendBarsProps) {
   if (bars.length === 0) return null;
   return (
-    <div className="flex flex-col gap-16">
+    <div className="site-tint site-r-card flex flex-col gap-24 p-24 md:p-40">
       <Bars bars={bars} max={max} label={note ?? ""} />
       <div className="flex flex-col gap-4">
         {note ? <p className="text-content-regular text-secondary">{note}</p> : null}

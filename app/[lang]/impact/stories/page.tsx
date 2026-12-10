@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { Container } from "@/components/site/container";
 import { Section } from "@/components/site/section";
 import { CrossLinks } from "@/components/site/sections/cross-links";
@@ -8,7 +9,7 @@ import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { StoryFeature } from "@/components/site/sections/story-feature";
 import { StoryList } from "@/components/site/sections/story-list";
-import { getImpactOverview, getImpactPageUi, getStories, getStoriesHub } from "@/lib/content";
+import { getFigures, getImpactOverview, getImpactPageUi, getStories, getStoriesHub } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function StoriesPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const [hub, stories, ui, overview] = await Promise.all([getStoriesHub(lang), getStories(lang), getImpactPageUi(lang), getImpactOverview(lang)]);
+  const [hub, stories, ui, overview, figures] = await Promise.all([getStoriesHub(lang), getStories(lang), getImpactPageUi(lang), getImpactOverview(lang), getFigures(lang)]);
   const featured = stories.find((s) => s.id === hub.featuredId);
   const others = stories.filter((s) => s.id !== hub.featuredId && s.page);
   const trail = [
@@ -53,6 +54,7 @@ export default async function StoriesPage({ params }: { params: Promise<{ lang: 
 
       {featured ? (
         <Section tone="light">
+          <RiseIn />
           <Container className="flex flex-col gap-24">
             <StoryFeature
               lang={lang}
@@ -74,12 +76,12 @@ export default async function StoriesPage({ params }: { params: Promise<{ lang: 
                 link: featured.page ? { label: ui.readStory, path: `/impact/stories/${featured.slug}` } : undefined,
               }}
             />
-            <NumberStrip lang={lang} kind="sentences" cells={hub.strip} />
+            <NumberStrip lang={lang} kind="sentences" cells={hub.strip} className="lg:!grid-cols-4" />
           </Container>
         </Section>
       ) : null}
 
-      <SectionBand id="stories" tone="subtle" heading={hub.list.heading} lead={hub.list.lead}>
+      <SectionBand id="stories" tone="light" heading={hub.list.heading} lead={hub.list.lead}>
         <StoryList
           lang={lang}
           items={others.map((s) => ({
@@ -91,7 +93,11 @@ export default async function StoriesPage({ params }: { params: Promise<{ lang: 
             topicId: s.topicId,
             date: s.date,
             path: `/impact/stories/${s.slug}`,
+            image: s.poster ?? s.image ? { src: (s.poster ?? s.image)!.src } : undefined,
+            logo: s.logo ? { src: s.logo.src, width: s.logo.width, height: s.logo.height } : undefined,
+            figure: figures.find((f) => f.id === s.figureIds[0]),
           }))}
+          variant="cards"
           topics={hub.topics.map((t) => ({ value: t.id, label: t.name }))}
           labels={{
             filter: hub.list.filterLabel,

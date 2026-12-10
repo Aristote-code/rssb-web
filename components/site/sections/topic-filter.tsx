@@ -43,7 +43,7 @@ export function TopicFilter({ label, clearAll, menus, count }: TopicFilterProps)
             <FilterMenu key={menu.id} label={menu.label} options={menu.options} value={menu.value} onValueChange={menu.onValueChange} />
           ))}
       </FilterBar>
-      <p aria-live="polite" className="text-caption-regular text-muted">
+      <p aria-live="polite" className="text-caption-regular text-secondary">
         {count}
       </p>
     </div>

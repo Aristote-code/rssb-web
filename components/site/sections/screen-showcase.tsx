@@ -1,6 +1,5 @@
+import { ScreenWell } from "@/components/site/blocks/screen-well";
 import { CheckMark } from "@/components/site/check-mark";
-import { ScreenTile } from "@/components/site/media/screen-crop";
-import { ShowcaseList } from "@/components/site/sections/screen-showcase-list";
 import type { PortalFeature, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -13,56 +12,50 @@ type ScreenShowcaseProps = {
 };
 
 /**
- * What you can do (PATTERNS §2 and T5 §4, Framer CMS): each feature on its own tile with its own
- * product screen, the caption under it. From 1024, with three features or more, a 260-wide list of
- * the features stays in view beside the tiles and marks the one in view. Below 1024 the list is not
- * drawn and the tiles stack; without scripts it is a plain list of same-page links. With one or two
- * features there is no list: each tile and its caption sit side by side, alternating.
+ * RSSB's promotional mock-ups (`*-rssb-mockup.webp`) are soft crops of a marketing image: shown at a
+ * feature card's size they read blurred, so a feature card leaves them out and stands on its words
+ * (rollout B, 8 Dec 2026). The hero, drawn smaller, may still use them.
+ */
+export const isSoftScreen = (src: string) => src.includes("-rssb-mockup");
+
+/** One feature as an ink card: its product screen as a vignette in a lit well, the caption on the ink. */
+function FeatureCard({ lang, item, wide }: { lang: Lang; item: Resolved<PortalFeature>; wide?: boolean }) {
+  const screen = isSoftScreen(item.screen.image.src) ? undefined : item.screen;
+  return (
+    <article
+      aria-labelledby={`feature-${item.id}-title`}
+      className={cn("site-ink site-r-card flex h-full flex-col gap-24 p-8", wide && screen && "lg:flex-row lg:items-center lg:gap-0", !screen && "justify-end")}
+    >
+      {screen ? <ScreenWell screen={screen} className={cn(wide && "lg:w-7/12")} sizes={wide ? "(min-width: 1024px) 1080px, 150vw" : "(min-width: 768px) 900px, 150vw"} /> : null}
+      <div className={cn("flex flex-col gap-8 px-16 pb-16 md:px-24 md:pb-24", wide && screen && "lg:w-5/12 lg:p-40", !screen && "pt-64")}>
+        <h3 id={`feature-${item.id}-title`} className={cn(wide || !screen ? "text-site-h3" : "site-title-md", "site-on-dark")}>
+          {item.title} <CheckMark lang={lang} check={item.check} refId={item.ref} />
+        </h3>
+        <p className="site-measure text-content-regular site-on-dark-soft">{item.body}</p>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * What you can do (rollout B, 8 Dec 2026): a two-column grid of ink feature cards, each with its own
+ * product screen as a vignette in a lit well on top and its title and two lines under it. The first
+ * card spans both columns, its screen beside the caption from 1024; an odd last card spans the row too,
+ * so the grid never leaves a hole. One card a row on phones.
  */
 export function ScreenShowcase({ lang, items, listLabel }: ScreenShowcaseProps) {
   if (items.length === 0) return null;
-  const withList = items.length >= 3;
-
-  if (!withList) {
-    return (
-      <ol className="flex flex-col gap-48 lg:gap-64">
-        {items.map((item, i) => (
-          <li key={item.id} id={`feature-${item.id}`}>
-            <article aria-labelledby={`feature-${item.id}-title`} className={cn("flex flex-col gap-24 lg:items-center lg:gap-64", i % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row")}>
-              <ScreenTile screen={item.screen} className="site-shot-tile rounded-xl lg:w-7/12" />
-              <div className="flex flex-col gap-12 lg:w-5/12">
-                <h3 id={`feature-${item.id}-title`} className="text-site-h3 text-primary">
-                  {item.title} <CheckMark lang={lang} check={item.check} refId={item.ref} />
-                </h3>
-                <p className="text-site-lead text-secondary">{item.body}</p>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ol>
-    );
-  }
-
+  const rest = items.length - 1;
   return (
-    <div className="site-showcase flex flex-col lg:flex-row lg:items-start lg:gap-48">
-      <nav aria-label={listLabel} className="site-showcase-nav hidden self-stretch lg:block">
-        <ShowcaseList items={items.map((item) => ({ id: item.id, title: item.title }))} />
-      </nav>
-      <ol className="flex min-w-0 flex-1 flex-col gap-24 lg:gap-32">
-        {items.map((item) => (
-          <li key={item.id} id={`feature-${item.id}`}>
-            <article aria-labelledby={`feature-${item.id}-title`} className="flex flex-col">
-              <ScreenTile screen={item.screen} className="site-shot-tile" sizes="(min-width: 1024px) 1080px, 1080px" />
-              <div className="flex flex-col gap-8 pt-24 md:flex-row md:gap-24">
-                <h3 id={`feature-${item.id}-title`} className="text-highlight-medium text-primary md:w-5/12">
-                  {item.title} <CheckMark lang={lang} check={item.check} refId={item.ref} />
-                </h3>
-                <p className="text-content-regular text-secondary md:w-7/12">{item.body}</p>
-              </div>
-            </article>
+    <ol aria-label={listLabel} className="grid gap-8 md:grid-cols-2">
+      {items.map((item, i) => {
+        const wide = i === 0 || (rest % 2 === 1 && i === items.length - 1);
+        return (
+          <li key={item.id} id={`feature-${item.id}`} className={cn(wide && "md:col-span-2")}>
+            <FeatureCard lang={lang} item={item} wide={wide} />
           </li>
-        ))}
-      </ol>
-    </div>
+        );
+      })}
+    </ol>
   );
 }

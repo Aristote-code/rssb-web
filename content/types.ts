@@ -130,6 +130,9 @@ export type ImageRef = {
 
 export type LinkRef = { label: Localized; path: string };
 
+/** A photograph chosen to sit behind a figure (a big-number card); `position` is its CSS object-position. */
+export type FigurePhoto = { figureId: string; image?: ImageRef; position?: string };
+
 /** A design-system icon name (specs/icon.spec.json). */
 export type IconRef = string;
 
@@ -194,8 +197,6 @@ export type Homepage = {
     phoneTileIds: number[];
     tiles: HeroTile[];
   };
-  /** Figure ids for the proof strip, in order. */
-  proofFigureIds: string[];
   hero: {
     /** The dated notice: a quiet text link under the Popular line. */
     notice: LinkRef & { date: string };
@@ -206,12 +207,41 @@ export type Homepage = {
     tasksLabel: Localized;
     tasks: HomeTask[];
   };
-  proof: { heading: Localized };
-  audiences: { heading: Localized; tabsLabel: Localized; hubLabel: Localized; signInLabel: Localized };
-  schemes: { heading: Localized; lead: Localized; link: LinkRef };
-  lifeline: { heading: Localized; lead: Localized; regionLabel: Localized; schemesLabel: Localized };
-  portals: { heading: Localized; lead: Localized; aboutLabel: Localized; signInLabel: Localized; forLabel: Localized };
-  stories: { heading: Localized; link: LinkRef; featuredId: string; otherIds: string[]; playLabel: Localized };
+  /** Under the hero (9 Dec 2026): the newest news item as a notice bar; its kind word and the bar's name. */
+  latest: { kind: Localized; label: Localized; read: Localized };
+  /**
+   * What RSSB is (Framer S75, 9 Dec 2026): a statement lit word by word as you scroll, then RSSB's
+   * member-first line, in Kinyarwanda in every language with its English, and a quiet stamp naming it.
+   */
+  statement: {
+    /** Visually hidden: the section's name. */
+    heading: Localized;
+    body: Localized;
+    line: { text: string; lang: "rw" };
+    lineTranslation: Localized;
+    stamp: { label: Localized; source: Localized };
+  };
+  /** The six moments of life as photo covers (Framer S41). */
+  moments: { heading: Localized; link: LinkRef };
+  /** Straight to a scheme or an audience hub (Framer S26): a list of names, each with its line icon. */
+  straight: { heading: Localized; schemeIds: string[]; audienceIds: string[] };
+  /** What RSSB pays and who checks it (Framer S05's lower half): a member's film, then figures in sentences. */
+  trust: {
+    heading: Localized;
+    storyId: string;
+    playLabel: Localized;
+    cells: { figureId: string; rest: Localized }[];
+    link: LinkRef;
+  };
+  portals: {
+    heading: Localized;
+    lead: Localized;
+    aboutLabel: Localized;
+    signInLabel: Localized;
+    forLabel: Localized;
+    /** The short codes shown under the portals as two soft cells (portalsOverview.offline.lines ids). */
+    phoneLineIds: string[];
+  };
   investment: {
     heading: Localized;
     lead: Localized;
@@ -222,8 +252,6 @@ export type Homepage = {
     companyIds: string[];
     link: LinkRef;
   };
-  trust: { heading: Localized; auditFigureId: string; auditHeading: Localized; auditLine: Localized; auditBody: Localized; link: LinkRef };
-  news: { heading: Localized; link: LinkRef; count: number };
 };
 
 /* ---------- Figures (filled in T1) ---------- */
@@ -261,7 +289,19 @@ export type PictogramName =
   | "ejoheza"
   | "individuals"
   | "employers"
-  | "health-facilities";
+  | "health-facilities"
+  /* Story objects (8 Dec 2026): rendered in the same Blender scene, used at story moments. */
+  | "salary"
+  | "calendar"
+  | "family"
+  | "shield"
+  | "briefcase"
+  /* EjoHeza's goals (9 Dec 2026): a plain house (the Mutuelle object has a heart) and a stack of books. */
+  | "house"
+  | "book";
+
+/** A scheme's one headline number (the schemes overview bento): the value large, what it means under it, its stamp. */
+export type SchemeHeadline = { value: Localized; label: Localized; stamp: Stamp };
 
 export type Scheme = {
   id: string;
@@ -276,6 +316,8 @@ export type Scheme = {
   /** The contribution in one line, with its stamp (the schemes overview cards). */
   contribution: { text: Localized } & Stamp;
   pictogram: PictogramName;
+  /** The one number that says what the scheme gives you (the schemes overview bento). */
+  headline: SchemeHeadline;
   /** Figure ids shown on the scheme page. */
   figureIds: string[];
   check: boolean;
@@ -338,7 +380,11 @@ export type FeatureRow = Checked & {
   body: Localized;
   points: FeaturePoint[];
   image?: ImageRef;
+  /** CSS object-position for the photo. */
+  imagePosition?: string;
   diagram?: Diagram;
+  /** The page where you act on it (a feature stack card's one "… →" link). */
+  link?: LinkRef;
 };
 
 export type TableColumn = { id: string; label: Localized; align?: "start" | "end" };
@@ -409,11 +455,16 @@ export type SchemePage = {
   meta: { title: Localized; description: Localized };
   hero: { title: Localized; lead: Localized; image: ImageRef; actions: LinkRef[] };
   notice?: Notice;
-  numbers: SectionCopy & { figureIds: string[] };
+  /** `photos`: the photograph behind a figure's big-number card (S57); a figure without one is on ink. */
+  numbers: SectionCopy & { figureIds: string[]; photos?: FigurePhoto[] };
   audience: SectionCopy & { items: FeatureItem[] };
   benefits: SectionCopy & { rows: FeatureRow[]; table?: RateTable & SectionCopy };
   contributions: SectionCopy & { tables: RateTable[]; points?: FeatureItem[]; diagram?: Diagram };
-  howTo: SectionCopy & { steps: Step[] };
+  /**
+   * `visual`: the one large visual over the steps (S18): the product screen where they happen (a
+   * portal's screen, by its file) or a photograph.
+   */
+  howTo: SectionCopy & { steps: Step[]; visual?: { portalId: string; screenSrc: string } | { image: ImageRef; position?: string } };
   /** A Story id from the stories collection, or a card of its own. Left out when the library has none. */
   proof?: SectionCopy & { storyId?: string; card?: ProofCard };
   /** A trend drawn as bars (Mutuelle's coverage since 2003). */
@@ -421,6 +472,296 @@ export type SchemePage = {
   documents: SectionCopy & { items: DocumentRef[]; link?: LinkRef };
   faq: SectionCopy & { items: FaqItem[] };
   related: SectionCopy;
+  /**
+   * The scheme told as a story (8 Dec 2026, the schemes showcase): when present, the page renders the
+   * composition of its `kind` instead of the shared template.
+   */
+  story?: SchemeStory;
+};
+
+/** A chapter of a scheme's story (Framer S20): its 3D object and numeral on the sticky stage, then its words. */
+export type StoryChapter = Checked & {
+  id: string;
+  pictogram: PictogramName;
+  /** The chapter's number, large ("12%"), and what it counts ("of your gross salary"). */
+  numeral: { value: Localized; label: Localized };
+  title: Localized;
+  body: Localized;
+  stamp: Stamp;
+  /** A small flat picture of the chapter's point under its words. Its words restate the body; no new facts. */
+  evidence?: ChapterEvidence;
+};
+
+/**
+ * The kinds of chapter evidence (components/site/story/chapter-evidence.tsx). Percent and count fields
+ * place the drawing; every word is in the Localized fields.
+ */
+export type ChapterEvidence =
+  /** A whole with a share at its end, the share opened out into its parts, and the share it rises to next. */
+  | {
+      kind: "share";
+      whole: Localized;
+      share: { label: Localized; percent: number };
+      parts: Localized[];
+      next: { label: Localized; percent: number };
+    }
+  /** Rows of bars along one time axis, each dropping into one row. */
+  | { kind: "merge"; rows: Localized[]; into: Localized }
+  /** One cell per unit up to a threshold: what holds before it, and what it brings. */
+  | { kind: "count"; cells: number; before: Localized; at: Localized }
+  /** A month of days with one day lit, then months with a window over the first ones. */
+  | { kind: "calendar"; days: number; day: { number: number; label: Localized }; months: number; window: { months: number; label: Localized } }
+  /** Rows on white, each with its line icon (lib/story-art.ts, group "evidence"). */
+  | { kind: "rows"; items: { id: string; title: Localized; body?: Localized }[] };
+
+/** One step of a scale that grows (Framer stack-score tiers): "15 years" → "30%". */
+export type StoryTier = { id: string; label: Localized; value: Localized };
+
+/** One giant line of a statement: a label and its figure ("Not reviewed since" · "1962"). */
+export type StoryStatement = {
+  id: string;
+  label: Localized;
+  /** The figure as it reads ("43 → almost 70"): also its accessible text. */
+  value: Localized;
+  /** Drawn as a change, from → to, with a short word before `to` ("almost"). */
+  change?: { from: string; to: string; toLead?: Localized };
+};
+
+/** The kinds of scheme story, one per scheme page (spec-scheme-stories.md, 8 Dec 2026). */
+export type SchemeStoryKind = "pension" | "medical" | "mutuelle" | "maternity" | "hazards" | "ejoheza";
+
+/**
+ * A scheme told as a story, keyed by `kind`: each kind has its own type here and its own composition in
+ * components/site/schemes/<slug>-story.tsx, which the scheme page picks by `kind`. Figures, rates,
+ * steps, proof, answers and documents come from the page; only the story's own copy is in `story`.
+ */
+export type SchemeStory =
+  | PensionStoryContent
+  | MedicalStoryContent
+  | MutuelleStoryContent
+  | MaternityStoryContent
+  | HazardsStoryContent
+  | EjohezaStoryContent;
+
+/** A short row of a story: its title, then what follows it ("Delivery complications: one extra fully paid month."). */
+export type StoryCase = Checked & { id: string; title: Localized; body: Localized };
+
+/** A part of an equation drawn in the page: a term in a chip (with an optional caption under it), or an operator or number set as a numeral. */
+export type EquationPart = { id: string; kind: "term"; text: Localized; caption?: Localized } | { id: string; kind: "op"; text: string };
+
+/** Maternity leave told as a story: 14 weeks, week by week. */
+export type MaternityStoryContent = {
+  kind: "maternity";
+  /**
+   * 14 weeks on full salary: one cell a week, in runs (`to` is a run's last week; `rssb` marks the run
+   * RSSB pays back), the line over all of them, the gold marker at the start of RSSB's run, and the
+   * special cases branching off under the track.
+   */
+  weeks: SectionCopy & {
+    stamp: Stamp;
+    total: number;
+    runs: { to: number; label: Localized; rssb: boolean }[];
+    line: Localized;
+    marker: Localized;
+    /** The track read in words, for screen readers. */
+    trackLabel: Localized;
+    branches: { heading: Localized; items: StoryCase[]; stamp: Stamp };
+  };
+  /** How the amount is worked out: the equation, read in words (`said`), and the cap under it. */
+  amount: SectionCopy & { parts: EquationPart[]; said: Localized; note: StoryLine };
+  /**
+   * Paid within 30 days, the one dark band: the time to pay then and now (the bars are drawn to scale
+   * in days), two lines each stamped by its figure (figures.ts ids), and the members covered.
+   */
+  paid: SectionCopy & {
+    from: { value: string; days: number };
+    to: { value: string; days: number };
+    lines: (Checked & { text: Localized; figureId: string })[];
+    members: { figureId: string; label: Localized };
+  };
+  /** How your employer claims: the page's steps, then the documents to upload as one checklist card. */
+  uploads: { heading: Localized; items: { id: string; label: Localized }[]; stamp: Stamp };
+  /** What it costs: the page's contribution table under this heading. */
+  costs: SectionCopy;
+};
+
+/** Occupational hazards told as a story: the day an accident happens, and after. */
+export type HazardsStoryContent = {
+  kind: "hazards";
+  /** Covered on the job, on the way and on the road: a ruled bento, the 3D object in the first, larger cell. */
+  covered: SectionCopy & { pictogram: PictogramName; items: { id: string; title: Localized }[] };
+  /**
+   * If it happens: the steps after an accident on a line that fills as you scroll, the page's
+   * photograph beside it from 1024 (`image`, when it is kept), the one quiet action over it.
+   */
+  incident: SectionCopy & {
+    steps: (Checked & { id: string; title: Localized; note?: Localized })[];
+    stamp: Stamp;
+    action?: LinkRef;
+    image?: ImageRef;
+    imagePosition?: string;
+  };
+  /** What you get, the one dark band: the incapacity scale from one end to the other, a stop per benefit. */
+  scale: SectionCopy & {
+    from: Localized;
+    to: Localized;
+    stops: { id: string; value: Localized; qualifier?: Localized; text: Localized }[];
+    /** The line under the scale: care throughout. */
+    care: Localized;
+    stamp: Stamp;
+  };
+  /**
+   * If the worst happens, your family: the 3D object at the centre, a branch to each share. The values
+   * and the stamp are the survivors' table's (`tableId`, its `share` column); the words are the library's.
+   */
+  family: SectionCopy & {
+    pictogram: PictogramName;
+    tableId: string;
+    shares: { rowId: string; text: Localized }[];
+    note: StoryLine;
+  };
+  /** Your employer pays for it: the rate as one numeral, what it means, one line, then the contribution table. */
+  employer: SectionCopy & { value: Localized; label: StoryLine; line: StoryLine };
+  /** The page's figures band keeps one figure (figures.ts id): the reserves set aside to pay the benefits. */
+  reserves: { figureId: string };
+};
+
+/** EjoHeza told as a story: save from your phone, for life at 55. */
+export type EjohezaStoryContent = {
+  kind: "ejoheza";
+  /** The hero's phone, in place of its photograph: the short code typed on its screen ("*506#"). */
+  dial: { code: string };
+  /** Made for people without a payslip: three tall photographs, a one-word title under each, then one line. */
+  who: SectionCopy & { cards: { id: string; title: Localized; image: ImageRef; imagePosition?: string }[]; line: StoryLine };
+  /** The ways to save, a ruled bento: the first cell the larger, the short code as a numeral in it. */
+  ways: SectionCopy & { code: string; items: { id: string; text: Localized }[]; stamp: Stamp };
+  /**
+   * How it grows, the one dark band: the savings as an area curve through the series' points
+   * (`seriesId`, `pointIds`, their values, displays and stamps), only its two ends labelled; `measure`
+   * names what the curve counts. Beside it, figures (figures.ts ids) each with the label it is shown with.
+   */
+  growth: SectionCopy & {
+    seriesId: string;
+    pointIds: string[];
+    measure: Localized;
+    figures: { figureId: string; label: Localized }[];
+  };
+  /**
+   * What your savings can do, the goal picker: a tab per goal, its panel with the goal's 3D object, its
+   * share as a numeral (`value`) and the rules; or a heading, conditions to meet and a line after them.
+   */
+  goals: SectionCopy & {
+    items: (Checked & {
+      id: string;
+      tab: Localized;
+      pictogram: PictogramName;
+      value?: string;
+      heading?: Localized;
+      text?: Localized;
+      conditions?: { intro: Localized; items: { id: string; label: Localized }[] };
+      after?: Localized;
+    })[];
+    stamp: Stamp;
+  };
+};
+
+/** A line of a story with its own date and source (a quiet line under a visual). */
+export type StoryLine = Checked & { text: Localized; stamp?: Stamp };
+
+/** A labelled list: a group of a map (the care a scheme pays for), its items in rows. */
+export type StoryGroup = { id: string; title: Localized; items: { id: string; label: Localized }[] };
+
+/** The medical scheme (RAMA) told as a story: one bill, two payers. */
+export type MedicalStoryContent = {
+  kind: "medical";
+  /** One bill, two payers: a bill drawn in the page whose total splits between the payers (S23 + UI04). */
+  bill: SectionCopy & {
+    /** The bill's header ("Bill"), its lines (no amounts) and its foot ("Total"). */
+    title: Localized;
+    items: { id: string; label: Localized }[];
+    total: Localized;
+    /** In the order the total splits; `percent` sizes each piece and must add up to 100. */
+    payers: { id: string; percent: number; value: Localized; label: Localized; key: Localized }[];
+    note: Localized;
+    stamp: Stamp;
+  };
+  /** Who it covers: the page's audience cells under one 3D object. */
+  who: SectionCopy & { pictogram: PictogramName };
+  /** What it covers: the care map, one group per cell. */
+  care: SectionCopy & { groups: StoryGroup[] };
+  /**
+   * Where you can use it: the partner network then and now. `to` is a figure (figures.ts id) that
+   * gives the value and the stamp; the counts draw one dot per facility.
+   */
+  network: SectionCopy & {
+    label: Localized;
+    from: { value: Localized; count: number; year: string };
+    to: { figureId: string; count: number; year: string };
+    kinds: Localized[];
+    /** The dot field's accessible text. */
+    fieldLabel: Localized;
+  };
+  /** Medicines, now without paper: rows beside a photograph (S25). */
+  medicines: SectionCopy & {
+    items: (Checked & { id: string; text: Localized })[];
+    stamp: Stamp;
+    action?: LinkRef;
+    image: ImageRef;
+    imagePosition?: string;
+  };
+};
+
+/** Mutuelle de Santé told as a story: a household, not a person. */
+export type MutuelleStoryContent = {
+  kind: "mutuelle";
+  /** Cover starts when the whole household has paid: one token per member, each with its check, over a bracket labelled `bracket`. */
+  household: SectionCopy & { body: Localized; stamp: Stamp; members: number; bracket: Localized; note: StoryLine };
+  /**
+   * What each person pays a year: the categories as a staircase of stacked bars. The words are the
+   * contribution table's (`tableId`); `shares` splits each row's premium between the member and the
+   * government (Rwf a person a year) and sizes the bars.
+   */
+  premiums: SectionCopy & {
+    tableId: string;
+    shares: { rowId: string; member: number; government: number }[];
+    keys: { member: Localized; government: Localized };
+    /** Quiet lines under the chart, each with its stamp. */
+    notes: StoryLine[];
+  };
+  /** Then care from Rwf 200 a visit: two figures (figures.ts ids) in big-number cells, then a photograph. */
+  copay: SectionCopy & { figureIds: string[]; image: ImageRef; imagePosition?: string; caption: Localized };
+  /** Added in 2026: a cell per service, and one line under them. */
+  added: SectionCopy & { items: { id: string; title: Localized }[]; stamp: Stamp; note: StoryLine };
+  /**
+   * 25 years: the coverage line through the page's trend points (its values, labels and stamp), and
+   * the award's words under it. Each point names a trend bar, places it in time (`at`, a year) and may
+   * step it down: "medium" a smaller numeral, "minor" a dot with a small label.
+   */
+  coverage: SectionCopy & {
+    points: { barId: string; at: number; weight?: "medium" | "minor" }[];
+    quote: { lead: Localized; text: Localized; attribution: Localized; stamp: Stamp };
+  };
+};
+
+/** The pension told as a story (the schemes showcase). */
+export type PensionStoryContent = {
+  kind: "pension";
+  /** How it builds up: the chapters beside a sticky stage. */
+  chapters: SectionCopy & { items: StoryChapter[] };
+  /** How much you get: tiers that grow, the minimum as one figure, then what happens once you retire. */
+  tiers: SectionCopy & {
+    pictogram: PictogramName;
+    items: StoryTier[];
+    /** The one quiet line under the tiers: how they are worked out, and from where. */
+    note: { text: Localized; check: boolean };
+    /** The figure shown on its own under the tiers (figures.ts id). */
+    figureId: string;
+    after: SectionCopy & { items: FeatureItem[] };
+  };
+  /** Why the rate is rising: the statement and the climb of the rate (the bars are the contribution table's timeline). */
+  climb: SectionCopy & { statements: StoryStatement[]; body: Localized; stamp: Stamp };
+  /** Saving on your own: the words beside a photograph. */
+  voluntary: SectionCopy & { items: FeatureItem[]; action: LinkRef; image: ImageRef; imagePosition?: string };
 };
 
 /** The schemes overview (SITEMAP T16). */
@@ -429,6 +770,10 @@ export type SchemesOverview = {
   hero: { title: Localized; lead: Localized };
   latest: Notice;
   cards: { coversLabel: Localized; getLabel: Localized; payLabel: Localized; linkLabel: Localized };
+  /** The six moments of life drawn as one journey (the moments are `guide.moments`). */
+  journey: SectionCopy;
+  /** The six schemes as a bento of headline numbers, in `schemeIds` order (scheme ids). */
+  bento: SectionCopy & { schemeIds: string[] };
   compare: SectionCopy & { table: RateTable };
   guide: SectionCopy & { audiences: FeatureItem[]; momentsLabel: Localized; moments: LinkRef[] };
 };
@@ -474,6 +819,9 @@ export type Portal = {
   url?: string;
   /** First the main screen, then an optional second (a phone beside a browser). */
   screens?: ProductScreen[];
+  /** The homepage portals stage's screen, when it is not the first of `screens` (9 Dec 2026: each sharp
+   *  and consistent with the library; a phone screen keeps its own proportions there). */
+  stage?: ProductScreen;
   figureIds: string[];
   check: boolean;
   /** Three things you can do there, for the portals overview chooser. */
@@ -584,6 +932,121 @@ export type PortalPage = {
   applicationCategory: string;
   /** The languages the portal speaks, as BCP 47 codes. */
   languages: string[];
+  /** The page told as its own story (batch B, 9 Dec 2026); without it the page keeps the shared template. */
+  story?: PortalStory;
+};
+
+/* ---------- Portal pages told as stories (batch B, 9 Dec 2026, plan-B.md) ---------- */
+
+/**
+ * What every portal story sets around its middle: the hero's own screen (page.hero.screen stays for the
+ * service pages and the styleguide, which read it), whether the screen sits beside the words (split) or
+ * under them (wide), the hero's quiet action, and which of page.help.faq the page asks, in order.
+ */
+export type PortalStoryFrame = {
+  hero: { screen: ProductScreen; layout: "split" | "wide"; second: LinkRef };
+  faqIds: string[];
+};
+
+/** A muted looping clip: its two encodings and the still that stands in for it (reduced motion, no scripts). */
+export type LoopVideo = { webm: string; mp4: string; poster: ImageRef };
+
+/** A film as a row (S54): its YouTube id, title as published and date. */
+export type PortalStoryWatch = SectionCopy & {
+  /** "RSSB on YouTube": the film's source in its stamp. */
+  source: Localized;
+  /** "Film": the film panel's topic line. */
+  topic: Localized;
+  /** Read after a row's title: "(opens YouTube in a new tab)". */
+  rowsLabel?: Localized;
+  feature: VideoRef;
+  rows?: VideoRef[];
+};
+
+/** Imisanzu: the contribution record (one person's months, by who paid them), what else, the pilot. */
+export type ImisanzuPortalStory = PortalStoryFrame & {
+  kind: "imisanzu";
+  record: SectionCopy & {
+    /** The twelve month initials, January first. */
+    months: Localized[];
+    /** The first and the last row's labels: "5 years ago", "This year". */
+    firstRow: Localized;
+    lastRow: Localized;
+    /** The key: the three employers' tones, then the hollow month. */
+    key: { first: Localized; next: Localized; now: Localized; gap: Localized };
+    gapTag: Localized;
+    window: Localized;
+    nowLabel: Localized;
+    action: LinkRef;
+  };
+  more: SectionCopy & {
+    cell: { title: Localized; body: Localized; screen: ProductScreen; link?: LinkRef };
+    listLabel: Localized;
+    items: { id: string; title: Localized }[];
+  };
+  pilot: SectionCopy & {
+    quote: { text: Localized; who: Localized; stamp: Stamp };
+    figureIds: string[];
+  };
+};
+
+/** Ishema: the untangle (23 manual steps to 2), the figures, what you do in it, the films. */
+export type IshemaPortalStory = PortalStoryFrame & {
+  kind: "ishema";
+  untangle: SectionCopy & {
+    before: { label: Localized; start: Localized; end: Localized; loops: Localized[] };
+    after: { label: Localized; stations: Localized[] };
+    result: { text: Localized; stamp: Stamp };
+  };
+  figures: SectionCopy & { figureIds: string[] };
+  bento: SectionCopy & {
+    cells: (Checked & {
+      id: string;
+      title: Localized;
+      body: Localized;
+      screen?: ProductScreen;
+      link?: LinkRef;
+      /** Instead of the body, the body's names set large, each with what it does (the systems Ishema works with). */
+      names?: { name: string; role: Localized }[];
+    })[];
+  };
+  watch: PortalStoryWatch;
+};
+
+/** Kwivuza: what it reaches, the layer stack (one visit, four roles, one record), what else, joining. */
+export type KwivuzaPortalStory = PortalStoryFrame & {
+  kind: "kwivuza";
+  outcomes: SectionCopy & { items: OutcomeItem[] };
+  stack: SectionCopy & {
+    layers: (Checked & { id: string; role: Localized; body: Localized; link?: LinkRef })[];
+    /** The figure under the labels (F-19) and its words. */
+    result: { figureId: string; text: Localized };
+  };
+  also: SectionCopy & { items: { id: string; title: Localized }[] };
+  partner: SectionCopy & { steps: Step[]; action: LinkRef };
+};
+
+/** EjoHeza: the annotated phone, your account, no smartphone, the film. */
+export type EjohezaPortalStory = PortalStoryFrame & {
+  kind: "ejoheza";
+  phone: SectionCopy & { video: LoopVideo; notes: Localized[]; action: LinkRef };
+  account: SectionCopy & { rows: (Checked & { id: string; label: Localized; text: Localized })[] };
+  offline: { id: string; key: Localized; rest: Localized; action: LinkRef };
+  watch: PortalStoryWatch;
+};
+
+export type PortalStory = ImisanzuPortalStory | IshemaPortalStory | KwivuzaPortalStory | EjohezaPortalStory;
+
+/** The overview's task router: tasks at the left, each joined by a line to where you do it. */
+export type TaskRouter = SectionCopy & {
+  destinations: { id: string; name: Localized; line: Localized; path: string }[];
+  /** Each task links to its service page; `to` names its destinations (two for a task done in two places). */
+  tasks: (Checked & { id: string; label: Localized; path: string; to: string[]; also?: Localized })[];
+  /** Read before a task's destination, for screen readers and on phones: "Done in", "Also in". */
+  doneIn: Localized;
+  alsoIn: Localized;
+  /** "Open": closes each destination cell. */
+  open: Localized;
 };
 
 /** The portals overview (SITEMAP T16). */
@@ -596,7 +1059,16 @@ export type PortalsOverview = {
   change: SectionCopy & { beforeLabel: Localized; afterLabel: Localized; items: BeforeAfterItem[] };
   faq: SectionCopy & { items: FaqItem[] };
   explore: SectionCopy & { links: (LinkRef & { line: Localized; pictogram?: PictogramName })[] };
+  /** Batch B (9 Dec 2026): which portal does what, drawn. */
+  router?: TaskRouter;
+  /** Batch B: the milestones as dated rows, a measured change under three of them (before → now, stamped). */
+  paper?: { to: Localized; lines: { milestoneId: string; label: Localized; before: Localized; after: Localized; stamp: Stamp }[] };
+  /** Batch B: the questions the overview asks, in order (the router answers "which portal"). */
+  faqIds?: string[];
 };
+
+/** A row on the phone page's pocket card: a code or line, what it does and who runs it. */
+export type PocketCardRow = Checked & { id: string; code: Localized; href?: string; text: Localized; by?: Localized };
 
 /** The phone and USSD page. */
 export type PhoneAndUssdPage = {
@@ -608,6 +1080,17 @@ export type PhoneAndUssdPage = {
   irembo: SectionCopy & { groups: ChipGroup[]; link?: LinkRef };
   faq: SectionCopy & { items: FaqItem[] };
   explore: SectionCopy;
+  /** Batch B (9 Dec 2026): the codes as one card to keep, the free lines on its stub. */
+  card?: SectionCopy & {
+    rows: PocketCardRow[];
+    stub: { label: Localized; lines: PocketCardRow[] };
+    foot: Checked & { text: Localized };
+    stamp: Stamp;
+  };
+  /** Batch B: where to go in person. */
+  inPerson?: SectionCopy & { cells: (Checked & { id: string; title: Localized; body: Localized })[]; link: LinkRef };
+  /** Batch B: certificates and apps, as plain rows. */
+  apps?: SectionCopy & { rows: (Checked & { id: string; label: Localized; text: Localized })[] };
 };
 
 /** Words the portal pages print around the content. */
@@ -754,6 +1237,8 @@ export type ServicesOverview = {
     emptyLabel: Localized;
     /** Marks a task whose page is coming: "Page coming". */
     comingLabel: Localized;
+    /** Over the tasks with no page yet, listed after the live ones: "Not yet online here". */
+    pendingLabel: Localized;
     hubLabel: Localized;
   };
   moments: SectionCopy;
@@ -850,15 +1335,102 @@ export type MomentCover = Checked & {
   link: LinkRef;
 };
 
+/**
+ * A cell on a life-moment page (9 Dec 2026): a title and a sentence; when the sentence states a figure,
+ * its stamp; when it has a page, the whole cell is the link.
+ */
+export type LifeCell = Checked & { id: string; title: Localized; body: Localized; stamp?: Stamp; link?: LinkRef };
+
+/** An outcome cell (Framer S14): the key phrase in full strength, then the rest of the sentence. */
+export type OutcomeItem = Checked & { id: string; key: Localized; rest: Localized; stamp?: Stamp };
+
+/** Starting work: what a job gives you, then you and your employer side by side, lane by lane. */
+export type StartingWorkStory = {
+  kind: "starting-work";
+  gives: SectionCopy & { items: LifeCell[] };
+  lanes: SectionCopy & {
+    employer: Localized;
+    you: Localized;
+    /** In the order things happen; `first` says who acts first in the row. */
+    rows: { id: string; label: Localized; first: "employer" | "you"; employer: Localized; you: Localized; youLink?: LinkRef }[];
+    action: LinkRef;
+  };
+  goodToKnow: SectionCopy & { items: LifeCell[] };
+};
+
+/** Having a baby: what you get, who pays you, what to do, and your baby's cover. */
+export type HavingABabyStory = {
+  kind: "having-a-baby";
+  outcomes: SectionCopy & { items: OutcomeItem[] };
+  loop: SectionCopy & {
+    you: Localized;
+    employer: Localized;
+    rssb: Localized;
+    /** The three flows, each a whole sentence: employer to you, employer to RSSB, RSSB to employer. */
+    salary: Localized;
+    claim: Localized;
+    repay: Localized;
+    repayStamp: Stamp;
+    action: LinkRef;
+  };
+  steps: SectionCopy & { items: Step[] };
+  cover: SectionCopy & { items: LifeCell[]; action: LinkRef };
+};
+
+/** Hurt at work: who declares it, then your care and your income. */
+export type HurtAtWorkStory = {
+  kind: "hurt-at-work";
+  fork: SectionCopy & {
+    question: Localized;
+    yes: { label: Localized; title: Localized; link: LinkRef };
+    no: { label: Localized; title: Localized };
+    note: Checked & { text: Localized };
+    action: LinkRef;
+  };
+  care: SectionCopy & { treatment: LifeCell; income: { id: string; value: Localized; label: Localized; stamp: Stamp }; action: LinkRef };
+  goodToKnow: SectionCopy & { items: LifeCell[] };
+};
+
+/** Saving on your own: two ways to save, drawn as two glass columns filling. */
+export type SavingStory = {
+  kind: "saving-on-your-own";
+  columns: SectionCopy & {
+    items: { id: "ejoheza" | "voluntary"; name: Localized; lines: Localized[]; link: LinkRef }[];
+    /** The label at the voluntary pension's empty beat. */
+    skipped: Localized;
+  };
+  more: SectionCopy & { items: LifeCell[] };
+  steps: SectionCopy & { items: Step[] };
+};
+
+/** Retiring: Kankindi's film, then the card that turns from work to pension. */
+export type RetiringStory = {
+  kind: "retiring";
+  storyId: string;
+  storyHeading: Localized;
+  card: SectionCopy & {
+    front: { title: Localized; rows: { id: string; label: Localized; text: Localized }[] };
+    back: { title: Localized; rows: { id: string; label: Localized; text: Localized }[]; stamp: Stamp };
+  };
+  steps: SectionCopy & { items: Step[] };
+  goodToKnow: SectionCopy & { items: LifeCell[] };
+};
+
+/** Losing a loved one: who can claim and what, then where to start. Calm: no device. */
+export type LosingStory = {
+  kind: "losing-a-loved-one";
+  who: SectionCopy & { rows: (Checked & { id: string; label: Localized; text: Localized })[] };
+  steps: SectionCopy & { items: Step[] };
+};
+
+export type LifeStory = StartingWorkStory | HavingABabyStory | HurtAtWorkStory | SavingStory | RetiringStory | LosingStory;
+
 export type LifeMomentPage = {
   meta: { title: Localized; description: Localized };
-  hero: { title: Localized; lead: Localized; image: ImageRef };
-  cover: SectionCopy & { items: MomentCover[] };
-  steps: SectionCopy & { items: Step[] };
-  goodToKnow: SectionCopy & { items: FeatureItem[] };
-  /** A public story for this moment, when the library has one. */
-  storyId?: string;
-  storyHeading?: Localized;
+  /** `position`: the photo's CSS object-position, where its subject is off-centre. */
+  hero: { title: Localized; lead: Localized; image: ImageRef; position?: string };
+  /** The page told as its own story (9 Dec 2026), keyed by the moment. */
+  story: LifeStory;
   sources: SourceRef[];
 };
 
@@ -871,6 +1443,11 @@ export type LifeMoment = {
   icon: IconRef;
   /** The schemes that apply, as people name them. */
   schemes: Localized[];
+  /**
+   * The line under the moment's name on the homepage cover, where the page's H1 would repeat the
+   * name ("Hurt at work →" over "Hurt at work: …"). Without it the cover shows the H1.
+   */
+  coverLine?: Localized;
   nextStep: LinkRef;
   check: boolean;
   /** The life-moment page (SITEMAP T6). */
@@ -1197,7 +1774,7 @@ export type ImpactOverview = {
   meta: PageMeta;
   hero: { title: Localized; lead: Localized; bigNumber: { figureId: string; line: Localized; link: LinkRef } };
   doors: SectionCopy & { items: DoorCard[] };
-  outcomes: SectionCopy & { cells: StripCell[] };
+  outcomes: SectionCopy & { cells: StripCell[]; /** Photos behind some cells, by cell id (S57). */ photos?: { cellId: string; image: ImageRef; position?: string }[] };
   latest: SectionCopy & { newsIds: string[]; link: LinkRef };
   projects: SectionCopy;
   explore: SectionCopy & { links: (LinkRef & { line: Localized; pictogram?: PictogramName })[] };
@@ -1207,7 +1784,7 @@ export type ImpactOverview = {
 export type InvestmentHub = {
   meta: PageMeta;
   hero: { title: Localized; lead: Localized; image: ImageRef; actions: LinkRef[] };
-  numbers: SectionCopy & { figureIds: string[] };
+  numbers: SectionCopy & { figureIds: string[]; /** Photos behind some figures (S23). */ photos?: FigurePhoto[] };
   growth: SectionCopy & { seriesId: string; points: Localized[]; pointsStamp: Stamp };
   returns: SectionCopy & { seriesId: string };
   allocation: SectionCopy & { sectorsLabel: Localized; sectors: Localized[]; sectorsStamp: Stamp };
@@ -1251,7 +1828,13 @@ export type HowWeInvestPage = {
 };
 
 /** A group of headline figures on the key figures page. */
-export type FigureGroup = { id: string; heading: Localized; figureIds: string[] };
+export type FigureGroup = {
+  id: string;
+  heading: Localized;
+  figureIds: string[];
+  /** The group's headline figures, set large on a photo or ink (S57); the rest go in its table. */
+  leads?: FigurePhoto[];
+};
 
 /** The key figures page (SITEMAP T17). */
 export type KeyFiguresPage = {
@@ -1330,6 +1913,9 @@ export type ImpactPageUi = {
   /** The stamped-table column headers. */
   sourceColumn: Localized;
   asAtColumn: Localized;
+  /** Key figures' remaining-figures table: the value and what it counts. */
+  valueColumn: Localized;
+  labelColumn: Localized;
   confidence: { audited: Localized; official: Localized; press: Localized; plan: Localized };
   /** A story page's sections. */
   storyNumbers: Localized;
@@ -1388,6 +1974,8 @@ export type AboutPage = {
     valuesLabel: Localized;
     values: { id: string; title: Localized }[];
     valuesStamp: Stamp;
+    /** Two photographs beside the statements (S32). */
+    photos?: ImageRef[];
   };
   inLaw: SectionCopy & { items: FeatureItem[]; stamp: Stamp; link: LinkRef };
   history: SectionCopy & { entryIds: string[]; link: LinkRef };
@@ -1443,7 +2031,7 @@ export type CareersPage = {
   meta: PageMeta;
   hero: { title: Localized; lead: Localized; image: ImageRef; stamp: Stamp };
   why: SectionCopy & { items: FeatureItem[] };
-  benefits: SectionCopy & { items: { id: string; title: Localized }[]; stamp: Stamp };
+  benefits: SectionCopy & { items: { id: string; title: Localized }[]; stamp: Stamp; /** RSSB staff, beside the list (S31: cells and a picture in one object). */ image?: ImageRef };
   roles: SectionCopy & { emptyTitle: Localized; emptyBody: Localized; emptyRef: string; link: LinkRef };
   process: SectionCopy & { steps: Step[]; stamp: Stamp };
   video?: SectionCopy & { video: VideoRef };

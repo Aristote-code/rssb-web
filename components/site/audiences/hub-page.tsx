@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import * as React from "react";
 import { Container } from "@/components/site/container";
-import { Figure } from "@/components/site/figure";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { CardName } from "@/components/site/blocks/arrow";
+import { RiseIn } from "@/components/site/blocks/rise-in";
+import { SiteLink } from "@/components/site/site-link";
 import { PortalRow } from "@/components/site/audiences/portal-row";
 import { SchemeTiles } from "@/components/site/audiences/scheme-tiles";
 import { SupportLines } from "@/components/site/portals/support-lines";
 import { Section } from "@/components/site/section";
-import { Checklist } from "@/components/site/sections/checklist";
+import { CheckMark } from "@/components/site/check-mark";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { Faq } from "@/components/site/sections/faq";
 import { FigureRows } from "@/components/site/sections/figure-rows";
@@ -18,13 +21,11 @@ import { StoryFeature } from "@/components/site/sections/story-feature";
 import { TaskList } from "@/components/site/sections/task-list";
 import { VideoRow } from "@/components/site/sections/video-row";
 import { MomentsStrip } from "@/components/site/services/moments-strip";
-import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
 import type { Audience } from "@/content/types";
 import { getAudience, getAudiencePageUi, getAudiences, getFigures, getLifeMoments, getPortals, getSchemes, getServicePageUi, getSiteSettings, getStories } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
-import { getLanguage, href, languages, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
+import { getLanguage, href, languages, type Lang } from "@/lib/i18n";
 
 type HubId = Extract<Audience["id"], "individuals" | "employers" | "health-facilities">;
 
@@ -54,8 +55,9 @@ export async function hubMetadata(lang: Lang, id: HubId): Promise<Metadata> {
  * the promise on indigo with a real photo or product screen; the top tasks as a ruled two-column list;
  * the schemes that cover them; their portal as one feature row; what is changing for them, dated;
  * proof (a public story or video, or stamped figures); their duties and rights; questions with the
- * line to call; then onward links. Each hub puts a different band on indigo and a different shape of
- * proof, so no two hubs read alike. Every word and fact comes from the content layer.
+ * line to call; then onward links. Rollout E: under the hero, S05's outcome cells (S14) say what each
+ * scheme gives; the tasks are the S26 compact list with an icon each; the answers are open (S39); every
+ * band is on white but the proof on the stage. Every word and fact comes from the content layer.
  */
 export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
   const [audience, audiences, schemes, portals, stories, moments, ui, serviceUi, site] = await Promise.all([
@@ -84,9 +86,9 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
     .filter((a) => a.hub && a.id !== audience.id)
     .map((a) => ({ id: a.id, title: a.hub!.hero.eyebrow, line: portals.find((p) => p.id === a.portalId)?.name ?? "", path: `/${a.slug}` }));
 
-  /* The bands after the hero, in order. One is on indigo: the changes for individuals, the proof for
-     employers and facilities. */
-  const darkBand = id === "individuals" ? "changes" : "proof";
+  /* The bands after the hero, in order. The proof sits on the stage when it is figures or films; a story
+     is already an ink object, so then no band is dark (the portal block above is ink too). */
+  const darkBand = hub.proof.kind === "story" ? undefined : "proof";
   const bands: { key: string; render: (tone: Tone) => React.ReactNode }[] = [
     {
       key: "tasks",
@@ -98,11 +100,9 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
             heading={hub.tasks.heading}
             lead={hub.tasks.lead}
             action={
-              <Link asChild variant="standalone" size="md" arrow="forward">
-                <SiteLink lang={lang} path={hub.tasks.link.path}>
-                  {hub.tasks.link.label}
-                </SiteLink>
-              </Link>
+              <QuietLink lang={lang} path={hub.tasks.link.path}>
+                {hub.tasks.link.label}
+              </QuietLink>
             }
           >
             <TaskList
@@ -110,7 +110,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
               items={hub.tasks.items.map((t) => ({ id: t.path, title: t.title, description: t.description, path: t.path }))}
               comingLabel={serviceUi.comingLabel}
               pendingLabel={serviceUi.pendingLabel}
-              className="border-b border-default"
+              variant="compact"
             />
           </SectionBand>
         ) : null,
@@ -137,7 +137,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
                 body={hub.portal.body}
                 screen={hub.portal.screen}
                 figure={portalFigure}
-                signIn={{ label: `${ui.signInLabel} ${portal.name}`, url: signIn.url }}
+                signIn={{ label: `${ui.signInLabel} ${portal.name}`, short: dictionary.signIn, url: signIn.url }}
                 about={{ label: hub.portal.aboutLabel, path: `/portals/${portal.slug}` }}
                 newTabLabel={dictionary.newTab}
               />
@@ -150,7 +150,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
       render: (tone) =>
         hub.changes.items.length > 0 ? (
           <SectionBand id="changes" tone={tone} heading={hub.changes.heading} lead={hub.changes.lead}>
-            <MilestoneLine lang={lang} items={hub.changes.items} regionLabel={hub.changes.heading} inverse={tone === "dark"} />
+            <MilestoneLine lang={lang} items={hub.changes.items} regionLabel={hub.changes.heading} inverse={tone === "dark"} variant="cells" />
           </SectionBand>
         ) : null,
     },
@@ -188,13 +188,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
             <SectionBand id="proof" tone={tone} heading={proof.heading} lead={proof.lead}>
               <VideoRow lang={lang} videos={proof.videos} playLabel={dictionary.play} />
               {proofFigures.length > 0 ? (
-                <ul className={cn("grid gap-x-24 gap-y-32", proofFigures.length > 1 && "md:grid-cols-2")}>
-                  {proofFigures.map((figure) => (
-                    <li key={figure.id} className="border-t border-strong pt-24">
-                      <Figure lang={lang} figure={figure} />
-                    </li>
-                  ))}
-                </ul>
+                <FigureRows lang={lang} figures={proofFigures} />
               ) : null}
             </SectionBand>
           );
@@ -212,7 +206,7 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
         hub.duties.columns.length > 0 ? (
           <SectionBand id="duties" tone={tone} heading={hub.duties.heading} lead={hub.duties.lead}>
             {hub.duties.table ? (
-              <div className="flex flex-col gap-24 border-t border-strong pt-32 lg:flex-row lg:gap-24">
+              <div className="flex flex-col gap-24 lg:flex-row lg:gap-24">
                 <div className="flex flex-col gap-16 lg:w-5/12 lg:pr-48">
                   <h3 className="text-site-h3 text-primary">{hub.duties.table.heading}</h3>
                   {hub.duties.table.lead ? <p className="text-site-lead text-secondary">{hub.duties.table.lead}</p> : null}
@@ -220,13 +214,26 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
                 <RatesTable lang={lang} table={hub.duties.table} className="min-w-0 lg:w-7/12" />
               </div>
             ) : null}
-            <div className="grid gap-x-24 gap-y-40 md:grid-cols-2">
-              {hub.duties.columns.map((column) => (
-                <div key={column.id} className="flex flex-col gap-16">
-                  <h3 className="text-site-h3 text-primary">{column.heading}</h3>
-                  <Checklist lang={lang} items={column.items} className="border-b border-default" />
-                </div>
-              ))}
+            {/* One object, two columns: what you can count on in tint, what is asked of you in ink. */}
+            <div className={cn("site-tint-grid site-r-card", hub.duties.columns.length > 1 && "md:grid-cols-2")}>
+              {hub.duties.columns.map((column, i) => {
+                const ink = i % 2 === 1;
+                return (
+                  <div key={column.id} className={cn("site-cell flex flex-col gap-24", ink ? "site-ink" : "site-tint")}>
+                    <h3 className={cn("text-site-h3", ink ? "site-on-dark" : "text-primary")}>{column.heading}</h3>
+                    <ul className="flex flex-col gap-16">
+                      {column.items.map((item) => (
+                        <li key={item.id} className="flex flex-col gap-4">
+                          <span className={cn("text-content-accent", ink ? "site-on-dark" : "text-primary")}>
+                            {item.text} <CheckMark lang={lang} check={item.check} refId={item.ref} />
+                          </span>
+                          {item.note ? <span className={cn("text-content-regular", ink ? "site-on-dark-soft" : "text-secondary")}>{item.note}</span> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
           </SectionBand>
         ) : null,
@@ -235,14 +242,11 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
       key: "faq",
       render: (tone) =>
         hub.faq.items.length > 0 ? (
-          <SectionBand
-            id="questions"
-            tone={tone}
-            heading={hub.faq.heading}
-            layout="split"
-            action={<SupportLines lang={lang} lines={hub.support} className="w-full" />}
-          >
-            <Faq lang={lang} items={hub.faq.items} />
+          <SectionBand id="questions" tone={tone} heading={hub.faq.heading}>
+            <SupportLines lang={lang} lines={hub.support} variant="cards" />
+            <div className="lg:w-8/12">
+              <Faq lang={lang} items={hub.faq.items} open />
+            </div>
           </SectionBand>
         ) : null,
     },
@@ -262,18 +266,13 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
     },
   ];
 
-  /* Tones: the dark band is indigo; the light bands around it alternate page and tint. */
+  /* Tones (8 Dec 2026, rollout E): every band on the white page, the objects in them carrying the
+     surfaces; the one dark band is the proof on the stage when it is figures or films. */
   const rendered = bands.map((band) => ({ band, node: band.render("light") })).filter((b) => b.node !== null);
-  let lastLight: Tone = "subtle";
-  const toned = rendered.map(({ band }) => {
-    if (band.key === darkBand) {
-      lastLight = "subtle";
-      return { band, tone: "dark" as Tone };
-    }
-    const tone: Tone = lastLight === "light" ? "subtle" : "light";
-    lastLight = tone;
-    return { band, tone };
-  });
+  const toned = rendered.map(({ band }) => ({ band, tone: (band.key === darkBand ? "dark" : "light") as Tone }));
+  /* S05's outcome cells under the hero (S14): what each of the audience's schemes gives, the whole cell
+     the link to the scheme; shown when there are three or more. */
+  const outcomes = hubSchemes.slice(0, 4);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -300,6 +299,25 @@ export async function HubPage({ lang, id }: { lang: Lang; id: HubId }) {
         screen={hub.hero.screen}
         newTabLabel={dictionary.newTab}
       />
+      <RiseIn />
+      {outcomes.length >= 3 ? (
+        <Section tone="light" aria-label={hub.schemes.heading} className="pb-0 md:pb-0">
+          <Container>
+            <ul data-rise className={cn("site-tint-grid site-r-card md:grid-cols-2", outcomes.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
+              {outcomes.map((scheme, i) => (
+                <li key={scheme.id} className={cn("flex", outcomes.length === 3 && i === 2 && "md:col-span-2 lg:col-span-1")}>
+                  <SiteLink lang={lang} path={`/schemes/${scheme.slug}`} className="site-tint site-cell site-outcome-cell site-focus-inset group flex w-full flex-col justify-end gap-8">
+                    <span className="site-title-sm text-primary">
+                      <CardName>{scheme.name}</CardName>
+                    </span>
+                    <span className="text-site-lead text-secondary">{scheme.outcome}</span>
+                  </SiteLink>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      ) : null}
       {toned.map(({ band, tone }) => (
         <React.Fragment key={band.key}>{band.render(tone)}</React.Fragment>
       ))}

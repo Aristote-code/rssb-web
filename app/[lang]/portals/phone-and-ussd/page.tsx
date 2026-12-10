@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DialTiles } from "@/components/site/portals/dial-tiles";
+import { PocketCard } from "@/components/site/portals/pocket-card";
 import { ChipList } from "@/components/site/sections/chip-list";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { Faq } from "@/components/site/sections/faq";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { RatesTable } from "@/components/site/sections/rates-table";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { StepsStrip } from "@/components/site/sections/steps-strip";
+import { StepsCanvas } from "@/components/site/sections/steps-canvas";
+import { RiseIn } from "@/components/site/blocks/rise-in";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
 import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
+import { ChannelPanel } from "@/components/site/story/channel-panel";
+import { SpecRows } from "@/components/site/story/spec-rows";
+import { StoryMotion } from "@/components/site/story/story-motion";
 import { getPhoneAndUssd, getPortalPageUi, getPortals, getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
@@ -31,9 +36,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 /**
- * Phone and USSD (SITEMAP T5, P2): every code and free line in one table, what you can do by phone,
- * where the certificates for a claim come from, the questions (there is no RSSB app), and the four
- * portals for people who prefer the web. Codes still to confirm carry the review marker.
+ * Phone and USSD (SITEMAP T5, P2; batch B, 9 Dec 2026, plan-B.md): you don't need a smartphone or
+ * internet. The key device is the pocket card, every code and free line on one ink card rising out of
+ * its sleeve; then where to go in person, certificates and apps as plain rows (there is no RSSB app),
+ * and the four portals for people who prefer the web. No photos or screens: the page is for someone
+ * without a smartphone. Codes still to confirm carry the review marker. Without the card in the seed,
+ * the earlier table, steps, chips and questions stand.
  */
 export default async function PhoneAndUssdPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -73,34 +81,65 @@ export default async function PhoneAndUssdPage({ params }: { params: Promise<{ l
         actions={page.hero.actions}
         newTabLabel={dictionary.newTab}
       />
-      <SectionBand id="codes" tone="light" heading={page.codes.heading} lead={page.codes.lead}>
-        {page.codes.dial && page.codes.dial.length > 0 ? <DialTiles table={page.codes.table} ids={page.codes.dial} /> : null}
-        <RatesTable lang={lang} table={page.codes.table} />
-      </SectionBand>
-      <SectionBand id="how-it-works" tone="subtle" heading={page.howTo.heading} lead={page.howTo.lead}>
-        <StepsStrip lang={lang} steps={page.howTo.steps} stepLabel={ui.stepLabel} />
-      </SectionBand>
-      <SectionBand
-        id="irembo"
-        tone="light"
-        heading={page.irembo.heading}
-        lead={page.irembo.lead}
-        layout="split"
-        action={
-          page.irembo.link ? (
-            <Link asChild variant="standalone" size="md" external newTabLabel={dictionary.newTab}>
-              <SiteLink lang={lang} path={page.irembo.link.path} target="_blank" rel="noopener noreferrer">
-                {page.irembo.link.label}
-              </SiteLink>
-            </Link>
-          ) : undefined
-        }
-      >
-        <ChipList lang={lang} groups={page.irembo.groups} />
-      </SectionBand>
-      <SectionBand id="faq" tone="subtle" heading={page.faq.heading} layout="split">
-        <Faq lang={lang} items={page.faq.items} />
-      </SectionBand>
+      <RiseIn />
+      {page.card ? (
+        <>
+          <StoryMotion />
+          <SectionBand id="codes" tone="light" heading={page.card.heading} lead={page.card.lead} layout="split">
+            <PocketCard lang={lang} rows={page.card.rows} stub={page.card.stub} foot={page.card.foot} stamp={page.card.stamp} label={page.card.heading} />
+          </SectionBand>
+          {page.inPerson ? (
+            <SectionBand
+              id="in-person"
+              tone="light"
+              heading={page.inPerson.heading}
+              lead={page.inPerson.lead}
+              action={
+                <QuietLink lang={lang} path={page.inPerson.link.path}>
+                  {page.inPerson.link.label}
+                </QuietLink>
+              }
+            >
+              <ChannelPanel lang={lang} cells={page.inPerson.cells} label={page.inPerson.heading} />
+            </SectionBand>
+          ) : null}
+          {page.apps ? (
+            <SectionBand id="apps" tone="light" heading={page.apps.heading} lead={page.apps.lead} layout="split">
+              <SpecRows lang={lang} rows={page.apps.rows} label={page.apps.heading} />
+            </SectionBand>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <SectionBand id="codes" tone="light" heading={page.codes.heading} lead={page.codes.lead}>
+            {page.codes.dial && page.codes.dial.length > 0 ? <DialTiles lang={lang} table={page.codes.table} ids={page.codes.dial} /> : null}
+            <RatesTable lang={lang} table={page.codes.table} />
+          </SectionBand>
+          <SectionBand id="how-it-works" tone="light" heading={page.howTo.heading} lead={page.howTo.lead}>
+            <StepsCanvas lang={lang} steps={page.howTo.steps} stepLabel={ui.stepLabel} />
+          </SectionBand>
+          <SectionBand
+            id="irembo"
+            tone="light"
+            heading={page.irembo.heading}
+            lead={page.irembo.lead}
+            layout="split"
+            action={
+              page.irembo.link ? (
+                <SiteLink lang={lang} path={page.irembo.link.path} target="_blank" rel="noopener noreferrer" className="site-quiet-button text-caption-regular focus-visible:focus-ring">
+                  {page.irembo.link.label}
+                  <span className="sr-only"> {dictionary.newTab}</span>
+                </SiteLink>
+              ) : undefined
+            }
+          >
+            <ChipList lang={lang} groups={page.irembo.groups} />
+          </SectionBand>
+          <SectionBand id="faq" tone="light" heading={page.faq.heading} layout="split">
+            <Faq lang={lang} items={page.faq.items} open />
+          </SectionBand>
+        </>
+      )}
       <SectionBand id="portals" tone="light" heading={page.explore.heading}>
         <CrossLinks lang={lang} links={portalLinks} />
       </SectionBand>

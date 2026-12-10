@@ -3,11 +3,13 @@ import { notFound } from "next/navigation";
 import { BigNumber } from "@/components/site/sections/big-number";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { DoorCards } from "@/components/site/sections/door-cards";
-import { NumberStrip } from "@/components/site/sections/number-strip";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
+import { CardName } from "@/components/site/blocks/arrow";
+import { BigFigure } from "@/components/site/blocks/big-figure";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
 import { getFigures, getImpactOverview, getImpactPageUi, getNews, getProjects, getSiteSettings } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { newsPath } from "@/lib/news";
@@ -60,12 +62,33 @@ export default async function ImpactPage({ params }: { params: Promise<{ lang: s
         <BigNumber lang={lang} figure={big} line={page.hero.bigNumber.line} link={page.hero.bigNumber.link} />
       </PageHero>
 
+      <RiseIn />
       <SectionBand id="doors" tone="light" heading={page.doors.heading} lead={page.doors.lead}>
-        <DoorCards lang={lang} items={page.doors.items} figures={figures} />
+        <div data-rise className="contents">
+          <DoorCards lang={lang} items={page.doors.items} figures={figures} />
+        </div>
       </SectionBand>
 
-      <SectionBand id="results" tone="subtle" heading={page.outcomes.heading} lead={page.outcomes.lead}>
-        <NumberStrip lang={lang} kind="sentences" cells={page.outcomes.cells} label={page.outcomes.heading} />
+      {/* S57 big-number cards: four tall cards stepping down, two of them on photographs. */}
+      <SectionBand id="results" tone="light" heading={page.outcomes.heading} lead={page.outcomes.lead}>
+        <ul data-rise data-count={page.outcomes.cells.length} aria-label={page.outcomes.heading} className="site-big-cards">
+          {page.outcomes.cells.map((cell) => {
+            const photo = page.outcomes.photos?.find((p) => p.cellId === cell.id);
+            return (
+              <li key={cell.id}>
+                <BigFigure
+                  lang={lang}
+                  figure={{ id: cell.id, value: cell.value, label: cell.text, asAt: cell.stamp.asAt, source: cell.stamp.source, sourceLong: cell.stamp.sourceLong, check: cell.stamp.check, ref: cell.ref }}
+                  labelCheck={cell.check}
+                  image={photo ? { src: photo.image.src, position: photo.position } : undefined}
+                  sizes="(min-width: 1248px) 300px, (min-width: 768px) 50vw, 100vw"
+                  path={cell.path}
+                  className="site-big-card"
+                />
+              </li>
+            );
+          })}
+        </ul>
       </SectionBand>
 
       <SectionBand id="reforms" tone="light" heading={page.projects.heading} lead={page.projects.lead}>
@@ -78,31 +101,26 @@ export default async function ImpactPage({ params }: { params: Promise<{ lang: s
         className="pt-0 md:pt-0"
         heading={page.latest.heading}
         action={
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={page.latest.link.path}>
-              {page.latest.link.label}
-            </SiteLink>
-          </Link>
+          <QuietLink lang={lang} path={page.latest.link.path}>
+            {page.latest.link.label}
+          </QuietLink>
         }
       >
-        <ul className="flex flex-col border-b border-default">
+        {/* S53's side list as three tint cells in one object: date, title, one line; each cell the link. */}
+        <ul data-rise className="site-tint-grid site-news-grid site-r-card">
           {latest.map((item) => (
-            <li key={item.id} className="grid gap-8 border-t border-default py-24 md:grid-cols-12 md:items-baseline md:gap-24">
-              <p className="text-caption-regular tabular-nums text-muted md:col-span-2">
-                <time>{item.date}</time>
-              </p>
-              <h3 className="text-highlight-medium text-primary md:col-span-6">
-                <SiteLink
-                  lang={lang}
-                  path={newsPath(item)}
-                  className="rounded-sm underline-offset-4 transition-colors duration-site-quick ease-site hover:text-link hover:underline focus-visible:focus-ring"
-                >
-                  {item.title}
-                </SiteLink>
-              </h3>
-              <p className="text-content-regular text-secondary md:col-span-4">
-                {item.summary} <span className="text-caption-regular text-muted">{ui.latestSource}: {item.source}</span>
-              </p>
+            <li key={item.id} className="flex">
+              <SiteLink lang={lang} path={newsPath(item)} className="site-tint site-news-cell site-focus-inset group flex w-full flex-col justify-between gap-32 p-24 lg:p-32">
+                <span className="text-caption-regular tabular-nums text-secondary">
+                  <time>{item.date}</time> · {item.source}
+                </span>
+                <span className="flex flex-col gap-8">
+                  <span className="site-title-sm text-primary">
+                    <CardName>{item.title}</CardName>
+                  </span>
+                  <span className="site-clamp-2 text-content-regular text-secondary">{item.summary}</span>
+                </span>
+              </SiteLink>
             </li>
           ))}
         </ul>

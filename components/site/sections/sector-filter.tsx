@@ -2,7 +2,9 @@
 
 import * as React from "react";
 import { CompanyGrid, type CompanyGridLabels } from "@/components/site/sections/company-grid";
-import { FilterBar, FilterMenu, type FilterOption } from "@/components/ui/filter-bar";
+import { ChipFilter } from "@/components/site/blocks/chip-filter";
+import type { FilterOption } from "@/components/ui/filter-bar";
+import { getDictionary } from "@/lib/dictionary";
 import type { PortfolioCompany, PortfolioSector, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 
@@ -25,8 +27,8 @@ type SectorFilterProps = {
 };
 
 /**
- * The portfolio by sector, with a sector filter (the design-system FilterBar and FilterMenu: a menu of
- * sectors to tick, the ticked ones as removable Tags, Clear all; keyboard-operable). The page is rendered
+ * The portfolio by sector, with a sector filter as quiet chips (8 Dec 2026: "All" and one toggle per
+ * sector, selected in ink; keyboard-operable). The page is rendered
  * as every sector's group of cards, so without scripts nothing is hidden; the filter appears once the page
  * can run it, and the number of cards shown is announced as it changes.
  */
@@ -42,22 +44,14 @@ export function SectorFilter({ lang, sectors, companies, labels }: SectorFilterP
   const shown = groups.filter((g) => selected.length === 0 || selected.includes(g.id));
   const count = shown.reduce((n, g) => n + g.items.length, 0);
   const countText = count === 1 ? labels.countOne : labels.countOther.replace("{count}", String(count));
-  const nameOf = (value: string) => options.find((o) => o.value === value)?.label ?? value;
 
   if (groups.length === 0) return null;
   return (
     <div className="flex flex-col gap-48">
       {ready ? (
         <div className="flex flex-col gap-12">
-          <FilterBar
-            label={labels.filter}
-            text={{ clearAll: labels.clearAll }}
-            onClearAll={() => setSelected([])}
-            activeFilters={selected.map((v) => ({ key: v, label: `${labels.sector}: ${nameOf(v)}`, onRemove: () => setSelected((a) => a.filter((x) => x !== v)) }))}
-          >
-            <FilterMenu label={labels.sector} options={options} value={selected} onValueChange={setSelected} />
-          </FilterBar>
-          <p aria-live="polite" className="text-caption-regular text-muted">
+          <ChipFilter label={labels.filter} allLabel={getDictionary(lang).filterAll} options={options} value={selected} onValueChange={setSelected} />
+          <p aria-live="polite" className="text-caption-regular text-secondary">
             {countText}
           </p>
         </div>
@@ -65,9 +59,9 @@ export function SectorFilter({ lang, sectors, companies, labels }: SectorFilterP
       {shown.length === 0 ? <p className="text-content-regular text-secondary">{labels.empty}</p> : null}
       {shown.map((group) => (
         <section key={group.id} id={`sector-${group.id}`} aria-labelledby={`sector-${group.id}-heading`} className="flex flex-col gap-24">
-          <h3 id={`sector-${group.id}-heading`} className="flex items-baseline gap-12 border-t border-strong pt-24 text-site-h3 text-primary">
+          <h3 id={`sector-${group.id}-heading`} className="flex items-baseline gap-12 text-site-h3 text-primary">
             {group.name}
-            <span className="font-sans text-caption-regular tabular-nums text-muted">{group.items.length}</span>
+            <span className="font-sans text-caption-regular tabular-nums text-secondary">{group.items.length}</span>
           </h3>
           <CompanyGrid lang={lang} companies={group.items} labels={labels} headingLevel={4} />
         </section>

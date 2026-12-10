@@ -3,6 +3,7 @@
 import Image from "next/image";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import type { ImageRef, Resolved } from "@/content/types";
 import { cn } from "@/lib/cn";
 
@@ -16,13 +17,15 @@ type VideoPosterProps = {
   className?: string;
   /** Drawn instead of the poster image (a cropped product screen). */
   cover?: React.ReactNode;
+  /** round: a small round play control over the film (the homepage's picture cards). Default: the labelled button. */
+  play?: "button" | "round";
 };
 
 /**
  * An RSSB YouTube video as its poster and a Play button. The player (youtube-nocookie) loads only
  * after the press, so the page carries no video weight and sets no cookies until then.
  */
-export function VideoPoster({ videoId, title, poster, playLabel, sizes, className, cover }: VideoPosterProps) {
+export function VideoPoster({ videoId, title, poster, playLabel, sizes, className, cover, play = "button" }: VideoPosterProps) {
   const [playing, setPlaying] = React.useState(false);
   const frameRef = React.useRef<HTMLIFrameElement>(null);
 
@@ -45,9 +48,15 @@ export function VideoPoster({ videoId, title, poster, playLabel, sizes, classNam
         <>
           {cover ?? <Image src={poster.src} alt={poster.alt} fill sizes={sizes} className="object-cover" />}
           <div className="absolute inset-0 flex items-center justify-center">
-            <Button variant="primary" size="lg" leadingIcon="play" aria-label={`${playLabel}: ${title}`} onClick={() => setPlaying(true)}>
-              {playLabel}
-            </Button>
+            {play === "round" ? (
+              <button type="button" aria-label={`${playLabel}: ${title}`} onClick={() => setPlaying(true)} className="site-play focus-visible:focus-ring">
+                <Icon name="play" variant="bold" size={24} />
+              </button>
+            ) : (
+              <Button variant="primary" size="lg" leadingIcon="play" aria-label={`${playLabel}: ${title}`} onClick={() => setPlaying(true)}>
+                {playLabel}
+              </Button>
+            )}
           </div>
         </>
       )}

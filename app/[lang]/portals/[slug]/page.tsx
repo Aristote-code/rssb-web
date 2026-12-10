@@ -9,15 +9,23 @@ import { Faq } from "@/components/site/sections/faq";
 import { FigureRows } from "@/components/site/sections/figure-rows";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { RoleGrid } from "@/components/site/sections/role-grid";
-import { ScreenShowcase } from "@/components/site/sections/screen-showcase";
+import { isSoftScreen } from "@/components/site/sections/screen-showcase";
+import { FeatureStack } from "@/components/site/sections/feature-stack";
 import { SectionBand, type Tone } from "@/components/site/sections/section-band";
 import { StepsStrip } from "@/components/site/sections/steps-strip";
 import { VideoRow } from "@/components/site/sections/video-row";
-import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
+import Image from "next/image";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { RiseIn } from "@/components/site/blocks/rise-in";
+import { ScreenWell } from "@/components/site/blocks/screen-well";
+import { PhoneFrame } from "@/components/site/media/screen-frame";
+import { PortalStoryView } from "@/components/site/portals/portal-story";
+import { StoryMotion } from "@/components/site/story/story-motion";
 import { portals as seedPortals } from "@/content/seed";
 import { getFigures, getPortal, getPortalPageUi, getPortals, getSchemes, getSiteSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
+import { CheckMark } from "@/components/site/check-mark";
+import { SiteLink } from "@/components/site/site-link";
 import { cn } from "@/lib/cn";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
 
@@ -58,8 +66,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  * a large product screen rising from the hero; by the numbers; before and after; what you can do,
  * each feature with its own screen beside a sticky list; who uses it; how to start; videos; what it
  * works with; help and questions; the other portals and the schemes it serves. A section the portal
- * has nothing for is left out. Light bands alternate with the quieter tint; the videos (or, without
- * videos, the roles) sit on indigo.
+ * has nothing for is left out. Rollout B (8 Dec 2026): the numbers as ink cards, before and after as one
+ * tint-and-ink object, the features as a two-column grid of ink cards, the roles on the page's one
+ * stage, the videos as picture cards on white.
  * Every word and fact comes from the content layer.
  */
 export default async function PortalPage({ params }: Params) {
@@ -80,6 +89,40 @@ export default async function PortalPage({ params }: Params) {
     .map((s) => ({ id: s.id, title: s.name, line: s.outcome, path: `/schemes/${s.slug}` }));
   const portalsNav = site.nav.find((m) => m.id === "portals");
 
+  /* A story page (batch B): its questions, with the help lines in the left column, then the explore band. */
+  const story = page.story;
+  const helpLines =
+    page.help.lines.length > 0 ? (
+      <ul className="site-help-lines" aria-label={page.help.heading}>
+        {page.help.lines.map((line) => (
+          <li key={line.id} className="flex flex-col gap-4">
+            <span className="text-caption-regular text-secondary">{line.label}</span>
+            {line.href ? (
+              <SiteLink
+                lang={lang}
+                path={line.href}
+                className="w-fit rounded-sm text-content-accent text-primary underline decoration-1 underline-offset-4 focus-visible:focus-ring"
+                {...(/^https?:/.test(line.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {line.value}
+                {/^https?:/.test(line.href) ? <span className="sr-only"> {dictionary.newTab}</span> : null}
+              </SiteLink>
+            ) : (
+              <span className="text-content-accent text-primary">{line.value}</span>
+            )}
+            {line.note ? (
+              <span className="text-caption-regular text-secondary">
+                {line.note} <CheckMark lang={lang} check={line.check} refId={line.ref} />
+              </span>
+            ) : line.check ? (
+              <CheckMark lang={lang} check={line.check} refId={line.ref} />
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    ) : undefined;
+  const storyFaq = story ? story.faqIds.flatMap((id) => page.help.faq.filter((item) => item.id === id)) : [];
+
   /* The bands after the hero, in order; each renders nothing when its content is missing. */
   const bands: { key: string; dark?: boolean; render: (tone: Tone) => React.ReactNode }[] = [
     {
@@ -96,7 +139,7 @@ export default async function PortalPage({ params }: Params) {
       render: (tone) =>
         page.beforeAfter.items.length > 0 ? (
           <SectionBand id="before-after" tone={tone} heading={page.beforeAfter.heading} lead={page.beforeAfter.lead}>
-            <BeforeAfter lang={lang} items={page.beforeAfter.items} beforeLabel={page.beforeAfter.beforeLabel} afterLabel={page.beforeAfter.afterLabel} />
+            <BeforeAfter lang={lang} items={page.beforeAfter.items} beforeLabel={page.beforeAfter.beforeLabel} afterLabel={page.beforeAfter.afterLabel} layout="pair" />
           </SectionBand>
         ) : null,
     },
@@ -105,14 +148,29 @@ export default async function PortalPage({ params }: Params) {
       render: (tone) =>
         page.features.items.length > 0 ? (
           <SectionBand id="features" tone={tone} heading={page.features.heading} lead={page.features.lead}>
-            <ScreenShowcase lang={lang} items={page.features.items} listLabel={page.features.listLabel} />
+            {/* S19 feature stack: one ink card per feature, its screen offset into the well and bleeding off
+                its right and bottom, the sticky list of features at the right from 1024. */}
+            <FeatureStack
+              lang={lang}
+              id="feature"
+              surface="ink"
+              listLabel={page.features.listLabel}
+              items={page.features.items.map((item) => ({
+                id: item.id,
+                title: item.title,
+                body: item.body,
+                check: item.check,
+                ref: item.ref,
+                screen: isSoftScreen(item.screen.image.src) ? undefined : item.screen,
+              }))}
+            />
           </SectionBand>
         ) : null,
     },
     {
       key: "roles",
-      // Indigo when the page has no videos, so every portal page has one dark band between light ones.
-      dark: !(page.videos && page.videos.items.length > 0),
+      // The page's one stage: between the feature cards and the steps, so two tint lists never meet.
+      dark: true,
       render: (tone) =>
         page.roles.items.length > 0 ? (
           <SectionBand id="who" tone={tone} heading={page.roles.heading} lead={page.roles.lead}>
@@ -131,7 +189,6 @@ export default async function PortalPage({ params }: Params) {
     },
     {
       key: "videos",
-      dark: true,
       render: (tone) =>
         page.videos && page.videos.items.length > 0 ? (
           <SectionBand id="watch" tone={tone} heading={page.videos.heading} lead={page.videos.lead}>
@@ -153,15 +210,13 @@ export default async function PortalPage({ params }: Params) {
       render: (tone) =>
         page.help.lines.length > 0 || page.help.faq.length > 0 ? (
           <SectionBand id="help" tone={tone} heading={page.help.heading} lead={page.help.lead}>
-            <div className="flex flex-col gap-48 lg:flex-row lg:gap-24">
-              <SupportLines lang={lang} lines={page.help.lines} className="lg:w-5/12 lg:pr-48" />
-              {page.help.faq.length > 0 ? (
-                <div className="flex flex-col gap-16 lg:w-7/12">
-                  <h3 className="text-site-h3 text-primary">{page.help.faqHeading}</h3>
-                  <Faq lang={lang} items={page.help.faq} headingLevel={4} />
-                </div>
-              ) : null}
-            </div>
+            <SupportLines lang={lang} lines={page.help.lines} variant="cards" />
+            {page.help.faq.length > 0 ? (
+              <div className="flex flex-col gap-16 lg:w-8/12">
+                <h3 className="text-site-h3 text-primary">{page.help.faqHeading}</h3>
+                <Faq lang={lang} items={page.help.faq} headingLevel={4} open />
+              </div>
+            ) : null}
           </SectionBand>
         ) : null,
     },
@@ -174,11 +229,9 @@ export default async function PortalPage({ params }: Params) {
           heading={page.explore.heading}
           action={
             portalsNav ? (
-              <Link asChild variant="standalone" size="md" arrow="forward">
-                <SiteLink lang={lang} path={portalsNav.path}>
-                  {portalsNav.label}
-                </SiteLink>
-              </Link>
+              <QuietLink lang={lang} path={portalsNav.path}>
+                {portalsNav.label}
+              </QuietLink>
             ) : undefined
           }
         >
@@ -200,18 +253,11 @@ export default async function PortalPage({ params }: Params) {
     },
   ];
 
-  /* Tones: the dark band is indigo; the light bands around it alternate page and tint. */
-  const rendered = bands.map((band) => ({ band, node: band.render("light") })).filter((b) => b.node !== null);
-  let lastLight: Tone = "subtle";
-  const toned = rendered.map(({ band }) => {
-    if (band.dark) {
-      lastLight = "subtle";
-      return { band, tone: "dark" as Tone };
-    }
-    const tone: Tone = lastLight === "light" ? "subtle" : "light";
-    lastLight = tone;
-    return { band, tone };
-  });
+  /* Tones: the one dark band is the stage; every other band is the white page (8 Dec 2026). */
+  const toned = bands
+    .map((band) => ({ band, node: band.render("light") }))
+    .filter((b) => b.node !== null)
+    .map(({ band }) => ({ band, tone: (band.dark ? "dark" : "light") as Tone }));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -243,14 +289,52 @@ export default async function PortalPage({ params }: Params) {
         lead={page.hero.lead}
         actions={[
           ...(portal.url ? [{ label: `${ui.signInLabel} ${portal.name}`, path: portal.url }] : []),
-          { label: page.hero.featuresLabel, path: "#features" },
+          story ? story.hero.second : { label: page.hero.featuresLabel, path: "#features" },
         ]}
-        screen={page.hero.screen}
+        screen={story ? undefined : page.hero.screen}
+        visual={
+          story?.hero.layout === "wide" ? (
+            <ScreenWell screen={story.hero.screen} card priority className="site-hero-well site-hero-well-cap" sizes="(min-width: 1248px) 1200px, 150vw" />
+          ) : undefined
+        }
+        aside={
+          story?.hero.layout === "split" ? (
+            story.hero.screen.frame === "phone" ? (
+              <div className="site-portal-hero-phone">
+                <PhoneFrame screen={story.hero.screen} sizes="(min-width: 1024px) 300px, 256px" />
+              </div>
+            ) : (
+              <div className="site-portal-hero-window">
+                <Image
+                  src={story.hero.screen.image.src}
+                  alt={story.hero.screen.image.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 880px, 150vw"
+                  className="object-cover"
+                />
+              </div>
+            )
+          ) : undefined
+        }
+        asideFoot={story?.hero.layout === "split"}
         newTabLabel={dictionary.newTab}
       />
-      {toned.map(({ band, tone }) => (
-        <React.Fragment key={band.key}>{band.render(tone)}</React.Fragment>
-      ))}
+      <RiseIn />
+      {story ? (
+        <>
+          <StoryMotion />
+          <PortalStoryView lang={lang} portal={portal} story={story} />
+          {storyFaq.length > 0 ? (
+            <SectionBand id="questions" heading={page.help.faqHeading} layout="split" action={helpLines}>
+              <Faq lang={lang} items={storyFaq} open />
+            </SectionBand>
+          ) : null}
+          {bands.find((band) => band.key === "explore")?.render("light")}
+        </>
+      ) : (
+        toned.map(({ band, tone }) => <React.Fragment key={band.key}>{band.render(tone)}</React.Fragment>)
+      )}
     </main>
   );
 }

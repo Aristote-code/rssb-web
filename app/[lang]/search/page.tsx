@@ -5,6 +5,8 @@ import { Section } from "@/components/site/section";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SearchResults } from "@/components/site/sections/search-results";
 import { SiteSearch } from "@/components/site/site-search";
+import { RiseIn } from "@/components/site/blocks/rise-in";
+import { getDictionary } from "@/lib/dictionary";
 import { getResourcesPageUi, getSearchPage } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
@@ -26,6 +28,7 @@ export default async function SearchPage({ params }: { params: Promise<{ lang: s
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const [page, ui, entries] = await Promise.all([getSearchPage(lang), getResourcesPageUi(lang), getSearchIndex(lang)]);
+  const dict = getDictionary(lang);
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "SearchResultsPage", name: page.meta.title },
     breadcrumbJsonLd(lang, [{ label: ui.breadcrumbHome, path: "/" }], { label: page.meta.title, path: "/search" }),
@@ -35,9 +38,10 @@ export default async function SearchPage({ params }: { params: Promise<{ lang: s
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
       <PageHero lang={lang} breadcrumbs={[{ label: ui.breadcrumbHome, path: "/" }]} title={page.hero.title}>
         <div className="site-measure-wide">
-          <SiteSearch lang={lang} id="search-page-field" label={page.hero.searchLabel} placeholder={page.hero.placeholder} submit={page.hero.submit} />
+          <SiteSearch lang={lang} id="search-page-field" label={page.hero.searchLabel} hideLabel placeholder={page.hero.placeholder} submit={page.hero.submit} solidSubmit />
         </div>
       </PageHero>
+      <RiseIn />
       <Section tone="light" aria-label={page.meta.title}>
         <Container>
           <SearchResults
@@ -48,6 +52,8 @@ export default async function SearchPage({ params }: { params: Promise<{ lang: s
             popular={page.popular}
             help={page.help}
             inputId="search-page-field"
+            filterLabel={dict.searchFilter}
+            allLabel={dict.filterAll}
           />
         </Container>
       </Section>

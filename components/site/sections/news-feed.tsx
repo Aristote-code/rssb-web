@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { TopicFilter } from "@/components/site/sections/topic-filter";
+import { CardName } from "@/components/site/blocks/arrow";
+import { ChipFilter } from "@/components/site/blocks/chip-filter";
 import { SiteLink } from "@/components/site/site-link";
-import { Icon } from "@/components/ui/icon";
-import { PaginationLoadMore } from "@/components/ui/pagination";
+import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
 
 export type NewsFeedItem = {
@@ -49,11 +49,11 @@ type NewsFeedProps = {
 };
 
 /**
- * The news feed (Framer Updates, PATTERNS T10): one row per entry, newest first, no boxes: the date in the
- * stamp's mono and the topic on the left; the headline, one or two lines and the source on the right; the
- * headline links to the article or to the page that tells the whole story. A topic filter (TopicFilter)
- * and "Show older updates" (the design-system PaginationLoadMore) appear once scripts run; without them
- * every entry is listed. Empty-safe.
+ * The news feed (8 Dec 2026): tint rows in one clipped radius-24 object, 2px apart, newest first. Each
+ * row is one link (to the article or to the page that tells the whole story): the headline with its
+ * arrow, one or two lines, the topic and source on a meta line, and the date on the right. A topic
+ * filter as quiet chips and "Show older updates" (one quiet button, centred under the rows, with the count announced) appear once
+ * scripts run; without them every entry is listed. Empty-safe.
  */
 export function NewsFeed({ lang, items, topics, labels, pageSize = 12, headingLevel = 3 }: NewsFeedProps) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
@@ -72,82 +72,72 @@ export function NewsFeed({ lang, items, topics, labels, pageSize = 12, headingLe
   const loadMore = () => setLimit((l) => l + pageSize);
 
   return (
-    <div className="flex flex-col gap-32">
-      {ready ? (
-        <TopicFilter
-          label={labels.filter}
-          clearAll={labels.clearAll}
-          count={countText}
-          menus={[
-            {
-              id: "topic",
-              label: labels.topic,
-              options,
-              value: selected,
-              onValueChange: (v) => {
-                setSelected(v);
-                setLimit(pageSize);
-              },
-            },
-          ]}
-        />
+    <div className="flex flex-col gap-24">
+      {ready && options.length > 1 ? (
+        <div className="flex flex-col gap-12">
+          <ChipFilter
+            label={labels.filter}
+            allLabel={getDictionary(lang).filterAll}
+            options={options}
+            value={selected}
+            onValueChange={(v) => {
+              setSelected(v);
+              setLimit(pageSize);
+            }}
+          />
+          <p aria-live="polite" className="text-caption-regular text-secondary">
+            {countText}
+          </p>
+        </div>
       ) : null}
       {matching.length === 0 ? (
         <p className="text-content-regular text-secondary">{labels.empty}</p>
       ) : (
-        <ol className="flex flex-col border-b border-default">
-          {shown.map((item) => (
-            <li key={item.id} className="grid gap-12 border-t border-default py-32 md:grid-cols-12 md:gap-24">
-              <div className="flex flex-wrap items-center gap-12 md:col-span-4 md:flex-col md:items-start md:gap-8 lg:col-span-3">
-                <p className="text-caption-regular tabular-nums text-muted">
+        <ol className="site-tint-grid site-r-card">
+          {shown.map((item) => {
+            const inner = (
+              <>
+                <span className="text-caption-regular tabular-nums text-secondary md:col-span-2 md:pt-4">
                   <time>{item.date}</time>
-                </p>
-                <span className="flex flex-wrap gap-8">
-                  {item.upcoming ? (
-                    <span className="text-caption-regular text-muted">
-                      {labels.upcoming}
-                    </span>
-                  ) : null}
-                  <span className="text-caption-regular text-muted">
-                    {item.topic}
+                </span>
+                <span className="flex min-w-0 flex-col gap-8 md:col-span-10">
+                  <Heading className="site-title-md text-primary">{item.path ? <CardName>{item.title}</CardName> : item.title}</Heading>
+                  <span className="site-reading site-clamp-2 text-content-regular text-secondary">{item.summary}</span>
+                  <span className="text-caption-regular text-secondary">
+                    {item.upcoming ? `${labels.upcoming} · ` : null}
+                    {item.topic} · {labels.source}: {item.source}
                   </span>
                 </span>
-              </div>
-              <div className="flex min-w-0 flex-col gap-8 md:col-span-8 lg:col-span-9 lg:pr-64">
-                <Heading className="text-highlight-medium text-primary">
-                  {item.path ? (
-                    <SiteLink
-                      lang={lang}
-                      path={item.path}
-                      className="group rounded-sm underline-offset-4 transition-colors duration-site-quick ease-site hover:text-link hover:underline focus-visible:focus-ring"
-                    >
-                      {item.title}
-                      <Icon name="arrow-right" size={16} className="ml-8 inline-block align-middle text-icon-default transition-colors duration-site-quick ease-site group-hover:text-icon-brand" />
-                    </SiteLink>
-                  ) : (
-                    item.title
-                  )}
-                </Heading>
-                <p className="site-reading text-content-regular text-secondary">{item.summary}</p>
-                <p className="text-caption-regular text-muted">
-                  {labels.source}: {item.source}
-                </p>
-              </div>
-            </li>
-          ))}
+              </>
+            );
+            const row = "site-tint site-row-cell grid w-full gap-12 md:grid-cols-12 md:gap-24";
+            return (
+              <li key={item.id} className="flex">
+                {item.path ? (
+                  <SiteLink lang={lang} path={item.path} className={`${row} site-focus-inset group`}>
+                    {inner}
+                  </SiteLink>
+                ) : (
+                  <div className={row}>{inner}</div>
+                )}
+              </li>
+            );
+          })}
         </ol>
       )}
-      {ready && matching.length > limit ? (
-        <PaginationLoadMore
-          shown={shown.length}
-          total={matching.length}
-          onLoadMore={loadMore}
-          text={{
-            loadMore: labels.more,
-            shownOf: (s, t) => labels.shownOf.replace("{shown}", s).replace("{total}", t),
-            shownAll: (t) => labels.shownAll.replace("{total}", t),
-          }}
-        />
+      {ready && matching.length > pageSize ? (
+        <div className="flex flex-col items-center gap-12 pt-16">
+          <p aria-live="polite" className="text-caption-regular text-secondary">
+            {matching.length > limit
+              ? labels.shownOf.replace("{shown}", String(shown.length)).replace("{total}", String(matching.length))
+              : labels.shownAll.replace("{total}", String(matching.length))}
+          </p>
+          {matching.length > limit ? (
+            <button type="button" onClick={loadMore} className="site-quiet-button text-content-regular focus-visible:focus-ring">
+              {labels.more}
+            </button>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

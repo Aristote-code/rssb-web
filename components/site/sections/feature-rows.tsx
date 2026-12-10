@@ -9,41 +9,14 @@ import { cn } from "@/lib/cn";
 type FeatureRowsProps = { lang: Lang; rows: Resolved<FeatureRow>[] };
 
 type Row = Resolved<FeatureRow>;
-/** A row with its own layout, or the rest of a long run of text rows, shown as ruled cells. */
-type Block = { kind: "row"; row: Row; flip: boolean } | { kind: "cells"; rows: Row[] };
 
-/** At most two text-only rows in a row; the rest of a run becomes ruled cells, so no page reads as one text band. */
-const MAX_TEXT_RUN = 2;
-
-function hasVisual(row: Row) {
-  return Boolean(row.image || row.diagram);
-}
-
-function toBlocks(rows: Row[]): Block[] {
-  const blocks: Block[] = [];
-  let visuals = 0;
-  let run: Row[] = [];
-  const flush = () => {
-    run.slice(0, MAX_TEXT_RUN).forEach((row) => blocks.push({ kind: "row", row, flip: false }));
-    if (run.length > MAX_TEXT_RUN) blocks.push({ kind: "cells", rows: run.slice(MAX_TEXT_RUN) });
-    run = [];
-  };
-  for (const row of rows) {
-    if (hasVisual(row)) {
-      flush();
-      blocks.push({ kind: "row", row, flip: visuals++ % 2 === 1 });
-    } else run.push(row);
-  }
-  flush();
-  return blocks;
-}
-
+/** The sub-points of a row: a title at 16 in full strength and its line in the secondary colour, spaced, no rules. */
 function Points({ lang, points }: { lang: Lang; points: Resolved<FeaturePoint>[] }) {
   if (points.length === 0) return null;
   return (
-    <ul className="flex flex-col">
+    <ul className="flex flex-col gap-24">
       {points.map((point) => (
-        <li key={point.title} className="flex flex-col gap-4 border-t border-default py-16">
+        <li key={point.title} className="flex flex-col gap-4">
           <p className="text-content-accent text-primary">
             {point.title} <CheckMark lang={lang} check={point.check} refId={point.ref} />
           </p>
@@ -57,79 +30,69 @@ function Points({ lang, points }: { lang: Lang; points: Resolved<FeaturePoint>[]
   );
 }
 
-function Title({ lang, row, className }: { lang: Lang; row: Row; className?: string }) {
+/** The row's words: the H3 at 28, its paragraph at 18. */
+function Copy({ lang, row }: { lang: Lang; row: Row }) {
   return (
-    <h3 className={cn("text-site-h3 text-primary", className)}>
-      {row.title} <CheckMark lang={lang} check={row.check} refId={row.ref} />
-    </h3>
+    <div className="flex flex-col gap-16">
+      <h3 className="text-site-h3 text-primary">
+        {row.title} <CheckMark lang={lang} check={row.check} refId={row.ref} />
+      </h3>
+      <p className="site-measure-narrow text-site-lead text-secondary">{row.body}</p>
+    </div>
   );
 }
 
 /**
- * Harvey Vault's feature rows. A row with a visual (a photo or a token-built diagram): a full-width
- * rule, the H3 on the left and its paragraph from the midpoint, then the visual on one side and ruled
- * sub-points on the other, the visual changing sides row by row. A text-only row: the H3 and its
- * paragraph (480 wide) on the left, the sub-points on the right, so neither half is empty. After two
- * text-only rows in a row, the rest of the run is laid out as ruled cells, three across.
+ * Benefits and features, each one object (8 Dec 2026). A row with a photo: one clipped radius-24
+ * object, the photo filling one half edge to edge and a tint panel with the words and sub-points on the
+ * other, the photo changing sides row by row. A row with a diagram: two tint cells side by side, the
+ * words and the diagram. A text-only row: one tint panel, the words at the left and the sub-points at
+ * the right. Objects 8 apart; phones stack each object's halves.
  */
 export function FeatureRows({ lang, rows }: FeatureRowsProps) {
   if (rows.length === 0) return null;
+  let visuals = 0;
   return (
-    <ul className="flex flex-col gap-64">
-      {toBlocks(rows).map((block) => {
-        if (block.kind === "cells") {
+    <ul className="flex flex-col gap-8">
+      {rows.map((row) => {
+        if (row.image) {
+          const flip = visuals++ % 2 === 1;
           return (
-            <li key={block.rows.map((r) => r.id).join("-")}>
-              <ul className="grid gap-x-24 gap-y-40 border-t border-strong pt-32 md:grid-cols-2 lg:grid-cols-3">
-                {block.rows.map((row) => (
-                  <li key={row.id} className="flex flex-col gap-16">
-                    <Title lang={lang} row={row} />
-                    <p className="text-content-regular text-secondary">{row.body}</p>
-                    <Points lang={lang} points={row.points} />
-                  </li>
-                ))}
-              </ul>
+            <li key={row.id}>
+              <article className={cn("site-r-card grid overflow-hidden lg:grid-cols-2")}>
+                <div className={cn("site-feature-photo relative bg-muted", flip && "lg:order-2")}>
+                  <Image src={row.image.src} alt={row.image.alt} fill sizes="(min-width: 1248px) 600px, (min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <div className="site-tint flex flex-col gap-32 p-24 md:p-40">
+                  <Copy lang={lang} row={row} />
+                  <Points lang={lang} points={row.points} />
+                </div>
+              </article>
             </li>
           );
         }
-        const { row, flip } = block;
-        if (!hasVisual(row)) {
+        if (row.diagram) {
+          visuals++;
           return (
             <li key={row.id}>
-              <div className="flex flex-col gap-24 border-t border-strong pt-32 lg:flex-row lg:gap-24">
-                <div className="flex flex-col gap-16 lg:w-1/2 lg:pr-48">
-                  <Title lang={lang} row={row} />
-                  <p className="site-measure-narrow text-site-lead text-secondary">{row.body}</p>
-                </div>
-                <div className="lg:w-1/2">
+              <article className="site-tint-grid site-r-card lg:grid-cols-2">
+                <div className="site-tint flex flex-col gap-32 p-24 md:p-40">
+                  <Copy lang={lang} row={row} />
                   <Points lang={lang} points={row.points} />
                 </div>
-              </div>
+                <div className="site-tint flex flex-col justify-center p-24 md:p-40">
+                  <Diagram lang={lang} diagram={row.diagram} />
+                </div>
+              </article>
             </li>
           );
         }
         return (
           <li key={row.id}>
-            <div className="flex flex-col gap-32 border-t border-strong pt-32 lg:gap-40">
-              <div className="flex flex-col gap-16 lg:flex-row lg:gap-24">
-                <Title lang={lang} row={row} className="lg:w-1/2 lg:pr-48" />
-                <p className="text-site-lead text-secondary lg:w-1/2">{row.body}</p>
-              </div>
-              <div className={cn("flex flex-col gap-32 lg:items-start lg:gap-24", flip ? "lg:flex-row-reverse" : "lg:flex-row")}>
-                <div className={cn("lg:w-1/2", flip ? "lg:pl-48" : "lg:pr-48")}>
-                  {row.image ? (
-                    <div className="site-media-row relative overflow-hidden rounded-xl">
-                      <Image src={row.image.src} alt={row.image.alt} fill sizes="(min-width: 1024px) 540px, 100vw" className="object-cover" />
-                    </div>
-                  ) : row.diagram ? (
-                    <Diagram lang={lang} diagram={row.diagram} />
-                  ) : null}
-                </div>
-                <div className="lg:w-1/2">
-                  <Points lang={lang} points={row.points} />
-                </div>
-              </div>
-            </div>
+            <article className="site-tint site-r-card grid gap-32 p-24 md:p-40 lg:grid-cols-2 lg:gap-48">
+              <Copy lang={lang} row={row} />
+              <Points lang={lang} points={row.points} />
+            </article>
           </li>
         );
       })}

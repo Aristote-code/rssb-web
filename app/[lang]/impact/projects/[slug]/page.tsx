@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BigFigure } from "@/components/site/blocks/big-figure";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { CheckMark } from "@/components/site/check-mark";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { DocumentList } from "@/components/site/sections/document-list";
@@ -8,13 +10,13 @@ import { FeatureGrid } from "@/components/site/sections/feature-grid";
 import { FeatureRows } from "@/components/site/sections/feature-rows";
 import { MilestoneLine } from "@/components/site/sections/milestone-line";
 import { NoticeBar } from "@/components/site/sections/notice-bar";
-import { NumberStrip } from "@/components/site/sections/number-strip";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { RatesTable } from "@/components/site/sections/rates-table";
 import { SectionBand } from "@/components/site/sections/section-band";
 import { TrendBars } from "@/components/site/sections/trend-bars";
 import { projects as seedProjects } from "@/content/seed";
 import { getFigures, getImpactPageUi, getProject, getProjects, getScheme, getSiteSettings } from "@/lib/content";
+import { cn } from "@/lib/cn";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
 
@@ -78,16 +80,28 @@ export default async function ProjectPage({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
       <PageHero
         lang={lang}
-        tone="light"
         breadcrumbs={trail}
         eyebrow={project.hero.eyebrow}
         title={project.hero.title}
         lead={project.hero.lead}
         actions={project.hero.actions}
       />
-      <NoticeBar lang={lang} label={ui.noticeLabel} tone="subtle" notice={{ date: project.hero.date, kind: project.hero.status, text: project.name }} />
+      <NoticeBar lang={lang} label={ui.noticeLabel} tone="light" notice={{ date: project.hero.date, kind: project.hero.status, text: project.name }} />
 
-      <SectionBand id="why" tone="subtle" heading={project.why.heading} layout="split">
+      <RiseIn />
+      {project.figures && figures.length > 0 ? (
+        <SectionBand id="numbers" tone="light" heading={project.figures.heading} lead={project.figures.lead}>
+          <ul data-rise aria-label={project.figures.heading} className={cn("grid gap-8 md:grid-cols-2", figures.length % 3 === 0 && "lg:grid-cols-3")}>
+            {figures.map((figure) => (
+              <li key={figure.id}>
+                <BigFigure lang={lang} figure={figure} className="site-number-cell" />
+              </li>
+            ))}
+          </ul>
+        </SectionBand>
+      ) : null}
+
+      <SectionBand id="why" tone="light" heading={project.why.heading} layout="split">
         <p className="text-site-h3 text-primary">
           {project.why.body} <CheckMark lang={lang} check={project.why.check} refId={project.why.ref} />
         </p>
@@ -98,23 +112,19 @@ export default async function ProjectPage({ params }: Params) {
       </SectionBand>
 
       <SectionBand id="when" tone="dark" heading={project.timeline.heading} lead={project.timeline.lead}>
-        <MilestoneLine lang={lang} items={project.timeline.items} regionLabel={project.timeline.heading} inverse />
+        <div data-rise className="contents">
+          <MilestoneLine lang={lang} items={project.timeline.items} regionLabel={project.timeline.heading} inverse variant="cells" />
+        </div>
       </SectionBand>
 
-      {project.figures && figures.length > 0 ? (
-        <SectionBand id="numbers" tone="light" heading={project.figures.heading} lead={project.figures.lead}>
-          <NumberStrip lang={lang} kind="figures" figures={figures} label={project.figures.heading} />
-        </SectionBand>
-      ) : null}
-
       {rows.length > 0 || tables.length > 0 || trend ? (
-        <SectionBand id="detail" tone="subtle" heading={reuse.heading} lead={reuse.lead}>
+        <SectionBand id="detail" tone="light" heading={reuse.heading} lead={reuse.lead}>
           {rows.length > 0 ? <FeatureRows lang={lang} rows={rows} /> : null}
           {tables.map((table) => (
             <RatesTable key={table.id} lang={lang} table={table} />
           ))}
           {trend ? (
-            <div className="flex flex-col gap-24 border-t border-strong pt-32">
+            <div className="flex flex-col gap-24 pt-32">
               <h3 className="text-site-h3 text-primary">{trend.heading}</h3>
               <TrendBars lang={lang} bars={trend.bars} stamp={trend.stamp} note={trend.note} />
             </div>
@@ -129,7 +139,7 @@ export default async function ProjectPage({ params }: Params) {
       ) : null}
 
       {faq.length > 0 ? (
-        <SectionBand id="faq" tone="subtle" heading={project.faq.heading} layout="split">
+        <SectionBand id="faq" tone="light" heading={project.faq.heading} layout="split">
           <Faq lang={lang} items={faq} />
         </SectionBand>
       ) : null}

@@ -7,8 +7,8 @@ type ShowcaseListProps = { items: { id: string; title: string }[] };
 
 /**
  * The feature list beside the screens: plain same-page links, so it works without scripts. With
- * scripts, the feature passing the middle of the viewport is marked current (aria-current, a brand
- * bar and full-strength text). Nothing moves: only colour changes, and the list never traps focus.
+ * scripts, the feature passing the middle of the viewport is marked current (aria-current, its row
+ * on the tint and full-strength text). Nothing moves: only colour changes, and the list never traps focus.
  */
 export function ShowcaseList({ items }: ShowcaseListProps) {
   const [current, setCurrent] = React.useState<string | null>(null);
@@ -27,14 +27,14 @@ export function ShowcaseList({ items }: ShowcaseListProps) {
   }, [items]);
 
   return (
-    <ol className="site-showcase-list flex flex-col border-l border-default">
+    <ol className="site-showcase-list flex flex-col gap-2">
       {items.map((item, i) => (
         <li key={item.id}>
           <a
             href={`#feature-${item.id}`}
             aria-current={current === item.id ? "true" : undefined}
             className={cn(
-              "site-showcase-link flex gap-12 rounded-sm py-12 pl-16 pr-8 text-content-regular transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring",
+              "site-showcase-link flex gap-12 rounded-lg px-16 py-12 text-content-regular transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring",
               current === item.id ? "text-primary" : "text-secondary",
             )}
           >

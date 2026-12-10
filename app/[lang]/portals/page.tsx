@@ -1,17 +1,14 @@
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PortalCards } from "@/components/site/portals/portal-cards";
-import { SupportLines } from "@/components/site/portals/support-lines";
-import { BeforeAfter } from "@/components/site/sections/before-after";
+import { TaskRouter } from "@/components/site/portals/task-router";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { Faq } from "@/components/site/sections/faq";
-import { MilestoneLine } from "@/components/site/sections/milestone-line";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
+import { DatedRows } from "@/components/site/story/dated-rows";
+import { StoryMotion } from "@/components/site/story/story-motion";
 import { getPortalPageUi, getPortals, getPortalsOverview, getSiteSettings } from "@/lib/content";
-import { getDictionary } from "@/lib/dictionary";
 import { getLanguage, href, isLang, languages } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -29,16 +26,16 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 /**
- * The portals overview (SITEMAP T16): which portal is yours, each with its screen, three tasks and its
- * sign-in; the phone route for people without internet; the dated milestones on the lifeline's line
- * (indigo); what changed, in three stamped before-and-after measures; questions, among them whether
- * there is an app; and the other sections. The help band closes the page in the footer.
+ * The portals overview (SITEMAP T16; batch B, 9 Dec 2026, plan-B.md): which portal does what, drawn as
+ * the task router (every task joined by a line to where it is done, any phone among the places); then
+ * how the paper went away, the dated milestones on the page's one dark band, a measured change under
+ * three of them; the questions with the answers open (S39), among them whether there is an app; and
+ * the other sections. No product screens: they belong to the homepage stage and each portal's page.
  */
 export default async function PortalsPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const [overview, portals, ui, site] = await Promise.all([getPortalsOverview(lang), getPortals(lang), getPortalPageUi(lang), getSiteSettings(lang)]);
-  const dictionary = getDictionary(lang);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -63,37 +60,42 @@ export default async function PortalsPage({ params }: { params: Promise<{ lang: 
     <main id="main" tabIndex={-1} className="site-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero lang={lang} breadcrumbs={[{ label: ui.breadcrumbHome, path: "/" }]} title={overview.hero.title} lead={overview.hero.lead} />
-      <SectionBand id="choose" tone="light" heading={overview.chooser.heading} lead={overview.chooser.lead}>
-        <PortalCards
+      <RiseIn />
+      <StoryMotion />
+      {overview.router ? (
+        <SectionBand id="tasks" heading={overview.router.heading} lead={overview.router.lead}>
+          <TaskRouter
+            lang={lang}
+            id="router"
+            label={overview.router.heading}
+            places={overview.router.destinations}
+            tasks={overview.router.tasks}
+            doneIn={overview.router.doneIn}
+            open={overview.router.open}
+          />
+        </SectionBand>
+      ) : null}
+      <SectionBand id="milestones" tone="dark" heading={overview.milestones.heading} lead={overview.milestones.lead}>
+        <DatedRows
           lang={lang}
-          portals={portals}
-          labels={{ tasks: overview.chooser.tasksLabel, signIn: ui.signInLabel, about: overview.chooser.aboutLabel, newTab: dictionary.newTab }}
+          label={overview.milestones.heading}
+          to={overview.paper?.to ?? ""}
+          rows={overview.milestones.items.map((item) => {
+            const line = overview.paper?.lines.find((l) => l.milestoneId === item.id);
+            return {
+              id: item.id,
+              date: item.date,
+              title: item.title,
+              body: item.body,
+              check: item.check,
+              ref: item.ref,
+              change: line ? { label: line.label, before: line.before, after: line.after, stamp: line.stamp } : undefined,
+            };
+          })}
         />
       </SectionBand>
-      <SectionBand
-        id="no-internet"
-        tone="subtle"
-        heading={overview.offline.heading}
-        lead={overview.offline.lead}
-        layout="split"
-        action={
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={overview.offline.link.path}>
-              {overview.offline.link.label}
-            </SiteLink>
-          </Link>
-        }
-      >
-        <SupportLines lang={lang} lines={overview.offline.lines} className="md:grid md:grid-cols-2 md:gap-x-24" />
-      </SectionBand>
-      <SectionBand id="milestones" tone="dark" heading={overview.milestones.heading} lead={overview.milestones.lead}>
-        <MilestoneLine lang={lang} items={overview.milestones.items} regionLabel={overview.milestones.heading} inverse />
-      </SectionBand>
-      <SectionBand id="what-changed" tone="light" heading={overview.change.heading} lead={overview.change.lead}>
-        <BeforeAfter lang={lang} items={overview.change.items} beforeLabel={overview.change.beforeLabel} afterLabel={overview.change.afterLabel} layout="figures" />
-      </SectionBand>
-      <SectionBand id="faq" tone="subtle" heading={overview.faq.heading} layout="split">
-        <Faq lang={lang} items={overview.faq.items} />
+      <SectionBand id="faq" tone="light" heading={overview.faq.heading} layout="split">
+        <Faq lang={lang} items={overview.faqIds ? overview.faqIds.flatMap((id) => overview.faq.items.filter((item) => item.id === id)) : overview.faq.items} open />
       </SectionBand>
       <SectionBand id="explore" tone="light" heading={overview.explore.heading}>
         <CrossLinks lang={lang} links={overview.explore.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path }))} />

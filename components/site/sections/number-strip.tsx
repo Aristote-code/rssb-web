@@ -1,6 +1,8 @@
+import { CardName } from "@/components/site/blocks/arrow";
+import { FigureCard, figureColumns, isLongValue } from "@/components/site/blocks/figure-card";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
 import { CheckMark } from "@/components/site/check-mark";
 import { SiteLink } from "@/components/site/site-link";
-import { SourceStamp } from "@/components/site/source-stamp";
 import type { Figure, Resolved, StripCell } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -9,35 +11,29 @@ type NumberStripProps =
   | { lang: Lang; kind: "figures"; figures: Resolved<Figure>[]; label?: string; className?: string }
   | { lang: Lang; kind: "sentences"; cells: Resolved<StripCell>[]; label?: string; className?: string };
 
-/* Plain columns, each under a hairline (no box): stacked on phones, two by two from 768, one row from 1024. */
-const COLUMNS: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
-
-function cellClass(i: number, count: number) {
-  return cn("flex flex-col gap-16 border-t border-strong pt-24", count === 3 && i === 2 && "md:col-span-2 lg:col-span-1");
+/** Two to four equal cards; four sit in one row from 1024 when no value is long, else two by two. */
+function columns(count: number, long: boolean) {
+  if (count === 4 && !long) return "md:grid-cols-2 lg:grid-cols-4";
+  return figureColumns(count);
 }
 
 /**
- * Framer's four-cell proof strip (PATTERNS §5.1, §5.7): plain columns under hairlines (no box),
- * each cell one number. "figures": the big figure, what it counts and its stamp (CPP's three-figure
- * row). "sentences": a sentence with its number in full strength and the rest quieter, its stamp, and
- * a link to the story or page behind it. Two to four cells; empty-safe.
+ * The proof strip (8 Dec 2026): numbers are never plain. "figures": one ink card per figure (value
+ * large and white, what it counts, the quiet stamp). "sentences": an ink card per sentence, its number
+ * at the card size and the rest at 76%, the stamp at its foot, the whole card the link to the story or
+ * page behind it. Two to four cards of equal height; empty-safe.
  */
 export function NumberStrip(props: NumberStripProps) {
   const { lang, label, className } = props;
   if (props.kind === "figures") {
     const list = props.figures.slice(0, 4);
     if (list.length === 0) return null;
-    // A long value ("Rwf 3.9 trillion") steps the whole row down to the H2 size, so no figure wraps.
-    const long = list.some((f) => f.value.length > 12);
+    const long = list.some((f) => isLongValue(f.value));
     return (
-      <ul aria-label={label} className={cn("grid gap-x-24 gap-y-40 md:grid-cols-2", COLUMNS[list.length], className)}>
-        {list.map((f, i) => (
-          <li key={f.id} className={cellClass(i, list.length)}>
-            <p className={cn("tabular-nums text-primary", list.length === 4 || long ? "text-site-h2" : "text-site-h1 md:text-site-figure")}>{f.value}</p>
-            <div className="mt-auto flex flex-col gap-4">
-              <p className="text-content-regular text-secondary">{f.label}</p>
-              <SourceStamp lang={lang} asAt={f.asAt} source={f.source} sourceLong={f.sourceLong} check={f.check} />
-            </div>
+      <ul aria-label={label} className={cn("grid gap-8", columns(list.length, long), className)}>
+        {list.map((f) => (
+          <li key={f.id}>
+            <FigureCard lang={lang} figure={f} />
           </li>
         ))}
       </ul>
@@ -45,33 +41,28 @@ export function NumberStrip(props: NumberStripProps) {
   }
   const list = props.cells.slice(0, 4);
   if (list.length === 0) return null;
+  const long = list.some((c) => isLongValue(c.value));
   return (
-    <ul aria-label={label} className={cn("grid gap-x-24 gap-y-40 md:grid-cols-2", COLUMNS[list.length], className)}>
-      {list.map((cell, i) => {
-        const sentence = (
-          <span className="flex flex-col gap-8">
-            <span className={cn("text-site-h3 tabular-nums text-primary", cell.path && "transition-colors duration-site-quick ease-site group-hover:text-link")}>{cell.value}</span>
-            <span className="text-content-regular text-secondary">
-              {cell.text} <CheckMark lang={lang} check={cell.check} refId={cell.ref} />
+    <ul aria-label={label} className={cn("grid gap-8", columns(list.length, long), className)}>
+      {list.map((cell) => {
+        const classes = "site-ink site-figure-card site-r-card group flex h-full flex-col justify-end gap-12 p-24 lg:p-32";
+        const body = (
+          <>
+            <span className={cn("site-card-value site-on-dark", isLongValue(cell.value) && "site-card-value-long")}>{cell.value}</span>
+            <span className="text-content-regular site-on-dark-soft">
+              {cell.path ? <CardName>{cell.text}</CardName> : cell.text} <CheckMark lang={lang} check={cell.check} refId={cell.ref} />
             </span>
-          </span>
+            <QuietStamp lang={lang} asAt={cell.stamp.asAt} source={cell.stamp.source} sourceLong={cell.stamp.sourceLong} check={cell.stamp.check} />
+          </>
         );
         return (
-          <li key={cell.id} className={cellClass(i, list.length)}>
+          <li key={cell.id}>
             {cell.path ? (
-              <SiteLink
-                lang={lang}
-                path={cell.path}
-                className="group flex h-full flex-col justify-between gap-16 rounded-sm focus-visible:focus-ring"
-              >
-                {sentence}
-                <SourceStamp lang={lang} asAt={cell.stamp.asAt} source={cell.stamp.source} sourceLong={cell.stamp.sourceLong} check={cell.stamp.check} />
+              <SiteLink lang={lang} path={cell.path} className={cn(classes, "focus-visible:focus-ring")}>
+                {body}
               </SiteLink>
             ) : (
-              <div className="flex h-full flex-col justify-between gap-16">
-                {sentence}
-                <SourceStamp lang={lang} asAt={cell.stamp.asAt} source={cell.stamp.source} sourceLong={cell.stamp.sourceLong} check={cell.stamp.check} />
-              </div>
+              <div className={classes}>{body}</div>
             )}
           </li>
         );

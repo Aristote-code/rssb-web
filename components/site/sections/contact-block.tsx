@@ -1,7 +1,9 @@
 import { CheckMark } from "@/components/site/check-mark";
+import { ReviewOnly } from "@/components/site/review-mode";
 import { SiteLink } from "@/components/site/site-link";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
+import { isInternalSource, REVIEW_ATTR } from "@/lib/review";
 
 export type ContactLine = {
   id: string;
@@ -29,7 +31,7 @@ type ContactBlockProps = {
 const COLUMNS: Record<number, string> = { 1: "", 2: "md:grid-cols-2", 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" };
 
 /**
- * Ways to reach RSSB (PATTERNS T12, Contact): plain columns under hairlines (no box), each a label, the number,
+ * Ways to reach RSSB (PATTERNS T12, Contact; 8 Dec 2026): tint cells in one clipped radius-24 object, each a label, the number,
  * address or email as text that can be selected (a tel: or mailto: link where it has one), a line on what
  * it is for and its source. Stacked on phones; up to four across. Empty-safe.
  */
@@ -38,7 +40,7 @@ export function ContactBlock({ lang, lines, size = "numbers", className }: Conta
   const count = Math.min(lines.length, 4);
   return (
     <ul
-      className={cn("grid gap-x-24 gap-y-32", COLUMNS[count], className)}
+      className={cn("site-tint-grid site-r-card", COLUMNS[count], className)}
     >
       {lines.map((line) => {
         // A line you can dial or write to is set large; a place or a guide stays at reading size.
@@ -47,16 +49,16 @@ export function ContactBlock({ lang, lines, size = "numbers", className }: Conta
         return (
           <li
             key={line.id}
-            className="flex flex-col gap-12 border-t border-strong pt-24"
+            className="site-tint site-cell flex flex-col gap-12"
           >
-            <p className="text-caption-medium text-secondary">
+            <p className="text-caption-regular text-secondary">
               {line.label} <CheckMark lang={lang} check={line.check} refId={line.refId} />
             </p>
             {line.href ? (
               <SiteLink
                 lang={lang}
                 path={line.href}
-                className="w-fit break-words rounded-sm text-primary underline-offset-4 transition-colors duration-site-quick ease-site hover:text-link hover:underline focus-visible:focus-ring"
+                className="w-fit break-words rounded-sm text-primary transition-colors duration-site-quick ease-site hover:text-link focus-visible:focus-ring"
               >
                 {value}
               </SiteLink>
@@ -64,7 +66,17 @@ export function ContactBlock({ lang, lines, size = "numbers", className }: Conta
               <p className="break-words text-primary">{value}</p>
             )}
             {line.note ? <p className="text-content-regular text-secondary">{line.note}</p> : null}
-            {line.source ? <p className="mt-auto text-caption-regular text-muted">{line.source}</p> : null}
+            {line.source ? (
+              isInternalSource(line.source) ? (
+                <ReviewOnly>
+                  <p className="mt-auto text-caption-regular text-secondary" {...{ [REVIEW_ATTR]: "" }}>
+                    {line.source}
+                  </p>
+                </ReviewOnly>
+              ) : (
+                <p className="mt-auto text-caption-regular text-secondary">{line.source}</p>
+              )
+            ) : null}
           </li>
         );
       })}

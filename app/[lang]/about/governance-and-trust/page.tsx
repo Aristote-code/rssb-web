@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CardName } from "@/components/site/blocks/arrow";
+import { isLongFigure } from "@/components/site/blocks/big-figure";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
+import { RiseIn } from "@/components/site/blocks/rise-in";
+import { SiteLink } from "@/components/site/site-link";
 import { CheckMark } from "@/components/site/check-mark";
 import { CrossLinks } from "@/components/site/sections/cross-links";
 import { DocumentList } from "@/components/site/sections/document-list";
 import { FeatureGrid } from "@/components/site/sections/feature-grid";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { SiteLink } from "@/components/site/site-link";
-import { SourceStamp } from "@/components/site/source-stamp";
-import { Link } from "@/components/ui/link";
-import { getGovernancePage, getLaws, getLawsPage, getPublications, getPublicationsPage, getResourcesPageUi } from "@/lib/content";
+import { QuietLink } from "@/components/site/blocks/quiet-button";
+import { getFigures, getGovernancePage, getLaws, getLawsPage, getPublications, getPublicationsPage, getResourcesPageUi } from "@/lib/content";
+import { cn } from "@/lib/cn";
 import { isLang } from "@/lib/i18n";
 import { breadcrumbJsonLd, jsonLdText, pageMetadata } from "@/lib/page-meta";
 
@@ -51,6 +55,10 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
     .map((id) => publications.find((p) => p.id === id))
     .filter((p): p is (typeof publications)[number] => Boolean(p))
     .map((p) => ({ id: p.id, title: p.title, kind: pubKind(p.kind), issuer: p.issuer, date: p.date, check: p.check, ref: p.ref }));
+  // F-23 leads (S23): the audit tile on ink with its figure; the other proof tiles as tint cells.
+  const lead = page.proof.tiles.find((t) => t.id === "audit") ?? page.proof.tiles[0];
+  const rest = page.proof.tiles.filter((t) => t !== lead);
+  const [audit] = await getFigures(lang, ["F-23"]);
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "WebPage", name: page.meta.title, description: page.meta.description },
     breadcrumbJsonLd(lang, trail, { label: page.meta.title, path: "/about/governance-and-trust" }),
@@ -59,48 +67,71 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
   return (
     <main id="main" tabIndex={-1} className="site-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
-      <PageHero lang={lang} tone="light" breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead}>
-        <h2 className="sr-only">{page.proof.heading}</h2>
-        <ul aria-label={page.proof.heading} className="grid gap-x-24 sm:grid-cols-2 lg:grid-cols-4">
-          {page.proof.tiles.map((tile) => (
-            <li key={tile.id} className="flex flex-col gap-16 border-t border-strong py-24">
-              <div className="flex flex-1 flex-col gap-8">
-                <h3 className="text-highlight-medium text-primary">
-                  {tile.title} <CheckMark lang={lang} check={tile.check} refId={tile.ref} />
-                </h3>
-                <p className="text-caption-regular text-secondary">{tile.body}</p>
-              </div>
-              <SourceStamp lang={lang} asAt={tile.stamp.asAt} source={tile.stamp.source} sourceLong={tile.stamp.sourceLong} check={tile.stamp.check} />
-              {tile.link ? (
-                <Link asChild variant="standalone" size="sm" arrow="forward">
-                  <SiteLink lang={lang} path={tile.link.path}>
-                    {tile.link.label}
-                  </SiteLink>
-                </Link>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </PageHero>
+      <PageHero lang={lang} breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead} />
+      <RiseIn />
 
-      <SectionBand id="oversight" tone="subtle" layout="split" heading={page.oversight.heading}>
-        <ul className="flex flex-col border-b border-default">
-          {page.oversight.items.map((item) => (
-            <li key={item.id} className="flex flex-col gap-8 border-t border-default py-24">
-              <h3 className="text-highlight-medium text-primary">
-                {item.title} <CheckMark lang={lang} check={item.check} refId={item.ref} />
-              </h3>
-              <p className="text-content-regular text-secondary">{item.body}</p>
-              {item.link ? (
-                <Link asChild variant="standalone" size="sm" arrow="forward" className="mt-4">
-                  <SiteLink lang={lang} path={item.link.path}>
-                    {item.link.label}
-                  </SiteLink>
-                </Link>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+      <SectionBand id="proof" tone="light" heading={page.proof.heading}>
+        <div className="grid gap-8 lg:grid-cols-12">
+          {lead ? (
+            (() => {
+              const body = (
+                <>
+                  {audit ? (
+                    <span className="flex flex-col gap-8">
+                      <span className={cn("site-number-value site-on-dark", isLongFigure(audit.value) && "site-number-value-long")}>{audit.value}</span>
+                      <span className="text-content-regular site-on-dark-soft">{audit.label}</span>
+                    </span>
+                  ) : null}
+                  <span className="flex flex-col gap-8">
+                    <span className="site-title-md site-on-dark">
+                      {lead.link ? <CardName>{lead.title}</CardName> : lead.title} <CheckMark lang={lang} check={lead.check} refId={lead.ref} />
+                    </span>
+                    <span className="site-measure-narrow text-content-regular site-on-dark-soft">{lead.body}</span>
+                  </span>
+                  <QuietStamp lang={lang} asAt={lead.stamp.asAt} source={lead.stamp.source} sourceLong={lead.stamp.sourceLong} check={lead.stamp.check} />
+                </>
+              );
+              const classes = "site-ink site-r-card site-number-cell group flex flex-col justify-end gap-24 p-24 lg:col-span-7 lg:p-40";
+              return lead.link ? (
+                <SiteLink lang={lang} path={lead.link.path} className={cn(classes, "focus-visible:focus-ring")}>
+                  {body}
+                  <span className="sr-only">{lead.link.label}</span>
+                </SiteLink>
+              ) : (
+                <div className={classes}>{body}</div>
+              );
+            })()
+          ) : null}
+          <ul data-rise className="site-tint-grid site-r-card lg:col-span-5">
+            {rest.map((tile) => {
+              const inner = (
+                <>
+                  <span className="site-title-sm text-primary">
+                    {tile.link ? <CardName>{tile.title}</CardName> : tile.title} <CheckMark lang={lang} check={tile.check} refId={tile.ref} />
+                  </span>
+                  <span className="text-content-regular text-secondary">{tile.body}</span>
+                  <QuietStamp lang={lang} tone="light" asAt={tile.stamp.asAt} source={tile.stamp.source} sourceLong={tile.stamp.sourceLong} check={tile.stamp.check} />
+                  {tile.link ? <span className="sr-only">{tile.link.label}</span> : null}
+                </>
+              );
+              return (
+                <li key={tile.id} className="flex">
+                  {tile.link ? (
+                    <SiteLink lang={lang} path={tile.link.path} className="site-tint site-cell site-focus-inset group flex w-full flex-col gap-8">
+                      {inner}
+                    </SiteLink>
+                  ) : (
+                    <div className="site-tint site-cell flex w-full flex-col gap-8">{inner}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </SectionBand>
+
+      <SectionBand id="oversight" tone="light" heading={page.oversight.heading}>
+        <FeatureGrid lang={lang} items={page.oversight.items} />
       </SectionBand>
 
       <SectionBand id="topics" tone="light" heading={page.topics.heading}>
@@ -109,14 +140,12 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
 
       <SectionBand
         id="laws"
-        tone="subtle"
+        tone="light"
         heading={page.laws.heading}
         action={
-          <Link asChild variant="standalone" size="md" arrow="forward">
-            <SiteLink lang={lang} path={page.laws.link.path}>
-              {page.laws.link.label}
-            </SiteLink>
-          </Link>
+          <QuietLink lang={lang} path={page.laws.link.path}>
+            {page.laws.link.label}
+          </QuietLink>
         }
       >
         <DocumentList lang={lang} items={lawDocs} />
@@ -126,7 +155,7 @@ export default async function GovernancePage({ params }: { params: Promise<{ lan
         <DocumentList lang={lang} items={policyDocs} />
       </SectionBand>
 
-      <SectionBand id="explore" tone="subtle" heading={page.explore.heading}>
+      <SectionBand id="explore" tone="light" heading={page.explore.heading}>
         <CrossLinks lang={lang} links={page.explore.links.map((l) => ({ id: l.path, title: l.label, line: l.line, path: l.path }))} />
       </SectionBand>
     </main>

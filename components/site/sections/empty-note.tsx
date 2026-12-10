@@ -21,13 +21,13 @@ type EmptyNoteProps = {
 };
 
 /**
- * An honest "nothing here" (the design-system EmptyState, centred, in a hairline box): what is not here,
+ * An honest "nothing here" (the design-system EmptyState, centred, on a tint card at radius 24): what is not here,
  * why, and where to look instead. For open roles when none are open, a search with no results, a list a
  * filter has emptied.
  */
 export function EmptyNote({ lang, title, body, variant = "empty", icon, action, check, refId, titleAs = "h3", className }: EmptyNoteProps) {
   return (
-    <div className={cn("rounded-xl border border-default", className)}>
+    <div className={cn("site-tint site-r-card", className)}>
       {/* RSSB-GAP: illustration · EmptyState media for "no open roles" and "no search results" · the icon holder is used until the illustration set has these scenarios */}
       <EmptyState
         variant={variant}

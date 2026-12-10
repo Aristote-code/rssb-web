@@ -291,6 +291,11 @@ export const aboutPage: AboutPage = {
       { id: "excellence", title: en("Excellence") },
     ],
     valuesStamp: stamp("2 Dec 2026", "rssb.rw, About RSSB"),
+    // Rollout C (S32): two photographs beside the statements. RSSB's own (rssb.rw About and Mutuelle pages).
+    photos: [
+      { src: "/images/people/rssb-staff-at-event.webp", width: 1920, height: 1280, alt: en("Two RSSB staff at an RSSB event stand") },
+      { src: "/images/people/rssb-father-and-child.webp", width: 1920, height: 1280, alt: en("A father carrying his small child along a path") },
+    ],
   },
   inLaw: {
     heading: en("What the law asks of RSSB"),
@@ -591,6 +596,7 @@ export const careersPage: CareersPage = {
       { id: "wellness", title: en("Wellness membership") },
     ],
     stamp: stamp("2 Dec 2026", "rssb.rw, Careers"),
+    image: { src: "/images/people/rssb-staff-at-event.webp", width: 1920, height: 1280, alt: en("Two RSSB staff at an RSSB event stand") },
   },
   roles: {
     heading: en("Open roles"),

@@ -44,6 +44,7 @@ import type {
   Portal,
   PortalPageUi,
   PortalsOverview,
+  ProductScreen,
   Publication,
   Resolved,
   Scheme,
@@ -130,6 +131,24 @@ export async function getPortals(lang: Lang): Promise<Resolved<Portal>[]> {
 
 export async function getPortal(lang: Lang, slug: string): Promise<Resolved<Portal> | undefined> {
   return (await getPortals(lang)).find((p) => p.slug === slug);
+}
+
+/** A portal's product screen found by its file, wherever the portal's page shows it (a scheme's how-to canvas, a service's head). */
+export async function findPortalScreen(lang: Lang, portalId: string, src: string): Promise<Resolved<ProductScreen> | undefined> {
+  const portal = (await getPortals(lang)).find((p) => p.id === portalId);
+  if (!portal) return undefined;
+  let found: Resolved<ProductScreen> | undefined;
+  const walk = (value: unknown) => {
+    if (found || !value || typeof value !== "object") return;
+    const v = value as Record<string, unknown>;
+    if ((v.frame === "browser" || v.frame === "phone") && (v.image as { src?: string } | undefined)?.src === src) {
+      found = v as unknown as Resolved<ProductScreen>;
+      return;
+    }
+    Object.values(v).forEach(walk);
+  };
+  walk(portal);
+  return found;
 }
 
 export async function getPortalsOverview(lang: Lang): Promise<Resolved<PortalsOverview>> {

@@ -3,24 +3,21 @@ import type { LinkRef, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 
 /**
- * "Popular": one quiet line of plain text links under a search field, as in the homepage hero (no
- * pills; four at most; the inverse focus ring on the indigo).
+ * "Popular" under a search field on the stage (8 Dec 2026): the label at 62% white, then the tasks as
+ * quiet chips (white at 10%, radius 8, no underline), as in the homepage's closing band; four at most (one line),
+ * the inverse focus ring on the navy.
  */
-export function PopularLinks({ lang, label, links }: { lang: Lang; label: string; links: Resolved<LinkRef>[] }) {
+export function PopularLinks({ lang, label, links, id = "popular-label" }: { lang: Lang; label: string; links: Resolved<LinkRef>[]; id?: string }) {
   if (links.length === 0) return null;
   return (
-    <div className="flex flex-wrap items-baseline gap-x-16 gap-y-8 text-caption-regular">
-      <p id="popular-label" className="text-muted">
+    <div className="flex flex-col gap-12 text-caption-regular sm:flex-row sm:items-center sm:gap-16">
+      <p id={id} className="site-on-dark-faint shrink-0">
         {label}
       </p>
-      <ul aria-labelledby="popular-label" className="flex flex-wrap gap-x-16 gap-y-8">
+      <ul aria-labelledby={id} className="flex flex-wrap gap-8">
         {links.slice(0, 4).map((link) => (
           <li key={link.path}>
-            <SiteLink
-              lang={lang}
-              path={link.path}
-              className="text-secondary underline underline-offset-4 transition-colors duration-site-quick ease-site hover:text-primary focus-visible:focus-ring focus-visible:focus-ring-inverse"
-            >
+            <SiteLink lang={lang} path={link.path} className="site-chip focus-visible:focus-ring focus-visible:focus-ring-inverse">
               {link.label}
             </SiteLink>
           </li>

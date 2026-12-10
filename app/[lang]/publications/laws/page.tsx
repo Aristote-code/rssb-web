@@ -4,7 +4,8 @@ import { CrossLinks } from "@/components/site/sections/cross-links";
 import { Library } from "@/components/site/sections/library";
 import { PageHero } from "@/components/site/sections/page-hero";
 import { SectionBand } from "@/components/site/sections/section-band";
-import { SourceStamp } from "@/components/site/source-stamp";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
+import { RiseIn } from "@/components/site/blocks/rise-in";
 import { getDictionary } from "@/lib/dictionary";
 import { getLaws, getLawsPage, getResourcesPageUi, getSchemes } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
@@ -63,14 +64,22 @@ export default async function LawsPage({ params }: { params: Promise<{ lang: str
   return (
     <main id="main" tabIndex={-1} className="site-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(jsonLd) }} />
-      <PageHero lang={lang} tone="light" breadcrumbs={trail} title={page.hero.title} lead={page.hero.lead}>
-        <div className="flex flex-col gap-4 border-t border-default pt-24">
-          <p className="text-highlight-medium text-primary">{page.count.text.replace("{count}", String(laws.length))}</p>
-          <SourceStamp lang={lang} asAt={page.count.stamp.asAt} source={page.count.stamp.source} />
-        </div>
-      </PageHero>
+      <PageHero
+        lang={lang}
+        breadcrumbs={trail}
+        title={page.hero.title}
+        lead={page.hero.lead}
+        meta={
+          <span className="flex flex-col gap-4">
+            <span className="site-on-dark-soft">{page.count.text.replace("{count}", String(laws.length))}</span>
+            <QuietStamp lang={lang} asAt={page.count.stamp.asAt} source={page.count.stamp.source} />
+          </span>
+        }
+      />
+      <RiseIn />
 
-      <SectionBand id="library" tone="light" heading={page.library.heading} className="pt-0 md:pt-0">
+      {/* S54 rows grouped by kind; quiet chips choose a scheme. */}
+      <SectionBand id="library" tone="light" heading={page.library.heading}>
         <Library
           lang={lang}
           id="law"
@@ -79,6 +88,8 @@ export default async function LawsPage({ params }: { params: Promise<{ lang: str
           schemes={schemes.map((s) => ({ value: s.id, label: s.name }))}
           statuses={page.statuses.map((s) => ({ value: s.id, label: s.name }))}
           labels={{ ...page.labels, newTab: dict.newTab }}
+          filter="chips"
+          allLabel={dict.filterAll}
         />
       </SectionBand>
 

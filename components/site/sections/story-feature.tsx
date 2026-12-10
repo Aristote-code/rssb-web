@@ -1,10 +1,11 @@
 import Image from "next/image";
+import { CardName } from "@/components/site/blocks/arrow";
+import { QuietStamp } from "@/components/site/blocks/quiet-stamp";
 import { VideoPoster } from "@/components/site/media/video-poster";
 import { SiteLink } from "@/components/site/site-link";
-import { SourceStamp } from "@/components/site/source-stamp";
-import { Link } from "@/components/ui/link";
 import type { ImageRef, Resolved } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
 
 export type StoryFeatureData = {
   id: string;
@@ -33,57 +34,57 @@ type StoryFeatureProps = {
 };
 
 /**
- * Framer's featured story card, as on the homepage: the outcome and its context on the left, the
- * person and the stamp right under them, the group centred against the media; the video poster on the right half (square from 1024), which
- * loads RSSB's YouTube player only when pressed.
+ * The homepage's featured-story object (8 Dec 2026), on any page: one radius-24 object 520 tall from
+ * 1024, the ink panel on the left (topic, the outcome, the person and the quiet stamp, "Read the story →"
+ * at its foot, the whole object being the link) and the film on the right with the round play button,
+ * which loads RSSB's YouTube player only when pressed (it sits above the link). Without a film the
+ * poster stands in; without either the ink panel takes the width.
  */
 export function StoryFeature({ lang, story, playLabel, headingLevel = 3 }: StoryFeatureProps) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
-  const media = story.videoId && story.poster;
+  const film = story.videoId && story.poster;
+  const media = film || story.poster;
   return (
-    <article aria-labelledby={`story-${story.id}`} className="site-card flex flex-col overflow-hidden rounded-xl border border-default bg-surface lg:flex-row">
-      <div className="flex flex-col gap-40 p-24 md:p-40 lg:w-1/2 lg:justify-center">
-        <div className="flex flex-col gap-24">
-          <div className="flex">
-            <span className="text-caption-regular text-muted">
-              {story.topic}
-            </span>
-          </div>
-          <Heading id={`story-${story.id}`} className="site-measure text-site-h2 text-primary">
+    <article aria-labelledby={`story-${story.id}`} className={cn("site-feature-story site-r-card group relative overflow-hidden", !media && "site-feature-story-solo")}>
+      <div className="site-ink flex flex-col justify-between gap-40 p-24 md:p-40">
+        <p className="text-caption-regular site-on-dark-faint">{story.topic}</p>
+        <div className="flex flex-col gap-16">
+          <Heading id={`story-${story.id}`} className="site-measure-narrow text-site-h3 site-on-dark">
             {story.title}
           </Heading>
-          {story.body ? <p className="site-measure text-site-lead text-secondary">{story.body}</p> : null}
+          {story.body ? <p className="site-measure-narrow text-content-regular site-on-dark-soft">{story.body}</p> : null}
         </div>
-        <div className="flex flex-col gap-4">
-          {story.who ? (
-            <p className="text-content-accent text-primary">
-              {story.who}
-              {story.role ? <span className="text-secondary"> · {story.role}</span> : null}
-            </p>
-          ) : null}
-          <SourceStamp lang={lang} asAt={story.date} source={story.source} check={story.check} />
+        <div className="flex flex-wrap items-end justify-between gap-16">
+          <div className="flex flex-col gap-8">
+            {story.who ? (
+              <p className="flex flex-col text-caption-regular">
+                <span className="site-on-dark">{story.who}</span>
+                {story.role ? <span className="site-on-dark-faint">{story.role}</span> : null}
+              </p>
+            ) : null}
+            <QuietStamp lang={lang} asAt={story.date} source={story.source} check={story.check} />
+          </div>
           {story.link ? (
-            <div className="flex pt-16">
-              <Link asChild variant="standalone" size="md" arrow="forward">
-                <SiteLink lang={lang} path={story.link.path}>
-                  {story.link.label}
-                </SiteLink>
-              </Link>
-            </div>
+            <SiteLink lang={lang} path={story.link.path} className="site-stretch text-content-regular site-on-dark">
+              <CardName>{story.link.label}</CardName>
+            </SiteLink>
           ) : null}
         </div>
       </div>
-      {media ? (
-        <VideoPoster
-          videoId={story.videoId!}
-          title={story.videoTitle ?? story.title}
-          poster={story.poster!}
-          playLabel={playLabel}
-          sizes="(min-width: 1024px) 600px, 100vw"
-          className="aspect-video lg:aspect-square lg:w-1/2"
-        />
+      {film ? (
+        <div className="site-feature-story-film site-lift">
+          <VideoPoster
+            videoId={story.videoId!}
+            title={story.videoTitle ?? story.title}
+            poster={story.poster!}
+            playLabel={playLabel}
+            sizes="(min-width: 1248px) 600px, (min-width: 1024px) 50vw, 100vw"
+            className="h-full w-full"
+            play="round"
+          />
+        </div>
       ) : story.poster ? (
-        <div className="relative aspect-video lg:aspect-square lg:w-1/2">
+        <div className="site-feature-story-film relative">
           <Image src={story.poster.src} alt={story.poster.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
         </div>
       ) : null}

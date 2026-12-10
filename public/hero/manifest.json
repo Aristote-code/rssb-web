@@ -145,17 +145,17 @@
    "mp4": "/hero/ejoheza.mp4",
    "webm": "/hero/ejoheza.webm",
    "poster": "/hero/ejoheza.webp",
-   "width": 500,
-   "height": 900,
+   "width": 1000,
+   "height": 1800,
    "duration": 7.0,
    "fps": 24,
    "bytes": {
-    "mp4": 39207,
-    "webm": 53266,
-    "poster": 17344
+    "mp4": 42983,
+    "webm": 63312,
+    "poster": 30352
    },
    "alt": "An amount being typed into the EjoHeza saving screen on a phone",
-   "note": "Design-system example screen (saving in EjoHeza). The 'Your saving' card with the unconfirmed 50% top-up is hidden."
+   "note": "Design-system example screen (saving in EjoHeza). The 'Your saving' card with the unconfirmed 50% top-up is hidden, and the hint reads 'Any amount, any time' (ejoheza.md) in place of the example's 'Any amount from RWF 1,000.'. Re-recorded 9 Dec 2026 at 1000 x 1800."
   },
   {
    "id": 9,

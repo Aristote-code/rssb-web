@@ -1,12 +1,11 @@
 import Image from "next/image";
+import { CardName } from "@/components/site/blocks/arrow";
+import { ScreenWell } from "@/components/site/blocks/screen-well";
 import { CheckMark } from "@/components/site/check-mark";
-import { ScreenTile } from "@/components/site/media/screen-crop";
 import { SiteLink } from "@/components/site/site-link";
-import { Link } from "@/components/ui/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Resolved, ServiceChannel, ServiceStep, StepVisual } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
-import { cn } from "@/lib/cn";
 
 type StepListProps = {
   lang: Lang;
@@ -19,40 +18,51 @@ type StepListProps = {
   headingLevel?: 3 | 4;
 };
 
-/** One numbered step: a ringed number, one action, a line or two, and the page that does it. */
-function StepRow({ lang, step, index, stepLabel, headingLevel }: { lang: Lang; step: Resolved<ServiceStep>; index: number; stepLabel: string; headingLevel: 3 | 4 }) {
+/**
+ * One numbered step as a tint cell: the number at 14 in the secondary colour top-left, the action at
+ * 18–20, a line or two. Where the step has a page, the whole cell is the link and the title carries the
+ * arrow (the link's own words are read after it).
+ */
+function StepCell({ lang, step, index, stepLabel, headingLevel }: { lang: Lang; step: Resolved<ServiceStep>; index: number; stepLabel: string; headingLevel: 3 | 4 }) {
   const Heading = headingLevel === 3 ? "h3" : "h4";
-  return (
-    <li className="flex gap-16 border-t border-default py-24 first:border-t-0 first:pt-0 md:gap-24">
-      <span className="site-step-number flex shrink-0 items-center justify-center rounded-full text-content-accent text-primary">
+  const inner = (
+    <>
+      <span className="text-caption-regular text-secondary">
         <span className="sr-only">{stepLabel} </span>
         {index + 1}
       </span>
-      <div className="flex min-w-0 flex-col gap-8 pt-4">
-        <Heading className="text-highlight-medium text-primary">
-          {step.title} <CheckMark lang={lang} check={step.check} refId={step.ref} />
-        </Heading>
-        {step.body ? <p className="text-content-regular text-secondary">{step.body}</p> : null}
-        {step.link ? (
-          <Link asChild variant="standalone" size="sm" arrow="forward" className="mt-4">
-            <SiteLink lang={lang} path={step.link.path}>
-              {step.link.label}
-            </SiteLink>
-          </Link>
-        ) : null}
-      </div>
+      <Heading className="site-title-md text-primary">
+        {step.link ? <CardName>{step.title}</CardName> : step.title} <CheckMark lang={lang} check={step.check} refId={step.ref} />
+      </Heading>
+      {step.body ? <p className="text-content-regular text-secondary">{step.body}</p> : null}
+      {step.link ? <span className="sr-only">{step.link.label}</span> : null}
+    </>
+  );
+  return (
+    <li className="flex">
+      {step.link ? (
+        <SiteLink lang={lang} path={step.link.path} className="site-tint site-row-cell site-focus-inset group flex w-full flex-col gap-8">
+          {inner}
+        </SiteLink>
+      ) : (
+        <div className="site-tint site-row-cell flex w-full flex-col gap-8">{inner}</div>
+      )}
     </li>
   );
 }
 
-/** The visual beside the steps: a product screen on its tile, or a photo or graphic. */
+/** The visual beside the steps: a product screen in a lit well on an ink card, or a photo at radius 24. */
 function Visual({ visual }: { visual: Resolved<StepVisual> }) {
   if (visual.kind === "screen") {
-    return <ScreenTile screen={visual.screen} className="site-shot-step rounded-xl" sizes="(min-width: 1024px) 1080px, 1080px" />;
+    return (
+      <div className="site-ink site-r-card p-8">
+        <ScreenWell screen={visual.screen} sizes="(min-width: 1024px) 960px, 150vw" />
+      </div>
+    );
   }
   return (
-    <div className="site-media-row relative overflow-hidden rounded-xl bg-muted">
-      <Image src={visual.image.src} alt={visual.image.alt} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+    <div className="site-media-row site-r-card relative overflow-hidden bg-muted">
+      <Image src={visual.image.src} alt={visual.image.alt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
     </div>
   );
 }
@@ -60,14 +70,14 @@ function Visual({ visual }: { visual: Resolved<StepVisual> }) {
 /** One channel's steps, with its screen beside them from 1024 when it has one. */
 function Channel({ lang, channel, stepLabel, headingLevel }: { lang: Lang; channel: Resolved<ServiceChannel>; stepLabel: string; headingLevel: 3 | 4 }) {
   const list = (
-    <div className="flex min-w-0 flex-col gap-24">
-      <ol className="flex flex-col">
+    <div className="flex min-w-0 flex-col gap-16">
+      <ol className="site-tint-grid site-r-card">
         {channel.steps.map((step, i) => (
-          <StepRow key={step.id} lang={lang} step={step} index={i} stepLabel={stepLabel} headingLevel={headingLevel} />
+          <StepCell key={step.id} lang={lang} step={step} index={i} stepLabel={stepLabel} headingLevel={headingLevel} />
         ))}
       </ol>
       {channel.note ? (
-        <p className="border-t border-default pt-16 text-caption-regular text-secondary">
+        <p className="text-content-regular text-secondary">
           {channel.note.text} <CheckMark lang={lang} check={channel.note.check} refId={channel.note.ref} />
         </p>
       ) : null}
@@ -75,7 +85,7 @@ function Channel({ lang, channel, stepLabel, headingLevel }: { lang: Lang; chann
   );
   if (!channel.visual) return list;
   return (
-    <div className="flex flex-col gap-40 lg:flex-row lg:items-start lg:gap-64">
+    <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-24">
       <div className="min-w-0 lg:w-1/2">{list}</div>
       <div className="site-sticky-head min-w-0 lg:w-1/2">
         <Visual visual={channel.visual} />
@@ -85,10 +95,10 @@ function Channel({ lang, channel, stepLabel, headingLevel }: { lang: Lang; chann
 }
 
 /**
- * A task's steps (PATTERNS T3): numbered rows, one action each. When the library gives more than one
- * way to do it (Online, By phone, At a branch) each way is a tab (the design-system Tabs: arrow keys
- * move between them). A product screen sits beside the steps that have one. Renders nothing without
- * steps.
+ * A task's steps (8 Dec 2026): numbered tint cells in one clipped object, one action each. When the
+ * library gives more than one way to do it (Online, By phone, At a branch) each way is a tab (the
+ * design-system Tabs: arrow keys move between them). A product screen sits beside the steps that have
+ * one, in a lit well on ink. Renders nothing without steps.
  */
 export function StepList({ lang, channels, stepLabel, channelsLabel, headingLevel = 3 }: StepListProps) {
   const ways = channels.filter((c) => c.steps.length > 0);
@@ -104,7 +114,7 @@ export function StepList({ lang, channels, stepLabel, channelsLabel, headingLeve
         ))}
       </TabsList>
       {ways.map((c) => (
-        <TabsContent key={c.id} value={c.id} className={cn("pt-24")}>
+        <TabsContent key={c.id} value={c.id} className="pt-24">
           <Channel lang={lang} channel={c} stepLabel={stepLabel} headingLevel={headingLevel} />
         </TabsContent>
       ))}

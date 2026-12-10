@@ -11,7 +11,14 @@ import type { ImageRef, LifeMoment } from "@/content/types";
  * (TRANSLATION.md), except the step name RSSB publishes on rssb.rw/rw.
  */
 
-const photo = (src: string, width: number, height: number, alt: string, credit: string): ImageRef => ({ src, width, height, alt: { en: alt }, credit: { en: credit } });
+/** A photo; RSSB's own photos (from rssb.rw) carry no credit line (public/images/CREDITS.md). */
+const photo = (src: string, width: number, height: number, alt: string, credit?: string): ImageRef => ({
+  src,
+  width,
+  height,
+  alt: { en: alt },
+  ...(credit ? { credit: { en: credit } } : {}),
+});
 
 export const lifeMoments: LifeMoment[] = [
   {
@@ -30,91 +37,104 @@ export const lifeMoments: LifeMoment[] = [
       hero: {
         title: { en: "Your first job starts your pension" },
         lead: { en: "From your first payslip, you and your employer save for your pension together, and your employer covers you if you are hurt at work." },
-        image: photo("/images/people/builders-carrying-bricks.webp", 1920, 1280, "Young men carrying bricks across a building site", "Photo: Masako Kato, CC BY-SA 4.0"),
+        image: photo("/images/people/builders-carrying-bricks.webp", 1920, 1280, "Young men carrying bricks on a building site", "Photo: Masako Kato, CC BY-SA 4.0"),
       },
-      cover: {
-        heading: { en: "What RSSB does for you now" },
-        items: [
-          {
-            id: "pension",
-            schemeId: "pension",
-            title: { en: "Pension" },
-            body: { en: "A share of your salary is saved each month. After 15 years of contributions it becomes a pension for life from 60." },
-            value: { en: "6%" },
-            valueLabel: { en: "of your gross salary, and the same from your employer; 7% each from 2027" },
-            stamp: { asAt: "1 Jan 2025", source: { en: "Presidential Order 086/01" }, check: false },
-            link: { label: { en: "About the pension" }, path: "/schemes/pension" },
-          },
-          {
-            id: "rama",
-            schemeId: "medical",
-            title: { en: "Medical scheme (RAMA)" },
-            body: { en: "Health cover for you, your spouse and your children, if you work in the public sector or your employer enrols its staff." },
-            value: { en: "85%" },
-            valueLabel: { en: "of your medical bill paid by RSSB; you pay 15%" },
-            stamp: { asAt: "2001", source: { en: "Law 24/2001" }, check: false },
-            link: { label: { en: "About RAMA" }, path: "/schemes/medical" },
-          },
-          {
-            id: "oh",
-            schemeId: "occupational-hazards",
-            title: { en: "Occupational hazards" },
-            body: { en: "Treatment and income if you are hurt at work, on the way there or back, or on a work trip. Your employer pays for it." },
-            value: { en: "75%" },
-            valueLabel: { en: "of your daily earnings while you recover, for up to 180 days" },
-            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
-            link: { label: { en: "About work-injury cover" }, path: "/schemes/occupational-hazards" },
-          },
-        ],
-      },
-      steps: {
-        heading: { en: "What to do, in order" },
-        items: [
-          {
-            id: "number",
-            title: { en: "Get your RSSB number" },
-            body: { en: "Your employer creates it in Ishema from your national ID. It is yours for life." },
-            link: { label: { en: "Get an RSSB number" }, path: "/services/individuals/get-rssb-number" },
-          },
-          {
-            id: "check",
-            title: { en: "See your contributions arrive" },
-            body: { en: "Sign in to Imisanzu and check each month your employer has paid." },
-            link: { label: { en: "Check my contributions", rw: "Reba imisanzu yawe" }, path: "/services/individuals/check-contributions" },
-          },
-          {
-            id: "hurt",
-            title: { en: "Know what to do if you are hurt" },
-            body: { en: "You, your employer or your next of kin can declare an accident online." },
-            link: { label: { en: "Hurt at work" }, path: "/life/hurt-at-work" },
-          },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          {
-            id: "one-number",
-            title: { en: "Changing jobs changes nothing" },
-            body: { en: "Your contributions stay under the same RSSB number from one employer to the next." },
-          },
-          {
-            id: "alert",
-            title: { en: "You’ll hear about a missed payment" },
-            body: { en: "Imisanzu alerts you when an employer misses one, so it doesn’t wait until you retire." },
-          },
-          {
-            id: "base",
-            title: { en: "Your transport allowance counts" },
-            body: { en: "Pension is worked out on your total gross salary, transport included." },
-          },
-        ],
+      // plan-A.md › Starting work (9 Dec 2026).
+      story: {
+        kind: "starting-work",
+        // schemes/pension.md › Summary; Contribution rates (in force); schemes/occupational-hazards.md ›
+        // What’s covered; Contribution (Q-36); schemes/medical-rama.md › Who it’s for; Contribution.
+        gives: {
+          heading: { en: "What a job gives you" },
+          items: [
+            {
+              id: "pension",
+              title: { en: "A pension" },
+              body: {
+                en: "You pay 6% of your gross salary and your employer pays the same, 7% each from 2027. After 15 years of contributions, it becomes a monthly pension for life from 60.",
+              },
+              stamp: { asAt: "1 Jan 2025", source: { en: "Presidential Order 086/01" }, check: false },
+              link: { label: { en: "About the pension" }, path: "/schemes/pension" },
+            },
+            {
+              id: "oh",
+              title: { en: "Work-injury cover" },
+              body: {
+                en: "If you are hurt at work, on the way there or back, or on a work trip, RSSB pays for your care and replaces your income. Your employer pays all of it: 2% of your salary.",
+              },
+              stamp: { asAt: "Nov 2026", source: { en: "RSSB notice" }, check: true, ref: "Q-36" },
+              link: { label: { en: "About work-injury cover" }, path: "/schemes/occupational-hazards" },
+            },
+            {
+              id: "rama",
+              title: { en: "Medical cover (RAMA)" },
+              body: {
+                en: "If you work in the public sector, or your employer enrols its staff, you, your spouse and your children are covered. RSSB pays 85% of a covered bill.",
+              },
+              stamp: { asAt: "2001", source: { en: "Law 24/2001" }, check: false },
+              link: { label: { en: "About RAMA" }, path: "/schemes/medical" },
+            },
+          ],
+        },
+        // services/individuals.md › Tasks; digital/ishema.md; schemes/pension.md › Rules members often
+        // ask about; digital/imisanzu.md › The problem it solved; schemes/occupational-hazards.md › How to claim.
+        lanes: {
+          heading: { en: "You and your employer, from day one" },
+          employer: { en: "Your employer" },
+          you: { en: "You" },
+          rows: [
+            {
+              id: "first-days",
+              label: { en: "Your first days" },
+              first: "employer",
+              employer: { en: "Creates your RSSB number in Ishema, from your national ID." },
+              you: { en: "Keep it: it’s yours for life, at every job." },
+            },
+            {
+              id: "every-month",
+              label: { en: "Every month" },
+              first: "employer",
+              employer: { en: "Declares your salary and pays its share and yours." },
+              you: { en: "Check in Imisanzu that each payment arrived, employer by employer." },
+            },
+            {
+              id: "missed",
+              label: { en: "If a payment is missed" },
+              first: "you",
+              employer: { en: "RSSB can fine an employer that doesn’t pay." },
+              you: { en: "Imisanzu alerts you, so you don’t find out at retirement." },
+            },
+            {
+              id: "hurt",
+              label: { en: "If you’re hurt" },
+              first: "employer",
+              employer: { en: "Can declare it in Ishema." },
+              you: { en: "Declare it in Imisanzu, or your next of kin can." },
+              youLink: { label: { en: "Hurt at work" }, path: "/life/hurt-at-work" },
+            },
+          ],
+          action: { label: { en: "Check my contributions", rw: "Reba imisanzu yawe" }, path: "/services/individuals/check-contributions" },
+        },
+        // schemes/pension.md › Contribution rates (base); Voluntary pension.
+        goodToKnow: {
+          heading: { en: "Good to know" },
+          items: [
+            { id: "base", title: { en: "Your transport allowance counts" }, body: { en: "Your pension is worked out on your total gross salary, transport included." } },
+            {
+              id: "later",
+              title: { en: "Working on your own later? You can keep paying in" },
+              body: { en: "If you leave salaried work at 55 or under, you can join the voluntary pension." },
+              link: { label: { en: "Saving on your own" }, path: "/life/saving-on-your-own" },
+            },
+          ],
+        },
       },
       sources: [
         "services/individuals.md › Tasks; Life moments",
-        "schemes/pension.md › Summary; Contribution rates (in force); What you get; Rules members often ask about",
+        "schemes/pension.md › Summary; Contribution rates (in force); What you get; Voluntary pension; Rules members often ask about",
         "schemes/medical-rama.md › Who it’s for; Contribution and co-payment",
-        "schemes/occupational-hazards.md › Summary; What’s covered; What you get; How to claim",
+        "schemes/occupational-hazards.md › Summary; Contribution; What’s covered; How to claim",
+        "digital/ishema.md › Features",
         "digital/imisanzu.md › The problem it solved",
       ],
     },
@@ -135,77 +155,77 @@ export const lifeMoments: LifeMoment[] = [
       hero: {
         title: { en: "A new baby, and your salary stays" },
         lead: { en: "If you are employed, you get 14 weeks of leave on full salary, and your employer keeps your job and pays you throughout. Your newborn can be covered too." },
-        image: photo("/images/people/pregnant-woman-with-friends.webp", 1920, 1280, "A pregnant woman laughing with her friends among trees", "Photo: Muhirehussein12, CC BY-SA 4.0"),
+        // RSSB's own photo from its maternity page (9 Dec 2026): the maternity scheme keeps the friends photo.
+        image: photo("/images/people/rssb-maternity-ultrasound.webp", 960, 768, "A doctor giving a smiling pregnant woman an ultrasound scan"),
       },
-      cover: {
-        heading: { en: "What RSSB does for you now" },
-        items: [
-          {
-            id: "maternity",
-            schemeId: "maternity-leave",
-            title: { en: "Maternity leave" },
-            body: { en: "Fourteen weeks of leave on full salary. Your employer pays you the whole time; RSSB pays your employer back." },
-            value: { en: "8 of 14" },
-            valueLabel: { en: "weeks of your leave that RSSB pays back to your employer" },
-            stamp: { asAt: "Jun 2024", source: { en: "Law 049/2024" }, check: false },
-            link: { label: { en: "About maternity leave" }, path: "/schemes/maternity-leave" },
-          },
-          {
-            id: "rama",
-            schemeId: "medical",
-            title: { en: "RAMA for your child" },
-            body: { en: "If you are a RAMA member, your children are covered as part of your family." },
-            value: { en: "85%" },
-            valueLabel: { en: "of a covered bill paid by RSSB" },
-            stamp: { asAt: "2001", source: { en: "Law 24/2001" }, check: false },
-            link: { label: { en: "About RAMA" }, path: "/schemes/medical" },
-          },
-          {
-            id: "mutuelle",
-            schemeId: "mutuelle",
-            title: { en: "Mutuelle de Santé for your household" },
-            body: { en: "Without other insurance, the household joins Mutuelle together. Cover starts when every member has paid." },
-            value: { en: "Rwf 200" },
-            valueLabel: { en: "a visit to a public health centre" },
-            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
-            link: { label: { en: "About Mutuelle de Santé" }, path: "/schemes/mutuelle" },
-          },
-        ],
-      },
-      steps: {
-        heading: { en: "What to do, in order" },
-        items: [
-          {
-            id: "form",
-            title: { en: "Sign the leave form with your employer" },
-            body: { en: "A leave or consent form signed by you both is part of your employer’s claim." },
-          },
-          {
-            id: "birth",
-            title: { en: "Get your child’s birth certificate" },
-            body: { en: "From Irembo. Your employer needs it to claim from RSSB." },
-          },
-          {
-            id: "claim",
-            title: { en: "Your employer claims in Ishema" },
-            body: { en: "You keep your full salary; RSSB pays your employer within 30 days of a complete claim." },
-            link: { label: { en: "Claim maternity leave", rw: "Saba kwishyurwa ikiruhuko cyo kubyara" }, path: "/services/employers/claim-maternity-leave" },
-          },
-          {
-            id: "cover",
-            title: { en: "Make sure your baby is covered" },
-            body: { en: "By RAMA as your child, or by your household’s Mutuelle de Santé." },
-            link: { label: { en: "Join and pay for Mutuelle" }, path: "/services/individuals/join-and-pay-mutuelle" },
-          },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          { id: "complications", title: { en: "Complications add a month" }, body: { en: "After a difficult delivery you get one extra month, fully paid." } },
-          { id: "premature", title: { en: "A premature baby means more leave" }, body: { en: "Extra leave while the baby is cared for, then the full 14 weeks." } },
-          { id: "full", title: { en: "Fourteen weeks is the law" }, body: { en: "RSSB warns employers against paying for fewer weeks than the law requires." } },
-        ],
+      // plan-A.md › Having a baby (9 Dec 2026).
+      story: {
+        kind: "having-a-baby",
+        // schemes/maternity-leave.md › What you get.
+        outcomes: {
+          heading: { en: "What you get" },
+          lead: { en: "RSSB warns employers against paying for fewer weeks than the law requires." },
+          items: [
+            { id: "weeks", key: { en: "14 weeks" }, rest: { en: "of leave on full salary" }, stamp: { asAt: "Jun 2024", source: { en: "Law 049/2024" }, check: false } },
+            { id: "complications", key: { en: "One extra month," }, rest: { en: "fully paid, after a difficult delivery" } },
+            { id: "premature", key: { en: "More leave" }, rest: { en: "for a premature baby, then the full 14 weeks" } },
+          ],
+        },
+        // schemes/maternity-leave.md › Summary; What you get; How employers claim.
+        loop: {
+          heading: { en: "Your salary keeps coming" },
+          lead: { en: "Having a baby doesn’t cost you your income or your job." },
+          you: { en: "You" },
+          employer: { en: "Your employer" },
+          rssb: { en: "RSSB" },
+          salary: { en: "Your employer pays your full salary, every month of your leave." },
+          claim: { en: "Your employer claims it back from RSSB in Ishema." },
+          repay: { en: "RSSB repays 8 of the 14 weeks, within 30 days of a complete claim." },
+          repayStamp: { asAt: "Jun 2024", source: { en: "Law 049/2024" }, check: false },
+          action: { label: { en: "How maternity leave works" }, path: "/schemes/maternity-leave" },
+        },
+        // schemes/maternity-leave.md › How employers claim (Ishema, since 10 Jan 2025).
+        steps: {
+          heading: { en: "What you and your employer do" },
+          items: [
+            { id: "form", title: { en: "Sign the leave form together" }, body: { en: "A leave or consent form signed by you both is part of your employer’s claim." } },
+            { id: "birth", title: { en: "Get your child’s birth certificate" }, body: { en: "From Irembo. Your employer needs it to claim from RSSB." } },
+            {
+              id: "claim",
+              title: { en: "Your employer claims in Ishema" },
+              body: { en: "With your payslip, the birth certificate and the signed form. You keep your full salary." },
+              link: { label: { en: "Claim maternity leave", rw: "Saba kwishyurwa ikiruhuko cyo kubyara" }, path: "/services/employers/claim-maternity-leave" },
+            },
+            {
+              id: "cover",
+              title: { en: "Make sure your baby is covered" },
+              body: { en: "By RAMA as your child, or by your household’s Mutuelle de Santé." },
+              link: { label: { en: "Your baby’s health cover" }, path: "#baby-cover" },
+            },
+          ],
+        },
+        // schemes/medical-rama.md › Who it’s for; Contribution and co-payment; schemes/cbhi-mutuelle.md ›
+        // Who it’s for; What you get.
+        cover: {
+          heading: { en: "Your baby’s health cover" },
+          items: [
+            {
+              id: "rama",
+              title: { en: "If you’re a RAMA member" },
+              body: { en: "Your children are covered as part of your family, and RSSB pays 85% of a covered bill." },
+              stamp: { asAt: "2001", source: { en: "Law 24/2001" }, check: false },
+              link: { label: { en: "About RAMA" }, path: "/schemes/medical" },
+            },
+            {
+              id: "mutuelle",
+              title: { en: "If not, Mutuelle de Santé" },
+              body: { en: "Your household joins together, and cover starts when every member has paid. A visit to a public health centre costs Rwf 200." },
+              stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
+              link: { label: { en: "About Mutuelle de Santé" }, path: "/schemes/mutuelle" },
+            },
+          ],
+          action: { label: { en: "Join and pay for Mutuelle" }, path: "/services/individuals/join-and-pay-mutuelle" },
+        },
       },
       sources: [
         "services/individuals.md › Life moments",
@@ -221,6 +241,8 @@ export const lifeMoments: LifeMoment[] = [
     slug: "hurt-at-work",
     icon: "health",
     title: { en: "Hurt at work" },
+    // The homepage cover's line: the H1 below starts with the name (9 Dec 2026).
+    coverLine: { en: "Treatment, then your income" },
     schemes: [{ en: "Occupational hazards" }],
     nextStep: { label: { en: "Declare a work accident" }, path: "/services/individuals/declare-a-work-accident" },
     check: false,
@@ -232,71 +254,51 @@ export const lifeMoments: LifeMoment[] = [
       hero: {
         title: { en: "Hurt at work: treatment, then your income" },
         lead: { en: "An injury at work, on the way there or back, or on a work trip, or an illness your job causes: RSSB pays for the care and replaces what you earn." },
-        image: photo("/images/people/builders-brick-wall.webp", 1920, 1280, "Two men building a brick wall for a community centre", "Photo: Masako Kato, CC BY-SA 4.0"),
+        // RSSB's own photo from its occupational-hazards page (9 Dec 2026): care comes first. The brick
+        // wall stays the hazards scheme's hero.
+        image: photo("/images/people/rssb-nurse-thumbs-up.webp", 1920, 1280, "A nurse in scrubs giving a thumbs up in a clinic room"),
       },
-      cover: {
-        heading: { en: "What RSSB does for you now" },
-        lead: { en: "All from one scheme, occupational hazards, paid for by your employer." },
-        items: [
-          {
-            id: "care",
-            schemeId: "occupational-hazards",
-            title: { en: "Your treatment" },
-            body: { en: "Medical care for the injury or the illness, and bills you already paid can be added to your claim." },
-            value: { en: "2%" },
-            valueLabel: { en: "of your salary pays for this cover, all of it paid by your employer" },
-            stamp: { asAt: "Nov 2026", source: { en: "RSSB notice" }, check: true, ref: "Q-36" },
-            link: { label: { en: "About work-injury cover" }, path: "/schemes/occupational-hazards" },
-          },
-          {
-            id: "recover",
-            schemeId: "occupational-hazards",
-            title: { en: "Income while you recover" },
-            body: { en: "Paid until you are well, or certified as permanently unable to work." },
-            value: { en: "75%" },
-            valueLabel: { en: "of your average daily earnings, for up to 180 days" },
-            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
-            link: { label: { en: "What you get" }, path: "/schemes/occupational-hazards" },
-          },
-          {
-            id: "permanent",
-            schemeId: "occupational-hazards",
-            title: { en: "If you can’t work again" },
-            body: { en: "A pension in proportion to the harm; under 15%, a lump sum worth 3 years of it." },
-            value: { en: "85%" },
-            valueLabel: { en: "of your monthly earnings, if you can never work again" },
-            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
-            link: { label: { en: "What you get" }, path: "/schemes/occupational-hazards" },
-          },
-        ],
-      },
-      steps: {
-        heading: { en: "What to do, in order" },
-        lead: { en: "You, your employer or your next of kin can start it." },
-        items: [
-          {
-            id: "declare",
-            title: { en: "Report and declare the incident" },
-            body: { en: "You in Imisanzu, your employer in Ishema, or your next of kin." },
+      // plan-A.md › Hurt at work (9 Dec 2026).
+      story: {
+        kind: "hurt-at-work",
+        // schemes/occupational-hazards.md › How to claim (who can declare; no branch visit, Q-55);
+        // services/individuals.md › Tasks.
+        fork: {
+          heading: { en: "Someone can declare it for you" },
+          question: { en: "Can you declare it yourself?" },
+          yes: {
+            label: { en: "Yes" },
+            title: { en: "Declare it in Imisanzu" },
             link: { label: { en: "Declare a work accident" }, path: "/services/individuals/declare-a-work-accident" },
           },
-          { id: "medical", title: { en: "Get a medical report" }, body: { en: "From the doctor who treats you; they can send it digitally." } },
-          { id: "employer", title: { en: "Get your employer’s acknowledgement" }, body: { en: "Then add your next of kin, and any medical bills you have paid." } },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          { id: "commute", title: { en: "The journey counts" }, body: { en: "An accident on your way to or from work is covered, like one at work." } },
-          { id: "free", title: { en: "Nothing comes from your salary" }, body: { en: "Your employer pays the whole 2% for this cover." } },
-          {
-            id: "online",
-            title: { en: "No branch visit needed" },
-            body: { en: "Employees declare in Imisanzu and employers in Ishema, from start to finish." },
-            check: true,
-            ref: "Q-55",
+          no: { label: { en: "Not right now" }, title: { en: "Your employer declares it in Ishema, or your next of kin can." } },
+          note: { text: { en: "No branch visit is needed." }, check: true, ref: "Q-55" },
+          action: { label: { en: "What the claim needs" }, path: "/schemes/occupational-hazards#how-to" },
+        },
+        // schemes/occupational-hazards.md › What you get; How to claim.
+        care: {
+          heading: { en: "Care first, then your income" },
+          treatment: {
+            id: "treatment",
+            title: { en: "Your treatment" },
+            body: { en: "Medical care for the injury or the illness. Bills you have already paid can be added to your claim." },
           },
-        ],
+          income: {
+            id: "income",
+            value: { en: "75%" },
+            label: { en: "of your average daily earnings over the last 3 months, while you recover, for up to 180 days" },
+            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
+          },
+          action: { label: { en: "What you get" }, path: "/schemes/occupational-hazards#benefits" },
+        },
+        // schemes/occupational-hazards.md › What’s covered; Contribution (Q-36).
+        goodToKnow: {
+          heading: { en: "Good to know" },
+          items: [
+            { id: "commute", title: { en: "The journey counts" }, body: { en: "An accident on your way to or from work is covered, like one at work." } },
+            { id: "free", title: { en: "Nothing comes from your salary" }, body: { en: "Your employer pays the whole 2% for this cover." }, check: true, ref: "Q-36" },
+          ],
+        },
       },
       sources: [
         "services/individuals.md › Life moments; Tasks",
@@ -320,66 +322,74 @@ export const lifeMoments: LifeMoment[] = [
       hero: {
         title: { en: "No employer? Save for later anyway" },
         lead: { en: "Farmers, traders, moto drivers and anyone self-employed can save any amount by phone, or pay into a pension on a salary they choose." },
-        image: photo("/images/people/moto-taxi.webp", 1920, 1280, "A moto taxi rider passing pedestrians in Kigali", "Photo: Fanny Schertzer, CC BY-SA 3.0"),
+        // 9 Dec 2026: self-employed work; the moto taxi stays the EjoHeza page's "Moto drivers" card. The
+        // photo is held at its foot (the hands and the basket): its top cuts the weaver's face.
+        image: photo("/images/people/basket-weaving-window.webp", 1920, 1280, "A woman weaving a basket by a window", "Photo: Masako Kato, CC BY-SA 4.0"),
+        position: "50% 100%",
       },
-      cover: {
-        heading: { en: "What RSSB does for you now" },
-        items: [
-          {
-            id: "ejoheza",
-            schemeId: "ejoheza",
-            title: { en: "EjoHeza" },
-            body: { en: "Save any amount, any time, by phone. Interest and government incentives are added, and it pays out from 55." },
-            value: { en: "25%" },
-            valueLabel: { en: "bonus at 55 when you have saved over Rwf 4,000,000" },
-            stamp: { asAt: "2026", source: { en: "ejoheza.rssb.rw" }, check: false },
-            link: { label: { en: "About EjoHeza" }, path: "/schemes/ejoheza" },
-          },
-          {
-            id: "voluntary",
-            schemeId: "pension",
-            title: { en: "Voluntary pension" },
-            body: { en: "The RSSB pension, on a salary you choose. Open to former members up to 55, and to the self-employed up to 50." },
-            value: { en: "12%" },
-            valueLabel: { en: "of the salary you choose, paid each month" },
-            stamp: { asAt: "2026", source: { en: "Imisanzu" }, check: false },
-            link: { label: { en: "About the pension" }, path: "/schemes/pension" },
-          },
-        ],
-      },
-      steps: {
-        heading: { en: "What to do, in order" },
-        items: [
-          {
-            id: "open",
-            title: { en: "Open an EjoHeza account" },
-            body: { en: "Dial *506# on MTN or Airtel, or go to ejoheza.rssb.rw." },
-            link: { label: { en: "Open an account and save" }, path: "/services/individuals/save-with-ejoheza" },
-          },
-          {
-            id: "habit",
-            title: { en: "Make saving a habit" },
-            body: { en: "A standing order, Save As You Spend, or a saving group keeps it going." },
-          },
-          {
-            id: "pension",
-            title: { en: "Want a pension too? Join the voluntary pension" },
-            body: { en: "In Imisanzu, or at a branch if you need an RSSB number." },
-            link: { label: { en: "Join the voluntary pension", rw: "Gutanga pansiyo ku bushake" }, path: "/services/individuals/join-voluntary-pension" },
-          },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          { id: "child", title: { en: "Save for a child" }, body: { en: "Parents can open an EjoHeza account for a child under 16." } },
-          {
-            id: "insurance",
-            title: { en: "Life and funeral cover" },
-            body: { en: "For Rwandans 16 and over whose household is in category 1 or 2, who save Rwf 15,000 a year and have been members for a year." },
-          },
-          { id: "skip", title: { en: "You can skip a month" }, body: { en: "On the voluntary pension a missed month is allowed; it lowers your pension." } },
-        ],
+      // plan-A.md › Saving on your own (9 Dec 2026), the jars drawn as glass columns.
+      story: {
+        kind: "saving-on-your-own",
+        // schemes/ejoheza.md › Summary; Who it’s for; How it works; What you get; schemes/pension.md ›
+        // Summary; Voluntary pension (who; how much; skipping months).
+        columns: {
+          heading: { en: "Two ways to save on your own" },
+          items: [
+            {
+              id: "ejoheza",
+              name: { en: "EjoHeza" },
+              lines: [
+                { en: "Any amount, whenever you like, by phone" },
+                { en: "For Rwandans and residents, roughly 18 to 55" },
+                { en: "From 55: a pension or a lump sum" },
+              ],
+              link: { label: { en: "About EjoHeza" }, path: "/schemes/ejoheza" },
+            },
+            {
+              id: "voluntary",
+              name: { en: "Voluntary pension" },
+              lines: [
+                { en: "12% of a salary you choose, each month" },
+                { en: "Former members up to 55; self-employed up to 50" },
+                { en: "A pension for life from 60, after 15 years" },
+              ],
+              link: { label: { en: "About the voluntary pension" }, path: "/schemes/pension#voluntary" },
+            },
+          ],
+          skipped: { en: "A month skipped is allowed; it lowers your pension." },
+        },
+        // schemes/ejoheza.md › Who it’s for; What you get (life insurance and funeral cover).
+        more: {
+          heading: { en: "More from EjoHeza" },
+          items: [
+            { id: "child", title: { en: "Save for a child" }, body: { en: "Parents can open an EjoHeza account for a child under 16." } },
+            {
+              id: "insurance",
+              title: { en: "Life and funeral cover" },
+              body: { en: "For Rwandans 16 and over whose household is in category 1 or 2, who save Rwf 15,000 a year and have been members for a year." },
+            },
+          ],
+        },
+        // schemes/ejoheza.md › How it works; schemes/pension.md › Voluntary pension (where);
+        // digital/ussd.md › Codes and lines.
+        steps: {
+          heading: { en: "How to start" },
+          items: [
+            {
+              id: "open",
+              title: { en: "Open an EjoHeza account" },
+              body: { en: "Dial *506# on MTN or Airtel, or go to ejoheza.rssb.rw." },
+              link: { label: { en: "Open an account and save" }, path: "/services/individuals/save-with-ejoheza" },
+            },
+            { id: "habit", title: { en: "Make it a habit" }, body: { en: "A standing order, Save As You Spend, or a saving group keeps it going." } },
+            {
+              id: "pension",
+              title: { en: "Want a pension too?" },
+              body: { en: "Join the voluntary pension in Imisanzu, or at a branch if you need a new RSSB number." },
+              link: { label: { en: "Join the voluntary pension", rw: "Gutanga pansiyo ku bushake" }, path: "/services/individuals/join-voluntary-pension" },
+            },
+          ],
+        },
       },
       sources: ["services/individuals.md › Life moments", "schemes/ejoheza.md › Who it’s for; How it works; What you get (current rules)", "schemes/pension.md › Voluntary pension", "digital/ussd.md › Codes and lines"],
     },
@@ -389,6 +399,8 @@ export const lifeMoments: LifeMoment[] = [
     slug: "retiring",
     icon: "calendar-tick",
     title: { en: "Retiring" },
+    // The homepage cover's line: the H1 below starts with the name (9 Dec 2026).
+    coverLine: { en: "A pension every month" },
     schemes: [{ en: "Pension" }, { en: "RAMA, kept after you retire" }],
     nextStep: { label: { en: "Apply for a pension", rw: "Saba pansiyo iyo ari yo yose" }, path: "/services/individuals/apply-old-age-pension" },
     check: false,
@@ -402,71 +414,86 @@ export const lifeMoments: LifeMoment[] = [
         lead: { en: "At 60, 15 years of contributions become a monthly pension for life, paid on the first of each month. You can keep RAMA for yourself and your dependants." },
         image: photo("/images/people/elders-playing-igisoro.webp", 1920, 1282, "Older men playing igisoro on a bench while younger men watch", "Photo: Davyimage, CC BY-SA 4.0"),
       },
-      cover: {
-        heading: { en: "What RSSB does for you now" },
-        items: [
-          {
-            id: "pension",
-            schemeId: "pension",
-            title: { en: "Your pension" },
-            body: { en: "Worked out on your average gross salary, less transport allowance, over your last 5 years. Under 15 years of contributions, you get a lump sum." },
-            value: { en: "30%" },
-            valueLabel: { en: "of your average salary at 15 years, plus 2% for each year after" },
+      // plan-A.md › Retiring (9 Dec 2026), the card turning as the coordinator asked.
+      story: {
+        kind: "retiring",
+        // stories.md › S-10 (an RSSB video).
+        storyId: "S-10",
+        storyHeading: { en: "Kankindi, a retired teacher" },
+        // schemes/pension.md › Summary; What you get; Keep medical cover; Going back to work;
+        // schemes/medical-rama.md › Who it’s for.
+        card: {
+          heading: { en: "From your salary to your pension" },
+          front: {
+            title: { en: "While you work" },
+            rows: [
+              { id: "income", label: { en: "Income" }, text: { en: "Your salary, each month" } },
+              { id: "medical", label: { en: "Medical cover" }, text: { en: "RAMA through your employer, if you’re a member" } },
+              { id: "work", label: { en: "Work" }, text: { en: "You and your employer contribute every month" } },
+            ],
+          },
+          back: {
+            title: { en: "When you retire" },
+            rows: [
+              { id: "income", label: { en: "Income" }, text: { en: "A pension on the first day of each month, for life" } },
+              { id: "medical", label: { en: "Medical cover" }, text: { en: "Keep RAMA for 7.5% of your pension; your dependants stay covered" } },
+              { id: "work", label: { en: "Work" }, text: { en: "Going back to work stops the pension; it’s worked out again when you retire again" } },
+            ],
             stamp: { asAt: "2026", source: { en: "Imisanzu" }, check: false },
-            link: { label: { en: "About the pension" }, path: "/schemes/pension" },
           },
-          {
-            id: "rama",
-            schemeId: "medical",
-            title: { en: "RAMA, kept" },
-            body: { en: "Monthly pensioners can keep their medical cover, and their dependants stay covered too." },
-            value: { en: "7.5%" },
-            valueLabel: { en: "of your monthly pension" },
-            stamp: { asAt: "2026", source: { en: "Imisanzu" }, check: false },
-            link: { label: { en: "About RAMA" }, path: "/schemes/medical" },
-          },
-        ],
+        },
+        // schemes/pension.md › How to apply; services/individuals.md › Tasks.
+        steps: {
+          heading: { en: "What to do, and when" },
+          items: [
+            {
+              id: "estimate",
+              title: { en: "Estimate your pension" },
+              body: { en: "The calculator in Imisanzu is public: no sign-in needed." },
+              link: { label: { en: "Estimate my pension" }, path: "/services/individuals/estimate-pension" },
+            },
+            {
+              id: "apply",
+              title: { en: "Apply within 6 months of becoming eligible" },
+              body: { en: "Then you are paid from the month you became eligible. Later, you are paid only from the month after you apply." },
+              link: { label: { en: "Apply for an old-age pension" }, path: "/services/individuals/apply-old-age-pension" },
+            },
+            {
+              id: "rama",
+              title: { en: "Choose to keep RAMA" },
+              body: { en: "You do it in the same application." },
+              link: { label: { en: "Keep RAMA after retiring" }, path: "/services/individuals/keep-medical-cover-after-retiring" },
+            },
+            {
+              id: "life",
+              title: { en: "Each January, send your life certificate" },
+              body: { en: "Through Irembo; Imisanzu checks it for you." },
+              link: { label: { en: "Send your life certificate" }, path: "/services/individuals/life-certificate" },
+            },
+          ],
+        },
+        // schemes/pension.md › What you get (minimum pension; F-21, check kept; lump sum under 15 years).
+        goodToKnow: {
+          heading: { en: "Good to know" },
+          items: [
+            {
+              id: "minimum",
+              title: { en: "There is a minimum pension" },
+              body: { en: "About Rwf 33,000 a month in 2026, up from Rwf 13,000 in 2018." },
+              stamp: { asAt: "2026", source: { en: "BNR, in the press" }, check: true },
+              check: true,
+            },
+            { id: "lump-sum", title: { en: "Under 15 years of contributions, a lump sum instead" }, body: { en: "Your contributions are paid back to you in one payment." } },
+          ],
+        },
       },
-      steps: {
-        heading: { en: "What to do, in order" },
-        items: [
-          {
-            id: "estimate",
-            title: { en: "Estimate your pension" },
-            body: { en: "The calculator in Imisanzu is public: no sign-in needed." },
-            link: { label: { en: "Estimate my pension" }, path: "/services/individuals/estimate-pension" },
-          },
-          {
-            id: "apply",
-            title: { en: "Apply within 6 months of becoming eligible" },
-            body: { en: "Then you are paid from the month you became eligible." },
-            link: { label: { en: "Apply for an old-age pension" }, path: "/services/individuals/apply-old-age-pension" },
-          },
-          {
-            id: "rama",
-            title: { en: "Choose to keep RAMA" },
-            body: { en: "You do it in the same application" },
-            link: { label: { en: "Keep RAMA after retiring" }, path: "/services/individuals/keep-medical-cover-after-retiring" },
-          },
-          {
-            id: "life",
-            title: { en: "Each January, confirm you are alive" },
-            body: { en: "Through Irembo; Imisanzu checks it for you" },
-            link: { label: { en: "Send your life certificate" }, path: "/services/individuals/life-certificate" },
-          },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          { id: "late", title: { en: "Applying late costs months" }, body: { en: "After 6 months, you are paid only from the month after you apply." } },
-          { id: "work", title: { en: "Working again stops the pension" }, body: { en: "It is worked out again when you retire again." } },
-          { id: "minimum", title: { en: "There is a minimum pension" }, body: { en: "About Rwf 33,000 a month in 2026, up from Rwf 13,000 in 2018." }, check: true },
-        ],
-      },
-      storyId: "S-10",
-      storyHeading: { en: "Kankindi, a retired teacher" },
-      sources: ["services/individuals.md › Life moments; Tasks", "schemes/pension.md › What you get; How to apply; Documents", "fact-sheet.md › F-21", "stories.md › S-10"],
+      sources: [
+        "services/individuals.md › Life moments; Tasks",
+        "schemes/pension.md › Summary; What you get; How to apply; Documents",
+        "schemes/medical-rama.md › Who it’s for",
+        "fact-sheet.md › F-21",
+        "stories.md › S-10",
+      ],
     },
   },
   {
@@ -487,71 +514,54 @@ export const lifeMoments: LifeMoment[] = [
         lead: { en: "If the person who died was an RSSB member, their husband or wife, children or parents may receive a pension and other benefits. You can start without an account." },
         image: photo("/images/places/kinigi-misty-hills.webp", 1920, 1285, "Misty green hills near Kinigi, in northern Rwanda", "Photo: Nina R, CC BY 2.0"),
       },
-      cover: {
-        heading: { en: "What RSSB does for your family" },
-        items: [
-          {
-            id: "survivors",
-            schemeId: "pension",
-            title: { en: "Survivors’ pension" },
-            body: { en: "Children are paid until adulthood, or to 25 while in school. The claim can be started in Imisanzu without signing in." },
-            value: { en: "For life" },
-            valueLabel: { en: "for a husband or wife, unless they remarry" },
-            stamp: { asAt: "2026", source: { en: "Imisanzu" }, check: false },
-            link: { label: { en: "Apply for a survivors’ pension" }, path: "/services/individuals/apply-survivors-pension" },
-          },
-          {
-            id: "ejoheza",
-            schemeId: "ejoheza",
-            title: { en: "EjoHeza savings and insurance" },
-            body: { en: "Heirs receive a saver’s benefits. Some savers also had life insurance and funeral cover." },
-            value: { en: "Any age" },
-            valueLabel: { en: "whether the saver dies before or after 55, the heirs receive the benefits" },
-            stamp: { asAt: "2026", source: { en: "ejoheza.rssb.rw" }, check: false },
-            link: { label: { en: "About EjoHeza" }, path: "/schemes/ejoheza" },
-          },
-          {
-            id: "oh",
-            schemeId: "occupational-hazards",
-            title: { en: "When work caused the death" },
-            body: { en: "The work-injury scheme pays the widow or widower, each child and each dependent parent." },
-            value: { en: "30%" },
-            valueLabel: { en: "to the widow or widower, and 15% or 20% for each child" },
-            stamp: { asAt: "2026", source: { en: "rssb.rw" }, check: false },
-            link: { label: { en: "About work-injury cover" }, path: "/schemes/occupational-hazards" },
-          },
-        ],
-      },
-      steps: {
-        heading: { en: "Where to start" },
-        lead: { en: "When you are ready. RSSB’s free line, 4044, can help." },
-        items: [
-          {
-            id: "certificates",
-            title: { en: "Get the certificates from Irembo" },
-            body: { en: "Death, birth, marriage and succession certificates, and certificates of being alive." },
-          },
-          {
-            id: "pension",
-            title: { en: "Start a survivors’ pension claim" },
-            body: { en: "In Imisanzu, without signing in, or at a branch." },
-            link: { label: { en: "Apply for a survivors’ pension" }, path: "/services/individuals/apply-survivors-pension" },
-          },
-          {
-            id: "ejoheza",
-            title: { en: "Claim EjoHeza benefits" },
-            body: { en: "Heirs claim on the EjoHeza portal, which also takes life insurance claims." },
-            link: { label: { en: "Claim EjoHeza benefits" }, path: "/services/individuals/claim-ejoheza-benefits" },
-          },
-        ],
-      },
-      goodToKnow: {
-        heading: { en: "Good to know" },
-        items: [
-          { id: "parents", title: { en: "Parents come after spouse and children" }, body: { en: "Dependent parents receive a pension only when there is no spouse or child." } },
-          { id: "school", title: { en: "Children in school, up to 25" }, body: { en: "Bring proof of school for children aged 18 to 25." } },
-          { id: "maternity", title: { en: "If a mother dies on maternity leave" }, body: { en: "RSSB pays the rest of her leave to the father or the child’s guardian." } },
-        ],
+      // plan-A.md › Losing a loved one (9 Dec 2026): calm, no device.
+      story: {
+        kind: "losing-a-loved-one",
+        // schemes/pension.md › What you get (survivors); schemes/ejoheza.md › What you get;
+        // schemes/occupational-hazards.md › What you get (survivors); schemes/maternity-leave.md › What you get.
+        who: {
+          heading: { en: "Who can claim, and what" },
+          rows: [
+            { id: "spouse", label: { en: "A husband or wife" }, text: { en: "A survivors’ pension for life, unless they remarry." } },
+            { id: "children", label: { en: "Children" }, text: { en: "A survivors’ pension until adulthood, or to 25 while in school." } },
+            { id: "parents", label: { en: "Dependent parents" }, text: { en: "A survivors’ pension when there is no husband, wife or child." } },
+            {
+              id: "ejoheza",
+              label: { en: "Heirs of an EjoHeza saver" },
+              text: { en: "The saver’s benefits, whether they died before or after 55. Some savers also had life insurance and funeral cover." },
+            },
+            {
+              id: "work",
+              label: { en: "When work caused the death" },
+              text: { en: "The work-injury scheme also pays the widow or widower, each child and each dependent parent." },
+            },
+            { id: "maternity", label: { en: "If a mother dies on maternity leave" }, text: { en: "RSSB pays the rest of her leave to the father or the child’s guardian." } },
+          ],
+        },
+        // schemes/pension.md › Documents; services/individuals.md › Tasks; digital/ejoheza.md › Facts; contact.md.
+        steps: {
+          heading: { en: "Where to start" },
+          lead: { en: "When you are ready. RSSB’s free line, 4044, can help." },
+          items: [
+            {
+              id: "certificates",
+              title: { en: "Get the certificates from Irembo" },
+              body: { en: "Death, birth, marriage and succession certificates, and certificates of being alive. Bring proof of school for children aged 18 to 25." },
+            },
+            {
+              id: "pension",
+              title: { en: "Start a survivors’ pension claim" },
+              body: { en: "In Imisanzu, without signing in, or at a branch." },
+              link: { label: { en: "Apply for a survivors’ pension" }, path: "/services/individuals/apply-survivors-pension" },
+            },
+            {
+              id: "ejoheza",
+              title: { en: "Claim EjoHeza benefits, or life insurance" },
+              body: { en: "Heirs claim on the EjoHeza portal, which also takes life insurance claims." },
+              link: { label: { en: "Claim EjoHeza benefits" }, path: "/services/individuals/claim-ejoheza-benefits" },
+            },
+          ],
+        },
       },
       sources: [
         "services/individuals.md › Life moments; Tasks",
@@ -561,6 +571,7 @@ export const lifeMoments: LifeMoment[] = [
         "schemes/occupational-hazards.md › What you get",
         "schemes/maternity-leave.md › What you get",
         "digital/ussd.md › Codes and lines",
+        "contact.md",
       ],
     },
   },

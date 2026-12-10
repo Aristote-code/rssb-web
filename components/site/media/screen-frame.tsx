@@ -16,10 +16,17 @@ export function BrowserFrame({ screen, sizes, className }: { screen: Resolved<Pr
   );
 }
 
-/** A plain phone built from tokens: a rounded body with a thin edge around the screen, as tall as its parent. */
-export function PhoneFrame({ screen, sizes, className }: { screen: Resolved<ProductScreen>; sizes: string; className?: string }) {
+/**
+ * A plain phone built from tokens: a rounded body with a thin edge around the screen, as tall as its parent.
+ * `fitImage` gives the body the image's own proportions instead of the 780 × 1688 phone, so a screen of
+ * another shape (the 500 × 900 EjoHeza loop poster) shows whole, not cropped at its sides.
+ */
+export function PhoneFrame({ screen, sizes, className, fitImage }: { screen: Resolved<ProductScreen>; sizes: string; className?: string; fitImage?: boolean }) {
   return (
-    <div className={cn("site-phone h-full overflow-hidden rounded-xl border border-strong bg-surface p-4", className)}>
+    <div
+      className={cn("site-phone h-full overflow-hidden rounded-xl border border-strong bg-surface p-4", className)}
+      style={fitImage ? { aspectRatio: `${screen.image.width} / ${screen.image.height}` } : undefined}
+    >
       <Image
         src={screen.image.src}
         alt={screen.image.alt}
